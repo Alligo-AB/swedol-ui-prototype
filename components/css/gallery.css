@@ -44,7 +44,17 @@
 .gallery__nav--prev.btn { left: var(--dimension-spacing-space-16); --gallery-nav-x: calc(-1 * var(--dimension-spacing-space-16)); }
 .gallery__nav--next.btn { right: var(--dimension-spacing-space-16); }
 
-/* Indicator dots (below 769px) */
+/* Image counter pill (page gallery, below 769px): bottom right of the image, added by gallery.js */
+.gallery__count { display: none; position: absolute; right: var(--dimension-spacing-space-16); bottom: var(--dimension-spacing-space-16); z-index: 1; padding: var(--dimension-spacing-space-4) var(--dimension-spacing-space-8); border-radius: 100px;   /* pill radius as badge.css */
+  background: color-mix(in srgb, var(--color-surface-00) 80%, transparent); color: var(--color-text-primary);
+  font-family: 'Breuer Condensed', Arial, sans-serif; font-weight: 600; font-size: 12px; line-height: 12px; letter-spacing: 0.48px; font-feature-settings: 'ss02' 1, 'ss03' 1; pointer-events: none; }
+
+/* Counter number: a clipped box; the old number (.is-out) leaves while the new one comes in */
+.gallery__count-n { display: inline-block; position: relative; overflow: hidden; vertical-align: top; height: 12px; min-width: 1ch; text-align: center; font-variant-numeric: tabular-nums; }
+.gallery__count-n > span { display: block; }
+.gallery__count-n > .is-out { position: absolute; left: 0; top: 0; }
+
+/* Indicator dots (expanded gallery, below 769px) */
 .gallery__dots { display: flex; justify-content: center; gap: var(--dimension-spacing-space-8); }
 .gallery__dots .is-active { background: var(--color-surface-100); }
 
@@ -63,6 +73,15 @@
 .gallery__thumb-img--contain { object-fit: contain; }
 
 @media (prefers-reduced-motion: reduce) { .gallery__track { scroll-behavior: auto; } .gallery__nav.btn { transition: none; } }
+
+/* Page gallery below 769px: thumbnail row (56px, scrolls) instead of dots, plus the counter pill */
+@media (max-width: 768px) {
+  .gallery:not(.gallery--expanded) .gallery__dots { display: none; }
+  .gallery:not(.gallery--expanded) .gallery__thumbs { display: flex; justify-content: safe center; }
+  .gallery:not(.gallery--expanded) .gallery__thumbs { padding-bottom: var(--dimension-spacing-space-8); }   /* trial 2026-11-30: 8px + the 16px grid gap of .pdp (page-local) = 24px below the thumbnails; revisit if that gap changes */
+  .gallery:not(.gallery--expanded) .gallery__thumb { flex-basis: 56px; }
+  .gallery:not(.gallery--expanded) .gallery__count { display: block; }
+}
 
 @media (min-width: 769px) {
   .gallery__brand { padding: var(--dimension-spacing-space-8); }
