@@ -2282,6 +2282,23 @@
     .sd-info .collapsible-item__content p + p { margin-top: var(--dimension-spacing-space-16); }
     .sd-info .collapsible-item__content .action-link { margin-top: var(--dimension-spacing-space-16); }
     /* ── Size drawer (Figma Drawer Desktop - Sizes 1930:345788, mobile 162:36613): heading row + one framed row per variant; selected = 2px frame; no footer ── */
+    /* Similar products drawer (Figma Drawer - Tillbehör 1930:345794 / 162:36612, item ECO 985:29366) */
+    .rd-list { display: flex; flex-direction: column; gap: var(--dimension-spacing-space-32); margin: 0; padding: 0; list-style: none; }
+    .rd-item { display: flex; flex-direction: column; gap: var(--dimension-spacing-space-12); }
+    .rd-top { display: flex; gap: var(--dimension-spacing-space-8); }
+    .rd-img { width: 56px; height: 56px; object-fit: contain; flex-shrink: 0; }
+    .rd-info { display: flex; flex-direction: column; align-items: flex-start; gap: var(--dimension-spacing-space-4); flex: 1; min-width: 0; }
+    .rd-brand { margin-bottom: calc(-1 * var(--dimension-spacing-space-2)); font: 600 12px/12px 'Breuer Condensed', Arial, sans-serif; letter-spacing: 0.48px; text-transform: uppercase; color: var(--color-text-secondary); }
+    .rd-name { font: 600 16px/18px 'Breuer Condensed', Arial, sans-serif; }
+    .rd-art { font: 400 16px/22px 'Breuer Condensed', Arial, sans-serif; letter-spacing: 0.32px; color: var(--color-text-secondary); }
+    .rd-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--dimension-spacing-space-4) var(--dimension-spacing-space-8); align-self: stretch; }
+    .rd-status { display: flex; align-items: center; gap: var(--dimension-spacing-space-8); font: 400 14px/20px 'Breuer Condensed', Arial, sans-serif; letter-spacing: 0.36px; color: var(--color-text-secondary); }
+    .rd-item > .btn { width: 100%; }
+    @media (min-width: 769px) {
+      .rd-brand { font-size: 14px; line-height: 14px; letter-spacing: 0.56px; }
+      .rd-name { font-size: 17px; line-height: 20px; }
+      .rd-art { font-size: 17px; line-height: 24px; }
+    }
     .sz-head { display: flex; justify-content: space-between; margin: 0 0 var(--dimension-spacing-space-16); font: 600 14px/14px 'Breuer Condensed', Arial, sans-serif; letter-spacing: 0.48px; text-transform: uppercase; color: var(--color-text-tertiary); }   /* label-md 14/14, 16/16 from 769px */
     .sz-list { display: flex; flex-direction: column; gap: var(--dimension-spacing-space-8); margin: 0; padding: 0; list-style: none; }
     .sz-row { display: flex; align-items: center; justify-content: space-between; gap: var(--dimension-spacing-space-8); width: 100%; padding: var(--dimension-spacing-space-16); cursor: pointer; text-align: left;
@@ -3287,6 +3304,53 @@
     })();
   </script>
 
+  <!-- ══ SIMILAR PRODUCTS DRAWER (opened by "Se liknande produkter" when there is no replacement; does not depend on the carousel) ══ -->
+  <div class="drawer-overlay" id="rd-overlay"></div>
+  <div class="drawer-panel" id="rd" role="dialog" aria-modal="true" aria-labelledby="rd-title" aria-hidden="true">
+    <div class="drawer-header">
+      <div class="drawer-header__content"><h2 class="drawer-title" id="rd-title">Liknande produkter</h2></div>
+      <button type="button" class="drawer-close-btn" data-rd-close aria-label="Stäng"><span class="ms">close</span></button>
+    </div>
+    <div class="drawer-content" id="rd-scroll">
+      <ul class="rd-list" id="rd-list"></ul>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var rd = document.getElementById('rd'), list = document.getElementById('rd-list'), c = document.getElementById('rd-scroll'), opener = null;
+      /* mock data (names and pictures as the carousel; price and stock invented). add = one buyable variant, else the product has variants to choose */
+      var items = [
+        { name: 'Hantverksbyxa stretch Soul Karma 246-0 svart', art: '246075399', img: '246075399', price: '886,79', add: 1 },
+        { name: 'Hantverksbyxa Classic 250-0 svart', art: '250070499', img: '250070499_1', price: '749,00' },
+        { name: 'Hantverksbyxa stretch Nordic 292-0 svart', art: '292070899', img: '292070899_1_2', price: '999,00', add: 1 },
+        { name: 'Hantverksbyxa stretch Elevate G530 svart', art: '1253099', img: '1253099_1_2', price: '699,00', brand: 'Gesto' },
+        { name: 'Hantverksbyxa Shift 693-0 svart', art: '693072499', img: '693072499', price: '819,00' },
+        { name: 'Hantverksbyxa stretch Soul 275-0 marin', art: '275072569', img: '275072569_3', price: '886,79' }
+      ];
+      list.innerHTML = items.map(function (it, i) {
+        return '<li class="rd-item"><div class="rd-top"><img class="rd-img" src="/images/pdp-pc-' + it.img + '.jpg" alt="" width="56" height="56" loading="lazy">' +
+          '<div class="rd-info"><span class="rd-brand">' + (it.brand || 'Björnkläder') + '</span><a href="#" class="inline-link inline-link--reverse inline-link--bold rd-name" id="rd-n' + i + '">' + it.name + '</a><span class="rd-art">Art.nr: ' + it.art + '</span>' +
+          '<div class="rd-row"><div class="price price--card price--customer"><div class="price__main"><span class="price__value">' + it.price + ' kr</span><span class="price__vat">exkl.moms</span></div></div>' +
+          '<span class="rd-status"><span class="badge-dot badge-dot--md badge-dot--success" aria-hidden="true"></span>I lager</span></div></div></div>' +
+          (it.add ? '<button type="button" class="btn btn--primary btn--xs" data-rd-add="' + i + '" aria-describedby="rd-n' + i + '"><span class="btn__label">Lägg i varukorg</span></button>'
+                  : '<a href="#" class="btn btn--primary btn--xs" aria-describedby="rd-n' + i + '"><span class="btn__label">Visa varianter</span><span class="btn__icon" aria-hidden="true">chevron_right</span></a>') + '</li>';
+      }).join('');
+      function lock(on) { var de = document.documentElement; if (on) { var sw = innerWidth - de.clientWidth; de.style.overflow = 'hidden'; document.body.style.paddingRight = sw ? sw + 'px' : ''; } else { de.style.overflow = ''; document.body.style.paddingRight = ''; } }
+      function toggle(on) { lock(on); document.getElementById('rd-overlay').classList.toggle('is-open', on); rd.classList.toggle('is-open', on); rd.setAttribute('aria-hidden', String(!on)); }
+      function open() { opener = document.activeElement; toggle(true); c.scrollTop = 0; setTimeout(function () { rd.querySelector('.drawer-close-btn').focus(); }, 0); }
+      function close() { toggle(false); var o = opener && opener.isConnected ? opener : document.querySelector('#pdp-repl [data-repl="similar"]'); if (o) o.focus({ preventScroll: true }); }
+      window.PDP_OPEN_SIMILAR = open;
+      document.addEventListener('click', function (e) {
+        if (e.target.closest('#rd-overlay, [data-rd-close]')) { close(); return; }
+        var b = e.target.closest('[data-rd-add]'); if (!b) return;
+        var it = items[b.dataset.rdAdd];
+        pdpAddToCart({ name: it.name, qty: 1, img: '/images/pdp-pc-' + it.img + '.jpg', el: b.closest('.rd-item'), art: it.art, id: it.name + '|' + it.art });
+      });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && rd.classList.contains('is-open')) { e.stopImmediatePropagation(); close(); } }, true);
+      c.addEventListener('scroll', function () { rd.querySelector('.drawer-header').classList.toggle('drawer-header--elevated', c.scrollTop > 0); });
+    })();
+  </script>
+
   <!-- ══ STORE STATUS + STORE INFO DRAWER (Figma 3009:96108 / 4561:26255, mobile 5042:51207 / 4588:27379) ══ -->
   <div class="drawer-overlay" id="sd-overlay"></div>
   <div class="drawer-panel sd" id="sd" role="dialog" aria-modal="true" aria-labelledby="sd-title" aria-hidden="true">
@@ -3864,7 +3928,7 @@
       if (res && res.capped) {   /* stock limit: tell what happened (system toast, warning) */
         var lim = PDP_MAXQ(!o.el && r);
         if (window.ECO_N) ECO_N.showToast({ status: 'warning', title: res.added ? 'Antalet justerades' : 'Max antal i varukorgen', text: res.added ? 'Bara ' + res.added + ' av ' + o.qty + ' st lades till. Högst ' + lim + ' st kan köpas online.' : 'Du har redan ' + res.inCart + ' st i varukorgen. Högst ' + lim + ' st kan köpas online.' });
-        if (!res.added) return;
+        if (!res.added) return false;
         o.qty = res.added;
       }
       if (o.stockNote === undefined && window.PDP_ADD_NOTE && !o.el && !o.size) o.stockNote = PDP_ADD_NOTE(o.qty);
@@ -3873,7 +3937,12 @@
     /* PDP: add to cart, confirmed with an E-Com toast (Add to cart) */
     document.addEventListener('click', function (e) {
       if (!e.target.closest('#pdp-add') || !window.ECO_N || document.body.classList.contains('pdp-none')) return;
-      pdpAddToCart({ name: 'Carpenter soul hantverksbyxa stretch svart', qty: parseInt((document.querySelector('.pdp-buy .picker-stepper__input') || {}).value, 10) || 1, img: '/images/pdp-gallery-front.png', secondary: { label: 'Välj tillbehör' } });
+      var b = e.target.closest('#pdp-add'), ok = pdpAddToCart({ name: 'Carpenter soul hantverksbyxa stretch svart', qty: parseInt((document.querySelector('.pdp-buy .picker-stepper__input') || {}).value, 10) || 1, img: '/images/pdp-gallery-front.png', secondary: { label: 'Välj tillbehör' } });
+      if (ok === false) return;   /* nothing was added (stock limit) */
+      /* same confirmation as the sticky button: "Tillagd" + the arrow dropping into the cart (PDP_CART_IN) */
+      var lb = b.querySelector('.btn__label'), old = b.querySelector('.sa-cart'); if (old) old.remove(); clearTimeout(b._added);
+      b.style.minWidth = b.offsetWidth + 'px'; lb.textContent = 'Tillagd'; b.insertAdjacentHTML('beforeend', PDP_CART_IN);
+      PDP_ADDED_BACK(b, function () { if (lb.textContent === 'Tillagd') lb.textContent = 'Lägg i varukorgen'; });
     });
     /* PDP: favourite toggle, confirmed with an E-Com toast (Informational) */
     document.addEventListener('click', function (e) {
@@ -4404,7 +4473,16 @@
     .sa-xs__tier { flex-basis: 100%; margin: 0; }
     .sa-xs__buy { display: flex; align-items: center; gap: var(--dimension-spacing-space-8); }
     .sa-xs__buy .btn { flex: 1 0 0; min-width: 0; }
-    .sticky-atc .picker-stepper[hidden] { display: none; }   /* AE-3742: no quantity when the button leads to the replacement */
+    .sticky-atc .picker-stepper[hidden] { display: none; }
+    .sa-cart svg { display: block; overflow: visible; }
+    @media (prefers-reduced-motion: no-preference) {
+      #pdp-add > span, #sticky-atc .btn > span { transition: opacity var(--duration-fast-4) var(--ease-standard); }
+      #pdp-add.is-swap > span, #sticky-atc .btn.is-swap > span { opacity: 0; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .sa-cart__arrow { animation: sa-cart-in var(--duration-medium-4) var(--ease-decelerate-emphasized) var(--duration-fast-2) both; }
+    }
+    @keyframes sa-cart-in { from { transform: translateY(-8px); opacity: 0; } 40% { opacity: 1; } to { transform: none; opacity: 1; } }   /* AE-3742: no quantity when the button leads to the replacement */
     .sa-xs__info { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: var(--dimension-spacing-space-4) var(--dimension-spacing-space-12); }
     .sa-xs__stock { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 1px; }   /* 1px: Figma space-1 */
     .sa-xs__stock li { display: flex; align-items: flex-start; gap: var(--dimension-spacing-space-8); }
@@ -4529,7 +4607,7 @@
         else byId('sx-stock').innerHTML = window.PDP_LINES ? PDP_LINES(cur, sn, dt) : '<li>' + dt(cur.stock > 0 ? 'success' : 'danger') + '<span>Webb: ' + (cur.stock > 0 ? cur.stock + ' st i lager' : 'Ej i lager') + '</span></li><li>' + dt(cur.boras ? 'success' : 'danger') + '<span>' + sn.trim() + ': ' + (cur.boras ? cur.boras + ' st i lager' : (window.PDP_NOSTOCK ? PDP_NOSTOCK(cur) : 'Ej i lager')) + '</span></li>';
         byId('sx-size').hidden = none_; byId('sx-size').textContent = none_ ? '' : 'Storlek ' + cur.size;
         byId('sx-stores-label').textContent = none_ ? 'Välj butik' : (storeN || 'Se tillgänglighet i butiker');
-        var sxb = byId('sx-add'); sxb.disabled = none_; sxb.querySelector('.btn__label').textContent = none_ ? 'Välj variant' : (sa.classList.contains('is-added') ? 'Tillagd ✓' : 'Lägg i varukorgen');
+        var sxb = byId('sx-add'); sxb.disabled = none_; sxb.querySelector('.btn__label').textContent = none_ ? 'Välj variant' : (sa.classList.contains('is-added') ? 'Tillagd' : 'Lägg i varukorgen');
         /* sm block (640-768px) */
         var sm = byId('sa-sm'); sm.toggleAttribute('data-none', none_);
         byId('sm-from').hidden = !none_; byId('sm-price').textContent = kr(unit);
@@ -4542,7 +4620,7 @@
  if (none_) byId('sm-note').hidden = true;
         byId('sm-size').textContent = none_ ? '' : 'Storlek ' + cur.size; byId('sm-div').hidden = none_;
         byId('sm-stores-label').textContent = none_ ? 'Välj butik' : (storeN || 'Se tillgänglighet i butiker');
-        var smb = byId('sm-add'); smb.disabled = none_; smb.querySelector('.btn__label').textContent = none_ ? 'Välj variant' : (sa.classList.contains('is-added') ? 'Tillagd ✓' : 'Lägg i varukorgen');
+        var smb = byId('sm-add'); smb.disabled = none_; smb.querySelector('.btn__label').textContent = none_ ? 'Välj variant' : (sa.classList.contains('is-added') ? 'Tillagd' : 'Lägg i varukorgen');
         /* md block (769-1023px) */
         var md = byId('sa-md'), hasSale = !none_ && !!sale;
         byId('md-pricecol').classList.toggle('has-sale', hasSale);
@@ -4556,7 +4634,7 @@
         else { var h_ = window.PDP_LINES ? PDP_LINES(cur, sn, dt) : '<li>' + dt(cur.stock > 0 ? 'success' : 'danger') + '<span>Webb: ' + (cur.stock > 0 ? cur.stock + ' st i lager' : 'Ej i lager') + '</span></li><li>' + dt(cur.boras ? 'success' : 'danger') + '<span>' + sn.trim() + ': ' + (cur.boras ? cur.boras + ' st i lager' : (window.PDP_NOSTOCK ? PDP_NOSTOCK(cur) : 'Ej i lager')) + '</span></li>'; var sp_ = window.PDP_SPLIT ? PDP_SPLIT(h_) : { main: h_, note: '' }; byId('md-stock').innerHTML = sp_.main; byId('md-note').innerHTML = sp_.note; byId('md-note').hidden = !sp_.note; }
  if (none_) byId('md-note').hidden = true;
         byId('md-stores-label').textContent = none_ ? 'Välj butik' : (storeN || 'Se tillgänglighet i butiker');
-        var mdb = byId('md-add'); mdb.disabled = none_; mdb.querySelector('.btn__label').textContent = none_ ? 'Välj variant' : (sa.classList.contains('is-added') ? 'Tillagd ✓' : 'Lägg i varukorgen');
+        var mdb = byId('md-add'); mdb.disabled = none_; mdb.querySelector('.btn__label').textContent = none_ ? 'Välj variant' : (sa.classList.contains('is-added') ? 'Tillagd' : 'Lägg i varukorgen');
         if (window.PDP_STICKY) PDP_STICKY(none_);
         measure();
       }
@@ -4592,11 +4670,24 @@
         var params = parseInt(new URLSearchParams(location.search).get('params'), 10) || 1, t = params > 2 ? q('a[href="#varianter"]') : q('#pdp-size-open');
         if (t) t.click();
       });
+      /* after 1.6s: fade "Tillagd" out, swap, fade the label back in (.is-swap) */
+      window.PDP_ADDED_BACK = function (b, restore) {
+        b.classList.remove('is-swap'); clearTimeout(b._added);
+        b._added = setTimeout(function () {
+          b.classList.add('is-swap');
+          b._added = setTimeout(function () { var i = b.querySelector('.sa-cart'); if (i) i.remove(); restore(); b.style.minWidth = ''; b.classList.remove('is-swap'); }, 200);   /* = duration-fast-4 */
+        }, 1600);
+      };
+      var CART_IN = window.PDP_CART_IN = '<span class="btn__icon sa-cart" aria-hidden="true"><svg viewBox="0 0 20 20" width="20" height="20" fill="currentColor"><path d="M4.708 17.25C4.958 17.5 5.26367 17.625 5.625 17.625C5.98633 17.625 6.292 17.5 6.542 17.25C6.792 17 6.917 16.7013 6.917 16.354C6.917 15.9927 6.792 15.6837 6.542 15.427C6.292 15.1703 5.98633 15.042 5.625 15.042C5.26367 15.042 4.958 15.167 4.708 15.417C4.458 15.667 4.333 15.9723 4.333 16.333C4.333 16.6943 4.458 17 4.708 17.25Z"/><path d="M13.458 17.25C13.708 17.5 14.0137 17.625 14.375 17.625C14.7363 17.625 15.042 17.5 15.292 17.25C15.542 17 15.667 16.7013 15.667 16.354C15.667 15.9927 15.542 15.6837 15.292 15.427C15.042 15.1703 14.7363 15.042 14.375 15.042C14.0137 15.042 13.708 15.167 13.458 15.417C13.208 15.667 13.083 15.9723 13.083 16.333C13.083 16.6943 13.208 17 13.458 17.25Z"/><path d="M1.417 2.208V3.292H3.125L5.896 9.708L4.75 11.688C4.486 12.104 4.479 12.531 4.729 12.969C4.979 13.4063 5.361 13.625 5.875 13.625H15.667V12.542H5.854C5.77067 12.542 5.71167 12.5073 5.677 12.438C5.64233 12.368 5.646 12.2983 5.688 12.229L6.604 10.625H13.146C13.41 10.625 13.6497 10.552 13.865 10.406C14.0803 10.2607 14.2363 10.0697 14.333 9.833L16.688 4.208H15.542L13.354 9.417C13.326 9.45833 13.2947 9.48933 13.26 9.51C13.2253 9.53133 13.1803 9.542 13.125 9.542H7L3.833 2.208H1.417Z"/><path class="sa-cart__arrow" d="M8.02001 4.27099L7.25001 5.04199L9.95801 7.74999L12.666 5.04199L11.896 4.29199L10.5 5.68799L10.5 2.24999L9.41601 2.24999L9.41601 5.68799L8.02001 4.27099Z"/></svg></span>';
       [byId('sx-add'), byId('sm-add'), byId('md-add')].forEach(function (b) { b.addEventListener('click', function () {
         if (b.hasAttribute('data-go-repl')) { PDP_SHOW_REPL(); return; }
         if (sa.dataset.none) { var t = q('.pdp-action__select'); if (t) t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); return; }
-        pdpAddToCart({ name: 'Carpenter soul hantverksbyxa stretch svart', qty: parseInt((b === byId('sx-add') ? sxQty : b === byId('sm-add') ? smQty : mdQty).value, 10) || 1, img: '/images/pdp-gallery-front.png' });
-        sa.classList.add('is-added'); sync(); setTimeout(function () { sa.classList.remove('is-added'); sync(); }, 1600);
+        var ok = pdpAddToCart({ name: 'Carpenter soul hantverksbyxa stretch svart', qty: parseInt((b === byId('sx-add') ? sxQty : b === byId('sm-add') ? smQty : mdQty).value, 10) || 1, img: '/images/pdp-gallery-front.png' });
+        b.style.minWidth = b.offsetWidth + 'px';   /* "Tillagd ✓" is shorter: keep the width so the row does not jump */
+        if (ok === false) return;
+        var old_ = b.querySelector('.sa-cart'); if (old_) old_.remove(); clearTimeout(b._added);
+        b.insertAdjacentHTML('beforeend', CART_IN);   /* add_to_shopping_cart_custom (20px drawing): the arrow drops into the cart */
+        sa.classList.add('is-added'); sync(); PDP_ADDED_BACK(b, function () { sa.classList.remove('is-added'); sync(); });
       }); });
     })();
   </script>
@@ -4733,15 +4824,15 @@
         el2.toggle('pdp-repl--locked', rmode === 'assortment');
         if (rmode === 'none') {
           el.innerHTML = head + '<p class="pdp-repl__text">' + (gone ? 'Det finns ingen ersättningsprodukt för den här produkten.' : 'Det finns ingen ersättningsprodukt för den här produkten ännu.') + '</p>' +
-            '<div class="pdp-repl__links"><a href="#pdp-pc" class="action-link action-link--medium action-link--weight-medium" data-repl="similar"><span class="action-link__label">Se liknande produkter</span><span class="action-link__icon" aria-hidden="true">chevron_right</span></a></div>';
+            '<div class="pdp-repl__links"><button type="button" class="action-link action-link--medium" data-repl="similar" aria-haspopup="dialog" aria-controls="rd"><span class="action-link__label">Se liknande produkter</span><span class="action-link__icon" aria-hidden="true">chevron_right</span></button></div>';
         } else if (rmode === 'assortment') {
           el.innerHTML = head + '<div class="pdp-repl__card">' + img + '<div class="pdp-repl__info">' + brand + '<span class="pdp-repl__name" id="pdp-repl-n">' + nm + '</span>' + art + '</div><div class="pdp-repl__side"><span class="badge-basic badge-basic--neutral-grey badge-basic--weaker">Inte i ditt sortiment</span></div></div>' +
             '<p class="pdp-repl__text">Ersättningsprodukten ingår inte i ditt avtalssortiment, så priset visas inte.</p>' +
-            '<div class="pdp-repl__links"><a href="#" class="action-link action-link--medium action-link--weight-medium" data-repl="request"><span class="action-link__label">Be om att få in den i sortimentet</span><span class="action-link__icon" aria-hidden="true">chevron_right</span></a></div>';
+            '<div class="pdp-repl__links"><a href="#" class="action-link action-link--medium" data-repl="request"><span class="action-link__label">Be om att få in den i sortimentet</span><span class="action-link__icon" aria-hidden="true">chevron_right</span></a></div>';
         } else {
           var rp = replData(curRow());
           el.innerHTML = head + '<div class="pdp-repl__card pdp-repl__card--link">' + img + '<div class="pdp-repl__info">' + brand + '<a class="pdp-repl__name pdp-repl__stretch" id="pdp-repl-n" href="' + rp.href + '">' + nm + '</a><span class="pdp-repl__artnr">Art.nr: ' + rp.art + (rp.size ? ' · Storlek ' + rp.size : '') + '</span>' +
-            '<span class="pdp-repl__status"><span class="badge-dot badge-dot--success" aria-hidden="true"></span>Finns i lager</span></div>' +
+            '<span class="pdp-repl__status"><span class="badge-dot badge-dot--sm badge-dot--success" aria-hidden="true"></span>Finns i lager</span></div>' +
             '<div class="pdp-repl__side"><div class="price price--card price--customer"><div class="price__main"><span class="price__value">886,79 kr</span><span class="price__vat">exkl.moms</span></div></div>' +
             '<button type="button" class="btn btn--secondary btn--xs pdp-repl__add" data-repl="add" aria-describedby="pdp-repl-n"><span class="btn__label">Lägg i varukorg</span></button></div>' +
             '<span class="action-link__icon pdp-repl__arrow" aria-hidden="true">arrow_right_alt</span></div>';
@@ -4762,7 +4853,7 @@
           a.classList.add('is-done'); lb.textContent = 'Förfrågan skickad'; ic.textContent = 'check';
           setTimeout(function () { a.classList.remove('is-done'); lb.textContent = l0; ic.textContent = i0; }, 1600);
           if (window.ECO_N) ECO_N.showToast({ status: 'success', title: 'Förfrågan skickad', text: 'Vi återkommer om ersättningsprodukten kan läggas till i ditt sortiment.' }); }
-        else { e.preventDefault(); var t = document.getElementById('pdp-pc'); if (t) t.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); }
+        else if (a.dataset.repl === 'similar') PDP_OPEN_SIMILAR();
       });
       /* Store dimension (Figma store matrix: No store selected / 100 in store / 0 in store): ?store=none|b2b|hide|s0|s100, default = the variant's own Borås stock */
       var smode = new URLSearchParams(location.search).get('store') || '';
@@ -4957,9 +5048,12 @@
       .pdp-repl__card--link:hover .pdp-repl__arrow, .pdp-repl__card--link:focus-within .pdp-repl__arrow { transform: translateX(4px); }
       .pdp-repl__links .action-link.is-done .action-link__icon { animation: pdp-repl-in var(--duration-fast-4) var(--ease-decelerate-emphasized); }
     }
-    .pdp-repl__text { margin: 0; font-size: 16px; line-height: 22px; letter-spacing: 0.32px; color: var(--color-text-secondary); }
+    .pdp-repl__text { margin: 0; font-size: 14px; line-height: 20px; letter-spacing: 0.36px; color: var(--color-text-secondary); }
+    .pdp-repl__card + .pdp-repl__text { margin-top: calc(-1 * var(--dimension-spacing-space-4)); }   /* card to text: 8px (the block gap is 12px) */
+    #pdp-hazard-note:not(:empty) ~ .pdp-repl, #pdp-stock-note:not(:empty) ~ .pdp-repl { margin-top: var(--dimension-spacing-space-8); }   /* 24px under a notification (the group gap is 16px) */
     .pdp-repl__links { display: flex; flex-wrap: wrap; gap: var(--dimension-spacing-space-8) var(--dimension-spacing-space-24); }
-    @media (min-width: 769px) { .pdp-repl__text, .pdp-repl__name { font-size: 17px; line-height: 24px; } }   /* body-md 16/22 -> 17/24 */
+    @media (min-width: 769px) { .pdp-repl__name { font-size: 17px; line-height: 24px; } }   /* body-md 16/22 -> 17/24 */
+    .pdp-repl > .pdp-stock__head + .pdp-repl__text { margin-top: calc(-1 * var(--dimension-spacing-space-4)); }   /* no replacement: head to text 8px at every width (Figma) */
     .scn-switch { position: fixed; left: var(--dimension-spacing-space-16); bottom: calc(var(--sa-h, 0px) + var(--dimension-spacing-space-16)); z-index: 300; display: flex; align-items: center; gap: var(--dimension-spacing-space-8); padding: var(--dimension-spacing-space-8) var(--dimension-spacing-space-12); background: var(--color-surface-100); color: var(--color-text-primary-inverted, #fff); font-size: 14px; line-height: 20px; max-width: calc(100vw - 32px); }
     .scn-switch span { text-transform: uppercase; letter-spacing: 0.42px; font-weight: 600; font-size: 12px; }
     .scn-switch select { max-width: 60vw; font: inherit; padding: var(--dimension-spacing-space-4); }
