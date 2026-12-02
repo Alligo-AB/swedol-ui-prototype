@@ -2371,7 +2371,7 @@
     .pdp-top__brand { font-size: 14px; line-height: 14px; letter-spacing: 0.56px; font-weight: 500; text-transform: uppercase; } /* alt-label-md */
     .pdp-top__title:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: 2px; }
     .pdp-top__title { font-size: 22px; line-height: 24px; font-weight: 600; letter-spacing: 0; color: var(--color-text-primary); margin: 0; font-feature-settings: 'ss02' 1, 'ss03' 1; } /* headline-sm */
-    .pdp-top__tiers { display: flex; flex-direction: column; gap: var(--dimension-spacing-space-8); padding-block: var(--dimension-spacing-space-16); border-block: 1px solid var(--color-border-primary); }
+    .pdp-top__tiers { display: flex; flex-direction: column; gap: var(--dimension-spacing-space-8); }
     .pdp-top__tiers[hidden] { display: none; }
     .pdp-top__tiers .badge-purchase__text { margin: 0; font-size: 14px; line-height: 20px; letter-spacing: 0.36px; font-feature-settings: 'ss02' 1, 'ss03' 1, 'ss06' 1; }
     .pdp-artnr { display: flex; flex-wrap: wrap; align-items: center; gap: var(--dimension-spacing-space-4) var(--dimension-spacing-space-8); }
@@ -3858,7 +3858,7 @@
       var desc = r ? 'Art.nr ' + r.art : '';
       if (o.el) { var pv = o.el.querySelector('.price__value'), po = o.el.querySelector('.price__old s, .price__old'); price = num(pv && pv.textContent); old = num(po && po.textContent); desc = ''; }
       var meta = (!o.el && window.PDP_CARTMETA) ? PDP_CARTMETA(r) : { stock: { text: 'I lager', state: 'ok' } };
-      var res = window.ECO_MINICART ? ECO_MINICART.add(Object.assign({ id: o.name + '|' + (r ? r.art : ''), name: o.name, desc: desc, img: o.img, price: price, old: old, qty: o.qty, max: window.PDP_MAXQ ? PDP_MAXQ(!o.el && r) : 0, sku: r && !o.el ? r.art : '', size: r && !o.el ? r.size : '' }, meta)) : null;
+      var res = window.ECO_MINICART ? ECO_MINICART.add(Object.assign({ id: o.name + '|' + (r ? r.art : ''), name: o.name, desc: desc, img: o.img, price: price, old: old, qty: o.qty, max: window.PDP_MAXQ && !o.el ? PDP_MAXQ(r) : 0, sku: r && !o.el ? r.art : '', size: r && !o.el ? r.size : '' }, meta)) : null;
       if (res && res.capped) {   /* stock limit: tell what happened (system toast, warning) */
         var lim = PDP_MAXQ(!o.el && r);
         if (window.ECO_N) ECO_N.showToast({ status: 'warning', title: res.added ? 'Antalet justerades' : 'Max antal i varukorgen', text: res.added ? 'Bara ' + res.added + ' av ' + o.qty + ' st lades till. Högst ' + lim + ' st kan köpas online.' : 'Du har redan ' + res.inCart + ' st i varukorgen. Högst ' + lim + ' st kan köpas online.' });

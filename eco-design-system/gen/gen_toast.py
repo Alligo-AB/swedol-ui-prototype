@@ -17,7 +17,7 @@ playground = '<h2 class="ds-h2">Playground</h2>' + desc('Choose status, emphasis
     btn_group('pg-l-ti', 'Title', 'data-pg="title"', [('off', 'None', True), ('on', 'Title', False)]) + \
     btn_group('pg-l-ah', 'Auto-hide', 'data-pg="auto"', [('on', 'On', True), ('off', 'Off', False)]) + range_field() + \
     txt_field('pg-text', 'Text', 'Your changes were saved.', 'Text') + icon_field() + \
-    txt_field('pg-b2', 'Secondary button', 'Details', 'Secondary button', 'pg-b2-f', True) + txt_field('pg-b1', 'Primary button', 'Undo', 'Primary button', 'pg-b1-f', True) + \
+    txt_field('pg-b2', 'Secondary (Blank) button', 'Details', 'Secondary button', 'pg-b2-f', True) + txt_field('pg-b1', 'Primary button', 'Undo', 'Primary button', 'pg-b1-f', True) + \
     txt_field('pg-l1', 'Link 1', 'Learn more', 'Link 1', 'pg-l1-f', True) + txt_field('pg-l2', 'Link 2', 'Undo', 'Link 2', 'pg-l2-f', True) + \
     motion_note('The slide-in and slide-out animation') + '<button type="button" class="btn btn--primary btn--sm" id="pg-show" style="align-self:flex-start"><span class="btn__label">Show toast</span></button>' + \
     '</div></div><h3 class="ds-h3">Markup for this selection</h3>' + code_box('pg-code', 'HTML') + \
@@ -49,7 +49,7 @@ usage = '<h2 class="ds-h2">Usage</h2><h3 class="ds-h3 ds-group">When to use</h3>
 
 anatomy = '<h2 class="ds-h2">Anatomy</h2><h3 class="ds-h3 ds-group">Toast</h3>' + \
     '<div class="ds-figs ds-figs--one"><figure class="ds-fig"><div class="ds-fig__stage ds-callout" id="t-anat" role="img" aria-label="Anatomy of a toast: 1 status icon, 2 title, 3 text, 4 close, 5 actions, 6 left edge"><div class="ds-callout__art"><div id="a-host"></div></div></div></figure></div>' + \
-    ol_parts([('Status icon', '24px, in the status color. Informational may take an icon of its own.'), ('Title', 'Optional. <code>title-sm</code>, bold.'), ('Text', '<code>body-md</code>. One or two short lines.'), ('Close', 'A Blank icon button with a 20px icon.'), ('Actions', 'Actionable only: Secondary and Primary buttons <strong>or</strong> inline links, indented 32px so they line up under the text.'), ('Left edge', '2px, in the status color, full height.')])
+    ol_parts([('Status icon', '24px, in the status color. Informational may take an icon of its own.'), ('Title', 'Optional. <code>title-sm</code>, bold.'), ('Text', '<code>body-md</code>. One or two short lines.'), ('Close', 'A Blank icon button with a 20px icon.'), ('Actions', 'Actionable only: Blank and Primary buttons <strong>or</strong> inline links, indented 32px so they line up under the text.'), ('Left edge', '2px, in the status color, full height.')])
 
 variants = '<h2 class="ds-h2">Variants</h2>' + desc('Four statuses in two emphasis levels, each with a Default and an Actionable layout. The status decides the color and the icon; the emphasis decides how loud the toast is.') + bp_toolbar('vb-l') + \
     '<h3 class="ds-h3 ds-group">Strong and Weak</h3>' + desc('<strong>Weak</strong> is the default: white, with the status color in the 2px left edge only. <strong>Strong</strong> has a tinted background and is used sparingly.') + fig_one_id('v-emph', None, 'pg-grid') + \
@@ -106,7 +106,7 @@ st_states = '<h2 class="ds-h2">States</h2>' + desc('Every status in both emphasi
     toolbar([('sl-l', 'Layout', 'data-mx="layout"', [('default', 'Default', True), ('actionable', 'Buttons', False), ('links', 'Inline links', False)]), ('sb-l', 'Breakpoint', 'data-bp-toggle', BP_BUTTONS, ' data-bp-force')]) + \
     '<div class="ds-table-wrap"><table class="ds-table pg-matrix" id="matrix"><thead><tr><th scope="col">Status</th><th scope="col">Strong</th><th scope="col">Weak</th></tr></thead><tbody></tbody></table></div>'
 
-st_typo = '<h2 class="ds-h2">Typography</h2>' + table(['Element', 'Token', 'Mobile and tablet', 'Desktop (769px+)'], [['Title (optional)', '<code>title-sm</code>', '16/18, bold', '16/18, bold'], ['Text', '<code>body-md</code>', '16/22, 0.32px', '17/24, 0.32px'], ['Buttons', '<code>label-md</code> / <code>label-sm</code>', '14/14, 0.42px', '14/14, 0.56px'], ['Inline link', '<code>body-md</code>', '16/22', '17/24']])
+st_typo = '<h2 class="ds-h2">Typography</h2>' + table(['Element', 'Token', 'Mobile and tablet', 'Desktop (769px+)'], [['Title (optional)', '<code>title-sm</code>', '16/18, bold', '17/20, bold'], ['Text', '<code>body-md</code>', '16/22, 0.32px', '17/24, 0.32px'], ['Buttons', '<code>label-md</code> / <code>label-sm</code>', '14/14, 0.42px', '14/14, 0.56px'], ['Inline link', '<code>body-md</code>', '16/22', '17/24']])
 
 st_struct = '<h2 class="ds-h2">Structure</h2><h3 class="ds-h3 ds-group">Elements</h3>' + table(['Element', 'Class', 'Notes'], [
     ['Toast', '<code>toast toast--{status} toast--{emphasis}</code>', 'Status: <code>info</code>, <code>success</code>, <code>warning</code>, <code>error</code>. Emphasis: <code>strong</code>, <code>weak</code>.'], ['Content', '<code>toast__inner</code>, <code>toast__row</code>, <code>toast__body</code>', 'Padding, edge and the icon / text / × row.'],

@@ -73,7 +73,7 @@
       var box = el('div', 'toast__actions');
       if (a.primary || a.secondary) {
         var btns = el('div', 'toast__btns');
-        if (a.secondary) btns.appendChild(button(a.secondary, 'btn--secondary', h.dismiss));
+        if (a.secondary) btns.appendChild(button(a.secondary, 'btn--blank', h.dismiss));
         if (a.primary) btns.appendChild(button(a.primary, 'btn--primary', h.dismiss));
         box.appendChild(btns);
       }
@@ -208,7 +208,7 @@
       h += '    <div class="toast__actions">\n';
       if (o.primary || o.secondary) {
         h += '      <div class="toast__btns">\n';
-        if (o.secondary) h += '        ' + B('secondary', o.secondary) + '\n';
+        if (o.secondary) h += '        ' + B('blank', o.secondary) + '\n';
         if (o.primary) h += '        ' + B('primary', o.primary) + '\n';
         h += '      </div>\n';
       }

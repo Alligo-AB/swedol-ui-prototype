@@ -2487,6 +2487,12 @@
   @media (prefers-reduced-motion: reduce) { .cart-roll.is-rolling > span, .cart-row__ful.is-swap { animation: none; } }
   .cart-row__ful { flex: 1 0 100%; display: flex; flex-direction: column; gap: var(--dimension-spacing-space-8); margin-top: var(--dimension-spacing-space-8); }
   .cart-row__ful .form-radio-message { margin: 0; }
+  /* AE-3742 replacement product under a closing row */
+  .cart-repl { flex: 1 0 100%; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: var(--dimension-spacing-space-8) var(--dimension-spacing-space-12); margin-top: var(--dimension-spacing-space-8); padding: var(--dimension-spacing-space-12); border: 1px solid var(--color-border-primary); background: var(--color-surface-00); font-size: 14px; line-height: 20px; letter-spacing: 0.36px; color: var(--color-text-secondary); }
+  .cart-repl__img { display: block; width: 40px; height: 40px; object-fit: contain; }
+  .cart-repl--locked .cart-repl__img { opacity: 0.4; }
+  .cart-repl__text { flex: 1 1 160px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: var(--dimension-spacing-space-4); }
+  .cart-repl__label { font-size: 12px; line-height: 12px; letter-spacing: 0.48px; font-weight: 500; text-transform: uppercase; }
   .cart-sum__ship[hidden] { display: none; }
   .cart-sum__pick { display: flex; flex-direction: column; gap: var(--dimension-spacing-space-12); padding: var(--dimension-spacing-space-16) 0; border-bottom: 1px solid var(--color-border-primary); }
   .cart-sum__pick[hidden] { display: none; }
@@ -2675,6 +2681,16 @@
       opt('home', 'Hemleverans', so ? (f === 'none' ? 'Utgått, går inte att skicka hem.' : 'Finns bara att hämta i butik.') : 'Fri frakt vid köp över ' + num(FREE_FROM).replace(',00', '') + ' kr.', so) +
       opt('pickup', 'Hämta i butik (' + storeName() + ')', pi.line + (pi.ok ? ' Kostnadsfritt.' : ''), !pi.ok) + '</div>';
   }
+  /* AE-3742: replacement for a closing item (item.repl, from the PDP). A row that cannot be bought is swapped (same quantity), otherwise the replacement is added beside it. */
+  function replBlock(i) {
+    var p = i.repl; if (!p) return '';
+    var locked = p.state === 'assortment', has = C().qty(p.id) > 0, swap = i.pick && fulOf(i) === 'none';
+    var action = locked ? '<span class="badge-basic badge-basic--neutral-grey badge-basic--weaker">Inte i ditt sortiment</span>'
+      : has ? '<span class="cart-repl__has">Finns i varukorgen</span>'
+      : '<button type="button" class="btn btn--secondary btn--xs" data-repl="' + (swap ? 'swap' : 'add') + '"><span class="btn__label">' + (swap ? 'Byt ut' : 'Lägg till') + '</span></button>';
+    return '<div class="cart-repl' + (locked ? ' cart-repl--locked' : '') + '"><img class="cart-repl__img" src="' + esc(p.img) + '" alt="" width="40" height="40"><div class="cart-repl__text"><span class="cart-repl__label">Ersättningsprodukt</span>' +
+      (locked ? '<span>' + esc(p.name) + '</span>' : '<a class="inline-link inline-link--small" href="' + esc(p.href) + '">' + esc(p.name) + '</a><span>' + kr(p.price) + (p.size ? ' · Storlek ' + esc(p.size) : '') + '</span>') + '</div>' + action + '</div>';
+  }
   function row(r) {
     var i = r.i, art = i.sku || String(i.id).split('|').pop() /* ids are 'name|art': only the article number is shown */, st = i.stock || { text: 'I lager', state: 'ok' }, size = i.size || (i.desc || '').replace(/^Storlek:?\s*/i, '');
     return '<article class="cart-row' + (i.pick && fulOf(i) === 'none' ? ' is-blocked' : '') + '" data-id="' + esc(i.id) + '"><img class="cart-row__img" src="' + esc(i.img) + '" alt="">' +
@@ -2684,7 +2700,7 @@
         '<div class="cart-row__qty"><div class="picker-stepper picker-stepper--sm" role="group" aria-label="Antal, ' + esc(i.name) + '"><button type="button" class="picker-stepper__btn" data-step="-1" aria-label="Minska antal"' + (i.qty <= 1 ? ' disabled' : '') + '><span class="icon icon--sm" aria-hidden="true">remove</span></button><div class="picker-stepper__value"><input class="picker-stepper__input" type="text" inputmode="numeric" pattern="[0-9]*" value="' + i.qty + '" min="1" max="' + (i.max || 999) + '" aria-label="Antal, styck" autocomplete="off"><span class="picker-stepper__unit" aria-hidden="true">st</span></div><button type="button" class="picker-stepper__btn" data-step="1" aria-label="Öka antal"><span class="icon icon--sm" aria-hidden="true">add</span></button></div></div>' +
         '<div class="cart-row__sum"><b>' + kr(i.price * i.qty) + '</b><button type="button" class="icon-btn-compact" data-del aria-label="Ta bort ' + esc(i.name) + '"><span class="icon icon--sm" aria-hidden="true">delete</span></button></div>' +
       '</div>' +
-      '<div class="cart-row__stock">' + status(st) + (i.stock2 && !i.pick ? status(i.stock2) : '') + notes(i) + fulBlock(i, r.n) + '</div>' +
+      '<div class="cart-row__stock">' + status(st) + (i.stock2 && !i.pick ? status(i.stock2) : '') + notes(i) + fulBlock(i, r.n) + replBlock(i) + '</div>' +
       '<div class="cart-row__foot">' + (size ? '<p class="cart-row__size">Storlek: ' + esc(size) + '</p>' : '') + (i.comment ? '<p class="cart-row__cm">Kommentar: ' + esc(i.comment) + '</p>' : '') +
         '<div class="cart-row__mark"><button type="button" class="action-link action-link--small" data-mark aria-expanded="false" aria-label="Radmärkning"><span class="cm-lbl"><span class="action-link__label">Radmärkning</span></span><span class="cm-ic" aria-hidden="true"><span class="icon icon--sm action-link__icon cm-ic__edit">edit</span><span class="icon icon--sm action-link__icon cm-ic__x">close</span></span></button></div></div>' +
       '<div class="cart-row__form"><div class="cart-row__form-in"><div class="cart-row__form-line"><i></i>' + NOTCH + '<i style="flex:0 0 5px"></i></div>' +
@@ -2805,6 +2821,15 @@
   });
   document.addEventListener('click', function (e) {
     var b = e.target.closest('.cart-row [data-save]'); if (b) { var r = b.closest('.cart-row'), f = r.querySelector('.cart-row__form'), txt = r.querySelector('[data-comment]').value.trim(); setMark(r, false); setTimeout(function () { C().patch(r.dataset.id, { comment: txt }); }, parseFloat(getComputedStyle(f).transitionDuration) * 1000 || 0); return; }   /* the form closes first, then the row re-renders with the saved comment */
+    b = e.target.closest('.cart-row [data-repl]');
+    if (b) {
+      var id = b.closest('.cart-row').dataset.id, it = C().items().filter(function (x) { return x.id === id; })[0], p = it.repl, swap = b.dataset.repl === 'swap', q = swap ? it.qty : 1;
+      C().add({ id: p.id, name: p.name, desc: 'Art.nr ' + p.art, img: p.img, price: p.price, qty: q, sku: p.art, size: p.size, stock: { text: 'I lager', state: 'ok' } });
+      if (swap) C().remove(id);
+      var nr = document.querySelector('.cart-row[data-id="' + p.id + '"] .picker-stepper__input'); if (nr) nr.focus();   /* the pressed button is gone after the re-render */
+      if (window.ECO_N) ECO_N.showToast({ status: 'success', title: swap ? 'Produkten är utbytt' : 'Ersättningsprodukten är tillagd', text: q + ' st ' + p.name + '.' });
+      return;
+    }
     b = e.target.closest('.cart-row [data-del]'); if (b) { C().remove(b.closest('.cart-row').dataset.id); return; }
     b = e.target.closest('[data-mark]'); if (b) { var row = b.closest('.cart-row'); setMark(row, !row.querySelector('.cart-row__form').classList.contains('is-open')); if (b.getAttribute('aria-expanded') === 'true') row.querySelector('[data-comment]').focus({ preventScroll: true }); return; }
     b = e.target.closest('.cart-sort'); if (b) { sortDir = sortKey === b.dataset.sort ? -sortDir : 1; sortKey = b.dataset.sort; render(); return; }

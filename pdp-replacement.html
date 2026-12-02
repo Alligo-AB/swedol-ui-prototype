@@ -2371,7 +2371,7 @@
     .pdp-top__brand { font-size: 14px; line-height: 14px; letter-spacing: 0.56px; font-weight: 500; text-transform: uppercase; } /* alt-label-md */
     .pdp-top__title:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: 2px; }
     .pdp-top__title { font-size: 22px; line-height: 24px; font-weight: 600; letter-spacing: 0; color: var(--color-text-primary); margin: 0; font-feature-settings: 'ss02' 1, 'ss03' 1; } /* headline-sm */
-    .pdp-top__tiers { display: flex; flex-direction: column; gap: var(--dimension-spacing-space-8); padding-block: var(--dimension-spacing-space-16); border-block: 1px solid var(--color-border-primary); }
+    .pdp-top__tiers { display: flex; flex-direction: column; gap: var(--dimension-spacing-space-8); }
     .pdp-top__tiers[hidden] { display: none; }
     .pdp-top__tiers .badge-purchase__text { margin: 0; font-size: 14px; line-height: 20px; letter-spacing: 0.36px; font-feature-settings: 'ss02' 1, 'ss03' 1, 'ss06' 1; }
     .pdp-artnr { display: flex; flex-wrap: wrap; align-items: center; gap: var(--dimension-spacing-space-4) var(--dimension-spacing-space-8); }
@@ -3860,7 +3860,7 @@
       var desc = r ? 'Art.nr ' + r.art : '';
       if (o.el) { var pv = o.el.querySelector('.price__value'), po = o.el.querySelector('.price__old s, .price__old'); price = num(pv && pv.textContent); old = num(po && po.textContent); desc = ''; }
       var meta = (!o.el && window.PDP_CARTMETA) ? PDP_CARTMETA(r) : { stock: { text: 'I lager', state: 'ok' } };
-      var res = window.ECO_MINICART ? ECO_MINICART.add(Object.assign({ id: o.name + '|' + (r ? r.art : ''), name: o.name, desc: desc, img: o.img, price: price, old: old, qty: o.qty, max: window.PDP_MAXQ ? PDP_MAXQ(!o.el && r) : 0, sku: r && !o.el ? r.art : '', size: r && !o.el ? r.size : '' }, meta)) : null;
+      var res = window.ECO_MINICART ? ECO_MINICART.add(Object.assign({ id: o.id || o.name + '|' + (r ? r.art : ''), name: o.name, desc: desc, img: o.img, price: price, old: old, qty: o.qty, max: window.PDP_MAXQ && !o.el ? PDP_MAXQ(r) : 0, sku: o.art || (r && !o.el ? r.art : ''), size: o.sizeLabel || (r && !o.el ? r.size : '') }, meta)) : null;
       if (res && res.capped) {   /* stock limit: tell what happened (system toast, warning) */
         var lim = PDP_MAXQ(!o.el && r);
         if (window.ECO_N) ECO_N.showToast({ status: 'warning', title: res.added ? 'Antalet justerades' : 'Max antal i varukorgen', text: res.added ? 'Bara ' + res.added + ' av ' + o.qty + ' st lades till. Högst ' + lim + ' st kan köpas online.' : 'Du har redan ' + res.inCart + ' st i varukorgen. Högst ' + lim + ' st kan köpas online.' });
@@ -4404,6 +4404,7 @@
     .sa-xs__tier { flex-basis: 100%; margin: 0; }
     .sa-xs__buy { display: flex; align-items: center; gap: var(--dimension-spacing-space-8); }
     .sa-xs__buy .btn { flex: 1 0 0; min-width: 0; }
+    .sticky-atc .picker-stepper[hidden] { display: none; }   /* AE-3742: no quantity when the button leads to the replacement */
     .sa-xs__info { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: var(--dimension-spacing-space-4) var(--dimension-spacing-space-12); }
     .sa-xs__stock { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 1px; }   /* 1px: Figma space-1 */
     .sa-xs__stock li { display: flex; align-items: flex-start; gap: var(--dimension-spacing-space-8); }
@@ -4586,11 +4587,13 @@
       byId('sx-stores').addEventListener('click', function (e) { e.preventDefault(); var l = q('#pdp-stores-link') || q('#pdp-store-open'); if (l) l.click(); });
       /* "Välj produktvariant…": a product with one or two variant parameters (size, colour) opens the size drawer; one with more than two is chosen in the variant table only, so the link scrolls there (mock: ?params=3 shows that case) */
       document.getElementById('sticky-atc').addEventListener('click', function (e) {
+        if (e.target.closest('[data-sa-repl]')) { e.preventDefault(); PDP_SHOW_REPL(); return; }
         if (!e.target.closest('#sx-pick, #sm-pick, #md-pick')) return; e.preventDefault();
         var params = parseInt(new URLSearchParams(location.search).get('params'), 10) || 1, t = params > 2 ? q('a[href="#varianter"]') : q('#pdp-size-open');
         if (t) t.click();
       });
       [byId('sx-add'), byId('sm-add'), byId('md-add')].forEach(function (b) { b.addEventListener('click', function () {
+        if (b.hasAttribute('data-go-repl')) { PDP_SHOW_REPL(); return; }
         if (sa.dataset.none) { var t = q('.pdp-action__select'); if (t) t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); return; }
         pdpAddToCart({ name: 'Carpenter soul hantverksbyxa stretch svart', qty: parseInt((b === byId('sx-add') ? sxQty : b === byId('sm-add') ? smQty : mdQty).value, 10) || 1, img: '/images/pdp-gallery-front.png' });
         sa.classList.add('is-added'); sync(); setTimeout(function () { sa.classList.remove('is-added'); sync(); }, 1600);
@@ -4680,6 +4683,7 @@
         if (smode !== 'hide') out += compact() ? '<li>' + dt('success') + '<span>Butik: finns i 12 butiker</span></li>' : '<li>' + dt(b ? 'success' : 'danger') + '<span>' + sn.trim() + ': ' + (b ? b + ' st i lager' : (window.PDP_NOSTOCK ? PDP_NOSTOCK(cur) : 'Ej i lager')) + '</span></li>';
         var first = function (h) { return String(h).replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').split(/(?<=\.)\s/)[0]; };
         if (scn.hazard) out += '<li class="sa-note">' + dt('warning') + '<span>' + scn.hazard.replace(/\.$/, '') + '</span></li>';
+        else if (scn.closing && rmode !== 'none' && !(btn() && btn().disabled)) out += '<li class="sa-note">' + dt('info') + '<span>Utgående, <a href="#pdp-repl" class="inline-link inline-link--small" data-sa-repl>se ersättare</a></span></li>';   /* AE-3742 B: still buyable */
         else if (scn.pre) out += '<li class="sa-note">' + dt('info') + '<span>' + first(typeof scn.pre === 'string' ? scn.pre : scn.pre.text) + '</span></li>';
         var n = qnote(qty()); if (n && !btn()) out += '<li class="sa-note">' + dt(n.kind === 'info' ? 'info' : 'warning') + '<span>' + n.short + '</span></li>';
         return out;
@@ -4715,6 +4719,11 @@
          avail = card links to the replacement's PDP; assortment = it exists but is not in the customer's agreement assortment (not clickable, price hidden, ask to add it); none = empty state with a way on.
          Mock replacement: the Blå product (275072567). */
       var rmode = new URLSearchParams(location.search).get('repl') || 'avail';
+      /* one source for the mock replacement: the card here and the cart row (item.repl) read it. Assumption: same size as the chosen variant. */
+      function replData(r) {
+        var size = r ? r.size : '';
+        return { state: rmode, id: 'Carpenter soul hantverksbyxa stretch stålblå|275072567-' + size, name: 'Carpenter soul hantverksbyxa stretch stålblå', art: '275072567', size: size, img: '/images/pdp-alt-bla.jpg', price: 886.79, href: '/pdp-replacement.html?color=Bl%C3%A5' };
+      }
       function renderRepl(none) {
         var el = q('#pdp-repl'); if (!el) return;
         var on = scn && scn.closing && !none; el.hidden = !on; if (!on) { el.innerHTML = ''; el.dataset.h = ''; return; }
@@ -4730,16 +4739,23 @@
             '<p class="pdp-repl__text">Ersättningsprodukten ingår inte i ditt avtalssortiment, så priset visas inte.</p>' +
             '<div class="pdp-repl__links"><a href="#" class="action-link action-link--medium action-link--weight-medium" data-repl="request"><span class="action-link__label">Be om att få in den i sortimentet</span><span class="action-link__icon" aria-hidden="true">chevron_right</span></a></div>';
         } else {
-          el.innerHTML = head + '<a class="pdp-repl__card" href="/pdp-replacement.html?color=Bl%C3%A5" aria-labelledby="pdp-repl-n">' + img + '<div class="pdp-repl__info">' + brand + '<span class="pdp-repl__name" id="pdp-repl-n">' + nm + '</span>' + art +
+          var rp = replData(curRow());
+          el.innerHTML = head + '<div class="pdp-repl__card pdp-repl__card--link">' + img + '<div class="pdp-repl__info">' + brand + '<a class="pdp-repl__name pdp-repl__stretch" id="pdp-repl-n" href="' + rp.href + '">' + nm + '</a><span class="pdp-repl__artnr">Art.nr: ' + rp.art + (rp.size ? ' · Storlek ' + rp.size : '') + '</span>' +
             '<span class="pdp-repl__status"><span class="badge-dot badge-dot--success" aria-hidden="true"></span>Finns i lager</span></div>' +
-            '<div class="pdp-repl__side"><div class="price price--card price--customer"><div class="price__main"><span class="price__value">886,79 kr</span><span class="price__vat">exkl.moms</span></div></div></div>' +
-            '<span class="action-link__icon pdp-repl__arrow" aria-hidden="true">arrow_right_alt</span></a>';
+            '<div class="pdp-repl__side"><div class="price price--card price--customer"><div class="price__main"><span class="price__value">886,79 kr</span><span class="price__vat">exkl.moms</span></div></div>' +
+            '<button type="button" class="btn btn--secondary btn--xs pdp-repl__add" data-repl="add" aria-describedby="pdp-repl-n"><span class="btn__label">Lägg i varukorg</span></button></div>' +
+            '<span class="action-link__icon pdp-repl__arrow" aria-hidden="true">arrow_right_alt</span></div>';
         }
         /* motion 1: fade + 4px lift in, only when the content changed (this runs on every quantity change too) */
         if (el.innerHTML !== el.dataset.h) { el.dataset.h = el.innerHTML; el.classList.remove('is-in'); void el.offsetWidth; el.classList.add('is-in'); }
       }
       document.addEventListener('click', function (e) {
         var a = e.target.closest && e.target.closest('#pdp-repl [data-repl]'); if (!a) return;
+        if (a.dataset.repl === 'add') {
+          var rp = replData(curRow());
+          pdpAddToCart({ name: rp.name, qty: 1, img: rp.img, el: a.closest('.pdp-repl__card'), art: rp.art, id: rp.id, sizeLabel: rp.size });
+          return;
+        }
         if (a.dataset.repl === 'request') {
           e.preventDefault(); if (a.classList.contains('is-done')) return;
           var lb = a.querySelector('.action-link__label'), ic = a.querySelector('.action-link__icon'), l0 = lb.textContent, i0 = ic.textContent;   /* motion 2: label and icon swap to a check for 1.6s, like the sticky "Tillagd" button */
@@ -4820,6 +4836,7 @@
         if (scn && scn.closing && w && w.n > 0) m.closingN = w.n;
         if (window.PDP_STORE) sn = PDP_STORE.name;
         m.store = sn;
+        m.repl = scn && scn.closing && r && rmode !== 'none' ? replData(r) : null;   /* AE-3742: the cart row shows the replacement */
         if (r && window.PDP_STOCK_MAP && smode !== 'hide') { var mp = PDP_STOCK_MAP(r); mp[sn] = sb; m.pick = { map: mp, webN: w ? w.n : r.stock, drop: !!(w && w.drop), gone: !!(scn && scn.closing && w && w.n === 0), storeOnly: !!(scn && scn.storeOnly) }; }   /* Köp & Hämta: the cart chooses home delivery or pickup per row from this */
         return m;
       }
@@ -4832,7 +4849,18 @@
       /* sticky bar: the closing item that is gone cannot be added there either */
       window.PDP_STICKY = function (none) {
         var st = scn && !none ? btn() : null;
-        ['sx-add', 'sm-add', 'md-add'].forEach(function (id) { var b = document.getElementById(id); if (!b || !st) return; b.disabled = !!st.disabled; b.querySelector('.btn__label').textContent = st.label; });
+        var go = !!(st && st.disabled && scn.closing && !scn.storeOnly && rmode !== 'none');   /* AE-3742 A */
+        ['sx-add', 'sm-add', 'md-add'].forEach(function (id) {
+          var b = document.getElementById(id); if (!b) return;
+          b.toggleAttribute('data-go-repl', go); b.previousElementSibling.hidden = go; b.classList.toggle('btn--secondary', go); b.classList.toggle('btn--primary', !go);   /* a way on, not a purchase */
+          if (st) { b.disabled = !go && !!st.disabled; b.querySelector('.btn__label').textContent = go ? 'Visa ersättare' : st.label; }
+        });
+        if (go) ['sx-tier', 'sm-tier', 'md-tier'].forEach(function (id) { var t = document.getElementById(id); if (t) t.hidden = true; });   /* no quantity offer on a sold-out item (sync() sets it again for the next variant) */
+      };
+      window.PDP_SHOW_REPL = function () {
+        var el = q('#pdp-repl'); if (!el || el.hidden) return;
+        el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+        var f = el.querySelector('.pdp-repl__stretch, [data-repl]'); if (f) f.focus({ preventScroll: true });
       };
       document.addEventListener('change', function (e) { if (e.target.matches && e.target.matches('.picker-stepper__input')) { renderNotes(); } });
       /* store-only item: the buy button (page and sticky bar) opens the store list instead of adding to the cart (assumption, not in Figma) */
@@ -4904,30 +4932,33 @@
     /* AE-3742 Replacement product (closing items). Card is a row like the related-products card (.pdp-acc): 56px image, brand, name, art.nr, price, stock. */
     .pdp-repl { display: flex; flex-direction: column; gap: var(--dimension-spacing-space-12); width: 100%; }
     .pdp-repl[hidden] { display: none; }
-    .pdp-repl__card { position: relative; box-sizing: border-box; display: flex; align-items: center; gap: var(--dimension-spacing-space-16); padding: var(--dimension-spacing-space-16); background: var(--color-surface-00); border: 1px solid var(--color-border-primary); color: inherit; text-decoration: none; }
-    a.pdp-repl__card:hover { border-color: var(--color-border-hover); }
-    a.pdp-repl__card:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: 2px; }
-    .pdp-repl__img { flex: none; display: block; width: 56px; height: 56px; object-fit: contain; }   /* space-56 */
+    .pdp-repl__card { position: relative; box-sizing: border-box; display: grid; grid-template-columns: 56px minmax(0, 1fr); align-items: start; gap: var(--dimension-spacing-space-8) var(--dimension-spacing-space-16); padding: var(--dimension-spacing-space-16); background: var(--color-surface-00); border: 1px solid var(--color-border-primary); color: inherit; text-decoration: none; }
+    .pdp-repl__card--link:hover { border-color: var(--color-border-hover); }
+    .pdp-repl__stretch { text-decoration: none; outline: none; }
+    .pdp-repl__stretch::after { content: ''; position: absolute; inset: 0; }   /* whole card is the link */
+    .pdp-repl__stretch:focus-visible::after { outline: 2px solid var(--color-border-focus); outline-offset: 2px; }
+    .pdp-repl__add { position: relative; z-index: 1; }   /* above the stretched link */
+    .pdp-repl__card--link .pdp-repl__info { padding-right: var(--dimension-spacing-space-32); }   /* room for the arrow */
+    .pdp-repl__img { display: block; width: 56px; height: 56px; object-fit: contain; }   /* space-56 */
     .pdp-repl--locked .pdp-repl__img { opacity: 0.4; }
-    .pdp-repl__info { display: flex; flex-direction: column; gap: var(--dimension-spacing-space-4); min-width: 0; flex: 1 1 auto; }
+    .pdp-repl__info { display: flex; flex-direction: column; gap: var(--dimension-spacing-space-4); min-width: 0; }
     .pdp-repl__brand { font-size: 12px; line-height: 12px; letter-spacing: 0.48px; font-weight: 500; text-transform: uppercase; color: var(--color-surface-60); }   /* same as .pdp-acc__brand */
     .pdp-repl__name { font-size: 16px; line-height: 22px; letter-spacing: 0.32px; font-weight: 600; color: var(--color-text-primary); }
     .pdp-repl--locked .pdp-repl__name { color: var(--color-text-secondary); }
     .pdp-repl__artnr { font-size: 12px; line-height: 12px; letter-spacing: 0.24px; color: var(--color-surface-60); }
     .pdp-repl__status { display: flex; align-items: center; gap: var(--dimension-spacing-space-8); font-size: 14px; line-height: 20px; letter-spacing: 0.36px; color: var(--color-text-secondary); }
-    .pdp-repl__side { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: var(--dimension-spacing-space-8); }
-    .pdp-repl__arrow { flex: none; }
+    .pdp-repl__side { grid-column: 2; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--dimension-spacing-space-8); }
+    .pdp-repl__arrow { position: absolute; top: var(--dimension-spacing-space-16); right: var(--dimension-spacing-space-16); pointer-events: none; }
     /* motion (AE-3742): 1 fade + 4px lift when state/variant changes, 2 done-swap on the request link, 3 arrow nudge on card hover; all off under reduced motion */
     @media (prefers-reduced-motion: no-preference) {
       .pdp-repl.is-in { animation: pdp-repl-in var(--duration-medium-2) var(--ease-decelerate-emphasized); }
       @keyframes pdp-repl-in { from { opacity: 0; transform: translateY(4px); } }
       .pdp-repl__arrow { transition: transform var(--duration-fast-2) var(--ease-standard); }
-      a.pdp-repl__card:hover .pdp-repl__arrow, a.pdp-repl__card:focus-visible .pdp-repl__arrow { transform: translateX(4px); }
+      .pdp-repl__card--link:hover .pdp-repl__arrow, .pdp-repl__card--link:focus-within .pdp-repl__arrow { transform: translateX(4px); }
       .pdp-repl__links .action-link.is-done .action-link__icon { animation: pdp-repl-in var(--duration-fast-4) var(--ease-decelerate-emphasized); }
     }
     .pdp-repl__text { margin: 0; font-size: 16px; line-height: 22px; letter-spacing: 0.32px; color: var(--color-text-secondary); }
     .pdp-repl__links { display: flex; flex-wrap: wrap; gap: var(--dimension-spacing-space-8) var(--dimension-spacing-space-24); }
-    @media (max-width: 639px) { .pdp-repl__card { display: grid; grid-template-columns: 56px minmax(0, 1fr); column-gap: var(--dimension-spacing-space-16); row-gap: var(--dimension-spacing-space-8); align-items: start; } .pdp-repl__side { grid-column: 2; flex-direction: row; align-items: center; justify-content: flex-start; } .pdp-repl__arrow { position: absolute; top: var(--dimension-spacing-space-16); right: var(--dimension-spacing-space-16); } a.pdp-repl__card .pdp-repl__info { padding-right: var(--dimension-spacing-space-24); } }   /* below 640px (xs): image beside the text, price/badge under the text in the same column, arrow top right */
     @media (min-width: 769px) { .pdp-repl__text, .pdp-repl__name { font-size: 17px; line-height: 24px; } }   /* body-md 16/22 -> 17/24 */
     .scn-switch { position: fixed; left: var(--dimension-spacing-space-16); bottom: calc(var(--sa-h, 0px) + var(--dimension-spacing-space-16)); z-index: 300; display: flex; align-items: center; gap: var(--dimension-spacing-space-8); padding: var(--dimension-spacing-space-8) var(--dimension-spacing-space-12); background: var(--color-surface-100); color: var(--color-text-primary-inverted, #fff); font-size: 14px; line-height: 20px; max-width: calc(100vw - 32px); }
     .scn-switch span { text-transform: uppercase; letter-spacing: 0.42px; font-weight: 600; font-size: 12px; }
