@@ -4815,6 +4815,7 @@
         var size = r ? r.size : '';
         return { state: rmode, id: 'Carpenter soul hantverksbyxa stretch stålblå|275072567-' + size, name: 'Carpenter soul hantverksbyxa stretch stålblå', art: '275072567', size: size, img: '/images/pdp-alt-bla.jpg', price: 886.79, href: '/pdp-replacement.html?color=Bl%C3%A5' };
       }
+      var requested = 0;
       function renderRepl(none) {
         var el = q('#pdp-repl'); if (!el) return;
         var on = scn && scn.closing && !none; el.hidden = !on; if (!on) { el.innerHTML = ''; el.dataset.h = ''; return; }
@@ -4828,7 +4829,7 @@
         } else if (rmode === 'assortment') {
           el.innerHTML = head + '<div class="pdp-repl__card">' + img + '<div class="pdp-repl__info">' + brand + '<span class="pdp-repl__name" id="pdp-repl-n">' + nm + '</span>' + art + '</div><div class="pdp-repl__side"><span class="badge-basic badge-basic--neutral-grey badge-basic--weaker">Inte i ditt sortiment</span></div></div>' +
             '<p class="pdp-repl__text">Ersättningsprodukten ingår inte i ditt avtalssortiment, så priset visas inte.</p>' +
-            '<div class="pdp-repl__links"><a href="#" class="action-link action-link--medium" data-repl="request"><span class="action-link__label">Be om att få in den i sortimentet</span><span class="action-link__icon" aria-hidden="true">chevron_right</span></a></div>';
+            '<div class="pdp-repl__links"><button type="button" class="btn btn--secondary btn--xs" data-repl="request"' + (requested ? ' aria-disabled="true" style="min-width:' + requested + 'px"' : '') + '><span class="btn__label">' + (requested ? 'Förfrågan skickad' : 'Be om att få in den i sortimentet') + '</span></button></div>';
         } else {
           var rp = replData(curRow());
           el.innerHTML = head + '<div class="pdp-repl__card pdp-repl__card--link">' + img + '<div class="pdp-repl__info">' + brand + '<a class="pdp-repl__name pdp-repl__stretch" id="pdp-repl-n" href="' + rp.href + '">' + nm + '</a><span class="pdp-repl__artnr">Art.nr: ' + rp.art + (rp.size ? ' · Storlek ' + rp.size : '') + '</span>' +
@@ -4848,10 +4849,9 @@
           return;
         }
         if (a.dataset.repl === 'request') {
-          e.preventDefault(); if (a.classList.contains('is-done')) return;
-          var lb = a.querySelector('.action-link__label'), ic = a.querySelector('.action-link__icon'), l0 = lb.textContent, i0 = ic.textContent;   /* motion 2: label and icon swap to a check for 1.6s, like the sticky "Tillagd" button */
-          a.classList.add('is-done'); lb.textContent = 'Förfrågan skickad'; ic.textContent = 'check';
-          setTimeout(function () { a.classList.remove('is-done'); lb.textContent = l0; ic.textContent = i0; }, 1600);
+          if (requested) return;
+          requested = a.offsetWidth;   /* sent once: the button stays disabled at the same width, also after a re-render */
+          a.style.minWidth = a.offsetWidth + 'px'; a.setAttribute('aria-disabled', 'true'); a.querySelector('.btn__label').textContent = 'Förfrågan skickad';
           if (window.ECO_N) ECO_N.showToast({ status: 'success', title: 'Förfrågan skickad', text: 'Vi återkommer om ersättningsprodukten kan läggas till i ditt sortiment.' }); }
         else if (a.dataset.repl === 'similar') PDP_OPEN_SIMILAR();
       });
@@ -5046,7 +5046,6 @@
       @keyframes pdp-repl-in { from { opacity: 0; transform: translateY(4px); } }
       .pdp-repl__arrow { transition: transform var(--duration-fast-2) var(--ease-standard); }
       .pdp-repl__card--link:hover .pdp-repl__arrow, .pdp-repl__card--link:focus-within .pdp-repl__arrow { transform: translateX(4px); }
-      .pdp-repl__links .action-link.is-done .action-link__icon { animation: pdp-repl-in var(--duration-fast-4) var(--ease-decelerate-emphasized); }
     }
     .pdp-repl__text { margin: 0; font-size: 14px; line-height: 20px; letter-spacing: 0.36px; color: var(--color-text-secondary); }
     .pdp-repl__card + .pdp-repl__text { margin-top: calc(-1 * var(--dimension-spacing-space-4)); }   /* card to text: 8px (the block gap is 12px) */

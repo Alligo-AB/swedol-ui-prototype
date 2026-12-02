@@ -305,7 +305,17 @@
     .littera__group { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; margin-top: 16px; }
     .littera__projekt { font-size: 14px; line-height: 20px; color: var(--color-text-secondary); }
     .littera__sortiment { margin: 8px 0 0 32px; }
-    .littera__sortiment[hidden] { display: none; }
+    .littera__fold { display: grid; grid-template-rows: 0fr; visibility: hidden; }
+    .littera__fold > div { overflow: hidden; min-height: 0; }
+    .littera__fold.is-open { grid-template-rows: 1fr; visibility: visible; }
+    @media (prefers-reduced-motion: no-preference) {
+      .littera__fold { transition: grid-template-rows var(--duration-fast-4) var(--ease-standard), visibility var(--duration-fast-4) var(--ease-standard); }
+      #drawer-sortiment-list.is-swap { animation: sortiment-in var(--duration-medium-2) var(--ease-decelerate-emphasized); }
+      .users-table tr.is-saved td { animation: row-saved 2s var(--ease-standard); }
+      .user-card.is-saved { animation: row-saved 2s var(--ease-standard); }
+    }
+    @keyframes sortiment-in { from { opacity: 0; transform: translateY(4px); } }
+    @keyframes row-saved { 0%, 40% { background-color: var(--color-accent-light); } }
     .scn-switch { position: fixed; left: var(--dimension-spacing-space-16); bottom: var(--dimension-spacing-space-16); z-index: 90; display: flex; align-items: center; gap: var(--dimension-spacing-space-8); padding: var(--dimension-spacing-space-8) var(--dimension-spacing-space-12); background: var(--color-surface-100); color: var(--color-text-primary-inverted); font-size: 14px; line-height: 20px; max-width: calc(100vw - 32px); }
     .scn-switch span { text-transform: uppercase; letter-spacing: 0.42px; font-weight: 600; font-size: 12px; }
     .scn-switch select { max-width: 60vw; font: inherit; padding: var(--dimension-spacing-space-4); }
@@ -4242,7 +4252,13 @@
         (info.begransad ? 'Ser bara dessa sortiment' : 'Ser dessa sortiment och övrigt sortiment') +
         ' (' + info.sortiment.length + ')</span>' + sortList(info.sortiment);
     }
-    document.getElementById('drawer-sortimentsroll').addEventListener('change', renderSortiment);
+    document.getElementById('drawer-sortimentsroll').addEventListener('change', function() {
+      renderSortiment();
+      var box = document.getElementById('drawer-sortiment-list');
+      box.classList.remove('is-swap');
+      void box.offsetWidth; /* restart animation */
+      box.classList.add('is-swap');
+    });
     renderSortiment();
 
     var litteraBox = document.getElementById('drawer-littera');
@@ -4251,7 +4267,7 @@
         Object.keys(PROJEKT[p]).map(function(l) {
           var names = PROJEKT[p][l];
           return '<div class="littera__item"><label class="form-checkbox-item"><input type="checkbox" value="' + l + '" /><span>' + l + '</span></label>' +
-            (names.length ? '<div class="sortiment-list littera__sortiment" data-scn="roll" hidden><span class="sortiment-list__label">Webbsortiment (' + names.length + ')</span>' + sortList(names) + '</div>' : '') +
+            (names.length ? '<div class="littera__fold" data-scn="roll"><div><div class="sortiment-list littera__sortiment"><span class="sortiment-list__label">Webbsortiment (' + names.length + ')</span>' + sortList(names) + '</div></div></div>' : '') +
           '</div>';
         }).join('') + '</div>';
     }).join('');
@@ -4261,8 +4277,8 @@
     function setLittera(list) {
       litteraBox.querySelectorAll('input').forEach(function(c) {
         c.checked = (list || []).indexOf(c.value) > -1;
-        var box = c.closest('.littera__item').querySelector('.littera__sortiment');
-        if (box) box.hidden = !c.checked;
+        var box = c.closest('.littera__item').querySelector('.littera__fold');
+        if (box) box.classList.toggle('is-open', c.checked);
       });
     }
     litteraBox.addEventListener('change', function() { setLittera(getLittera()); updateSaveBtn(); });
@@ -5428,7 +5444,16 @@
         }
       }
 
+      var savedIdx = currentEditIndex >= 0 ? currentEditIndex : USERS.length - 1;
       closeDrawer();
+      [document.querySelectorAll('.users-table tbody tr')[savedIdx],
+       document.querySelector('.user-card[data-idx="' + savedIdx + '"]')].forEach(function(el) {
+        if (!el) return;
+        el.classList.remove('is-saved');
+        void el.offsetWidth;
+        el.classList.add('is-saved');
+        setTimeout(function() { el.classList.remove('is-saved'); }, 2000);
+      });
     });
 
     document.addEventListener('keydown', function(e) {
