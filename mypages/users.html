@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="https://unpkg.com/alligo-design-tokens@latest/dist/css/index.css">
   <link rel="stylesheet" href="/components/css/tabs.css">
   <link rel="stylesheet" href="/components/css/badge.css">
+  <link rel="stylesheet" href="/components/css/tag.css">
   <script src="/components/js/tabs.js"></script>
   <link rel="stylesheet" href="/components/css/inline-link.css">
   <link rel="stylesheet" href="/components/css/tooltip.css">
@@ -4156,7 +4157,7 @@
       var box = document.getElementById('drawer-sortiment-list');
       var list = SORTIMENT_ROLLER[sel.value] || [];
       box.innerHTML = '<span class="sortiment-list__label">Sortiment i rollen (' + list.length + ')</span>' +
-        '<ul>' + list.map(function(n) { return '<li class="badge-basic badge-basic--neutral-grey badge-basic--weak">' + n + '</li>'; }).join('') + '</ul>';
+        '<ul>' + list.map(function(n) { return '<li class="tag">' + n + '</li>'; }).join('') + '</ul>';
     }
     document.getElementById('drawer-sortimentsroll').addEventListener('change', renderSortiment);
     renderSortiment();
