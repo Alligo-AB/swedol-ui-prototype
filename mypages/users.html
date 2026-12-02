@@ -4215,7 +4215,7 @@
       return '<span class="badge-basic badge-basic--' + (rollInfo(roll).begransad ? 'warning' : 'neutral-grey') + ' badge-basic--weak">' + begrText(roll) + '</span>';
     }
     function sortList(names) {
-      return '<ul>' + names.map(function(n) { return '<li class="badge-basic badge-basic--neutral-grey badge-basic--weak">' + n + '</li>'; }).join('') + '</ul>';
+      return '<ul>' + names.map(function(n) { return '<li class="tag">' + n + '</li>'; }).join('') + '</ul>';
     }
     function projektAv(littera) {
       return (littera || []).map(function(l) { return LITTERA[l].projekt; }).filter(function(p, i, a) { return a.indexOf(p) === i; });
