@@ -4267,7 +4267,7 @@
         Object.keys(PROJEKT[p]).map(function(l) {
           var names = PROJEKT[p][l];
           return '<div class="littera__item"><label class="form-checkbox-item"><input type="checkbox" value="' + l + '" /><span>' + l + '</span></label>' +
-            (names.length ? '<div class="littera__fold" data-scn="roll"><div><div class="sortiment-list littera__sortiment"><span class="sortiment-list__label">Webbsortiment (' + names.length + ')</span>' + sortList(names) + '</div></div></div>' : '') +
+            (names.length ? '<div class="littera__fold"><div><div class="sortiment-list littera__sortiment"><span class="sortiment-list__label">Webbsortiment (' + names.length + ')</span>' + sortList(names) + '</div></div></div>' : '') +
           '</div>';
         }).join('') + '</div>';
     }).join('');
