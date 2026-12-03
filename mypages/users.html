@@ -300,6 +300,7 @@
     body.scn-no-roll [data-colkey="sortiment"], body.scn-no-roll [data-colkey="sortimentsroll"],
     body.scn-no-littera [data-col="littera"], body.scn-no-littera [data-col="projekt"],
     body.scn-no-littera [data-colkey="littera"], body.scn-no-littera [data-colkey="projekt"] { display: none !important; }
+    .cell-tip { display: inline-block; max-width: 208px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: middle; } /* 208px: kolumnens 240px minus 2 × 16px */
     .roll-cell { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
     fieldset.littera { border: 0; margin: 0; padding: 0; min-width: 0; }
     .littera__group { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; margin-top: 16px; }
@@ -4240,9 +4241,13 @@
           td.innerHTML = '<span class="roll-cell">' + (u.sortimentsroll || 'Roll 1') + ' ' + begrBadge(u.sortimentsroll || 'Roll 1') + '</span>';
           return;
         }
-        td.textContent = text || '—';
-        if (!text) { td.removeAttribute('data-tooltip'); return; } /* tom cell: ingen tooltip */
-        td.dataset.tooltip = key === 'littera'
+        td.textContent = text ? '' : '—';
+        if (!text) return; /* tom cell: ingen tooltip */
+        /* Tooltipen sitter på textens span: centrerad mot innehållet och med beaken inne i raden */
+        var span = td.appendChild(document.createElement('span'));
+        span.className = 'cell-tip';
+        span.textContent = text;
+        span.dataset.tooltip = key === 'littera'
           ? u.littera.map(function(l) { return l + ' (' + LITTERA[l].projekt + ')'; }).join(', ')
           : text;
       });
