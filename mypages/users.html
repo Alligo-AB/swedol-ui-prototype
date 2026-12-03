@@ -993,11 +993,14 @@
       display: flex;
       align-items: center;
       background: var(--color-background-primary); /* #ffffff */
-      box-shadow: 0px 4px 8px 0px rgba(0,0,0,0.10), 0px 0px 1px 0px rgba(0,0,0,0.05); /* elevation-b-60 */
       opacity: 0;
       pointer-events: none;
       transition: opacity var(--duration-fast-3) var(--ease-standard);
       z-index: 10;
+    }
+    /* Skugga bara när högerkolumnens skugga är aktiv (mer tabell att scrolla till) */
+    .users-table-wrap.has-right-overflow .row-action-overlay {
+      box-shadow: 0px 4px 8px 0px rgba(0,0,0,0.10), 0px 0px 1px 0px rgba(0,0,0,0.05); /* elevation-b-60 */
     }
     .row-action-wrap:hover .row-action-overlay {
       opacity: 1;
@@ -4238,8 +4241,9 @@
           return;
         }
         td.textContent = text || '—';
+        if (!text) { td.removeAttribute('data-tooltip'); return; } /* tom cell: ingen tooltip */
         td.dataset.tooltip = key === 'littera'
-          ? (u.littera || []).map(function(l) { return l + ' (' + LITTERA[l].projekt + ')'; }).join(', ')
+          ? u.littera.map(function(l) { return l + ' (' + LITTERA[l].projekt + ')'; }).join(', ')
           : text;
       });
     }
