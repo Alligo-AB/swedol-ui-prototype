@@ -85,7 +85,7 @@ Read this before you decide a piece is "new". Every row is a finished component 
 | A row that opens a drawer (shows the chosen value, or leads to more content) | `eco-drawer-link` |
 | A rating shown as stars (product, review), with score and review count | `eco-rating-stars` |
 | A status label or role name (read-only) | `eco-badge` |
-| The active filters above a result list (each with a remove ×) | `eco-tag` |
+| What content belongs to (category, group, assortment), or the active filters above a result list (each with a remove ×) | `eco-tag` |
 | Filters the user selects and unselects, or entered values as removable items | `eco-chip` |
 | An icon (Material Symbols or custom SVG), its size and color, or an icon name from the library | `eco-icon` |
 | A name for an icon-only button | `eco-tooltip` |

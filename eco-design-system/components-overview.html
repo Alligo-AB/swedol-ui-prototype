@@ -399,11 +399,11 @@
 
       <a class="ds-card" data-type="Component" data-cat="Status and navigation" data-status="Live|In progress" href="components/tag.html">
         <div class="ds-card__visual" aria-hidden="true">
-          <div style="display:flex;gap:8px"><span class="tag tag--remove">Gloves<span class="tag__remove"><span class="material-symbols-outlined">close</span></span></span><span class="tag tag--remove">Workwear<span class="tag__remove"><span class="material-symbols-outlined">close</span></span></span></div>
+          <div style="display:flex;gap:8px"><span class="tag tag--remove">Gloves<span class="material-symbols-outlined tag__remove">close</span></span><span class="tag tag--remove">Workwear<span class="material-symbols-outlined tag__remove">close</span></span></div>
         </div>
         <div class="ds-card__body">
           <div class="ds-card__top"><span class="ds-card__title">Tag</span><span class="ds-card__tags"><span class="badge-basic badge-basic--success badge-basic--weak">Live</span><span class="badge-basic badge-basic--warning badge-basic--weak" title="Open questions for design: typography, focus state not in Figma">In progress</span></span></div>
-          <p class="ds-card__desc">Shows an active filter above a product list. Grey and White, Medium and Small, with a remove button.</p>
+          <p class="ds-card__desc">Shows what content belongs to, or an active filter that one click removes. Grey and White, Medium and Small.</p>
           <span class="ds-card__meta">2 variants · 2 sizes · 2 states</span>
         </div>
       </a>
@@ -556,6 +556,7 @@
   </div>
 </section>
 <script src="filter-drawer.js"></script>
+<script src="../components/js/tag.js"></script>
 <script>
   (function () {   /* filter bar + drawer (filter-drawer.js): within one filter any picked value matches, across filters all must match; a section with no match is hidden */
     var FACETS = [['type', 'Type'], ['cat', 'Category'], ['status', 'Status']];
@@ -584,7 +585,7 @@
       chips.hidden = !seq.length;
       chips.innerHTML = seq.map(function (x) {
         var v = DSFilter.esc(x[1]);
-        return '<span class="tag tag--remove">' + v + '<button type="button" class="tag__remove" data-k="' + x[0] + '" data-v="' + v + '" aria-label="Remove ' + v + '"><span class="material-symbols-outlined" aria-hidden="true">close</span></button></span>';
+        return '<button type="button" class="tag tag--remove" data-k="' + x[0] + '" data-v="' + v + '" aria-label="Remove ' + v + '">' + v + '<span class="material-symbols-outlined tag__remove" aria-hidden="true">close</span></button>';
       }).join('') + (seq.length > 1 ? '<button type="button" class="action-link action-link--medium" data-clear><span class="action-link__label">Clear filters</span></button>' : '');
     }
     function fieldset(f, one) {
@@ -600,11 +601,13 @@
       });
     });
     chips.addEventListener('click', function (e) {
-      var c = e.target.closest('.tag__remove'), all = e.target.closest('[data-clear]');
-      if (c) {   /* focus to the next ×, else the previous one, else back to All filters */
-        var xs = [].slice.call(chips.querySelectorAll('.tag__remove')), i = xs.indexOf(c);
-        picked[c.dataset.k] = picked[c.dataset.k].filter(function (v) { return v !== c.dataset.v; }); apply();
-        xs = chips.querySelectorAll('.tag__remove'); (xs[i] || xs[i - 1] || btns[0]).focus();
+      var c = e.target.closest('button.tag'), all = e.target.closest('[data-clear]');
+      if (c) {   /* focus to the next tag, else the previous one, else back to All filters */
+        var xs = [].slice.call(chips.querySelectorAll('button.tag')), i = xs.indexOf(c);
+        ECO_TAG.remove(c, function () {
+          picked[c.dataset.k] = picked[c.dataset.k].filter(function (v) { return v !== c.dataset.v; }); apply();
+          var left = chips.querySelectorAll('button.tag'); (left[i] || left[i - 1] || btns[0]).focus();
+        });
       }
       if (all) { FACETS.forEach(function (f) { picked[f[0]] = []; }); apply(); btns[0].focus(); }
     });

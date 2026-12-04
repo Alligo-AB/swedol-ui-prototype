@@ -61,7 +61,7 @@ All four statuses support **Strong / Weak** emphasis. **Which one: Weak is the d
 | Variant | Content |
 |---|---|
 | **Default** | Status icon + [Title (optional) + body text] + Close button |
-| **Actionable** | Same as Default + an action area below the text (indent `32px`, `16px` above it) that holds **either buttons or inline links**, not both. Links: `.toast__links`, `8px` row / `16px` column gap |
+| **Actionable** | Same as Default + an action area below the text (indent `32px`, `16px` above it) that holds **either buttons or inline links**, not both. Links: `.toast__links`, `8px` gap |
 
 ---
 
@@ -70,14 +70,14 @@ All four statuses support **Strong / Weak** emphasis. **Which one: Weak is the d
 ```
 [Status icon 24px] [Title (optional) — title-sm]   [✕ close 20px]
                   [Body text — body-md           ]
-                  [Secondary button] [Primary button]   ← Actionable only
+                  [Blank button] [Primary button]       ← Actionable only
                   [Inline link] [Inline link]            ← Actionable only, instead of the buttons
 ```
 
 - **Left border**: `2px solid [status color]`, full height
 - **Padding**: `16px` inside, `8px` gap between icon and text block
 - **Close button**: Blank xs, `close` icon 20px, `padding: 2px`
-- **Actionable footer** (2026-09 Figma): Secondary + Primary button (`gap: 8px`, Primary `flex: 1`) and an Inline Link `body-md` underlined below. Buttons: desktop = xs (`padding: 6px`, `label-sm`), tablet/mobile = sm (`padding: 4px`, `label-md`), both 32px tall.
+- **Actionable footer** (Figma 13377:29321, 2026-12-02): Blank + Primary button (`gap: 8px`, Primary `flex: 1`) and an Inline Link `body-md` underlined below. Buttons: desktop = xs (`padding: 6px`, `label-sm`), tablet/mobile = sm (`padding: 4px`, `label-md`), both 32px tall.
 - **Shadow**: `elevation-b-80` = `var(--shadow-elevation-b-80)`
 
 ---
@@ -86,7 +86,7 @@ All four statuses support **Strong / Weak** emphasis. **Which one: Weak is the d
 
 | Element | Token | Value |
 |---|---|---|
-| Title (optional) | `title-sm` | 16px/18px, Bold, 0px tracking, `text-primary` (var(--color-text-primary)) |
+| Title (optional) | `title-sm` | Desktop 17px/20px, Mobile/Tablet 16px/18px, Bold (CSS 600), 3px above it (body 1px + title 2px, Figma 13377:29321), 0px tracking, `text-primary` (var(--color-text-primary)) |
 | Body text | `body-md` | Desktop 17px/24px, Mobile/Tablet 16px/22px, Regular, 0.32px tracking, `text-primary` (var(--color-text-primary)) |
 
 ---
@@ -130,16 +130,17 @@ All four statuses support **Strong / Weak** emphasis. **Which one: Weak is the d
   font-variation-settings: 'FILL' 1, 'wght' 300, 'GRAD' 0, 'opsz' 24;  /* Filled, wght 300: without this a plain Material Symbols span renders outline */
 }
 
-.toast__body { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.toast__body { flex: 1; display: flex; flex-direction: column; gap: 2px; padding-top: 1px; }
 
 .toast__title {
   font-family: 'Breuer Condensed', sans-serif;
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 600;
-  line-height: 18px;
+  line-height: 20px;
   letter-spacing: 0px;
   color: var(--color-text-primary);
   font-feature-settings: 'ss02' 1, 'ss03' 1;
+  padding-top: 2px;
 }
 
 .toast__text {
@@ -153,6 +154,7 @@ All four statuses support **Strong / Weak** emphasis. **Which one: Weak is the d
 }
 
 @media (max-width: 768px) {
+  .toast__title { font-size: 16px; line-height: 18px; }
   .toast__text { font-size: 16px; line-height: 22px; }
 }
 
@@ -212,6 +214,8 @@ The toast is `position: fixed`. Always slides in from the right — except on `x
 | Duration | `var(--duration-medium-2)` (`300ms`), enter and exit |
 | Override | `--toast-in-ease` / `--toast-in-duration` / `--toast-out-ease` / `--toast-out-duration` (on `<html>` or `.toast-host`); the defaults above are the fallbacks. Live controls: Motion section on `eco-design-system/components/toast.html`. The playground and the code block there link to it (`#motion`). Auto-hide (4s) is not part of it. |
 | Auto-hide | `4000ms` (default; `autoHide: <ms>` per call, `0` = stays). The playground on `eco-design-system/components/toast.html` has an Auto-hide On/Off group plus an `eco-range` "Auto-hide time" (2–10 s, step 1, default 4) shown only while On |
+
+**Hover/focus pause (2026-12-03):** auto-hide stops while the pointer or keyboard focus is on the toast and starts over with the full time on leave (System and E-Com Toast, `notifications.js`).
 
 **Dismiss triggers:** close button, click outside the toast, auto-hide. All three should run the exit animation — never call `remove()` directly without animating out.
 

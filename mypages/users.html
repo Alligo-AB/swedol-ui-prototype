@@ -8,6 +8,8 @@
   <link rel="stylesheet" href="https://unpkg.com/alligo-design-tokens@latest/dist/css/fonts.css">
   <link rel="stylesheet" href="https://unpkg.com/alligo-design-tokens@latest/dist/css/index.css">
   <link rel="stylesheet" href="/components/css/tabs.css">
+  <link rel="stylesheet" href="/components/css/badge.css">
+  <link rel="stylesheet" href="/components/css/tag.css">
   <script src="/components/js/tabs.js"></script>
   <link rel="stylesheet" href="/components/css/inline-link.css">
   <link rel="stylesheet" href="/components/css/tooltip.css">
@@ -293,6 +295,36 @@
     .icon-btn--sm .ms { font-size: 20px; font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20; }
     .icon-btn--sm:hover { background: var(--color-surface-opacity-black-05); }
 
+    body.scn-no-roll [data-scn="roll"], body.scn-no-littera [data-scn="littera"],
+    body.scn-no-roll [data-col="sortiment"], body.scn-no-roll [data-col="sortimentsroll"],
+    body.scn-no-roll [data-colkey="sortiment"], body.scn-no-roll [data-colkey="sortimentsroll"],
+    body.scn-no-littera [data-col="littera"], body.scn-no-littera [data-col="projekt"],
+    body.scn-no-littera [data-colkey="littera"], body.scn-no-littera [data-colkey="projekt"] { display: none !important; }
+    .cell-tip { display: inline-block; max-width: 208px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: middle; } /* 208px: kolumnens 240px minus 2 × 16px */
+    .roll-cell { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+    fieldset.littera { border: 0; margin: 0; padding: 0; min-width: 0; }
+    .littera__group { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; margin-top: 16px; }
+    .littera__projekt { font-size: 14px; line-height: 20px; color: var(--color-text-secondary); }
+    .littera__sortiment { margin: 8px 0 0 32px; }
+    .littera__fold { display: grid; grid-template-rows: 0fr; visibility: hidden; }
+    .littera__fold > div { overflow: hidden; min-height: 0; }
+    .littera__fold.is-open { grid-template-rows: 1fr; visibility: visible; }
+    @media (prefers-reduced-motion: no-preference) {
+      .littera__fold { transition: grid-template-rows var(--duration-fast-4) var(--ease-standard), visibility var(--duration-fast-4) var(--ease-standard); }
+      #drawer-sortiment-list.is-swap { animation: sortiment-in var(--duration-medium-2) var(--ease-decelerate-emphasized); }
+      .users-table tr.is-saved td { animation: row-saved 2s var(--ease-standard); }
+      .user-card.is-saved { animation: row-saved 2s var(--ease-standard); }
+    }
+    @keyframes sortiment-in { from { opacity: 0; transform: translateY(4px); } }
+    @keyframes row-saved { 0%, 40% { background-color: var(--color-accent-light); } }
+    .scn-switch { position: fixed; left: var(--dimension-spacing-space-16); bottom: var(--dimension-spacing-space-16); z-index: 90; display: flex; align-items: center; gap: var(--dimension-spacing-space-8); padding: var(--dimension-spacing-space-8) var(--dimension-spacing-space-12); background: var(--color-surface-100); color: var(--color-text-primary-inverted); font-size: 14px; line-height: 20px; max-width: calc(100vw - 32px); }
+    .scn-switch span { text-transform: uppercase; letter-spacing: 0.42px; font-weight: 600; font-size: 12px; }
+    .scn-switch select { max-width: 60vw; font: inherit; padding: var(--dimension-spacing-space-4); }
+    .users-table td[data-col="littera"], .users-table td[data-col="projekt"],
+    .users-table td[data-col="sortiment"] { max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .sortiment-list { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+    .sortiment-list__label { font-size: 14px; line-height: 20px; color: var(--color-text-secondary); }
+    .sortiment-list ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
     .badge {
       position: absolute;
       top: 4px;
@@ -962,11 +994,14 @@
       display: flex;
       align-items: center;
       background: var(--color-background-primary); /* #ffffff */
-      box-shadow: 0px 4px 8px 0px rgba(0,0,0,0.10), 0px 0px 1px 0px rgba(0,0,0,0.05); /* elevation-b-60 */
       opacity: 0;
       pointer-events: none;
       transition: opacity var(--duration-fast-3) var(--ease-standard);
       z-index: 10;
+    }
+    /* Skugga bara när högerkolumnens skugga är aktiv (mer tabell att scrolla till) */
+    .users-table-wrap.has-right-overflow .row-action-overlay {
+      box-shadow: 0px 4px 8px 0px rgba(0,0,0,0.10), 0px 0px 1px 0px rgba(0,0,0,0.05); /* elevation-b-60 */
     }
     .row-action-wrap:hover .row-action-overlay {
       opacity: 1;
@@ -3485,7 +3520,11 @@
           <th data-col="anstallningsnr"><span class="sort-icon">Anställnings nr <span class="ms">unfold_more</span></span></th>
           <th data-col="saldo"><span class="sort-icon">Saldo <span class="ms">unfold_more</span></span></th>
           <th data-col="kostnadsstalle"><span class="sort-icon">Kostnadsställe <span class="ms">unfold_more</span></span></th>
+          <th data-col="sortiment"><span class="sort-icon">Sortiment <span class="ms">unfold_more</span></span></th>
+          <th data-col="littera"><span class="sort-icon">Littera <span class="ms">unfold_more</span></span></th>
+          <th data-col="projekt"><span class="sort-icon">Projekt <span class="ms">unfold_more</span></span></th>
           <th data-col="roll"><span class="sort-icon">Roll <span class="ms">unfold_more</span></span></th>
+          <th data-col="sortimentsroll"><span class="sort-icon">Sortimentsroll <span class="ms">unfold_more</span></span></th>
           <th data-col="butik"><span class="sort-icon">Butik <span class="ms">unfold_more</span></span></th>
           <th data-col="webb"><span class="sort-icon">Webb <span class="ms">unfold_more</span></span></th>
           <th data-col="arsbudget" class="col-hidden"><span class="sort-icon">Årsbudget <span class="ms">unfold_more</span></span></th>
@@ -3875,6 +3914,28 @@
         <span class="form-helper">Här väljer du vilken roll du vill att din användare ska ha. Standard är den vanliga användarrollen.</span>
       </div>
 
+      <!-- Sortimentsroll -->
+      <div class="form-field" data-scn="roll">
+        <label class="form-label" for="drawer-sortimentsroll">Sortimentsroll</label>
+        <div class="input-wrap form-select-wrap">
+          <select class="form-select" id="drawer-sortimentsroll">
+            <option>Roll 1</option>
+            <option>Roll 2</option>
+            <option>Roll 3</option>
+          </select>
+          <span class="form-select-arrow" aria-hidden="true">arrow_drop_down</span>
+        </div>
+        <span class="form-helper">Här väljer du vilken sortimentsroll din användare ska ha. Rollen styr vilka sortiment användaren kan handla från.</span>
+        <div class="sortiment-list" id="drawer-sortiment-list" aria-live="polite"></div>
+      </div>
+
+      <!-- Littera (val), grupperade per projekt (metadata) -->
+      <fieldset class="form-field littera" data-scn="littera">
+        <legend class="form-label"><span>Littera</span><span class="form-label__optional">(Valfritt, flera kan väljas.)</span></legend>
+        <span class="form-helper">Littera är leveransplatsen. Projektet visas som rubrik.</span>
+        <div id="drawer-littera"></div>
+      </fieldset>
+
       <!-- Åtkomst -->
       <div class="form-field form-field--pt">
         <div class="form-label"><span>Åtkomst</span><span class="form-label__optional">(Ett alternativ måste väljas.)</span></div>
@@ -4117,6 +4178,120 @@
   </script>
 
   <script>
+    /* ── Sortimentsroller och Projekt/Littera (mock; namnen sätts upp med kunden) ──
+       Roll → 1–30 sortiment + begränsad (ser bara dessa) eller ej. Två roller kan ha samma sortiment.
+       Littera (leveransplats) är valet, projektet är metadata. Ett littera kan ha webbsortiment. */
+    var GRUND = ['Svarta kläder', 'Sotare', 'Skor', 'Avdelning Syd'];
+    var SORTIMENT_ROLLER = {
+      'Roll 1': { begransad: true,  sortiment: GRUND },
+      'Roll 2': { begransad: false, sortiment: GRUND },
+      'Roll 3': { begransad: true,  sortiment: ['Svarta kläder', 'Sotare', 'Skor', 'Handskar', 'Skyddsutrustning', 'Varselkläder', 'Regnkläder', 'Vinterkläder', 'Avdelning Syd', 'Avdelning Nord', 'Avdelning Väst', 'Verktyg', 'Belysning', 'Förbrukning'] }
+    };
+    var PROJEKT = {
+      'Bygga bro':      { 'Brofäste A': ['Skor', 'Varselkläder'], 'Brofäste D': ['Skyddsutrustning', 'Handskar', 'Varselkläder'] },
+      'Tunnel Syd':     { 'Schakt 1': [], 'Schakt 2': ['Verktyg', 'Belysning'] },
+      'Kvarteret Eken': { 'Port 3': [], 'Lastkaj B': ['Förbrukning'] }
+    };
+    var LITTERA = {};
+    Object.keys(PROJEKT).forEach(function(p) {
+      Object.keys(PROJEKT[p]).forEach(function(l) { LITTERA[l] = { projekt: p, sortiment: PROJEKT[p][l] }; });
+    });
+
+    /* Scenario: vad företaget har. ?scenario=roll-littera|roll|littera|bas */
+    var SCENARIOS = {
+      'roll-littera': { label: 'Sortimentsroller + Projekt/Littera', roll: true,  littera: true },
+      'roll':         { label: 'Sortimentsroller',                   roll: true,  littera: false },
+      'littera':      { label: 'Projekt/Littera, utan roller',       roll: false, littera: true },
+      'bas':          { label: 'Utan roller och Littera',            roll: false, littera: false }
+    };
+    var scnKey = new URLSearchParams(location.search).get('scenario');
+    if (!SCENARIOS[scnKey]) scnKey = 'roll-littera';
+    function colOff(key) {
+      var s = SCENARIOS[scnKey];
+      if (key === 'sortiment' || key === 'sortimentsroll') return !s.roll;
+      if (key === 'littera' || key === 'projekt') return !s.littera;
+      return false;
+    }
+
+    function rollInfo(roll) { return SORTIMENT_ROLLER[roll] || { begransad: false, sortiment: [] }; }
+    function begrText(roll) { return rollInfo(roll).begransad ? 'Begränsad' : 'Ej begränsad'; }
+    function begrBadge(roll) {
+      return '<span class="badge-basic badge-basic--' + (rollInfo(roll).begransad ? 'warning' : 'neutral-grey') + ' badge-basic--weak">' + begrText(roll) + '</span>';
+    }
+    function sortList(names) {
+      return '<ul>' + names.map(function(n) { return '<li class="tag">' + n + '</li>'; }).join('') + '</ul>';
+    }
+    function projektAv(littera) {
+      return (littera || []).map(function(l) { return LITTERA[l].projekt; }).filter(function(p, i, a) { return a.indexOf(p) === i; });
+    }
+    /* Textvärde per kolumn (tabell, kort, export) */
+    function colText(u, key) {
+      var roll = u.sortimentsroll || 'Roll 1';
+      if (key === 'sortimentsroll') return roll + ' (' + begrText(roll) + ')';
+      if (key === 'sortiment') return rollInfo(roll).sortiment.join(', ');
+      if (key === 'littera') return (u.littera || []).join(', ');
+      if (key === 'projekt') return projektAv(u.littera).join(', ');
+    }
+    function fillScnCells(tr, u) {
+      ['sortimentsroll', 'sortiment', 'littera', 'projekt'].forEach(function(key) {
+        var td = tr.querySelector('[data-col="' + key + '"]');
+        if (!td) return;
+        var text = colText(u, key);
+        if (key === 'sortimentsroll') {
+          td.innerHTML = '<span class="roll-cell">' + (u.sortimentsroll || 'Roll 1') + ' ' + begrBadge(u.sortimentsroll || 'Roll 1') + '</span>';
+          return;
+        }
+        td.textContent = text ? '' : '—';
+        if (!text) return; /* tom cell: ingen tooltip */
+        /* Tooltipen sitter på textens span: centrerad mot innehållet och med beaken inne i raden */
+        var span = td.appendChild(document.createElement('span'));
+        span.className = 'cell-tip';
+        span.textContent = text;
+        span.dataset.tooltip = key === 'littera'
+          ? u.littera.map(function(l) { return l + ' (' + LITTERA[l].projekt + ')'; }).join(', ')
+          : text;
+      });
+    }
+
+    function renderSortiment() {
+      var roll = document.getElementById('drawer-sortimentsroll').value;
+      var info = rollInfo(roll);
+      document.getElementById('drawer-sortiment-list').innerHTML =
+        '<span class="sortiment-list__label">' + begrBadge(roll) + ' ' +
+        (info.begransad ? 'Ser bara dessa sortiment' : 'Ser dessa sortiment och övrigt sortiment') +
+        ' (' + info.sortiment.length + ')</span>' + sortList(info.sortiment);
+    }
+    document.getElementById('drawer-sortimentsroll').addEventListener('change', function() {
+      renderSortiment();
+      var box = document.getElementById('drawer-sortiment-list');
+      box.classList.remove('is-swap');
+      void box.offsetWidth; /* restart animation */
+      box.classList.add('is-swap');
+    });
+    renderSortiment();
+
+    var litteraBox = document.getElementById('drawer-littera');
+    litteraBox.innerHTML = Object.keys(PROJEKT).map(function(p) {
+      return '<div class="littera__group" role="group" aria-label="Projekt ' + p + '"><span class="littera__projekt">Projekt: ' + p + '</span>' +
+        Object.keys(PROJEKT[p]).map(function(l) {
+          var names = PROJEKT[p][l];
+          return '<div class="littera__item"><label class="form-checkbox-item"><input type="checkbox" value="' + l + '" /><span>' + l + '</span></label>' +
+            (names.length ? '<div class="littera__fold"><div><div class="sortiment-list littera__sortiment"><span class="sortiment-list__label">Webbsortiment (' + names.length + ')</span>' + sortList(names) + '</div></div></div>' : '') +
+          '</div>';
+        }).join('') + '</div>';
+    }).join('');
+    function getLittera() {
+      return [].map.call(litteraBox.querySelectorAll('input:checked'), function(c) { return c.value; });
+    }
+    function setLittera(list) {
+      litteraBox.querySelectorAll('input').forEach(function(c) {
+        c.checked = (list || []).indexOf(c.value) > -1;
+        var box = c.closest('.littera__item').querySelector('.littera__fold');
+        if (box) box.classList.toggle('is-open', c.checked);
+      });
+    }
+    litteraBox.addEventListener('change', function() { setLittera(getLittera()); updateSaveBtn(); });
+
     /* ── Select active state ─────────────────────────────────── */
     document.querySelectorAll('.form-select-wrap .form-select').forEach(select => {
       const wrap = select.closest('.form-select-wrap');
@@ -4634,7 +4809,7 @@
     /* ── Drawer save / dirty-state ───────────────────────────── */
     const DRAWER_FIELD_IDS = [
       'drawer-fornamn', 'drawer-efternamn', 'drawer-epost',
-      'drawer-mobil', 'drawer-roll',
+      'drawer-mobil', 'drawer-roll', 'drawer-sortimentsroll',
       'drawer-kost', 'drawer-adress',
       'drawer-budget', 'drawer-arsbudget', 'drawer-lagg-saldo'
     ];
@@ -4649,6 +4824,7 @@
       });
       var butik = document.getElementById('checkbox-butik');
       if (butik) vals['checkbox-butik'] = butik.checked ? '1' : '0';
+      vals.littera = getLittera().join('|');
       var webb = document.getElementById('checkbox-webb');
       if (webb) vals['checkbox-webb'] = webb.checked ? '1' : '0';
       return vals;
@@ -4721,6 +4897,10 @@
         { key: 'kostnadsstalle', label: 'Kostnadsställe',     fixed: false, visible: true  },
         { key: 'saldo',          label: 'Saldo',              fixed: false, visible: true  },
         { key: 'anstallningsnr', label: 'Anställningsnummer', fixed: false, visible: true  },
+        { key: 'sortimentsroll', label: 'Sortimentsroll',     fixed: false, visible: true  },
+        { key: 'sortiment',      label: 'Sortiment',          fixed: false, visible: true  },
+        { key: 'littera',        label: 'Littera',            fixed: false, visible: true  },
+        { key: 'projekt',        label: 'Projekt',            fixed: false, visible: true  },
         { key: 'roll',           label: 'Roller',             fixed: true,  visible: true  },
         { key: 'butik',          label: 'Butik',              fixed: true,  visible: true  },
         { key: 'webb',           label: 'Webb',               fixed: true,  visible: true  },
@@ -4734,7 +4914,7 @@
       var table = document.querySelector('.users-table');
       if (table) {
         var existingKeys = ['namn', 'roll', 'anstallningsnr', 'saldo', 'kostnadsstalle', 'butik', 'webb'];
-        var extraKeys    = ['arsbudget', 'flyttamedSaldo', 'saldoFornyar', 'skapnummer', 'skapsection', 'personnummer'];
+        var extraKeys    = ['sortimentsroll', 'sortiment', 'littera', 'projekt', 'arsbudget', 'flyttamedSaldo', 'saldoFornyar', 'skapnummer', 'skapsection', 'personnummer'];
         table.querySelectorAll('tbody tr').forEach(function(row) {
           var tds = row.querySelectorAll('td');
           existingKeys.forEach(function(key, i) {
@@ -4916,13 +5096,14 @@
       /* Exposed for page-init call after USERS IIFE populates data */
       window._initColTable = function() {
         buildColList();
+        COLS.forEach(function(c) { setColVisible(c.key, c.visible); });
         applyColOrderToTable();
       };
     })();
 
     /* ── Exportera tabell ───────────────────────────────────────── */
     window.exportTable = function() {
-      var cols = (window._COLS || []).filter(function(c) { return c.visible; });
+      var cols = (window._COLS || []).filter(function(c) { return c.visible && !colOff(c.key); });
       var rows = [];
       /* Header */
       rows.push(cols.map(function(c) { return '"' + c.label.replace(/"/g, '""') + '"'; }).join(';'));
@@ -4934,6 +5115,7 @@
           else if (c.key === 'butik')     val = u.butik  ? 'Ja' : 'Nej';
           else if (c.key === 'webb')      val = u.webb   ? 'Ja' : 'Nej';
           else if (c.key === 'roll')      val = u.roll   || '';
+          else if (colText(u, c.key) !== undefined) val = colText(u, c.key);
           else if (c.key === 'saldo')     val = u.saldo  || '';
           else if (c.key === 'kostnadsstalle')  val = u.kostnadsstalle  || '';
           else if (c.key === 'anstallningsnr')  val = u.anstallningsnr || '';
@@ -5097,6 +5279,8 @@
         u.kostnadsstalle = document.getElementById('drawer-kost').value.trim();
         u.adress         = document.getElementById('drawer-adress').value.trim();
         u.roll           = rollSel.options[rollSel.selectedIndex].text;
+        u.sortimentsroll = document.getElementById('drawer-sortimentsroll').value;
+        u.littera        = getLittera();
         u.butik          = document.getElementById('checkbox-butik').checked;
         u.webb           = document.getElementById('checkbox-webb').checked;
         u.budget         = document.getElementById('drawer-budget').value;
@@ -5124,6 +5308,7 @@
           };
           var rollTd = tr.querySelector('[data-col="roll"]');
           if (rollTd) rollTd.innerHTML = '<span>' + u.roll + '</span>';
+          fillScnCells(tr, u);
           setCell('anstallningsnr', u.anstallningsnr);
           setCell('saldo',          u.saldo);
           setCell('kostnadsstalle', u.kostnadsstalle);
@@ -5171,6 +5356,8 @@
           kostnadsstalle: document.getElementById('drawer-kost').value.trim(),
           adress:         document.getElementById('drawer-adress').value.trim(),
           roll:           rollSel2.options[rollSel2.selectedIndex].text,
+          sortimentsroll: document.getElementById('drawer-sortimentsroll').value,
+          littera:        getLittera(),
           butik:          document.getElementById('checkbox-butik').checked,
           webb:           document.getElementById('checkbox-webb').checked,
           budget:         newBudget,
@@ -5218,7 +5405,7 @@
         tagKeys.forEach(function(key, i) { if (rawTds[i]) rawTds[i].dataset.col = key; });
 
         /* Add hidden-column placeholder cells (same keys as page-load IIFE) */
-        var extraKeys = ['arsbudget', 'flyttamedSaldo', 'saldoFornyar', 'skapnummer', 'skapsection', 'personnummer'];
+        var extraKeys = ['sortimentsroll', 'sortiment', 'littera', 'projekt', 'arsbudget', 'flyttamedSaldo', 'saldoFornyar', 'skapnummer', 'skapsection', 'personnummer'];
         var spacerTd  = newTr.querySelector('.col-right-spacer');
         extraKeys.forEach(function(key) {
           var xtd = document.createElement('td');
@@ -5230,6 +5417,7 @@
         /* Fill computed values for new user */
         (function() {
           var setX = function(col, val) { var td = newTr.querySelector('[data-col="' + col + '"]'); if (td) td.textContent = val; };
+          fillScnCells(newTr, newUser);
           setX('arsbudget', newUser.budget === 'Aktiv' ? (newUser.arsbudget || '—') : '—');
           var _mnN = ['','Januari','Februari','Mars','April','Maj','Juni','Juli','Augusti','September','Oktober','November','December'];
           var _msN = document.getElementById('saldo-manad');
@@ -5265,7 +5453,16 @@
         }
       }
 
+      var savedIdx = currentEditIndex >= 0 ? currentEditIndex : USERS.length - 1;
       closeDrawer();
+      [document.querySelectorAll('.users-table tbody tr')[savedIdx],
+       document.querySelector('.user-card[data-idx="' + savedIdx + '"]')].forEach(function(el) {
+        if (!el) return;
+        el.classList.remove('is-saved');
+        void el.offsetWidth;
+        el.classList.add('is-saved');
+        setTimeout(function() { el.classList.remove('is-saved'); }, 2000);
+      });
     });
 
     document.addEventListener('keydown', function(e) {
@@ -5274,17 +5471,20 @@
 
     /* ── Användardata + Redigera-drawer ───────────────────────── */
     var USERS = [
-      { firstName:'Alhan',     lastName:'Selufi',      email:'alhan.selufi@firmane.bolags.se',       phone:'070-123 45 67', roll:'Standard',      anstallningsnr:'ANS-10482', saldo:'6 200.00 kr',  kostnadsstalle:'KST-2201', adress:'12345', butik:true,  webb:true,  budget:'Aktiv',   arsbudget:'24 000.00 kr', kategori:'Verktyg',       avdelning:'Inköp',         butikssaldo:'4 500.00 kr',  skapnummer:'A-12', skapsection:'A', personnummer:'19881203-4421' },
-      { firstName:'Alexander', lastName:'Alpec',       email:'alex.alpec@bolagsnamn.se',             phone:'073-456 78 90', roll:'Administratör', anstallningsnr:'ANS-10391', saldo:'15 750.00 kr', kostnadsstalle:'KST-1105', adress:'67890', butik:true,  webb:true,  budget:'Aktiv',   arsbudget:'36 000.00 kr', kategori:'El',            avdelning:'Administration', butikssaldo:'12 000.00 kr', skapnummer:'B-03', skapsection:'B', personnummer:'19750614-2389' },
-      { firstName:'Alexander', lastName:'Alpín',       email:'alexander.alpin@bolagsnamn.se',        phone:'076-234 56 78', roll:'Standard',      anstallningsnr:'ANS-10024', saldo:'0.00 kr',      kostnadsstalle:'KST-1001', adress:'11111', butik:true,  webb:true,  budget:'Inaktiv', arsbudget:'',             kategori:'Bygg',           avdelning:'Produktion',    butikssaldo:'0.00 kr',      skapnummer:'A-07', skapsection:'A', personnummer:'19920308-5517' },
-      { firstName:'Arangeera', lastName:'Korompilias', email:'aran.korompilias@bolagsnamn.se',       phone:'072-345 67 89', roll:'Standard',      anstallningsnr:'ANS-10573', saldo:'3 100.00 kr',  kostnadsstalle:'KST-3308', adress:'23456', butik:false, webb:true,  budget:'Aktiv',   arsbudget:'12 000.00 kr', kategori:'Säkerhet',      avdelning:'Lager',         butikssaldo:'2 800.00 kr',  skapnummer:'C-21', skapsection:'C', personnummer:'19950927-1134' },
-      { firstName:'Anders',    lastName:'Ajon',        email:'anders.ajon@bolagsnamn.se',            phone:'070-987 65 43', roll:'Standard',      anstallningsnr:'ANS-10618', saldo:'9 800.00 kr',  kostnadsstalle:'KST-2504', adress:'34567', butik:true,  webb:true,  budget:'Aktiv',   arsbudget:'24 000.00 kr', kategori:'Verktyg',       avdelning:'Inköp',         butikssaldo:'8 100.00 kr',  skapnummer:'B-15', skapsection:'B', personnummer:'19840512-7742' },
-      { firstName:'Anders',    lastName:'Dahl',        email:'anders.dahl@bolagsnamn.se',            phone:'073-111 22 33', roll:'Administratör', anstallningsnr:'ANS-10155', saldo:'22 000.00 kr', kostnadsstalle:'KST-1203', adress:'45678', butik:true,  webb:true,  budget:'Aktiv',   arsbudget:'48 000.00 kr', kategori:'El',            avdelning:'Administration', butikssaldo:'18 500.00 kr', skapnummer:'A-02', skapsection:'A', personnummer:'19700219-9901' },
-      { firstName:'Anders',    lastName:'Ardhali',     email:'anders.ardhali@bolagsnamn.se',         phone:'076-666 77 88', roll:'Standard',      anstallningsnr:'ANS-10729', saldo:'1 450.00 kr',  kostnadsstalle:'KST-4401', adress:'56789', butik:false, webb:false, budget:'Inaktiv', arsbudget:'',             kategori:'Bygg',           avdelning:'Lager',         butikssaldo:'0.00 kr',      skapnummer:'D-09', skapsection:'D', personnummer:'19991104-3308' },
-      { firstName:'Anders',    lastName:'Lau',         email:'anders.lau@bolagsnamn.se',             phone:'072-888 99 00', roll:'Standard',      anstallningsnr:'ANS-10844', saldo:'5 600.00 kr',  kostnadsstalle:'KST-2702', adress:'67890', butik:true,  webb:true,  budget:'Aktiv',   arsbudget:'18 000.00 kr', kategori:'Verktyg',       avdelning:'Produktion',    butikssaldo:'4 200.00 kr',  skapnummer:'C-06', skapsection:'C', personnummer:'19870731-6614' },
-      { firstName:'Anders',    lastName:'Liljerus',    email:'anders.liljerus@bolagsnamn.se',        phone:'070-444 55 66', roll:'Standard',      anstallningsnr:'ANS-10936', saldo:'11 300.00 kr', kostnadsstalle:'KST-1802', adress:'78901', butik:true,  webb:true,  budget:'Aktiv',   arsbudget:'30 000.00 kr', kategori:'Säkerhet',      avdelning:'Inköp',         butikssaldo:'9 750.00 kr',  skapnummer:'B-18', skapsection:'B', personnummer:'19810423-2256' },
-      { firstName:'Anders',    lastName:'Spång',       email:'',                                     phone:'073-222 33 44', roll:'Standard',      anstallningsnr:'ANS-11002', saldo:'7 900.00 kr',  kostnadsstalle:'KST-3105', adress:'89012', butik:false, webb:false, budget:'Aktiv',   arsbudget:'24 000.00 kr', kategori:'El',            avdelning:'Produktion',    butikssaldo:'0.00 kr',      skapnummer:'D-14', skapsection:'D', personnummer:'19930618-8823' }
+      { firstName:'Alhan',     lastName:'Selufi', sortimentsroll:'Roll 1',      email:'alhan.selufi@firmane.bolags.se',       phone:'070-123 45 67', roll:'Standard',      anstallningsnr:'ANS-10482', saldo:'6 200.00 kr',  kostnadsstalle:'KST-2201', adress:'12345', butik:true,  webb:true,  budget:'Aktiv',   arsbudget:'24 000.00 kr', kategori:'Verktyg',       avdelning:'Inköp',         butikssaldo:'4 500.00 kr',  skapnummer:'A-12', skapsection:'A', personnummer:'19881203-4421' },
+      { firstName:'Alexander', lastName:'Alpec', sortimentsroll:'Roll 2',       email:'alex.alpec@bolagsnamn.se',             phone:'073-456 78 90', roll:'Administratör', anstallningsnr:'ANS-10391', saldo:'15 750.00 kr', kostnadsstalle:'KST-1105', adress:'67890', butik:true,  webb:true,  budget:'Aktiv',   arsbudget:'36 000.00 kr', kategori:'El',            avdelning:'Administration', butikssaldo:'12 000.00 kr', skapnummer:'B-03', skapsection:'B', personnummer:'19750614-2389' },
+      { firstName:'Alexander', lastName:'Alpín', sortimentsroll:'Roll 3',       email:'alexander.alpin@bolagsnamn.se',        phone:'076-234 56 78', roll:'Standard',      anstallningsnr:'ANS-10024', saldo:'0.00 kr',      kostnadsstalle:'KST-1001', adress:'11111', butik:true,  webb:true,  budget:'Inaktiv', arsbudget:'',             kategori:'Bygg',           avdelning:'Produktion',    butikssaldo:'0.00 kr',      skapnummer:'A-07', skapsection:'A', personnummer:'19920308-5517' },
+      { firstName:'Arangeera', lastName:'Korompilias', sortimentsroll:'Roll 1', email:'aran.korompilias@bolagsnamn.se',       phone:'072-345 67 89', roll:'Standard',      anstallningsnr:'ANS-10573', saldo:'3 100.00 kr',  kostnadsstalle:'KST-3308', adress:'23456', butik:false, webb:true,  budget:'Aktiv',   arsbudget:'12 000.00 kr', kategori:'Säkerhet',      avdelning:'Lager',         butikssaldo:'2 800.00 kr',  skapnummer:'C-21', skapsection:'C', personnummer:'19950927-1134' },
+      { firstName:'Anders',    lastName:'Ajon', sortimentsroll:'Roll 2',        email:'anders.ajon@bolagsnamn.se',            phone:'070-987 65 43', roll:'Standard',      anstallningsnr:'ANS-10618', saldo:'9 800.00 kr',  kostnadsstalle:'KST-2504', adress:'34567', butik:true,  webb:true,  budget:'Aktiv',   arsbudget:'24 000.00 kr', kategori:'Verktyg',       avdelning:'Inköp',         butikssaldo:'8 100.00 kr',  skapnummer:'B-15', skapsection:'B', personnummer:'19840512-7742' },
+      { firstName:'Anders',    lastName:'Dahl', sortimentsroll:'Roll 3',        email:'anders.dahl@bolagsnamn.se',            phone:'073-111 22 33', roll:'Administratör', anstallningsnr:'ANS-10155', saldo:'22 000.00 kr', kostnadsstalle:'KST-1203', adress:'45678', butik:true,  webb:true,  budget:'Aktiv',   arsbudget:'48 000.00 kr', kategori:'El',            avdelning:'Administration', butikssaldo:'18 500.00 kr', skapnummer:'A-02', skapsection:'A', personnummer:'19700219-9901' },
+      { firstName:'Anders',    lastName:'Ardhali', sortimentsroll:'Roll 1',     email:'anders.ardhali@bolagsnamn.se',         phone:'076-666 77 88', roll:'Standard',      anstallningsnr:'ANS-10729', saldo:'1 450.00 kr',  kostnadsstalle:'KST-4401', adress:'56789', butik:false, webb:false, budget:'Inaktiv', arsbudget:'',             kategori:'Bygg',           avdelning:'Lager',         butikssaldo:'0.00 kr',      skapnummer:'D-09', skapsection:'D', personnummer:'19991104-3308' },
+      { firstName:'Anders',    lastName:'Lau', sortimentsroll:'Roll 2',         email:'anders.lau@bolagsnamn.se',             phone:'072-888 99 00', roll:'Standard',      anstallningsnr:'ANS-10844', saldo:'5 600.00 kr',  kostnadsstalle:'KST-2702', adress:'67890', butik:true,  webb:true,  budget:'Aktiv',   arsbudget:'18 000.00 kr', kategori:'Verktyg',       avdelning:'Produktion',    butikssaldo:'4 200.00 kr',  skapnummer:'C-06', skapsection:'C', personnummer:'19870731-6614' },
+      { firstName:'Anders',    lastName:'Liljerus', sortimentsroll:'Roll 3',    email:'anders.liljerus@bolagsnamn.se',        phone:'070-444 55 66', roll:'Standard',      anstallningsnr:'ANS-10936', saldo:'11 300.00 kr', kostnadsstalle:'KST-1802', adress:'78901', butik:true,  webb:true,  budget:'Aktiv',   arsbudget:'30 000.00 kr', kategori:'Säkerhet',      avdelning:'Inköp',         butikssaldo:'9 750.00 kr',  skapnummer:'B-18', skapsection:'B', personnummer:'19810423-2256' },
+      { firstName:'Anders',    lastName:'Spång', sortimentsroll:'Roll 1',       email:'',                                     phone:'073-222 33 44', roll:'Standard',      anstallningsnr:'ANS-11002', saldo:'7 900.00 kr',  kostnadsstalle:'KST-3105', adress:'89012', butik:false, webb:false, budget:'Aktiv',   arsbudget:'24 000.00 kr', kategori:'El',            avdelning:'Produktion',    butikssaldo:'0.00 kr',      skapnummer:'D-14', skapsection:'D', personnummer:'19930618-8823' }
     ];
+
+    var SEED_LITTERA = [['Brofäste A', 'Brofäste D'], ['Schakt 2'], [], ['Brofäste D', 'Port 3', 'Schakt 1'], ['Lastkaj B']];
+    USERS.forEach(function(u, i) { u.littera = SEED_LITTERA[i % SEED_LITTERA.length]; });
 
     window._USERS = USERS;
 
@@ -5322,6 +5522,7 @@
           setCel('saldoFornyar',   _mt);
           setCel('flyttamedSaldo', _av);
         })();
+        fillScnCells(tr, u);
         setCel('skapnummer',  u.skapnummer);
         setCel('skapsection', u.skapsection);
         setCel('personnummer',u.personnummer);
@@ -5367,10 +5568,14 @@
               var expandedRows = '';
               var order = window._currentColOrder || ['anstallningsnr', 'saldo', 'kostnadsstalle'];
               var cols  = window._COLS || [];
-              order.slice().reverse().forEach(function(key) {
+              /* roll/sortiment/littera/projekt i läsordning, littera före projekt */
+              var scnKeys = ['sortimentsroll', 'sortiment', 'littera', 'projekt'];
+              scnKeys.concat(order.slice().reverse().filter(function(k) { return scnKeys.indexOf(k) < 0; })).forEach(function(key) {
                 var col = cols.find(function(c) { return c.key === key; });
-                if (!col || !col.visible) return;
+                if (!col || !col.visible || colOff(key)) return;
                 var val = (u[key] !== undefined && u[key] !== null && u[key] !== '') ? u[key] : '—';
+                var scnVal = colText(u, key);
+                if (scnVal !== undefined) val = scnVal || '—';
                 expandedRows +=
                   '<span class="user-card__detail-label">' + col.label + '</span>' +
                   '<span class="user-card__detail-value">' + val + '</span>';
@@ -5497,6 +5702,10 @@
       for (var r = 0; r < rollSel.options.length; r++) {
         if (rollSel.options[r].text === u.roll) { rollSel.selectedIndex = r; break; }
       }
+      /* Sortimentsroll select (saknas på seed-användare = Standardsortiment) */
+      document.getElementById('drawer-sortimentsroll').value = u.sortimentsroll || 'Roll 1';
+      renderSortiment();
+      setLittera(u.littera);
       /* Butik-checkbox + BankID-ikon */
       var butikCb = document.getElementById('checkbox-butik');
       butikCb.checked = u.butik;
@@ -5551,6 +5760,9 @@
       document.getElementById('drawer-kost').value       = '';
       document.getElementById('drawer-adress').value     = '';
       document.getElementById('drawer-roll').selectedIndex = 0;
+      document.getElementById('drawer-sortimentsroll').selectedIndex = 0;
+      renderSortiment();
+      setLittera([]);
       document.getElementById('checkbox-butik').checked  = false;
       window._butikInitialState = false;
       var webbCbNew = document.getElementById('checkbox-webb');
@@ -6528,5 +6740,26 @@
 
 <script src="/components/js/tooltip.js"></script>
 <script src="/components/js/select-menu.js"></script>
+  <label class="scn-switch"><span>Scenario</span><select id="scn-select"></select></label>
+  <script>
+    /* Prototype only: scenario switcher */
+    (function() {
+      var sel = document.getElementById('scn-select');
+      Object.keys(SCENARIOS).forEach(function(k) { sel.add(new Option(SCENARIOS[k].label, k)); });
+      function apply() {
+        var s = SCENARIOS[scnKey];
+        document.body.classList.toggle('scn-no-roll', !s.roll);
+        document.body.classList.toggle('scn-no-littera', !s.littera);
+        if (window._rebuildAllMobileCards) window._rebuildAllMobileCards();
+      }
+      sel.value = scnKey;
+      sel.addEventListener('change', function() {
+        scnKey = sel.value;
+        history.replaceState(null, '', '?scenario=' + scnKey);
+        apply();
+      });
+      apply();
+    })();
+  </script>
 </body>
 </html>

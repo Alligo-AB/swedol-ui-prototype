@@ -53,6 +53,14 @@
     host.appendChild(node);
     current = handle;
     setTimeout(function () { document.addEventListener('click', outside); }, 0);  /* the click that opened it must not close it */
+    /* auto-close waits while the pointer or keyboard focus is on the toast, then starts over */
+    function hold() { clearTimeout(timer); }
+    function resume() {
+      hold();
+      if (!done && opts.autoHide && !node.matches(':hover') && !node.contains(document.activeElement)) timer = setTimeout(dismiss, opts.autoHide);
+    }
+    node.addEventListener('mouseenter', hold); node.addEventListener('focusin', hold);
+    node.addEventListener('mouseleave', resume); node.addEventListener('focusout', resume);
     if (opts.autoHide) timer = setTimeout(dismiss, opts.autoHide);
     return handle;
   }
@@ -73,7 +81,7 @@
       var box = el('div', 'toast__actions');
       if (a.primary || a.secondary) {
         var btns = el('div', 'toast__btns');
-        if (a.secondary) btns.appendChild(button(a.secondary, 'btn--secondary', h.dismiss));
+        if (a.secondary) btns.appendChild(button(a.secondary, 'btn--blank', h.dismiss));
         if (a.primary) btns.appendChild(button(a.primary, 'btn--primary', h.dismiss));
         box.appendChild(btns);
       }
@@ -208,7 +216,7 @@
       h += '    <div class="toast__actions">\n';
       if (o.primary || o.secondary) {
         h += '      <div class="toast__btns">\n';
-        if (o.secondary) h += '        ' + B('secondary', o.secondary) + '\n';
+        if (o.secondary) h += '        ' + B('blank', o.secondary) + '\n';
         if (o.primary) h += '        ' + B('primary', o.primary) + '\n';
         h += '      </div>\n';
       }

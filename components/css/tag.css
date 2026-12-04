@@ -18,7 +18,7 @@
     }
     .tag--white { background: var(--color-surface-action-2); }
 
-    /* Remove: × button after the label (Figma: 12px left, 8px right, 8px top/bottom, fixed 32px high = space-32) */
+    /* Remove: × icon after the label (Figma: 12px left, 8px right, 8px top/bottom, fixed 32px high = space-32) */
     .tag--remove { height: var(--dimension-spacing-space-32); gap: 6px; padding: var(--dimension-spacing-space-8) var(--dimension-spacing-space-8) var(--dimension-spacing-space-8) var(--dimension-spacing-space-12); } /* 6px gap: Figma Mobile, no spacing token */
     @media (min-width: 769px) { .tag--remove { gap: var(--dimension-spacing-space-8); } }
 
@@ -26,16 +26,22 @@
     .tag--sm { gap: var(--dimension-spacing-space-4); padding: 5px var(--dimension-spacing-space-8); } /* 5px: Figma, no spacing token */
     .tag--sm.tag--remove { height: auto; gap: var(--dimension-spacing-space-4); padding: var(--dimension-spacing-space-4) 6px var(--dimension-spacing-space-4) var(--dimension-spacing-space-8); } /* 6px: Figma, no spacing token */
 
-    /* The × is a real button: the tag itself is not interactive */
-    .tag__remove {
-      display: inline-flex; align-items: center; justify-content: center;
-      margin: 0; padding: 0; border: 0; background: none; cursor: pointer;
-      color: var(--color-icon-primary);
-    }
-    .tag__remove .material-symbols-outlined {
+    /* Remove: the whole tag is one <button> (as in production); the × is only its icon */
+    button.tag { margin: 0; border: 0; border-radius: 0; cursor: pointer; }
+    .tag__remove { color: var(--color-icon-primary); }
+    .tag__remove.material-symbols-outlined {
       font-size: 16px; line-height: 1; /* 16px icon in both sizes (Figma 2026-10-28) */
       font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20;
     }
-    /* Focus: keyboard focus on the × draws the ring around the whole tag (the tag is the filter the × removes) */
-    .tag__remove:focus-visible { outline: none; }
-    .tag:is(:has(.tag__remove:focus-visible), [data-state="focus"]) { outline: 2px solid var(--color-border-focus); outline-offset: 2px; }
+    /* Hover (Figma State=Remove Hover): Grey goes 10% to 20% black, White gets 10% black on top.
+       White uses an inset shadow, not a gradient, so that it can fade. */
+    button.tag { transition: background-color var(--duration-fast-3, 150ms) var(--ease-standard, cubic-bezier(.35, 0, .35, 1)), box-shadow var(--duration-fast-3, 150ms) var(--ease-standard, cubic-bezier(.35, 0, .35, 1)); }
+    @media (prefers-reduced-motion: reduce) { button.tag { transition: none; } }
+    button.tag.tag--white { box-shadow: inset 0 0 0 100vmax transparent; }
+    @media (hover: hover) {
+      button.tag:not(.tag--white):hover { background-color: var(--color-surface-opacity-black-20); }
+      button.tag.tag--white:hover { box-shadow: inset 0 0 0 100vmax var(--color-surface-opacity-black-10); }
+    }
+    .tag:not(.tag--white)[data-state="hover"] { background-color: var(--color-surface-opacity-black-20); }
+    .tag.tag--white[data-state="hover"] { box-shadow: inset 0 0 0 100vmax var(--color-surface-opacity-black-10); }
+    .tag:is(button:focus-visible, [data-state="focus"]){ outline: 2px solid var(--color-border-focus); outline-offset: 2px; }
