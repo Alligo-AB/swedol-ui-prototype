@@ -215,6 +215,8 @@ The toast is `position: fixed`. Always slides in from the right — except on `x
 | Override | `--toast-in-ease` / `--toast-in-duration` / `--toast-out-ease` / `--toast-out-duration` (on `<html>` or `.toast-host`); the defaults above are the fallbacks. Live controls: Motion section on `eco-design-system/components/toast.html`. The playground and the code block there link to it (`#motion`). Auto-hide (4s) is not part of it. |
 | Auto-hide | `4000ms` (default; `autoHide: <ms>` per call, `0` = stays). The playground on `eco-design-system/components/toast.html` has an Auto-hide On/Off group plus an `eco-range` "Auto-hide time" (2–10 s, step 1, default 4) shown only while On |
 
+**Hover/focus pause (2026-12-03):** auto-hide stops while the pointer or keyboard focus is on the toast and starts over with the full time on leave (System and E-Com Toast, `notifications.js`).
+
 **Dismiss triggers:** close button, click outside the toast, auto-hide. All three should run the exit animation — never call `remove()` directly without animating out.
 
 > Start the click-outside listener with `setTimeout(..., 0)` so the click that created the toast (e.g. a confirm button in a modal) doesn't close it immediately.

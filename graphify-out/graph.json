@@ -724,35 +724,11 @@
       "_callable": true,
       "_origin": "ast",
       "community": 0,
-      "community_name": "input.css",
+      "community_name": "Doc page generator (gen/)",
       "file_type": "code",
       "norm_label": "togglecollapsible()",
       "source_file": "components/js/collapsible.js",
       "source_location": "L4"
-    },
-    {
-      "id": "eco_design_system_tokens_loader_watch",
-      "label": "watch()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "input.css",
-      "file_type": "code",
-      "norm_label": "watch()",
-      "source_file": "eco-design-system/tokens-loader.js",
-      "source_location": "L6"
-    },
-    {
-      "id": "eco_design_system_tokens_loader_watch_check",
-      "label": "check()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "input.css",
-      "file_type": "code",
-      "norm_label": "check()",
-      "source_file": "eco-design-system/tokens-loader.js",
-      "source_location": "L8"
     },
     {
       "id": "eco_design_system_gen_gen_ah_group_card_widget_a",
@@ -2423,30 +2399,6 @@
       "source_location": "L10"
     },
     {
-      "id": "components_js_range_init",
-      "label": "init()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 133,
-      "community_name": "js/tabs.js",
-      "file_type": "code",
-      "norm_label": "init()",
-      "source_file": "components/js/range.js",
-      "source_location": "L5"
-    },
-    {
-      "id": "components_js_range_init_show",
-      "label": "show()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 133,
-      "community_name": "js/tabs.js",
-      "file_type": "code",
-      "norm_label": "show()",
-      "source_file": "components/js/range.js",
-      "source_location": "L10"
-    },
-    {
       "id": "components_js_select_menu_choose",
       "label": "choose()",
       "_callable": true,
@@ -3664,7 +3616,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 255,
-      "community_name": "segment-control.html",
+      "community_name": "js/range.js",
       "file_type": "code",
       "norm_label": "init()",
       "source_file": "components/js/pill-segment-control.js",
@@ -3676,11 +3628,35 @@
       "_callable": true,
       "_origin": "ast",
       "community": 255,
-      "community_name": "segment-control.html",
+      "community_name": "js/range.js",
       "file_type": "code",
       "norm_label": "move()",
       "source_file": "components/js/pill-segment-control.js",
       "source_location": "L5"
+    },
+    {
+      "id": "components_js_range_init",
+      "label": "init()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 255,
+      "community_name": "js/range.js",
+      "file_type": "code",
+      "norm_label": "init()",
+      "source_file": "components/js/range.js",
+      "source_location": "L5"
+    },
+    {
+      "id": "components_js_range_init_show",
+      "label": "show()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 255,
+      "community_name": "js/range.js",
+      "file_type": "code",
+      "norm_label": "show()",
+      "source_file": "components/js/range.js",
+      "source_location": "L10"
     },
     {
       "id": "hairline_modal_centred",
@@ -3957,6 +3933,30 @@
       "norm_label": "ms()",
       "source_file": "components/js/tag.js",
       "source_location": "L5"
+    },
+    {
+      "id": "eco_design_system_tokens_loader_watch",
+      "label": "watch()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 365,
+      "community_name": "tokens-loader.js",
+      "file_type": "code",
+      "norm_label": "watch()",
+      "source_file": "eco-design-system/tokens-loader.js",
+      "source_location": "L6"
+    },
+    {
+      "id": "eco_design_system_tokens_loader_watch_check",
+      "label": "check()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 365,
+      "community_name": "tokens-loader.js",
+      "file_type": "code",
+      "norm_label": "check()",
+      "source_file": "eco-design-system/tokens-loader.js",
+      "source_location": "L8"
     },
     {
       "id": "eco_design_system_gen_gen_breadcrumb_base_mi",
@@ -6572,7 +6572,7 @@
       "file_type": "code",
       "norm_label": "b()",
       "source_file": "eco-design-system/notifications.js",
-      "source_location": "L193"
+      "source_location": "L201"
     },
     {
       "id": "eco_design_system_notifications_banner",
@@ -6584,7 +6584,7 @@
       "file_type": "code",
       "norm_label": "banner()",
       "source_file": "eco-design-system/notifications.js",
-      "source_location": "L232"
+      "source_location": "L240"
     },
     {
       "id": "eco_design_system_notifications_button",
@@ -6620,7 +6620,7 @@
       "file_type": "code",
       "norm_label": "done()",
       "source_file": "eco-design-system/notifications.js",
-      "source_location": "L167"
+      "source_location": "L175"
     },
     {
       "id": "eco_design_system_notifications_e",
@@ -6632,7 +6632,7 @@
       "file_type": "code",
       "norm_label": "e()",
       "source_file": "eco-design-system/notifications.js",
-      "source_location": "L183"
+      "source_location": "L191"
     },
     {
       "id": "eco_design_system_notifications_ecom",
@@ -6644,7 +6644,7 @@
       "file_type": "code",
       "norm_label": "ecom()",
       "source_file": "eco-design-system/notifications.js",
-      "source_location": "L222"
+      "source_location": "L230"
     },
     {
       "id": "eco_design_system_notifications_el",
@@ -6668,7 +6668,7 @@
       "file_type": "code",
       "norm_label": "ic()",
       "source_file": "eco-design-system/notifications.js",
-      "source_location": "L199"
+      "source_location": "L207"
     },
     {
       "id": "eco_design_system_notifications_icon",
@@ -6692,7 +6692,7 @@
       "file_type": "code",
       "norm_label": "inline()",
       "source_file": "eco-design-system/notifications.js",
-      "source_location": "L246"
+      "source_location": "L254"
     },
     {
       "id": "eco_design_system_notifications_links",
@@ -6704,7 +6704,7 @@
       "file_type": "code",
       "norm_label": "links()",
       "source_file": "eco-design-system/notifications.js",
-      "source_location": "L186"
+      "source_location": "L194"
     },
     {
       "id": "eco_design_system_notifications_lk",
@@ -6716,7 +6716,7 @@
       "file_type": "code",
       "norm_label": "lk()",
       "source_file": "eco-design-system/notifications.js",
-      "source_location": "L187"
+      "source_location": "L195"
     },
     {
       "id": "eco_design_system_notifications_modal",
@@ -6728,7 +6728,7 @@
       "file_type": "code",
       "norm_label": "modal()",
       "source_file": "eco-design-system/notifications.js",
-      "source_location": "L253"
+      "source_location": "L261"
     },
     {
       "id": "eco_design_system_notifications_openmodal",
@@ -6740,7 +6740,7 @@
       "file_type": "code",
       "norm_label": "openmodal()",
       "source_file": "eco-design-system/notifications.js",
-      "source_location": "L122"
+      "source_location": "L130"
     },
     {
       "id": "eco_design_system_notifications_openmodal_close",
@@ -6752,7 +6752,7 @@
       "file_type": "code",
       "norm_label": "close()",
       "source_file": "eco-design-system/notifications.js",
-      "source_location": "L134"
+      "source_location": "L142"
     },
     {
       "id": "eco_design_system_notifications_openmodal_key",
@@ -6764,7 +6764,7 @@
       "file_type": "code",
       "norm_label": "key()",
       "source_file": "eco-design-system/notifications.js",
-      "source_location": "L145"
+      "source_location": "L153"
     },
     {
       "id": "eco_design_system_notifications_present",
@@ -6791,6 +6791,18 @@
       "source_location": "L41"
     },
     {
+      "id": "eco_design_system_notifications_present_hold",
+      "label": "hold()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 9,
+      "community_name": "notifications.js",
+      "file_type": "code",
+      "norm_label": "hold()",
+      "source_file": "eco-design-system/notifications.js",
+      "source_location": "L57"
+    },
+    {
       "id": "eco_design_system_notifications_present_outside",
       "label": "outside()",
       "_callable": true,
@@ -6803,6 +6815,18 @@
       "source_location": "L40"
     },
     {
+      "id": "eco_design_system_notifications_present_resume",
+      "label": "resume()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 9,
+      "community_name": "notifications.js",
+      "file_type": "code",
+      "norm_label": "resume()",
+      "source_file": "eco-design-system/notifications.js",
+      "source_location": "L58"
+    },
+    {
       "id": "eco_design_system_notifications_showecomtoast",
       "label": "showEcomToast()",
       "_callable": true,
@@ -6812,7 +6836,7 @@
       "file_type": "code",
       "norm_label": "showecomtoast()",
       "source_file": "eco-design-system/notifications.js",
-      "source_location": "L92"
+      "source_location": "L100"
     },
     {
       "id": "eco_design_system_notifications_showtoast",
@@ -6824,7 +6848,7 @@
       "file_type": "code",
       "norm_label": "showtoast()",
       "source_file": "eco-design-system/notifications.js",
-      "source_location": "L61"
+      "source_location": "L69"
     },
     {
       "id": "eco_design_system_notifications_sic",
@@ -6836,7 +6860,7 @@
       "file_type": "code",
       "norm_label": "sic()",
       "source_file": "eco-design-system/notifications.js",
-      "source_location": "L196"
+      "source_location": "L204"
     },
     {
       "id": "eco_design_system_notifications_toast",
@@ -6848,7 +6872,7 @@
       "file_type": "code",
       "norm_label": "toast()",
       "source_file": "eco-design-system/notifications.js",
-      "source_location": "L202"
+      "source_location": "L210"
     },
     {
       "id": "eco_design_system_notifications_x",
@@ -6860,7 +6884,7 @@
       "file_type": "code",
       "norm_label": "x()",
       "source_file": "eco-design-system/notifications.js",
-      "source_location": "L184"
+      "source_location": "L192"
     },
     {
       "id": "hairline_textarea_flat",
@@ -7155,21 +7179,10 @@
       "label": "collapsible.js",
       "_origin": "ast",
       "community": 0,
-      "community_name": "input.css",
+      "community_name": "Doc page generator (gen/)",
       "file_type": "code",
       "norm_label": "collapsible.js",
       "source_file": "components/js/collapsible.js",
-      "source_location": "L1"
-    },
-    {
-      "id": "eco_design_system_tokens_loader",
-      "label": "tokens-loader.js",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "input.css",
-      "file_type": "code",
-      "norm_label": "tokens-loader.js",
-      "source_file": "eco-design-system/tokens-loader.js",
       "source_location": "L1"
     },
     {
@@ -7177,7 +7190,7 @@
       "label": "Generator for the three-page component docs",
       "_origin": "ast",
       "community": 0,
-      "community_name": "input.css",
+      "community_name": "Doc page generator (gen/)",
       "file_type": "document",
       "node_kind": "heading",
       "norm_label": "generator for the three-page component docs",
@@ -11414,17 +11427,6 @@
       "node_kind": "heading",
       "norm_label": "snowflakes",
       "source_file": "SNOWFLAKES.md",
-      "source_location": "L1"
-    },
-    {
-      "id": "components_js_range",
-      "label": "js/range.js",
-      "_origin": "ast",
-      "community": 133,
-      "community_name": "js/tabs.js",
-      "file_type": "code",
-      "norm_label": "js/range.js",
-      "source_file": "components/js/range.js",
       "source_location": "L1"
     },
     {
@@ -16724,6 +16726,22 @@
       "node_kind": "page",
       "norm_label": "eco-menu/skill.md",
       "source_file": ".claude/skills/eco-menu/SKILL.md",
+      "source_location": "L1"
+    },
+    {
+      "id": "claude_skills_eco_tabs_skill",
+      "label": "eco-tabs/SKILL.md",
+      "_origin": "ast",
+      "community": 16,
+      "community_name": "CLAUDE.md (project design guidelines)",
+      "file_type": "document",
+      "frontmatter": {
+        "name": "eco-tabs",
+        "description": "Use when building or reviewing tabs \u2014 a tab bar of Primary or Secondary tab items that switches content in the same context, or serves as sub-navigation (e.g. the My Pages account nav), or navigates the sections of one long page (on-page navigation, `tab-bar--page`). Sizes (Large/Medium/Small), configurations (label, label + icon, icon only), states (enabled/hover/active), dot and number status, overflow. Not for sequential steps (use a stepper), not for a two-view toggle (use eco-pill-segment-control), not"
+      },
+      "node_kind": "page",
+      "norm_label": "eco-tabs/skill.md",
+      "source_file": ".claude/skills/eco-tabs/SKILL.md",
       "source_location": "L1"
     },
     {
@@ -29088,22 +29106,6 @@
       "source_location": "L1"
     },
     {
-      "id": "claude_skills_eco_tabs_skill",
-      "label": "eco-tabs/SKILL.md",
-      "_origin": "ast",
-      "community": 24,
-      "community_name": "Tabs (ECO Design System)",
-      "file_type": "document",
-      "frontmatter": {
-        "name": "eco-tabs",
-        "description": "Use when building or reviewing tabs \u2014 a tab bar of Primary or Secondary tab items that switches content in the same context, or serves as sub-navigation (e.g. the My Pages account nav), or navigates the sections of one long page (on-page navigation, `tab-bar--page`). Sizes (Large/Medium/Small), configurations (label, label + icon, icon only), states (enabled/hover/active), dot and number status, overflow. Not for sequential steps (use a stepper), not for a two-view toggle (use eco-pill-segment-control), not"
-      },
-      "node_kind": "page",
-      "norm_label": "eco-tabs/skill.md",
-      "source_file": ".claude/skills/eco-tabs/SKILL.md",
-      "source_location": "L1"
-    },
-    {
       "id": "claude_skills_eco_tabs_skill_anatomy",
       "label": "Anatomy",
       "_origin": "ast",
@@ -30911,10 +30913,21 @@
       "label": "pill-segment-control.js",
       "_origin": "ast",
       "community": 255,
-      "community_name": "segment-control.html",
+      "community_name": "js/range.js",
       "file_type": "code",
       "norm_label": "pill-segment-control.js",
       "source_file": "components/js/pill-segment-control.js",
+      "source_location": "L1"
+    },
+    {
+      "id": "components_js_range",
+      "label": "js/range.js",
+      "_origin": "ast",
+      "community": 255,
+      "community_name": "js/range.js",
+      "file_type": "code",
+      "norm_label": "js/range.js",
+      "source_file": "components/js/range.js",
       "source_location": "L1"
     },
     {
@@ -34764,126 +34777,6 @@
       "norm_label": "supporting global calendar systems with temporal",
       "source_file": ".agents/skills/modern-web-guidance/guides/js/support-global-calendar-systems.md",
       "source_location": "L1"
-    },
-    {
-      "id": "claude_skills_eco_icon_picker_skill_behavior_same_everywhere",
-      "label": "Behavior (same everywhere)",
-      "_origin": "ast",
-      "community": 29,
-      "community_name": "eco-pill-segment-control skill",
-      "file_type": "document",
-      "node_kind": "heading",
-      "norm_label": "behavior (same everywhere)",
-      "source_file": ".claude/skills/eco-icon-picker/SKILL.md",
-      "source_location": "L27"
-    },
-    {
-      "id": "claude_skills_eco_icon_picker_skill_flags",
-      "label": "Flags",
-      "_origin": "ast",
-      "community": 29,
-      "community_name": "eco-pill-segment-control skill",
-      "file_type": "document",
-      "node_kind": "heading",
-      "norm_label": "flags",
-      "source_file": ".claude/skills/eco-icon-picker/SKILL.md",
-      "source_location": "L48"
-    },
-    {
-      "id": "claude_skills_eco_icon_picker_skill_icon_picker_eco_design_system",
-      "label": "Icon picker (ECO Design System)",
-      "_origin": "ast",
-      "community": 29,
-      "community_name": "eco-pill-segment-control skill",
-      "file_type": "document",
-      "node_kind": "heading",
-      "norm_label": "icon picker (eco design system)",
-      "source_file": ".claude/skills/eco-icon-picker/SKILL.md",
-      "source_location": "L8"
-    },
-    {
-      "id": "claude_skills_eco_icon_picker_skill_rules",
-      "label": "Rules",
-      "_origin": "ast",
-      "community": 29,
-      "community_name": "eco-pill-segment-control skill",
-      "file_type": "document",
-      "node_kind": "heading",
-      "norm_label": "rules",
-      "source_file": ".claude/skills/eco-icon-picker/SKILL.md",
-      "source_location": "L40"
-    },
-    {
-      "id": "claude_skills_eco_icon_picker_skill_use_it",
-      "label": "Use it",
-      "_origin": "ast",
-      "community": 29,
-      "community_name": "eco-pill-segment-control skill",
-      "file_type": "document",
-      "node_kind": "heading",
-      "norm_label": "use it",
-      "source_file": ".claude/skills/eco-icon-picker/SKILL.md",
-      "source_location": "L14"
-    },
-    {
-      "id": "claude_skills_eco_range_skill_flags",
-      "label": "Flags",
-      "_origin": "ast",
-      "community": 29,
-      "community_name": "eco-pill-segment-control skill",
-      "file_type": "document",
-      "node_kind": "heading",
-      "norm_label": "flags",
-      "source_file": ".claude/skills/eco-range/SKILL.md",
-      "source_location": "L64"
-    },
-    {
-      "id": "claude_skills_eco_range_skill_range_eco_design_system",
-      "label": "Range (ECO Design System)",
-      "_origin": "ast",
-      "community": 29,
-      "community_name": "eco-pill-segment-control skill",
-      "file_type": "document",
-      "node_kind": "heading",
-      "norm_label": "range (eco design system)",
-      "source_file": ".claude/skills/eco-range/SKILL.md",
-      "source_location": "L8"
-    },
-    {
-      "id": "claude_skills_eco_range_skill_rules",
-      "label": "Rules",
-      "_origin": "ast",
-      "community": 29,
-      "community_name": "eco-pill-segment-control skill",
-      "file_type": "document",
-      "node_kind": "heading",
-      "norm_label": "rules",
-      "source_file": ".claude/skills/eco-range/SKILL.md",
-      "source_location": "L55"
-    },
-    {
-      "id": "claude_skills_eco_range_skill_states",
-      "label": "States",
-      "_origin": "ast",
-      "community": 29,
-      "community_name": "eco-pill-segment-control skill",
-      "file_type": "document",
-      "node_kind": "heading",
-      "norm_label": "states",
-      "source_file": ".claude/skills/eco-range/SKILL.md",
-      "source_location": "L44"
-    },
-    {
-      "id": "claude_skills_eco_range_skill_use_it",
-      "label": "Use it",
-      "_origin": "ast",
-      "community": 29,
-      "community_name": "eco-pill-segment-control skill",
-      "file_type": "document",
-      "node_kind": "heading",
-      "norm_label": "use it",
-      "source_file": ".claude/skills/eco-range/SKILL.md",
-      "source_location": "L14"
     },
     {
       "id": "agents_skills_modern_web_guidance_guides_performance_batch_analytics_events",
@@ -41010,6 +40903,173 @@
       "source_location": "L1"
     },
     {
+      "id": "eco_design_system_tokens_loader",
+      "label": "tokens-loader.js",
+      "_origin": "ast",
+      "community": 365,
+      "community_name": "tokens-loader.js",
+      "file_type": "code",
+      "norm_label": "tokens-loader.js",
+      "source_file": "eco-design-system/tokens-loader.js",
+      "source_location": "L1"
+    },
+    {
+      "id": "claude_skills_eco_icon_picker_skill_behavior_same_everywhere",
+      "label": "Behavior (same everywhere)",
+      "_origin": "ast",
+      "community": 366,
+      "community_name": "Icon picker (ECO Design System)",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "behavior (same everywhere)",
+      "source_file": ".claude/skills/eco-icon-picker/SKILL.md",
+      "source_location": "L27"
+    },
+    {
+      "id": "claude_skills_eco_icon_picker_skill_flags",
+      "label": "Flags",
+      "_origin": "ast",
+      "community": 366,
+      "community_name": "Icon picker (ECO Design System)",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "flags",
+      "source_file": ".claude/skills/eco-icon-picker/SKILL.md",
+      "source_location": "L48"
+    },
+    {
+      "id": "claude_skills_eco_icon_picker_skill_icon_picker_eco_design_system",
+      "label": "Icon picker (ECO Design System)",
+      "_origin": "ast",
+      "community": 366,
+      "community_name": "Icon picker (ECO Design System)",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "icon picker (eco design system)",
+      "source_file": ".claude/skills/eco-icon-picker/SKILL.md",
+      "source_location": "L8"
+    },
+    {
+      "id": "claude_skills_eco_icon_picker_skill_rules",
+      "label": "Rules",
+      "_origin": "ast",
+      "community": 366,
+      "community_name": "Icon picker (ECO Design System)",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "rules",
+      "source_file": ".claude/skills/eco-icon-picker/SKILL.md",
+      "source_location": "L40"
+    },
+    {
+      "id": "claude_skills_eco_icon_picker_skill_use_it",
+      "label": "Use it",
+      "_origin": "ast",
+      "community": 366,
+      "community_name": "Icon picker (ECO Design System)",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "use it",
+      "source_file": ".claude/skills/eco-icon-picker/SKILL.md",
+      "source_location": "L14"
+    },
+    {
+      "id": "claude_skills_eco_range_skill_flags",
+      "label": "Flags",
+      "_origin": "ast",
+      "community": 367,
+      "community_name": "Range (ECO Design System)",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "flags",
+      "source_file": ".claude/skills/eco-range/SKILL.md",
+      "source_location": "L64"
+    },
+    {
+      "id": "claude_skills_eco_range_skill_range_eco_design_system",
+      "label": "Range (ECO Design System)",
+      "_origin": "ast",
+      "community": 367,
+      "community_name": "Range (ECO Design System)",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "range (eco design system)",
+      "source_file": ".claude/skills/eco-range/SKILL.md",
+      "source_location": "L8"
+    },
+    {
+      "id": "claude_skills_eco_range_skill_rules",
+      "label": "Rules",
+      "_origin": "ast",
+      "community": 367,
+      "community_name": "Range (ECO Design System)",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "rules",
+      "source_file": ".claude/skills/eco-range/SKILL.md",
+      "source_location": "L55"
+    },
+    {
+      "id": "claude_skills_eco_range_skill_states",
+      "label": "States",
+      "_origin": "ast",
+      "community": 367,
+      "community_name": "Range (ECO Design System)",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "states",
+      "source_file": ".claude/skills/eco-range/SKILL.md",
+      "source_location": "L44"
+    },
+    {
+      "id": "claude_skills_eco_range_skill_use_it",
+      "label": "Use it",
+      "_origin": "ast",
+      "community": 367,
+      "community_name": "Range (ECO Design System)",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "use it",
+      "source_file": ".claude/skills/eco-range/SKILL.md",
+      "source_location": "L14"
+    },
+    {
+      "id": "claude_skills_eco_banner_notification_references_css_template",
+      "label": "css-template.md",
+      "_origin": "ast",
+      "community": 369,
+      "community_name": "css-template.md",
+      "file_type": "document",
+      "node_kind": "page",
+      "norm_label": "css-template.md",
+      "source_file": ".claude/skills/eco-banner-notification/references/css-template.md",
+      "source_location": "L1"
+    },
+    {
+      "id": "claude_skills_eco_banner_notification_references_css_template_banner_notification_css_template",
+      "label": "Banner notification: CSS template",
+      "_origin": "ast",
+      "community": 369,
+      "community_name": "css-template.md",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "banner notification: css template",
+      "source_file": ".claude/skills/eco-banner-notification/references/css-template.md",
+      "source_location": "L1"
+    },
+    {
+      "id": "claude_skills_eco_banner_notification_references_css_template_contents",
+      "label": "Contents",
+      "_origin": "ast",
+      "community": 369,
+      "community_name": "css-template.md",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "contents",
+      "source_file": ".claude/skills/eco-banner-notification/references/css-template.md",
+      "source_location": "L3"
+    },
+    {
       "id": "eco_design_system_gen_bc",
       "label": "bc.py",
       "_origin": "ast",
@@ -42590,42 +42650,6 @@
       "norm_label": "variants",
       "source_file": ".claude/skills/eco-divider/SKILL.md",
       "source_location": "L31"
-    },
-    {
-      "id": "claude_skills_eco_banner_notification_references_css_template",
-      "label": "css-template.md",
-      "_origin": "ast",
-      "community": 7,
-      "community_name": "eco-button skill",
-      "file_type": "document",
-      "node_kind": "page",
-      "norm_label": "css-template.md",
-      "source_file": ".claude/skills/eco-banner-notification/references/css-template.md",
-      "source_location": "L1"
-    },
-    {
-      "id": "claude_skills_eco_banner_notification_references_css_template_banner_notification_css_template",
-      "label": "Banner notification: CSS template",
-      "_origin": "ast",
-      "community": 7,
-      "community_name": "eco-button skill",
-      "file_type": "document",
-      "node_kind": "heading",
-      "norm_label": "banner notification: css template",
-      "source_file": ".claude/skills/eco-banner-notification/references/css-template.md",
-      "source_location": "L1"
-    },
-    {
-      "id": "claude_skills_eco_banner_notification_references_css_template_contents",
-      "label": "Contents",
-      "_origin": "ast",
-      "community": 7,
-      "community_name": "eco-button skill",
-      "file_type": "document",
-      "node_kind": "heading",
-      "norm_label": "contents",
-      "source_file": ".claude/skills/eco-banner-notification/references/css-template.md",
-      "source_location": "L3"
     },
     {
       "id": "claude_skills_eco_chip_skill",
@@ -44562,77 +44586,17 @@
       "source_location": "L104"
     },
     {
-      "id": "components_css_button_group",
-      "label": "components/css/button-group.css",
+      "id": "components_css_action_link",
+      "label": "action-link.css",
       "_origin": "semantic",
       "author": null,
       "captured_at": null,
       "community": 0,
-      "community_name": "input.css",
+      "community_name": "Doc page generator (gen/)",
       "contributor": null,
       "file_type": "code",
-      "norm_label": "components/css/button-group.css",
-      "source_file": "components/css/button-group.css",
-      "source_location": null,
-      "source_url": null
-    },
-    {
-      "id": "components_css_checkbox",
-      "label": "components/css/checkbox.css",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 0,
-      "community_name": "input.css",
-      "contributor": null,
-      "file_type": "code",
-      "norm_label": "components/css/checkbox.css",
-      "source_file": "components/css/checkbox.css",
-      "source_location": null,
-      "source_url": null
-    },
-    {
-      "id": "components_css_input",
-      "label": "input.css",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 0,
-      "community_name": "input.css",
-      "contributor": null,
-      "file_type": "code",
-      "norm_label": "input.css",
-      "source_file": "eco-design-system/gen/old-source/icon-picker.html",
-      "source_location": null,
-      "source_url": null
-    },
-    {
-      "id": "components_css_radio",
-      "label": "radio.css",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 0,
-      "community_name": "input.css",
-      "contributor": null,
-      "file_type": "code",
-      "norm_label": "radio.css",
-      "source_file": "eco-design-system/gen/old-source/radio.html",
-      "source_location": null,
-      "source_url": null
-    },
-    {
-      "id": "components_css_table",
-      "label": "components/css/table.css",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 0,
-      "community_name": "input.css",
-      "contributor": null,
-      "file_type": "code",
-      "norm_label": "components/css/table.css",
-      "source_file": "components/css/table.css",
+      "norm_label": "action-link.css",
+      "source_file": "eco-design-system/gen/old-source/links-guide.html",
       "source_location": null,
       "source_url": null
     },
@@ -44643,176 +44607,11 @@
       "author": null,
       "captured_at": null,
       "community": 0,
-      "community_name": "input.css",
+      "community_name": "Doc page generator (gen/)",
       "contributor": null,
       "file_type": "concept",
       "norm_label": "doc page generator (gen/)",
       "source_file": "eco-design-system/gen/README.md",
-      "source_location": null,
-      "source_url": null
-    },
-    {
-      "id": "eco_foundations",
-      "label": "ECO foundations: colors, typography, spacing, elevation, motion",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 0,
-      "community_name": "input.css",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "eco foundations: colors, typography, spacing, elevation, motion",
-      "source_file": "eco-design-system/gen/README.md",
-      "source_location": null,
-      "source_url": null
-    },
-    {
-      "id": "eco_design_system_components_badge",
-      "label": "Badge (docs page)",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 0,
-      "community_name": "input.css",
-      "contributor": null,
-      "file_type": "document",
-      "norm_label": "badge (docs page)",
-      "source_file": "eco-design-system/components/badge.html",
-      "source_location": null,
-      "source_url": null
-    },
-    {
-      "id": "eco_design_system_components_checkbox",
-      "label": "checkbox.html",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 0,
-      "community_name": "input.css",
-      "contributor": null,
-      "file_type": "document",
-      "norm_label": "checkbox.html",
-      "source_file": "eco-design-system/components/checkbox.html",
-      "source_location": null,
-      "source_url": null
-    },
-    {
-      "id": "eco_design_system_components_checkbox_code",
-      "label": "Checkbox: Code (docs page)",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 0,
-      "community_name": "input.css",
-      "contributor": null,
-      "file_type": "document",
-      "norm_label": "checkbox: code (docs page)",
-      "source_file": "eco-design-system/components/checkbox-code.html",
-      "source_location": null,
-      "source_url": null
-    },
-    {
-      "id": "eco_design_system_components_checkbox_specifications",
-      "label": "checkbox-specifications.html",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 0,
-      "community_name": "input.css",
-      "contributor": null,
-      "file_type": "document",
-      "norm_label": "checkbox-specifications.html",
-      "source_file": "eco-design-system/components/checkbox-specifications.html",
-      "source_location": null,
-      "source_url": null
-    },
-    {
-      "id": "eco_design_system_foundations_colors",
-      "label": "Colors",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 0,
-      "community_name": "input.css",
-      "contributor": null,
-      "file_type": "document",
-      "norm_label": "colors",
-      "source_file": "eco-design-system/foundations/colors.html",
-      "source_location": null,
-      "source_url": null
-    },
-    {
-      "id": "eco_design_system_foundations_docs_table",
-      "label": "docs-table.html",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 0,
-      "community_name": "input.css",
-      "contributor": null,
-      "file_type": "document",
-      "norm_label": "docs-table.html",
-      "source_file": "eco-design-system/foundations/docs-table.html",
-      "source_location": null,
-      "source_url": null
-    },
-    {
-      "id": "eco_design_system_foundations_elevation",
-      "label": "Shadows &amp; Elevation",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 0,
-      "community_name": "input.css",
-      "contributor": null,
-      "file_type": "document",
-      "norm_label": "shadows &amp; elevation",
-      "source_file": "eco-design-system/foundations/elevation.html",
-      "source_location": null,
-      "source_url": null
-    },
-    {
-      "id": "eco_design_system_foundations_motion",
-      "label": "Motion",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 0,
-      "community_name": "input.css",
-      "contributor": null,
-      "file_type": "document",
-      "norm_label": "motion",
-      "source_file": "eco-design-system/foundations/motion.html",
-      "source_location": null,
-      "source_url": null
-    },
-    {
-      "id": "eco_design_system_foundations_overview",
-      "label": "Foundations",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 0,
-      "community_name": "input.css",
-      "contributor": null,
-      "file_type": "document",
-      "norm_label": "foundations",
-      "source_file": "eco-design-system/foundations-overview.html",
-      "source_location": null,
-      "source_url": null
-    },
-    {
-      "id": "eco_design_system_foundations_typography",
-      "label": "Typography",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 0,
-      "community_name": "input.css",
-      "contributor": null,
-      "file_type": "document",
-      "norm_label": "typography",
-      "source_file": "eco-design-system/foundations/typography.html",
       "source_location": null,
       "source_url": null
     },
@@ -44823,7 +44622,7 @@
       "author": null,
       "captured_at": null,
       "community": 0,
-      "community_name": "input.css",
+      "community_name": "Doc page generator (gen/)",
       "contributor": null,
       "file_type": "document",
       "norm_label": "button_header_text.html",
@@ -44838,41 +44637,11 @@
       "author": null,
       "captured_at": null,
       "community": 0,
-      "community_name": "input.css",
+      "community_name": "Doc page generator (gen/)",
       "contributor": null,
       "file_type": "document",
       "norm_label": "action link",
       "source_file": "eco-design-system/gen/old-source/action-link.html",
-      "source_location": null,
-      "source_url": null
-    },
-    {
-      "id": "eco_design_system_gen_old_source_banner",
-      "label": "Banner",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 0,
-      "community_name": "input.css",
-      "contributor": null,
-      "file_type": "document",
-      "norm_label": "banner",
-      "source_file": "eco-design-system/gen/old-source/banner.html",
-      "source_location": null,
-      "source_url": null
-    },
-    {
-      "id": "eco_design_system_gen_old_source_breadcrumb",
-      "label": "Breadcrumb",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 0,
-      "community_name": "input.css",
-      "contributor": null,
-      "file_type": "document",
-      "norm_label": "breadcrumb",
-      "source_file": "eco-design-system/gen/old-source/breadcrumb.html",
       "source_location": null,
       "source_url": null
     },
@@ -44883,7 +44652,7 @@
       "author": null,
       "captured_at": null,
       "community": 0,
-      "community_name": "input.css",
+      "community_name": "Doc page generator (gen/)",
       "contributor": null,
       "file_type": "document",
       "norm_label": "button",
@@ -44898,26 +44667,11 @@
       "author": null,
       "captured_at": null,
       "community": 0,
-      "community_name": "input.css",
+      "community_name": "Doc page generator (gen/)",
       "contributor": null,
       "file_type": "document",
       "norm_label": "button group",
       "source_file": "eco-design-system/gen/old-source/button-group.html",
-      "source_location": null,
-      "source_url": null
-    },
-    {
-      "id": "eco_design_system_gen_old_source_checkbox",
-      "label": "Checkbox",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 0,
-      "community_name": "input.css",
-      "contributor": null,
-      "file_type": "document",
-      "norm_label": "checkbox",
-      "source_file": "eco-design-system/gen/old-source/checkbox.html",
       "source_location": null,
       "source_url": null
     },
@@ -44928,7 +44682,7 @@
       "author": null,
       "captured_at": null,
       "community": 0,
-      "community_name": "input.css",
+      "community_name": "Doc page generator (gen/)",
       "contributor": null,
       "file_type": "document",
       "norm_label": "collapsible",
@@ -44943,7 +44697,7 @@
       "author": null,
       "captured_at": null,
       "community": 0,
-      "community_name": "input.css",
+      "community_name": "Doc page generator (gen/)",
       "contributor": null,
       "file_type": "document",
       "norm_label": "gen/readme.md",
@@ -45118,6 +44872,21 @@
       "source_url": null
     },
     {
+      "id": "components_css_switch",
+      "label": "switch.css",
+      "_origin": "semantic",
+      "author": null,
+      "captured_at": null,
+      "community": 133,
+      "community_name": "js/tabs.js",
+      "contributor": null,
+      "file_type": "code",
+      "norm_label": "switch.css",
+      "source_file": "eco-design-system/gen/old-source/switch.html",
+      "source_location": null,
+      "source_url": null
+    },
+    {
       "id": "components_css_textarea",
       "label": "textarea.css",
       "_origin": "semantic",
@@ -45144,6 +44913,36 @@
       "file_type": "code",
       "norm_label": "tile-link.css",
       "source_file": "eco-design-system/gen/old-source/links-guide.html",
+      "source_location": null,
+      "source_url": null
+    },
+    {
+      "id": "concept_eco_select",
+      "label": "ECO Select component",
+      "_origin": "semantic",
+      "author": null,
+      "captured_at": null,
+      "community": 133,
+      "community_name": "js/tabs.js",
+      "contributor": null,
+      "file_type": "concept",
+      "norm_label": "eco select component",
+      "source_file": "eco-design-system/components/select-code.html",
+      "source_location": null,
+      "source_url": null
+    },
+    {
+      "id": "concept_eco_switch",
+      "label": "ECO Switch component",
+      "_origin": "semantic",
+      "author": null,
+      "captured_at": null,
+      "community": 133,
+      "community_name": "js/tabs.js",
+      "contributor": null,
+      "file_type": "concept",
+      "norm_label": "eco switch component",
+      "source_file": "eco-design-system/components/switch-code.html",
       "source_location": null,
       "source_url": null
     },
@@ -45178,47 +44977,107 @@
       "source_url": null
     },
     {
-      "id": "concept_eco_toast",
-      "label": "ECO Toast component",
+      "id": "eco_design_system_components_select",
+      "label": "select.html",
       "_origin": "semantic",
       "author": null,
       "captured_at": null,
       "community": 133,
       "community_name": "js/tabs.js",
       "contributor": null,
-      "file_type": "concept",
-      "norm_label": "eco toast component",
-      "source_file": "eco-design-system/components/toast-code.html",
+      "file_type": "document",
+      "norm_label": "select.html",
+      "source_file": "eco-design-system/components/select.html",
       "source_location": null,
       "source_url": null
     },
     {
-      "id": "concept_eco_toast_ecom",
-      "label": "ECO E-Com Toast component",
+      "id": "eco_design_system_components_select_code",
+      "label": "Select: Code",
       "_origin": "semantic",
       "author": null,
       "captured_at": null,
       "community": 133,
       "community_name": "js/tabs.js",
       "contributor": null,
-      "file_type": "concept",
-      "norm_label": "eco e-com toast component",
-      "source_file": "eco-design-system/components/toast-ecom-code.html",
+      "file_type": "document",
+      "norm_label": "select: code",
+      "source_file": "eco-design-system/components/select-code.html",
       "source_location": null,
       "source_url": null
     },
     {
-      "id": "eco_notifications_toast",
-      "label": "Toast notification family (system and e-com)",
+      "id": "eco_design_system_components_select_specifications",
+      "label": "Select: Specifications",
       "_origin": "semantic",
       "author": null,
       "captured_at": null,
       "community": 133,
       "community_name": "js/tabs.js",
       "contributor": null,
-      "file_type": "concept",
-      "norm_label": "toast notification family (system and e-com)",
-      "source_file": "eco-design-system/gen/README.md",
+      "file_type": "document",
+      "norm_label": "select: specifications",
+      "source_file": "eco-design-system/components/select-specifications.html",
+      "source_location": null,
+      "source_url": null
+    },
+    {
+      "id": "eco_design_system_components_switch",
+      "label": "components/switch.html",
+      "_origin": "semantic",
+      "author": null,
+      "captured_at": null,
+      "community": 133,
+      "community_name": "js/tabs.js",
+      "contributor": null,
+      "file_type": "document",
+      "norm_label": "components/switch.html",
+      "source_file": "eco-design-system/components/switch.html",
+      "source_location": null,
+      "source_url": null
+    },
+    {
+      "id": "eco_design_system_components_switch_code",
+      "label": "Switch: Code",
+      "_origin": "semantic",
+      "author": null,
+      "captured_at": null,
+      "community": 133,
+      "community_name": "js/tabs.js",
+      "contributor": null,
+      "file_type": "document",
+      "norm_label": "switch: code",
+      "source_file": "eco-design-system/components/switch-code.html",
+      "source_location": null,
+      "source_url": null
+    },
+    {
+      "id": "eco_design_system_components_switch_header_versions",
+      "label": "Switch header art, three versions",
+      "_origin": "semantic",
+      "author": null,
+      "captured_at": null,
+      "community": 133,
+      "community_name": "js/tabs.js",
+      "contributor": null,
+      "file_type": "document",
+      "norm_label": "switch header art, three versions",
+      "source_file": "eco-design-system/components/switch-header-versions.html",
+      "source_location": null,
+      "source_url": null
+    },
+    {
+      "id": "eco_design_system_components_switch_specifications",
+      "label": "Switch: Specifications",
+      "_origin": "semantic",
+      "author": null,
+      "captured_at": null,
+      "community": 133,
+      "community_name": "js/tabs.js",
+      "contributor": null,
+      "file_type": "document",
+      "norm_label": "switch: specifications",
+      "source_file": "eco-design-system/components/switch-specifications.html",
       "source_location": null,
       "source_url": null
     },
@@ -45313,96 +45172,6 @@
       "source_url": null
     },
     {
-      "id": "eco_design_system_components_toast",
-      "label": "toast.html",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 133,
-      "community_name": "js/tabs.js",
-      "contributor": null,
-      "file_type": "document",
-      "norm_label": "toast.html",
-      "source_file": "eco-design-system/components/toast.html",
-      "source_location": null,
-      "source_url": null
-    },
-    {
-      "id": "eco_design_system_components_toast_code",
-      "label": "Toast: Code",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 133,
-      "community_name": "js/tabs.js",
-      "contributor": null,
-      "file_type": "document",
-      "norm_label": "toast: code",
-      "source_file": "eco-design-system/components/toast-code.html",
-      "source_location": null,
-      "source_url": null
-    },
-    {
-      "id": "eco_design_system_components_toast_ecom",
-      "label": "E-Com Toast",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 133,
-      "community_name": "js/tabs.js",
-      "contributor": null,
-      "file_type": "document",
-      "norm_label": "e-com toast",
-      "source_file": "eco-design-system/components/toast-ecom.html",
-      "source_location": null,
-      "source_url": null
-    },
-    {
-      "id": "eco_design_system_components_toast_ecom_code",
-      "label": "E-Com Toast: Code",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 133,
-      "community_name": "js/tabs.js",
-      "contributor": null,
-      "file_type": "document",
-      "norm_label": "e-com toast: code",
-      "source_file": "eco-design-system/components/toast-ecom-code.html",
-      "source_location": null,
-      "source_url": null
-    },
-    {
-      "id": "eco_design_system_components_toast_ecom_specifications",
-      "label": "E-Com Toast: Specifications",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 133,
-      "community_name": "js/tabs.js",
-      "contributor": null,
-      "file_type": "document",
-      "norm_label": "e-com toast: specifications",
-      "source_file": "eco-design-system/components/toast-ecom-specifications.html",
-      "source_location": null,
-      "source_url": null
-    },
-    {
-      "id": "eco_design_system_components_toast_specifications",
-      "label": "Toast: Specifications",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 133,
-      "community_name": "js/tabs.js",
-      "contributor": null,
-      "file_type": "document",
-      "norm_label": "toast: specifications",
-      "source_file": "eco-design-system/components/toast-specifications.html",
-      "source_location": null,
-      "source_url": null
-    },
-    {
       "id": "eco_design_system_gen_old_source_textarea",
       "label": "Text area (old docs page)",
       "_origin": "semantic",
@@ -45424,7 +45193,7 @@
       "author": null,
       "captured_at": null,
       "community": 137,
-      "community_name": "badge.css",
+      "community_name": "input.css",
       "contributor": null,
       "file_type": "code",
       "norm_label": "badge.css",
@@ -45439,7 +45208,7 @@
       "author": null,
       "captured_at": null,
       "community": 137,
-      "community_name": "badge.css",
+      "community_name": "input.css",
       "contributor": null,
       "file_type": "code",
       "norm_label": "components/css/breadcrumb.css",
@@ -45454,11 +45223,41 @@
       "author": null,
       "captured_at": null,
       "community": 137,
-      "community_name": "badge.css",
+      "community_name": "input.css",
       "contributor": null,
       "file_type": "code",
       "norm_label": "button.css",
       "source_file": "eco-design-system/gen/old-source/pagination.html",
+      "source_location": null,
+      "source_url": null
+    },
+    {
+      "id": "components_css_button_group",
+      "label": "components/css/button-group.css",
+      "_origin": "semantic",
+      "author": null,
+      "captured_at": null,
+      "community": 137,
+      "community_name": "input.css",
+      "contributor": null,
+      "file_type": "code",
+      "norm_label": "components/css/button-group.css",
+      "source_file": "components/css/button-group.css",
+      "source_location": null,
+      "source_url": null
+    },
+    {
+      "id": "components_css_checkbox",
+      "label": "components/css/checkbox.css",
+      "_origin": "semantic",
+      "author": null,
+      "captured_at": null,
+      "community": 137,
+      "community_name": "input.css",
+      "contributor": null,
+      "file_type": "code",
+      "norm_label": "components/css/checkbox.css",
+      "source_file": "components/css/checkbox.css",
       "source_location": null,
       "source_url": null
     },
@@ -45469,11 +45268,26 @@
       "author": null,
       "captured_at": null,
       "community": 137,
-      "community_name": "badge.css",
+      "community_name": "input.css",
       "contributor": null,
       "file_type": "code",
       "norm_label": "divider.css",
       "source_file": "eco-design-system/gen/old-source/divider.html",
+      "source_location": null,
+      "source_url": null
+    },
+    {
+      "id": "components_css_input",
+      "label": "input.css",
+      "_origin": "semantic",
+      "author": null,
+      "captured_at": null,
+      "community": 137,
+      "community_name": "input.css",
+      "contributor": null,
+      "file_type": "code",
+      "norm_label": "input.css",
+      "source_file": "eco-design-system/gen/old-source/icon-picker.html",
       "source_location": null,
       "source_url": null
     },
@@ -45484,11 +45298,41 @@
       "author": null,
       "captured_at": null,
       "community": 137,
-      "community_name": "badge.css",
+      "community_name": "input.css",
       "contributor": null,
       "file_type": "code",
       "norm_label": "components/css/measure.css",
       "source_file": "components/css/measure.css",
+      "source_location": null,
+      "source_url": null
+    },
+    {
+      "id": "components_css_radio",
+      "label": "radio.css",
+      "_origin": "semantic",
+      "author": null,
+      "captured_at": null,
+      "community": 137,
+      "community_name": "input.css",
+      "contributor": null,
+      "file_type": "code",
+      "norm_label": "radio.css",
+      "source_file": "eco-design-system/gen/old-source/radio.html",
+      "source_location": null,
+      "source_url": null
+    },
+    {
+      "id": "components_css_table",
+      "label": "components/css/table.css",
+      "_origin": "semantic",
+      "author": null,
+      "captured_at": null,
+      "community": 137,
+      "community_name": "input.css",
+      "contributor": null,
+      "file_type": "code",
+      "norm_label": "components/css/table.css",
+      "source_file": "components/css/table.css",
       "source_location": null,
       "source_url": null
     },
@@ -45499,7 +45343,7 @@
       "author": null,
       "captured_at": null,
       "community": 137,
-      "community_name": "badge.css",
+      "community_name": "input.css",
       "contributor": null,
       "file_type": "code",
       "norm_label": "tabs.css",
@@ -45514,11 +45358,41 @@
       "author": null,
       "captured_at": null,
       "community": 137,
-      "community_name": "badge.css",
+      "community_name": "input.css",
       "contributor": null,
       "file_type": "concept",
       "norm_label": "eco tabs component",
       "source_file": "eco-design-system/components/tabs-code.html",
+      "source_location": null,
+      "source_url": null
+    },
+    {
+      "id": "eco_design_system_components_action_link",
+      "label": "eco-design-system/components/action-link.html",
+      "_origin": "semantic",
+      "author": null,
+      "captured_at": null,
+      "community": 137,
+      "community_name": "input.css",
+      "contributor": null,
+      "file_type": "document",
+      "norm_label": "eco-design-system/components/action-link.html",
+      "source_file": "eco-design-system/components/action-link.html",
+      "source_location": null,
+      "source_url": null
+    },
+    {
+      "id": "eco_design_system_components_badge",
+      "label": "Badge (docs page)",
+      "_origin": "semantic",
+      "author": null,
+      "captured_at": null,
+      "community": 137,
+      "community_name": "input.css",
+      "contributor": null,
+      "file_type": "document",
+      "norm_label": "badge (docs page)",
+      "source_file": "eco-design-system/components/badge.html",
       "source_location": null,
       "source_url": null
     },
@@ -45529,7 +45403,7 @@
       "author": null,
       "captured_at": null,
       "community": 137,
-      "community_name": "badge.css",
+      "community_name": "input.css",
       "contributor": null,
       "file_type": "document",
       "norm_label": "breadcrumb.html",
@@ -45544,7 +45418,7 @@
       "author": null,
       "captured_at": null,
       "community": 137,
-      "community_name": "badge.css",
+      "community_name": "input.css",
       "contributor": null,
       "file_type": "document",
       "norm_label": "breadcrumb-bar.html",
@@ -45559,7 +45433,7 @@
       "author": null,
       "captured_at": null,
       "community": 137,
-      "community_name": "badge.css",
+      "community_name": "input.css",
       "contributor": null,
       "file_type": "document",
       "norm_label": "breadcrumb bar: code (docs page)",
@@ -45574,7 +45448,7 @@
       "author": null,
       "captured_at": null,
       "community": 137,
-      "community_name": "badge.css",
+      "community_name": "input.css",
       "contributor": null,
       "file_type": "document",
       "norm_label": "breadcrumb-bar-specifications.html",
@@ -45589,7 +45463,7 @@
       "author": null,
       "captured_at": null,
       "community": 137,
-      "community_name": "badge.css",
+      "community_name": "input.css",
       "contributor": null,
       "file_type": "document",
       "norm_label": "breadcrumb-base.html",
@@ -45604,7 +45478,7 @@
       "author": null,
       "captured_at": null,
       "community": 137,
-      "community_name": "badge.css",
+      "community_name": "input.css",
       "contributor": null,
       "file_type": "document",
       "norm_label": "breadcrumb base: code (docs page)",
@@ -45619,7 +45493,7 @@
       "author": null,
       "captured_at": null,
       "community": 137,
-      "community_name": "badge.css",
+      "community_name": "input.css",
       "contributor": null,
       "file_type": "document",
       "norm_label": "breadcrumb-base-specifications.html",
@@ -45634,7 +45508,7 @@
       "author": null,
       "captured_at": null,
       "community": 137,
-      "community_name": "badge.css",
+      "community_name": "input.css",
       "contributor": null,
       "file_type": "document",
       "norm_label": "components/button.html",
@@ -45649,7 +45523,7 @@
       "author": null,
       "captured_at": null,
       "community": 137,
-      "community_name": "badge.css",
+      "community_name": "input.css",
       "contributor": null,
       "file_type": "document",
       "norm_label": "button: code (docs page)",
@@ -45664,7 +45538,7 @@
       "author": null,
       "captured_at": null,
       "community": 137,
-      "community_name": "badge.css",
+      "community_name": "input.css",
       "contributor": null,
       "file_type": "document",
       "norm_label": "button-group.html",
@@ -45679,7 +45553,7 @@
       "author": null,
       "captured_at": null,
       "community": 137,
-      "community_name": "badge.css",
+      "community_name": "input.css",
       "contributor": null,
       "file_type": "document",
       "norm_label": "button group: code (docs page)",
@@ -45694,7 +45568,7 @@
       "author": null,
       "captured_at": null,
       "community": 137,
-      "community_name": "badge.css",
+      "community_name": "input.css",
       "contributor": null,
       "file_type": "document",
       "norm_label": "button-group-specifications.html",
@@ -45709,11 +45583,56 @@
       "author": null,
       "captured_at": null,
       "community": 137,
-      "community_name": "badge.css",
+      "community_name": "input.css",
       "contributor": null,
       "file_type": "document",
       "norm_label": "button-specifications.html",
       "source_file": "eco-design-system/components/button-specifications.html",
+      "source_location": null,
+      "source_url": null
+    },
+    {
+      "id": "eco_design_system_components_checkbox",
+      "label": "checkbox.html",
+      "_origin": "semantic",
+      "author": null,
+      "captured_at": null,
+      "community": 137,
+      "community_name": "input.css",
+      "contributor": null,
+      "file_type": "document",
+      "norm_label": "checkbox.html",
+      "source_file": "eco-design-system/components/checkbox.html",
+      "source_location": null,
+      "source_url": null
+    },
+    {
+      "id": "eco_design_system_components_checkbox_code",
+      "label": "Checkbox: Code (docs page)",
+      "_origin": "semantic",
+      "author": null,
+      "captured_at": null,
+      "community": 137,
+      "community_name": "input.css",
+      "contributor": null,
+      "file_type": "document",
+      "norm_label": "checkbox: code (docs page)",
+      "source_file": "eco-design-system/components/checkbox-code.html",
+      "source_location": null,
+      "source_url": null
+    },
+    {
+      "id": "eco_design_system_components_checkbox_specifications",
+      "label": "checkbox-specifications.html",
+      "_origin": "semantic",
+      "author": null,
+      "captured_at": null,
+      "community": 137,
+      "community_name": "input.css",
+      "contributor": null,
+      "file_type": "document",
+      "norm_label": "checkbox-specifications.html",
+      "source_file": "eco-design-system/components/checkbox-specifications.html",
       "source_location": null,
       "source_url": null
     },
@@ -45724,7 +45643,7 @@
       "author": null,
       "captured_at": null,
       "community": 137,
-      "community_name": "badge.css",
+      "community_name": "input.css",
       "contributor": null,
       "file_type": "document",
       "norm_label": "tabs.html",
@@ -45739,7 +45658,7 @@
       "author": null,
       "captured_at": null,
       "community": 137,
-      "community_name": "badge.css",
+      "community_name": "input.css",
       "contributor": null,
       "file_type": "document",
       "norm_label": "tabs: code",
@@ -45754,11 +45673,56 @@
       "author": null,
       "captured_at": null,
       "community": 137,
-      "community_name": "badge.css",
+      "community_name": "input.css",
       "contributor": null,
       "file_type": "document",
       "norm_label": "tabs: specifications",
       "source_file": "eco-design-system/components/tabs-specifications.html",
+      "source_location": null,
+      "source_url": null
+    },
+    {
+      "id": "eco_design_system_foundations_docs_table",
+      "label": "docs-table.html",
+      "_origin": "semantic",
+      "author": null,
+      "captured_at": null,
+      "community": 137,
+      "community_name": "input.css",
+      "contributor": null,
+      "file_type": "document",
+      "norm_label": "docs-table.html",
+      "source_file": "eco-design-system/foundations/docs-table.html",
+      "source_location": null,
+      "source_url": null
+    },
+    {
+      "id": "eco_design_system_gen_old_source_breadcrumb",
+      "label": "Breadcrumb",
+      "_origin": "semantic",
+      "author": null,
+      "captured_at": null,
+      "community": 137,
+      "community_name": "input.css",
+      "contributor": null,
+      "file_type": "document",
+      "norm_label": "breadcrumb",
+      "source_file": "eco-design-system/gen/old-source/breadcrumb.html",
+      "source_location": null,
+      "source_url": null
+    },
+    {
+      "id": "eco_design_system_gen_old_source_checkbox",
+      "label": "Checkbox",
+      "_origin": "semantic",
+      "author": null,
+      "captured_at": null,
+      "community": 137,
+      "community_name": "input.css",
+      "contributor": null,
+      "file_type": "document",
+      "norm_label": "checkbox",
+      "source_file": "eco-design-system/gen/old-source/checkbox.html",
       "source_location": null,
       "source_url": null
     },
@@ -45853,21 +45817,6 @@
       "source_url": null
     },
     {
-      "id": "claude_skills_eco_tile_link_skill_tile_link_variants",
-      "label": "Tile Link variants Brand/Label+Icon/Label Only",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 141,
-      "community_name": "eco-add-component skill",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "tile link variants brand/label+icon/label only",
-      "source_file": ".claude/skills/eco-tile-link/SKILL.md",
-      "source_location": null,
-      "source_url": null
-    },
-    {
       "id": "claude_skills_eco_tokens_skill_tokens_rule",
       "label": "Always reference tokens, never hardcode",
       "_origin": "semantic",
@@ -45910,21 +45859,6 @@
       "file_type": "concept",
       "norm_label": "font weight css = figma - 100",
       "source_file": ".claude/skills/eco-typography/SKILL.md",
-      "source_location": null,
-      "source_url": null
-    },
-    {
-      "id": "claude_skills_links_guide_skill_link_types",
-      "label": "Inline / Action / Tile link decision",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 141,
-      "community_name": "eco-add-component skill",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "inline / action / tile link decision",
-      "source_file": ".claude/skills/links-guide/SKILL.md",
       "source_location": null,
       "source_url": null
     },
@@ -46034,21 +45968,6 @@
       "source_url": null
     },
     {
-      "id": "claude_skills_eco_tile_link_skill",
-      "label": "eco-tile-link skill",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 141,
-      "community_name": "eco-add-component skill",
-      "contributor": null,
-      "file_type": "document",
-      "norm_label": "eco-tile-link skill",
-      "source_file": ".claude/skills/eco-tile-link/SKILL.md",
-      "source_location": null,
-      "source_url": null
-    },
-    {
       "id": "claude_skills_eco_tokens_skill",
       "label": "eco-tokens skill",
       "_origin": "semantic",
@@ -46075,21 +45994,6 @@
       "file_type": "document",
       "norm_label": "eco-typography skill",
       "source_file": ".claude/skills/eco-typography/SKILL.md",
-      "source_location": null,
-      "source_url": null
-    },
-    {
-      "id": "claude_skills_links_guide_skill",
-      "label": "links-guide skill",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 141,
-      "community_name": "eco-add-component skill",
-      "contributor": null,
-      "file_type": "document",
-      "norm_label": "links-guide skill",
-      "source_file": ".claude/skills/links-guide/SKILL.md",
       "source_location": null,
       "source_url": null
     },
@@ -46154,21 +46058,6 @@
       "source_url": null
     },
     {
-      "id": "components_css_switch",
-      "label": "switch.css",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 150,
-      "community_name": "collapsible-specifications.html",
-      "contributor": null,
-      "file_type": "code",
-      "norm_label": "switch.css",
-      "source_file": "eco-design-system/gen/old-source/switch.html",
-      "source_location": null,
-      "source_url": null
-    },
-    {
       "id": "c_storyblok_widget",
       "label": "Storyblok collapsible widget",
       "_origin": "semantic",
@@ -46180,21 +46069,6 @@
       "file_type": "concept",
       "norm_label": "storyblok collapsible widget",
       "source_file": "eco-design-system/components/collapsible-storyblok.html",
-      "source_location": null,
-      "source_url": null
-    },
-    {
-      "id": "concept_eco_switch",
-      "label": "ECO Switch component",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 150,
-      "community_name": "collapsible-specifications.html",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "eco switch component",
-      "source_file": "eco-design-system/components/switch-code.html",
       "source_location": null,
       "source_url": null
     },
@@ -46255,111 +46129,6 @@
       "file_type": "document",
       "norm_label": "collapsible-storyblok.html",
       "source_file": "eco-design-system/components/collapsible-storyblok.html",
-      "source_location": null,
-      "source_url": null
-    },
-    {
-      "id": "eco_design_system_components_switch",
-      "label": "components/switch.html",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 150,
-      "community_name": "collapsible-specifications.html",
-      "contributor": null,
-      "file_type": "document",
-      "norm_label": "components/switch.html",
-      "source_file": "eco-design-system/components/switch.html",
-      "source_location": null,
-      "source_url": null
-    },
-    {
-      "id": "eco_design_system_components_switch_code",
-      "label": "Switch: Code",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 150,
-      "community_name": "collapsible-specifications.html",
-      "contributor": null,
-      "file_type": "document",
-      "norm_label": "switch: code",
-      "source_file": "eco-design-system/components/switch-code.html",
-      "source_location": null,
-      "source_url": null
-    },
-    {
-      "id": "eco_design_system_components_switch_header_versions",
-      "label": "Switch header art, three versions",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 150,
-      "community_name": "collapsible-specifications.html",
-      "contributor": null,
-      "file_type": "document",
-      "norm_label": "switch header art, three versions",
-      "source_file": "eco-design-system/components/switch-header-versions.html",
-      "source_location": null,
-      "source_url": null
-    },
-    {
-      "id": "eco_design_system_components_switch_specifications",
-      "label": "Switch: Specifications",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 150,
-      "community_name": "collapsible-specifications.html",
-      "contributor": null,
-      "file_type": "document",
-      "norm_label": "switch: specifications",
-      "source_file": "eco-design-system/components/switch-specifications.html",
-      "source_location": null,
-      "source_url": null
-    },
-    {
-      "id": "eco_design_system_gen_old_source_radio",
-      "label": "Radio button (old docs page)",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 150,
-      "community_name": "collapsible-specifications.html",
-      "contributor": null,
-      "file_type": "document",
-      "norm_label": "radio button (old docs page)",
-      "source_file": "eco-design-system/gen/old-source/radio.html",
-      "source_location": null,
-      "source_url": null
-    },
-    {
-      "id": "eco_design_system_gen_old_source_section",
-      "label": "Section (old docs page)",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 150,
-      "community_name": "collapsible-specifications.html",
-      "contributor": null,
-      "file_type": "document",
-      "norm_label": "section (old docs page)",
-      "source_file": "eco-design-system/gen/old-source/section.html",
-      "source_location": null,
-      "source_url": null
-    },
-    {
-      "id": "eco_design_system_gen_old_source_switch",
-      "label": "Switch (old docs page)",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 150,
-      "community_name": "collapsible-specifications.html",
-      "contributor": null,
-      "file_type": "document",
-      "norm_label": "switch (old docs page)",
-      "source_file": "eco-design-system/gen/old-source/switch.html",
       "source_location": null,
       "source_url": null
     },
@@ -46480,6 +46249,22 @@
       "file_type": "code",
       "norm_label": "swedol e-handelspartner (page)",
       "source_file": "e-handelspartner.html",
+      "source_location": null,
+      "source_url": null
+    },
+    {
+      "id": "claude_skills_eco_tooltip_skill_data_tooltip",
+      "label": "Global data-tooltip",
+      "_origin": "semantic",
+      "author": null,
+      "captured_at": null,
+      "community": 16,
+      "community_name": "CLAUDE.md (project design guidelines)",
+      "contributor": null,
+      "file_type": "concept",
+      "norm_label": "global data-tooltip",
+      "rationale": "Never write own tooltip script; critical info and interactive content never in tooltip",
+      "source_file": ".claude/skills/eco-tooltip/SKILL.md",
       "source_location": null,
       "source_url": null
     },
@@ -46615,6 +46400,21 @@
       "file_type": "document",
       "norm_label": "eco-role-tier-card skill (draft)",
       "source_file": ".claude/skills/eco-role-tier-card/SKILL.md",
+      "source_location": null,
+      "source_url": null
+    },
+    {
+      "id": "claude_skills_eco_tooltip_skill",
+      "label": "eco-tooltip skill",
+      "_origin": "semantic",
+      "author": null,
+      "captured_at": null,
+      "community": 16,
+      "community_name": "CLAUDE.md (project design guidelines)",
+      "contributor": null,
+      "file_type": "document",
+      "norm_label": "eco-tooltip skill",
+      "source_file": ".claude/skills/eco-tooltip/SKILL.md",
       "source_location": null,
       "source_url": null
     },
@@ -46904,44 +46704,13 @@
       "source_url": null
     },
     {
-      "id": "claude_skills_eco_tooltip_skill_data_tooltip",
-      "label": "Global data-tooltip",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 24,
-      "community_name": "Tabs (ECO Design System)",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "global data-tooltip",
-      "rationale": "Never write own tooltip script; critical info and interactive content never in tooltip",
-      "source_file": ".claude/skills/eco-tooltip/SKILL.md",
-      "source_location": null,
-      "source_url": null
-    },
-    {
-      "id": "claude_skills_eco_tooltip_skill",
-      "label": "eco-tooltip skill",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 24,
-      "community_name": "Tabs (ECO Design System)",
-      "contributor": null,
-      "file_type": "document",
-      "norm_label": "eco-tooltip skill",
-      "source_file": ".claude/skills/eco-tooltip/SKILL.md",
-      "source_location": null,
-      "source_url": null
-    },
-    {
       "id": "components_css_pill_segment_control",
       "label": "pill-segment-control.css",
       "_origin": "semantic",
       "author": null,
       "captured_at": null,
       "community": 255,
-      "community_name": "segment-control.html",
+      "community_name": "js/range.js",
       "contributor": null,
       "file_type": "code",
       "norm_label": "pill-segment-control.css",
@@ -46956,11 +46725,41 @@
       "author": null,
       "captured_at": null,
       "community": 255,
-      "community_name": "segment-control.html",
+      "community_name": "js/range.js",
       "contributor": null,
       "file_type": "concept",
       "norm_label": "eco pill segment control component",
       "source_file": "eco-design-system/components/segment-control-code.html",
+      "source_location": null,
+      "source_url": null
+    },
+    {
+      "id": "concept_eco_toast",
+      "label": "ECO Toast component",
+      "_origin": "semantic",
+      "author": null,
+      "captured_at": null,
+      "community": 255,
+      "community_name": "js/range.js",
+      "contributor": null,
+      "file_type": "concept",
+      "norm_label": "eco toast component",
+      "source_file": "eco-design-system/components/toast-code.html",
+      "source_location": null,
+      "source_url": null
+    },
+    {
+      "id": "concept_eco_toast_ecom",
+      "label": "ECO E-Com Toast component",
+      "_origin": "semantic",
+      "author": null,
+      "captured_at": null,
+      "community": 255,
+      "community_name": "js/range.js",
+      "contributor": null,
+      "file_type": "concept",
+      "norm_label": "eco e-com toast component",
+      "source_file": "eco-design-system/components/toast-ecom-code.html",
       "source_location": null,
       "source_url": null
     },
@@ -46971,7 +46770,7 @@
       "author": null,
       "captured_at": null,
       "community": 255,
-      "community_name": "segment-control.html",
+      "community_name": "js/range.js",
       "contributor": null,
       "file_type": "document",
       "norm_label": "segment-control.html",
@@ -46986,7 +46785,7 @@
       "author": null,
       "captured_at": null,
       "community": 255,
-      "community_name": "segment-control.html",
+      "community_name": "js/range.js",
       "contributor": null,
       "file_type": "document",
       "norm_label": "pill segment control: code",
@@ -47001,7 +46800,7 @@
       "author": null,
       "captured_at": null,
       "community": 255,
-      "community_name": "segment-control.html",
+      "community_name": "js/range.js",
       "contributor": null,
       "file_type": "document",
       "norm_label": "pill segment control: specifications",
@@ -47010,17 +46809,47 @@
       "source_url": null
     },
     {
-      "id": "eco_design_system_gen_old_source_segment_control",
-      "label": "Pill segment control (old docs page)",
+      "id": "eco_design_system_components_toast_code",
+      "label": "Toast: Code",
       "_origin": "semantic",
       "author": null,
       "captured_at": null,
       "community": 255,
-      "community_name": "segment-control.html",
+      "community_name": "js/range.js",
       "contributor": null,
       "file_type": "document",
-      "norm_label": "pill segment control (old docs page)",
-      "source_file": "eco-design-system/gen/old-source/segment-control.html",
+      "norm_label": "toast: code",
+      "source_file": "eco-design-system/components/toast-code.html",
+      "source_location": null,
+      "source_url": null
+    },
+    {
+      "id": "eco_design_system_components_toast_ecom_code",
+      "label": "E-Com Toast: Code",
+      "_origin": "semantic",
+      "author": null,
+      "captured_at": null,
+      "community": 255,
+      "community_name": "js/range.js",
+      "contributor": null,
+      "file_type": "document",
+      "norm_label": "e-com toast: code",
+      "source_file": "eco-design-system/components/toast-ecom-code.html",
+      "source_location": null,
+      "source_url": null
+    },
+    {
+      "id": "eco_design_system_components_toast_ecom_specifications",
+      "label": "E-Com Toast: Specifications",
+      "_origin": "semantic",
+      "author": null,
+      "captured_at": null,
+      "community": 255,
+      "community_name": "js/range.js",
+      "contributor": null,
+      "file_type": "document",
+      "norm_label": "e-com toast: specifications",
+      "source_file": "eco-design-system/components/toast-ecom-specifications.html",
       "source_location": null,
       "source_url": null
     },
@@ -47509,6 +47338,171 @@
       "source_url": null
     },
     {
+      "id": "eco_foundations",
+      "label": "ECO foundations: colors, typography, spacing, elevation, motion",
+      "_origin": "semantic",
+      "author": null,
+      "captured_at": null,
+      "community": 365,
+      "community_name": "tokens-loader.js",
+      "contributor": null,
+      "file_type": "concept",
+      "norm_label": "eco foundations: colors, typography, spacing, elevation, motion",
+      "source_file": "eco-design-system/gen/README.md",
+      "source_location": null,
+      "source_url": null
+    },
+    {
+      "id": "eco_design_system_foundations_colors",
+      "label": "Colors",
+      "_origin": "semantic",
+      "author": null,
+      "captured_at": null,
+      "community": 365,
+      "community_name": "tokens-loader.js",
+      "contributor": null,
+      "file_type": "document",
+      "norm_label": "colors",
+      "source_file": "eco-design-system/foundations/colors.html",
+      "source_location": null,
+      "source_url": null
+    },
+    {
+      "id": "eco_design_system_foundations_elevation",
+      "label": "Shadows &amp; Elevation",
+      "_origin": "semantic",
+      "author": null,
+      "captured_at": null,
+      "community": 365,
+      "community_name": "tokens-loader.js",
+      "contributor": null,
+      "file_type": "document",
+      "norm_label": "shadows &amp; elevation",
+      "source_file": "eco-design-system/foundations/elevation.html",
+      "source_location": null,
+      "source_url": null
+    },
+    {
+      "id": "eco_design_system_foundations_motion",
+      "label": "Motion",
+      "_origin": "semantic",
+      "author": null,
+      "captured_at": null,
+      "community": 365,
+      "community_name": "tokens-loader.js",
+      "contributor": null,
+      "file_type": "document",
+      "norm_label": "motion",
+      "source_file": "eco-design-system/foundations/motion.html",
+      "source_location": null,
+      "source_url": null
+    },
+    {
+      "id": "eco_design_system_foundations_overview",
+      "label": "Foundations",
+      "_origin": "semantic",
+      "author": null,
+      "captured_at": null,
+      "community": 365,
+      "community_name": "tokens-loader.js",
+      "contributor": null,
+      "file_type": "document",
+      "norm_label": "foundations",
+      "source_file": "eco-design-system/foundations-overview.html",
+      "source_location": null,
+      "source_url": null
+    },
+    {
+      "id": "eco_design_system_foundations_typography",
+      "label": "Typography",
+      "_origin": "semantic",
+      "author": null,
+      "captured_at": null,
+      "community": 365,
+      "community_name": "tokens-loader.js",
+      "contributor": null,
+      "file_type": "document",
+      "norm_label": "typography",
+      "source_file": "eco-design-system/foundations/typography.html",
+      "source_location": null,
+      "source_url": null
+    },
+    {
+      "id": "eco_design_system_notifications_css_ref",
+      "label": "eco design system notifications css stylesheet",
+      "_origin": "semantic",
+      "author": null,
+      "captured_at": null,
+      "community": 368,
+      "community_name": "Modal component",
+      "contributor": null,
+      "file_type": "code",
+      "norm_label": "eco design system notifications css stylesheet",
+      "source_file": "eco-design-system/components/modal.html",
+      "source_location": null,
+      "source_url": null
+    },
+    {
+      "id": "eco_design_system_components_modal_component",
+      "label": "Modal component",
+      "_origin": "semantic",
+      "author": null,
+      "captured_at": null,
+      "community": 368,
+      "community_name": "Modal component",
+      "contributor": null,
+      "file_type": "concept",
+      "norm_label": "modal component",
+      "source_file": "eco-design-system/components/modal-code.html",
+      "source_location": null,
+      "source_url": null
+    },
+    {
+      "id": "eco_design_system_components_modal",
+      "label": "modal.html",
+      "_origin": "semantic",
+      "author": null,
+      "captured_at": null,
+      "community": 368,
+      "community_name": "Modal component",
+      "contributor": null,
+      "file_type": "document",
+      "norm_label": "modal.html",
+      "source_file": "eco-design-system/components/modal.html",
+      "source_location": null,
+      "source_url": null
+    },
+    {
+      "id": "eco_design_system_components_modal_code",
+      "label": "modal-code.html docs page",
+      "_origin": "semantic",
+      "author": null,
+      "captured_at": null,
+      "community": 368,
+      "community_name": "Modal component",
+      "contributor": null,
+      "file_type": "document",
+      "norm_label": "modal-code.html docs page",
+      "source_file": "eco-design-system/components/modal-code.html",
+      "source_location": null,
+      "source_url": null
+    },
+    {
+      "id": "eco_design_system_components_modal_specifications",
+      "label": "modal-specifications.html docs page",
+      "_origin": "semantic",
+      "author": null,
+      "captured_at": null,
+      "community": 368,
+      "community_name": "Modal component",
+      "contributor": null,
+      "file_type": "document",
+      "norm_label": "modal-specifications.html docs page",
+      "source_file": "eco-design-system/components/modal-specifications.html",
+      "source_location": null,
+      "source_url": null
+    },
+    {
       "id": "concept_eco_slack_channel_feedback",
       "label": "ECO Slack channel as support and feedback route",
       "_origin": "semantic",
@@ -47899,23 +47893,8 @@
       "source_url": null
     },
     {
-      "id": "eco_design_system_notifications_css_ref",
-      "label": "eco design system notifications css stylesheet",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 49,
-      "community_name": "select.css",
-      "contributor": null,
-      "file_type": "code",
-      "norm_label": "eco design system notifications css stylesheet",
-      "source_file": "eco-design-system/components/modal.html",
-      "source_location": null,
-      "source_url": null
-    },
-    {
-      "id": "concept_eco_select",
-      "label": "ECO Select component",
+      "id": "eco_notifications_toast",
+      "label": "Toast notification family (system and e-com)",
       "_origin": "semantic",
       "author": null,
       "captured_at": null,
@@ -47923,23 +47902,8 @@
       "community_name": "select.css",
       "contributor": null,
       "file_type": "concept",
-      "norm_label": "eco select component",
-      "source_file": "eco-design-system/components/select-code.html",
-      "source_location": null,
-      "source_url": null
-    },
-    {
-      "id": "eco_design_system_components_modal_component",
-      "label": "Modal component",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 49,
-      "community_name": "select.css",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "modal component",
-      "source_file": "eco-design-system/components/modal-code.html",
+      "norm_label": "toast notification family (system and e-com)",
+      "source_file": "eco-design-system/gen/README.md",
       "source_location": null,
       "source_url": null
     },
@@ -47989,51 +47953,6 @@
       "source_url": null
     },
     {
-      "id": "eco_design_system_components_modal",
-      "label": "modal.html",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 49,
-      "community_name": "select.css",
-      "contributor": null,
-      "file_type": "document",
-      "norm_label": "modal.html",
-      "source_file": "eco-design-system/components/modal.html",
-      "source_location": null,
-      "source_url": null
-    },
-    {
-      "id": "eco_design_system_components_modal_code",
-      "label": "modal-code.html docs page",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 49,
-      "community_name": "select.css",
-      "contributor": null,
-      "file_type": "document",
-      "norm_label": "modal-code.html docs page",
-      "source_file": "eco-design-system/components/modal-code.html",
-      "source_location": null,
-      "source_url": null
-    },
-    {
-      "id": "eco_design_system_components_modal_specifications",
-      "label": "modal-specifications.html docs page",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 49,
-      "community_name": "select.css",
-      "contributor": null,
-      "file_type": "document",
-      "norm_label": "modal-specifications.html docs page",
-      "source_file": "eco-design-system/components/modal-specifications.html",
-      "source_location": null,
-      "source_url": null
-    },
-    {
       "id": "eco_design_system_components_notifications",
       "label": "notifications.html",
       "_origin": "semantic",
@@ -48049,8 +47968,8 @@
       "source_url": null
     },
     {
-      "id": "eco_design_system_components_select",
-      "label": "select.html",
+      "id": "eco_design_system_components_toast",
+      "label": "toast.html",
       "_origin": "semantic",
       "author": null,
       "captured_at": null,
@@ -48058,14 +47977,14 @@
       "community_name": "select.css",
       "contributor": null,
       "file_type": "document",
-      "norm_label": "select.html",
-      "source_file": "eco-design-system/components/select.html",
+      "norm_label": "toast.html",
+      "source_file": "eco-design-system/components/toast.html",
       "source_location": null,
       "source_url": null
     },
     {
-      "id": "eco_design_system_components_select_code",
-      "label": "Select: Code",
+      "id": "eco_design_system_components_toast_ecom",
+      "label": "E-Com Toast",
       "_origin": "semantic",
       "author": null,
       "captured_at": null,
@@ -48073,14 +47992,14 @@
       "community_name": "select.css",
       "contributor": null,
       "file_type": "document",
-      "norm_label": "select: code",
-      "source_file": "eco-design-system/components/select-code.html",
+      "norm_label": "e-com toast",
+      "source_file": "eco-design-system/components/toast-ecom.html",
       "source_location": null,
       "source_url": null
     },
     {
-      "id": "eco_design_system_components_select_specifications",
-      "label": "Select: Specifications",
+      "id": "eco_design_system_components_toast_specifications",
+      "label": "Toast: Specifications",
       "_origin": "semantic",
       "author": null,
       "captured_at": null,
@@ -48088,8 +48007,23 @@
       "community_name": "select.css",
       "contributor": null,
       "file_type": "document",
-      "norm_label": "select: specifications",
-      "source_file": "eco-design-system/components/select-specifications.html",
+      "norm_label": "toast: specifications",
+      "source_file": "eco-design-system/components/toast-specifications.html",
+      "source_location": null,
+      "source_url": null
+    },
+    {
+      "id": "eco_design_system_gen_old_source_banner",
+      "label": "Banner",
+      "_origin": "semantic",
+      "author": null,
+      "captured_at": null,
+      "community": 49,
+      "community_name": "select.css",
+      "contributor": null,
+      "file_type": "document",
+      "norm_label": "banner",
+      "source_file": "eco-design-system/gen/old-source/banner.html",
       "source_location": null,
       "source_url": null
     },
@@ -48105,21 +48039,6 @@
       "file_type": "document",
       "norm_label": "input (old docs page)",
       "source_file": "eco-design-system/gen/old-source/input.html",
-      "source_location": null,
-      "source_url": null
-    },
-    {
-      "id": "eco_design_system_gen_old_source_menu",
-      "label": "Menu (old docs page)",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 49,
-      "community_name": "select.css",
-      "contributor": null,
-      "file_type": "document",
-      "norm_label": "menu (old docs page)",
-      "source_file": "eco-design-system/gen/old-source/menu.html",
       "source_location": null,
       "source_url": null
     },
@@ -48450,21 +48369,6 @@
       "file_type": "document",
       "norm_label": "card-visuals-archive/switch.html",
       "source_file": "eco-design-system/card-visuals-archive/switch.html",
-      "source_location": null,
-      "source_url": null
-    },
-    {
-      "id": "eco_design_system_components_action_link",
-      "label": "eco-design-system/components/action-link.html",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 5,
-      "community_name": "Three-page component doc structure (Examples / Specifications / Code)",
-      "contributor": null,
-      "file_type": "document",
-      "norm_label": "eco-design-system/components/action-link.html",
-      "source_file": "eco-design-system/components/action-link.html",
       "source_location": null,
       "source_url": null
     },
@@ -49266,6 +49170,21 @@
       "source_url": null
     },
     {
+      "id": "claude_skills_eco_tile_link_skill_tile_link_variants",
+      "label": "Tile Link variants Brand/Label+Icon/Label Only",
+      "_origin": "semantic",
+      "author": null,
+      "captured_at": null,
+      "community": 7,
+      "community_name": "eco-button skill",
+      "contributor": null,
+      "file_type": "concept",
+      "norm_label": "tile link variants brand/label+icon/label only",
+      "source_file": ".claude/skills/eco-tile-link/SKILL.md",
+      "source_location": null,
+      "source_url": null
+    },
+    {
       "id": "claude_skills_eco_toast_ecom_skill_ecom_toast_variants",
       "label": "Add to cart / Informational variants",
       "_origin": "semantic",
@@ -49293,6 +49212,21 @@
       "norm_label": "weak emphasis is default for toasts",
       "rationale": "Strong only exceptionally; critical info belongs in Banner or Inline",
       "source_file": ".claude/skills/eco-toast-system/SKILL.md",
+      "source_location": null,
+      "source_url": null
+    },
+    {
+      "id": "claude_skills_links_guide_skill_link_types",
+      "label": "Inline / Action / Tile link decision",
+      "_origin": "semantic",
+      "author": null,
+      "captured_at": null,
+      "community": 7,
+      "community_name": "eco-button skill",
+      "contributor": null,
+      "file_type": "concept",
+      "norm_label": "inline / action / tile link decision",
+      "source_file": ".claude/skills/links-guide/SKILL.md",
       "source_location": null,
       "source_url": null
     },
@@ -49432,6 +49366,21 @@
       "source_url": null
     },
     {
+      "id": "claude_skills_eco_tile_link_skill",
+      "label": "eco-tile-link skill",
+      "_origin": "semantic",
+      "author": null,
+      "captured_at": null,
+      "community": 7,
+      "community_name": "eco-button skill",
+      "contributor": null,
+      "file_type": "document",
+      "norm_label": "eco-tile-link skill",
+      "source_file": ".claude/skills/eco-tile-link/SKILL.md",
+      "source_location": null,
+      "source_url": null
+    },
+    {
       "id": "claude_skills_eco_toast_ecom_skill",
       "label": "eco-toast-ecom skill",
       "_origin": "semantic",
@@ -49458,6 +49407,21 @@
       "file_type": "document",
       "norm_label": "eco-toast-system skill",
       "source_file": ".claude/skills/eco-toast-system/SKILL.md",
+      "source_location": null,
+      "source_url": null
+    },
+    {
+      "id": "claude_skills_links_guide_skill",
+      "label": "links-guide skill",
+      "_origin": "semantic",
+      "author": null,
+      "captured_at": null,
+      "community": 7,
+      "community_name": "eco-button skill",
+      "contributor": null,
+      "file_type": "document",
+      "norm_label": "links-guide skill",
+      "source_file": ".claude/skills/links-guide/SKILL.md",
       "source_location": null,
       "source_url": null
     },
@@ -50108,21 +50072,6 @@
       "source_url": null
     },
     {
-      "id": "components_css_action_link",
-      "label": "action-link.css",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 91,
-      "community_name": "docs.css",
-      "contributor": null,
-      "file_type": "code",
-      "norm_label": "action-link.css",
-      "source_file": "eco-design-system/gen/old-source/links-guide.html",
-      "source_location": null,
-      "source_url": null
-    },
-    {
       "id": "components_css_inline_link",
       "label": "inline-link.css",
       "_origin": "semantic",
@@ -50303,6 +50252,21 @@
       "source_url": null
     },
     {
+      "id": "eco_design_system_gen_old_source_menu",
+      "label": "Menu (old docs page)",
+      "_origin": "semantic",
+      "author": null,
+      "captured_at": null,
+      "community": 91,
+      "community_name": "docs.css",
+      "contributor": null,
+      "file_type": "document",
+      "norm_label": "menu (old docs page)",
+      "source_file": "eco-design-system/gen/old-source/menu.html",
+      "source_location": null,
+      "source_url": null
+    },
+    {
       "id": "eco_design_system_gen_old_source_modal",
       "label": "Modal (old docs page)",
       "_origin": "semantic",
@@ -50348,6 +50312,21 @@
       "source_url": null
     },
     {
+      "id": "eco_design_system_gen_old_source_radio",
+      "label": "Radio button (old docs page)",
+      "_origin": "semantic",
+      "author": null,
+      "captured_at": null,
+      "community": 91,
+      "community_name": "docs.css",
+      "contributor": null,
+      "file_type": "document",
+      "norm_label": "radio button (old docs page)",
+      "source_file": "eco-design-system/gen/old-source/radio.html",
+      "source_location": null,
+      "source_url": null
+    },
+    {
       "id": "eco_design_system_gen_old_source_range",
       "label": "Range (old docs page)",
       "_origin": "semantic",
@@ -50374,6 +50353,51 @@
       "file_type": "document",
       "norm_label": "role tier card (old docs page)",
       "source_file": "eco-design-system/gen/old-source/role-tier-card.html",
+      "source_location": null,
+      "source_url": null
+    },
+    {
+      "id": "eco_design_system_gen_old_source_section",
+      "label": "Section (old docs page)",
+      "_origin": "semantic",
+      "author": null,
+      "captured_at": null,
+      "community": 91,
+      "community_name": "docs.css",
+      "contributor": null,
+      "file_type": "document",
+      "norm_label": "section (old docs page)",
+      "source_file": "eco-design-system/gen/old-source/section.html",
+      "source_location": null,
+      "source_url": null
+    },
+    {
+      "id": "eco_design_system_gen_old_source_segment_control",
+      "label": "Pill segment control (old docs page)",
+      "_origin": "semantic",
+      "author": null,
+      "captured_at": null,
+      "community": 91,
+      "community_name": "docs.css",
+      "contributor": null,
+      "file_type": "document",
+      "norm_label": "pill segment control (old docs page)",
+      "source_file": "eco-design-system/gen/old-source/segment-control.html",
+      "source_location": null,
+      "source_url": null
+    },
+    {
+      "id": "eco_design_system_gen_old_source_switch",
+      "label": "Switch (old docs page)",
+      "_origin": "semantic",
+      "author": null,
+      "captured_at": null,
+      "community": 91,
+      "community_name": "docs.css",
+      "contributor": null,
+      "file_type": "document",
+      "norm_label": "switch (old docs page)",
+      "source_file": "eco-design-system/gen/old-source/switch.html",
       "source_location": null,
       "source_url": null
     },
@@ -50457,7 +50481,7 @@
       "confidence_score": 0.85,
       "context": "call",
       "source_file": "eco-design-system/notifications.js",
-      "source_location": "L146",
+      "source_location": "L154",
       "weight": 1.0
     },
     {
@@ -53169,7 +53193,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "eco-design-system/notifications.js",
-      "source_location": "L193",
+      "source_location": "L201",
       "weight": 1.0
     },
     {
@@ -53181,7 +53205,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "eco-design-system/notifications.js",
-      "source_location": "L233",
+      "source_location": "L241",
       "weight": 1.0
     },
     {
@@ -53193,7 +53217,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "eco-design-system/notifications.js",
-      "source_location": "L235",
+      "source_location": "L243",
       "weight": 1.0
     },
     {
@@ -53205,7 +53229,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "eco-design-system/notifications.js",
-      "source_location": "L239",
+      "source_location": "L247",
       "weight": 1.0
     },
     {
@@ -53217,7 +53241,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "eco-design-system/notifications.js",
-      "source_location": "L240",
+      "source_location": "L248",
       "weight": 1.0
     },
     {
@@ -53229,7 +53253,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "eco-design-system/notifications.js",
-      "source_location": "L240",
+      "source_location": "L248",
       "weight": 1.0
     },
     {
@@ -53241,7 +53265,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "eco-design-system/notifications.js",
-      "source_location": "L240",
+      "source_location": "L248",
       "weight": 1.0
     },
     {
@@ -53277,7 +53301,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "eco-design-system/notifications.js",
-      "source_location": "L224",
+      "source_location": "L232",
       "weight": 1.0
     },
     {
@@ -53289,7 +53313,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "eco-design-system/notifications.js",
-      "source_location": "L225",
+      "source_location": "L233",
       "weight": 1.0
     },
     {
@@ -53301,7 +53325,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "eco-design-system/notifications.js",
-      "source_location": "L228",
+      "source_location": "L236",
       "weight": 1.0
     },
     {
@@ -53313,7 +53337,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "eco-design-system/notifications.js",
-      "source_location": "L199",
+      "source_location": "L207",
       "weight": 1.0
     },
     {
@@ -53337,7 +53361,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "eco-design-system/notifications.js",
-      "source_location": "L247",
+      "source_location": "L255",
       "weight": 1.0
     },
     {
@@ -53349,7 +53373,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "eco-design-system/notifications.js",
-      "source_location": "L248",
+      "source_location": "L256",
       "weight": 1.0
     },
     {
@@ -53361,7 +53385,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "eco-design-system/notifications.js",
-      "source_location": "L248",
+      "source_location": "L256",
       "weight": 1.0
     },
     {
@@ -53373,7 +53397,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "eco-design-system/notifications.js",
-      "source_location": "L248",
+      "source_location": "L256",
       "weight": 1.0
     },
     {
@@ -53385,7 +53409,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "eco-design-system/notifications.js",
-      "source_location": "L249",
+      "source_location": "L257",
       "weight": 1.0
     },
     {
@@ -53397,7 +53421,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "eco-design-system/notifications.js",
-      "source_location": "L249",
+      "source_location": "L257",
       "weight": 1.0
     },
     {
@@ -53409,7 +53433,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "eco-design-system/notifications.js",
-      "source_location": "L191",
+      "source_location": "L199",
       "weight": 1.0
     },
     {
@@ -53421,7 +53445,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "eco-design-system/notifications.js",
-      "source_location": "L254",
+      "source_location": "L262",
       "weight": 1.0
     },
     {
@@ -53433,7 +53457,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "eco-design-system/notifications.js",
-      "source_location": "L254",
+      "source_location": "L262",
       "weight": 1.0
     },
     {
@@ -53445,7 +53469,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "eco-design-system/notifications.js",
-      "source_location": "L254",
+      "source_location": "L262",
       "weight": 1.0
     },
     {
@@ -53457,7 +53481,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "eco-design-system/notifications.js",
-      "source_location": "L124",
+      "source_location": "L132",
       "weight": 1.0
     },
     {
@@ -53469,7 +53493,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "eco-design-system/notifications.js",
-      "source_location": "L129",
+      "source_location": "L137",
       "weight": 1.0
     },
     {
@@ -53481,7 +53505,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "eco-design-system/notifications.js",
-      "source_location": "L131",
+      "source_location": "L139",
       "weight": 1.0
     },
     {
@@ -53497,6 +53521,42 @@
       "weight": 1.0
     },
     {
+      "source": "eco_design_system_notifications_present_resume",
+      "target": "eco_design_system_notifications_present_hold",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "eco-design-system/notifications.js",
+      "source_location": "L59",
+      "weight": 1.0
+    },
+    {
+      "source": "eco_design_system_notifications_showecomtoast",
+      "target": "eco_design_system_notifications_el",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "eco-design-system/notifications.js",
+      "source_location": "L101",
+      "weight": 1.0
+    },
+    {
+      "source": "eco_design_system_notifications_showecomtoast",
+      "target": "eco_design_system_notifications_closebtn",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "eco-design-system/notifications.js",
+      "source_location": "L103",
+      "weight": 1.0
+    },
+    {
       "source": "eco_design_system_notifications_showecomtoast",
       "target": "eco_design_system_notifications_present",
       "relation": "calls",
@@ -53505,7 +53565,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "eco-design-system/notifications.js",
-      "source_location": "L104",
+      "source_location": "L112",
       "weight": 1.0
     },
     {
@@ -53517,7 +53577,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "eco-design-system/notifications.js",
-      "source_location": "L105",
+      "source_location": "L113",
       "weight": 1.0
     },
     {
@@ -53529,84 +53589,12 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "eco-design-system/notifications.js",
-      "source_location": "L108",
-      "weight": 1.0
-    },
-    {
-      "source": "eco_design_system_notifications_showecomtoast",
-      "target": "eco_design_system_notifications_el",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "eco-design-system/notifications.js",
-      "source_location": "L93",
-      "weight": 1.0
-    },
-    {
-      "source": "eco_design_system_notifications_showecomtoast",
-      "target": "eco_design_system_notifications_closebtn",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "eco-design-system/notifications.js",
-      "source_location": "L95",
+      "source_location": "L116",
       "weight": 1.0
     },
     {
       "source": "eco_design_system_notifications_showtoast",
       "target": "eco_design_system_notifications_el",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "eco-design-system/notifications.js",
-      "source_location": "L62",
-      "weight": 1.0
-    },
-    {
-      "source": "eco_design_system_notifications_showtoast",
-      "target": "eco_design_system_notifications_icon",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "eco-design-system/notifications.js",
-      "source_location": "L64",
-      "weight": 1.0
-    },
-    {
-      "source": "eco_design_system_notifications_showtoast",
-      "target": "eco_design_system_notifications_closebtn",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "eco-design-system/notifications.js",
-      "source_location": "L68",
-      "weight": 1.0
-    },
-    {
-      "source": "eco_design_system_notifications_showtoast",
-      "target": "eco_design_system_notifications_present",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "eco-design-system/notifications.js",
-      "source_location": "L69",
-      "weight": 1.0
-    },
-    {
-      "source": "eco_design_system_notifications_showtoast",
-      "target": "eco_design_system_notifications_present_dismiss",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -53618,7 +53606,19 @@
     },
     {
       "source": "eco_design_system_notifications_showtoast",
-      "target": "eco_design_system_notifications_button",
+      "target": "eco_design_system_notifications_icon",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "eco-design-system/notifications.js",
+      "source_location": "L72",
+      "weight": 1.0
+    },
+    {
+      "source": "eco_design_system_notifications_showtoast",
+      "target": "eco_design_system_notifications_closebtn",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -53626,6 +53626,42 @@
       "context": "call",
       "source_file": "eco-design-system/notifications.js",
       "source_location": "L76",
+      "weight": 1.0
+    },
+    {
+      "source": "eco_design_system_notifications_showtoast",
+      "target": "eco_design_system_notifications_present",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "eco-design-system/notifications.js",
+      "source_location": "L77",
+      "weight": 1.0
+    },
+    {
+      "source": "eco_design_system_notifications_showtoast",
+      "target": "eco_design_system_notifications_present_dismiss",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "eco-design-system/notifications.js",
+      "source_location": "L78",
+      "weight": 1.0
+    },
+    {
+      "source": "eco_design_system_notifications_showtoast",
+      "target": "eco_design_system_notifications_button",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "eco-design-system/notifications.js",
+      "source_location": "L84",
       "weight": 1.0
     },
     {
@@ -53637,7 +53673,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "eco-design-system/notifications.js",
-      "source_location": "L197",
+      "source_location": "L205",
       "weight": 1.0
     },
     {
@@ -53649,7 +53685,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "eco-design-system/notifications.js",
-      "source_location": "L203",
+      "source_location": "L211",
       "weight": 1.0
     },
     {
@@ -53661,7 +53697,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "eco-design-system/notifications.js",
-      "source_location": "L204",
+      "source_location": "L212",
       "weight": 1.0
     },
     {
@@ -53673,7 +53709,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "eco-design-system/notifications.js",
-      "source_location": "L205",
+      "source_location": "L213",
       "weight": 1.0
     },
     {
@@ -53685,7 +53721,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "eco-design-system/notifications.js",
-      "source_location": "L206",
+      "source_location": "L214",
       "weight": 1.0
     },
     {
@@ -53697,7 +53733,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "eco-design-system/notifications.js",
-      "source_location": "L211",
+      "source_location": "L219",
       "weight": 1.0
     },
     {
@@ -53709,7 +53745,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "eco-design-system/notifications.js",
-      "source_location": "L215",
+      "source_location": "L223",
       "weight": 1.0
     },
     {
@@ -55005,7 +55041,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "eco-design-system/notifications.js",
-      "source_location": "L134",
+      "source_location": "L142",
       "weight": 1.0
     },
     {
@@ -88414,13 +88450,24 @@
     },
     {
       "source": "eco_design_system_notifications",
+      "target": "eco_design_system_notifications_showecomtoast",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "eco-design-system/notifications.js",
+      "source_location": "L100",
+      "weight": 1.0
+    },
+    {
+      "source": "eco_design_system_notifications",
       "target": "eco_design_system_notifications_openmodal",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "eco-design-system/notifications.js",
-      "source_location": "L122",
+      "source_location": "L130",
       "weight": 1.0
     },
     {
@@ -88442,7 +88489,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "eco-design-system/notifications.js",
-      "source_location": "L167",
+      "source_location": "L175",
       "weight": 1.0
     },
     {
@@ -88453,7 +88500,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "eco-design-system/notifications.js",
-      "source_location": "L183",
+      "source_location": "L191",
       "weight": 1.0
     },
     {
@@ -88464,7 +88511,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "eco-design-system/notifications.js",
-      "source_location": "L184",
+      "source_location": "L192",
       "weight": 1.0
     },
     {
@@ -88475,7 +88522,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "eco-design-system/notifications.js",
-      "source_location": "L186",
+      "source_location": "L194",
       "weight": 1.0
     },
     {
@@ -88486,40 +88533,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "eco-design-system/notifications.js",
-      "source_location": "L187",
-      "weight": 1.0
-    },
-    {
-      "source": "eco_design_system_notifications",
-      "target": "eco_design_system_notifications_b",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "eco-design-system/notifications.js",
-      "source_location": "L193",
-      "weight": 1.0
-    },
-    {
-      "source": "eco_design_system_notifications",
-      "target": "eco_design_system_notifications_sic",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "eco-design-system/notifications.js",
-      "source_location": "L196",
-      "weight": 1.0
-    },
-    {
-      "source": "eco_design_system_notifications",
-      "target": "eco_design_system_notifications_ic",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "eco-design-system/notifications.js",
-      "source_location": "L199",
+      "source_location": "L195",
       "weight": 1.0
     },
     {
@@ -88535,13 +88549,46 @@
     },
     {
       "source": "eco_design_system_notifications",
+      "target": "eco_design_system_notifications_b",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "eco-design-system/notifications.js",
+      "source_location": "L201",
+      "weight": 1.0
+    },
+    {
+      "source": "eco_design_system_notifications",
+      "target": "eco_design_system_notifications_sic",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "eco-design-system/notifications.js",
+      "source_location": "L204",
+      "weight": 1.0
+    },
+    {
+      "source": "eco_design_system_notifications",
+      "target": "eco_design_system_notifications_ic",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "eco-design-system/notifications.js",
+      "source_location": "L207",
+      "weight": 1.0
+    },
+    {
+      "source": "eco_design_system_notifications",
       "target": "eco_design_system_notifications_toast",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "eco-design-system/notifications.js",
-      "source_location": "L202",
+      "source_location": "L210",
       "weight": 1.0
     },
     {
@@ -88563,7 +88610,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "eco-design-system/notifications.js",
-      "source_location": "L222",
+      "source_location": "L230",
       "weight": 1.0
     },
     {
@@ -88574,7 +88621,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "eco-design-system/notifications.js",
-      "source_location": "L232",
+      "source_location": "L240",
       "weight": 1.0
     },
     {
@@ -88585,18 +88632,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "eco-design-system/notifications.js",
-      "source_location": "L246",
-      "weight": 1.0
-    },
-    {
-      "source": "eco_design_system_notifications",
-      "target": "eco_design_system_notifications_modal",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "eco-design-system/notifications.js",
-      "source_location": "L253",
+      "source_location": "L254",
       "weight": 1.0
     },
     {
@@ -88608,6 +88644,17 @@
       "confidence_score": 1.0,
       "source_file": "eco-design-system/notifications.js",
       "source_location": "L26",
+      "weight": 1.0
+    },
+    {
+      "source": "eco_design_system_notifications",
+      "target": "eco_design_system_notifications_modal",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "eco-design-system/notifications.js",
+      "source_location": "L261",
       "weight": 1.0
     },
     {
@@ -88629,18 +88676,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "eco-design-system/notifications.js",
-      "source_location": "L61",
-      "weight": 1.0
-    },
-    {
-      "source": "eco_design_system_notifications",
-      "target": "eco_design_system_notifications_showecomtoast",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "eco-design-system/notifications.js",
-      "source_location": "L92",
+      "source_location": "L69",
       "weight": 1.0
     },
     {
@@ -91884,7 +91920,7 @@
       "confidence_score": 0.85,
       "context": "argument",
       "source_file": "eco-design-system/notifications.js",
-      "source_location": "L157",
+      "source_location": "L165",
       "weight": 1.0
     },
     {
@@ -91900,6 +91936,30 @@
       "weight": 1.0
     },
     {
+      "source": "eco_design_system_notifications_present",
+      "target": "eco_design_system_notifications_present_hold",
+      "relation": "indirect_call",
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "argument",
+      "source_file": "eco-design-system/notifications.js",
+      "source_location": "L62",
+      "weight": 1.0
+    },
+    {
+      "source": "eco_design_system_notifications_present",
+      "target": "eco_design_system_notifications_present_resume",
+      "relation": "indirect_call",
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "argument",
+      "source_file": "eco-design-system/notifications.js",
+      "source_location": "L63",
+      "weight": 1.0
+    },
+    {
       "source": "eco_design_system_notifications_present_dismiss",
       "target": "eco_design_system_doc_kit_callouts_node",
       "relation": "indirect_call",
@@ -91909,6 +91969,18 @@
       "context": "argument",
       "source_file": "eco-design-system/notifications.js",
       "source_location": "L48",
+      "weight": 1.0
+    },
+    {
+      "source": "eco_design_system_notifications_present_resume",
+      "target": "eco_design_system_notifications_present_dismiss",
+      "relation": "indirect_call",
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "argument",
+      "source_file": "eco-design-system/notifications.js",
+      "source_location": "L60",
       "weight": 1.0
     },
     {
@@ -104337,5 +104409,5 @@
       "source_file": "mypages/users.html"
     }
   ],
-  "built_at_commit": "79047e01e4dd456485335b4cca2b56b7cdbfb256"
+  "built_at_commit": "72d5a5771bc10199324a201bde7b0b3c538b3efe"
 }

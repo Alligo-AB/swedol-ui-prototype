@@ -89,6 +89,7 @@
       font-family: 'Breuer Condensed', sans-serif; font-feature-settings: 'ss02' 1, 'ss03' 1, 'ss06' 1;
       font-size: 14px; font-weight: 400; line-height: 20px; letter-spacing: 0.36px; color: var(--color-text-tertiary); /* body-sm */
     }
+    .form-helper[hidden] { display: none; }   /* display:flex above would win over the hidden attribute */
     .form-helper .input-icon { color: inherit; }
     .form-helper--error { color: var(--color-text-danger-default); }
     .form-helper--success { color: var(--color-text-success-default); }

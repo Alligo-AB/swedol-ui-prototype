@@ -53,6 +53,14 @@
     host.appendChild(node);
     current = handle;
     setTimeout(function () { document.addEventListener('click', outside); }, 0);  /* the click that opened it must not close it */
+    /* auto-close waits while the pointer or keyboard focus is on the toast, then starts over */
+    function hold() { clearTimeout(timer); }
+    function resume() {
+      hold();
+      if (!done && opts.autoHide && !node.matches(':hover') && !node.contains(document.activeElement)) timer = setTimeout(dismiss, opts.autoHide);
+    }
+    node.addEventListener('mouseenter', hold); node.addEventListener('focusin', hold);
+    node.addEventListener('mouseleave', resume); node.addEventListener('focusout', resume);
     if (opts.autoHide) timer = setTimeout(dismiss, opts.autoHide);
     return handle;
   }

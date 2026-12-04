@@ -2386,37 +2386,71 @@
   .cart-sum__card, .cart-sum__go { box-shadow: var(--shadow-elevation-b-20); }   /* Figma update 2026-11-25: white surfaces carry elevation-b-20 */
   .cart-sum__card { background: var(--color-surface-raised-primary); padding: var(--dimension-spacing-space-16) var(--dimension-spacing-space-16) 0; }
   /* Free shipping (proposal 5, 2026-11-26): truck square + bar in the accent colour + one line of text; below it, while shipping is not free yet, two horizontal suggestions that cover the missing amount */
-  .cart-sum__ship { display: flex; flex-direction: column; padding-bottom: var(--dimension-spacing-space-16); border-bottom: 1px solid var(--color-border-primary); margin-bottom: var(--dimension-spacing-space-16); }
-  .cart-ship { display: flex; align-items: center; gap: var(--dimension-spacing-space-16); }
+  .cart-sum__ship { display: flex; flex-direction: column; padding-bottom: var(--dimension-spacing-space-16); border-bottom: 1px solid var(--color-border-primary); }
+  .cart-ship { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--dimension-spacing-space-8) var(--dimension-spacing-space-16); }
+  .cart-ship .cart-sum__bar { grid-column: 1 / -1; grid-row: 1; }   /* bar spans the whole card width, above icon and text (2026-12-03) */
   .cart-ship__ic { flex: none; display: flex; color: var(--color-text-primary); }   /* no box: the cart icon while the limit is not reached, the truck when shipping is free */
-  .cart-ship__ic .icon { color: inherit; }
-  .cart-ship__body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--dimension-spacing-space-8); }
+  .cart-ship__ic { position: relative; }
+  .cart-ship__ic .icon { color: inherit; display: block; width: 24px; height: 24px; font-size: 24px; line-height: 24px; }
+  .cart-ship__ic svg { position: absolute; inset: 0; overflow: visible; visibility: hidden; }   /* only visible while it morphs */
+  .cart-ship__ic.is-morph svg { visibility: visible; }
+  .cart-ship__ic.is-morph .icon { visibility: hidden; }
+  .cart-ship__body { display: contents; }
   .cart-sum__bar { height: 8px; background: var(--color-surface-05); }
-  .cart-sum__bar i { display: block; height: 100%; width: 0; background: var(--color-surface-information-default); transition: width var(--duration-medium-2) var(--ease-standard), background-color var(--duration-medium-2) var(--ease-standard); }   /* blue while shipping is not free yet, accent when it is */
-  .cart-sum__bar i.is-done { background: var(--color-accent-default); }
+  .cart-sum__bar i { display: block; height: 100%; width: 0; background: var(--color-surface-information-default); transition: width var(--duration-medium-2) var(--ease-standard), background-color var(--duration-medium-2) var(--ease-standard); }   /* blue while shipping is not free yet, success green when it is */
+  .cart-sum__bar i.is-done { background: var(--color-surface-success-default); }
   .cart-ship__body p { margin: 0; font-size: 16px; line-height: 22px; letter-spacing: 0.32px; color: var(--color-text-primary); font-feature-settings: 'ss02' 1, 'ss03' 1, 'ss06' 1; }
   .cart-ship__body b { font-weight: 600; white-space: nowrap; }   /* "FRI FRAKT" and the amount never split over two lines */
-  .cart-ship__sugg { margin-top: var(--dimension-spacing-space-24); }   /* no line between the bar and the suggestions */
-  .cart-ship__sugg[hidden] { display: none; }
+  .cart-ship__sugg { display: grid; grid-template-rows: 1fr; margin-top: var(--dimension-spacing-space-16); }   /* no line between the bar and the suggestions */
+  .cart-ship__sugg > div { overflow: hidden; min-height: 0; }
+  .cart-ship__sugg.is-off { grid-template-rows: 0fr; margin-top: 0; opacity: 0; visibility: hidden; }
+  .cart-ship__sugg.is-live { transition: grid-template-rows var(--duration-medium-2) var(--ease-standard), margin-top var(--duration-medium-2) var(--ease-standard), opacity var(--duration-medium-2) var(--ease-standard), visibility var(--duration-medium-2); }
+  @media (prefers-reduced-motion: reduce) { .cart-ship__sugg.is-live { transition: none; } }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .cart-ship__sugg h3 { margin: 0 0 var(--dimension-spacing-space-8); font-size: 16px; line-height: 22px; font-weight: 600; }
   .cart-ship__list { display: flex; flex-direction: column; gap: var(--dimension-spacing-space-8); }
-  .cart-mini { display: flex; align-items: center; gap: var(--dimension-spacing-space-12); padding: var(--dimension-spacing-space-8); background: var(--color-surface-raised-primary); border: 1px solid var(--color-border-primary); }
+  .cart-mini { position: relative; display: flex; align-items: center; gap: var(--dimension-spacing-space-12); padding: var(--dimension-spacing-space-8); background: var(--color-surface-raised-primary); border: 1px solid var(--color-border-primary); }
   .cart-mini img { flex: none; width: 56px; height: 56px; object-fit: contain; }
   .cart-mini__t { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; font-feature-settings: 'ss02' 1, 'ss03' 1, 'ss06' 1; }
   .cart-mini__t b { font-size: 14px; line-height: 18px; font-weight: 600; }
   .cart-mini__t small { font-size: 12px; line-height: 16px; color: var(--color-text-secondary); }
   .cart-mini__t span { font-size: 14px; line-height: 18px; font-weight: 600; }
-  .cart-mini .btn { flex: none; }
+  .cart-mini .btn { flex: none; position: relative; z-index: 1; }   /* above the stretched link */
+  /* whole card is a link, as the replacement card on pdp.html: hover border, arrow nudges on hover and focus */
+  .cart-mini:hover { border-color: var(--color-border-hover); }
+  .cart-mini:has(.btn:hover) { border-color: var(--color-border-primary); }   /* over the button: not the link */
+  .cart-mini__link { color: inherit; text-decoration: none; outline: none; }
+  .cart-mini__link::after { content: ''; position: absolute; inset: 0; }
+  .cart-mini__link:focus-visible::after { outline: 2px solid var(--color-border-focus); outline-offset: 2px; }
+  .cart-mini__end { flex: none; align-self: stretch; display: flex; flex-direction: column; align-items: flex-end; justify-content: space-between; gap: var(--dimension-spacing-space-4); }
+  .cart-mini__arrow { color: inherit; pointer-events: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    .cart-mini__arrow { transition: transform var(--duration-fast-2) var(--ease-standard); }
+    .cart-mini:hover .cart-mini__arrow, .cart-mini:focus-within .cart-mini__arrow { transform: translateX(4px); }
+    .cart-mini:has(.btn:hover) .cart-mini__arrow, .cart-mini:has(.btn:focus-visible) .cart-mini__arrow { transform: none; }   /* the button does not lead to the product page */
+  }
+  .cart-mini__ok { display: block; font-size: 20px; color: inherit; animation: cart-ful-swap var(--duration-medium-2) var(--ease-decelerate-emphasized) both; }
+  @media (prefers-reduced-motion: reduce) { .cart-mini__ok { animation: none; } }
   .cart-sum__lines { margin: 0; padding: var(--dimension-spacing-space-16) 0 var(--dimension-spacing-space-16);   /* 16px between the divider above and "Summa varukorg" (2026-11-27) */ list-style: none; display: flex; flex-direction: column; gap: var(--dimension-spacing-space-8); }
   .cart-sum__line { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--dimension-spacing-space-8); font-size: 17px; line-height: 24px; letter-spacing: 0.32px; color: var(--color-text-primary); font-feature-settings: 'ss02' 1, 'ss03' 1, 'ss06' 1; }
   .cart-sum__line[hidden] { display: none; }
   .cart-sum__line > :last-child { white-space: nowrap; text-align: right; }
   .cart-sum__total { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--dimension-spacing-space-8); padding: var(--dimension-spacing-space-24) 0; border-top: 1px solid var(--color-border-primary); border-bottom: 1px solid var(--color-border-primary); font-size: 24px; line-height: 28px; font-weight: 600; color: var(--color-text-action-primary); font-feature-settings: 'ss02' 1, 'ss03' 1; }
-  .cart-sum__code .collapsible-wrap { border-bottom: 0; }
-  .cart-sum__code .collapsible-item { padding-inline: 0; }
-  .cart-code { display: flex; align-items: flex-start; gap: var(--dimension-spacing-space-8); padding-bottom: var(--dimension-spacing-space-24); }
-  .cart-code .input-wrap { flex: 1; min-width: 0; }
+  /* Discount code (Figma Cart - Checkout 1:55154): Small collapsible, body-sm bold title, no gap above the field, 16px below it */
+  .cart-sum__code.collapsible-wrap { border-bottom: 0; padding-bottom: 0; }
+  .cart-sum__code .collapsible-item { padding-inline: 0; gap: var(--dimension-spacing-space-8); }
+  .cart-sum__code .collapsible-item__label { font-size: 14px; line-height: 20px; letter-spacing: 0.36px; }
+  .cart-code { display: flex; align-items: flex-start; gap: var(--dimension-spacing-space-8); margin-top: 0; padding-bottom: var(--dimension-spacing-space-16); }
+  .cart-code .form-field { flex: 1; min-width: 0; }
+  .cart-code .form-helper { margin: 0; }
   .cart-code .btn { flex: none; }
+  @media (max-width: 768px) { .cart-code .btn { --btn-fs: 12px; --btn-lh: 12px; --btn-ls: 0.48px; --btn-ff: 'ss02' 1, 'ss03' 1; } }   /* label-sm below 769px, label-md from 769px (btn--sm) */
+  /* discount code motion (2026-12-03): the row slides in when the code is accepted, the field shakes on a wrong code; the total rolls (.cart-roll) */
+  #cs-code-li.is-in { animation: cart-code-in var(--duration-medium-2) var(--ease-decelerate-emphasized) both; }
+  .cart-code .input-box.is-shake { animation: cart-code-shake var(--duration-medium-2) var(--ease-standard); }
+  @keyframes cart-code-in { from { opacity: 0; transform: translateY(calc(var(--dimension-spacing-space-8) * -1)); } to { opacity: 1; transform: none; } }
+  @keyframes cart-code-shake { 20%, 60% { transform: translateX(calc(var(--dimension-spacing-space-4) * -1)); } 40%, 80% { transform: translateX(var(--dimension-spacing-space-4)); } }
+  @media (prefers-reduced-motion: reduce) { #cs-code-li.is-in, .cart-code .input-box.is-shake { animation: none; } }
   .cart-sum__go { display: flex; width: 100%; }
   .cart-sum__go .btn { width: 100%; }   /* 56px (btn--lg); 72px beside the list from 1281px */
   .cart-sum__trust { display: flex; justify-content: center; gap: 6.588px; padding-top: var(--dimension-spacing-space-24); }   /* 6.588px: Figma, no token */
@@ -2461,6 +2495,8 @@
   @media (min-width: 640px) { .cart-sum__card { padding: var(--dimension-spacing-space-24) var(--dimension-spacing-space-24) 0; } .cart-sticky { left: var(--px-full); right: var(--px-full); bottom: var(--dimension-spacing-space-32); } }
   /* sm (640-768px): the list is a card inset by the page margin (32px), 24px inside, like the summary card */
   @media (min-width: 640px) and (max-width: 768px) { .cart-card { margin-inline: 0; padding: var(--dimension-spacing-space-24); } }
+  @media (min-width: 769px) and (max-width: 1280px) { .cart-card { padding-inline: var(--dimension-spacing-space-24); } }   /* md + lg: 24px sides, the band still bleeds to the screen edge */
+  @media (min-width: 1024px) and (max-width: 1280px) { .section--first, .cart-sticky { --px-full: 32px; } }   /* lg: title, pagination and button 32px (page default 40) */
   @media (min-width: 1281px) {
     .cart { grid-template-columns: minmax(0, 1fr) 282px; gap: 0 var(--dimension-spacing-space-32); }
     /* the summary sticks only within row 1 (the table card), so it never scrolls past the table's bottom edge into "Visa fler resultat" */
@@ -2561,9 +2597,9 @@
       <div class="cart-sum__stick">
       <div class="cart-sum__card">
         <div class="cart-sum__ship">
-          <div class="cart-ship"><span class="cart-ship__ic"><span class="icon" id="cart-ship-ic" aria-hidden="true">add_shopping_cart</span></span>
+          <div class="cart-ship"><span class="cart-ship__ic"><span class="icon" id="cart-ship-glyph" aria-hidden="true">add_shopping_cart</span><svg id="cart-ship-ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><g><path d="M1 3 L3.4 3 L7.5 11.8 L6 14.7 L7.3 16 L19 16"/><path d="M7.5 12 L11.5 12 L15.8 12 L18 8.2 L20.4 4"/><path d="M12 1 L12 9"/><path d="M8 5 L16 5"/><circle cx="7" cy="20" r="1"/><circle cx="17" cy="20" r="1"/></g></svg></span>
             <div class="cart-ship__body"><div class="cart-sum__bar" role="progressbar" aria-label="Framsteg mot fri frakt" aria-valuemin="0" aria-valuemax="100"><i id="cart-ship-bar"></i></div><p id="cart-ship-text"></p></div></div>
-          <div class="cart-ship__sugg" id="cart-ship-sugg" hidden><h3>Passar bra till din order</h3><div class="cart-ship__list" id="cart-ship-list"></div></div>
+          <div class="cart-ship__sugg is-off" id="cart-ship-sugg"><div><h3>Passar bra till din order</h3><div class="cart-ship__list" id="cart-ship-list"></div></div></div>
         </div>
         <div class="cart-sum__pick" id="cart-pick" hidden>
           <div class="form-field"><label class="form-label form-label--sm" for="cart-store">Hämtbutik</label><div class="input-wrap"><select class="form-select form-select--sm" id="cart-store"></select><span class="form-select-arrow" aria-hidden="true">arrow_drop_down</span></div></div>
@@ -2577,13 +2613,13 @@
           <li class="cart-sum__line"><span>Moms</span><span id="cs-vat"></span></li>
         </ul>
         <div class="cart-sum__total"><span>Totalt</span><span id="cs-total"></span></div>
-        <div class="cart-sum__code collapsible-wrap">
+        <div class="cart-sum__code collapsible-wrap collapsible-wrap--small">
           <div class="collapsible-item" onclick="toggleCollapsible(this)">
             <div class="collapsible-item__left"><span class="ms">percent_discount</span><span class="collapsible-item__label">Lägg till rabattkod</span></div>
             <div class="collapsible-item__chevron"><span class="ms">expand_more</span></div>
           </div>
           <div class="collapsible-item__content" id="cs-code">
-            <div class="cart-code"><div class="input-wrap"><div class="input-box input-box--sm" id="cs-code-box"><input class="form-input" id="cs-code-in" type="text" placeholder="Fyll i rabattkod" aria-label="Rabattkod" autocomplete="off"></div><p class="input-message" id="cs-code-msg" hidden></p></div><button type="button" class="btn btn--secondary btn--sm" id="cs-code-btn"><span class="btn__label">Använd</span></button></div>
+            <div class="cart-code"><div class="form-field"><div class="input-wrap"><div class="input-box input-box--sm" id="cs-code-box"><input class="form-input" id="cs-code-in" type="text" placeholder="Fyll i rabattkod" aria-label="Rabattkod" autocomplete="off"></div></div><p class="form-helper form-helper--error" id="cs-code-msg" role="alert" hidden></p></div><button type="button" class="btn btn--secondary btn--sm" id="cs-code-btn"><span class="btn__label">Använd</span></button></div>
           </div>
         </div>
       </div>
@@ -2718,29 +2754,74 @@
 
   /* suggestions that cover the missing amount (mock accessories, prices ex. VAT): cheapest items that reach the limit first, then the most expensive ones */
   var SUGG = [
-    { name: 'Knäskydd Pro', art: '1253099', price: 329, img: '/images/pdp-acc-pocket.png' },
-    { name: 'Arbetshandske', art: '1253100', price: 315, img: '/images/pdp-alt-bla.jpg' },
-    { name: 'Hörselkåpa', art: '1253101', price: 249, img: '/images/pdp-alt-svart.jpg' },
-    { name: 'Ficklampa', art: '1253102', price: 459, img: '/images/pdp-acc-pocket.png' }
+    { name: 'Knäskydd Pro', art: '1253099', price: 329, img: '/images/pdp-gallery-kneepads.png' },
+    { name: 'Vinterhandske', art: '1253100', price: 315, img: '/images/product-vinterhandske.jpg' },
+    { name: 'Skyddsglasögon', art: '1253101', price: 249, img: '/images/product-skyddsglasogon.jpg' },
+    { name: 'Borrskruvdragare', art: '1253102', price: 459, img: '/images/product-borrskruvdragare.jpg' },
+    { name: 'Skyddssko', art: '1253103', price: 899, img: '/images/product-skyddssko.jpg' },
+    { name: 'Regnställ', art: '1253104', price: 549, img: '/images/product-regnstall.jpg' }
   ];
+  var suggHold = false;
   function renderSugg(left) {
-    var box = $('cart-ship-sugg'); if (!left) { box.hidden = true; return; }
+    if (suggHold) return;   /* the added product keeps its check mark for a moment */
+    var box = $('cart-ship-sugg'); if (!box.classList.contains('is-live')) setTimeout(function () { box.classList.add('is-live'); }, 100);   /* no unfold on page load */
+    if (!left) { box.classList.add('is-off'); return; }
     var inCart = {}; C().items().forEach(function (i) { inCart[i.sku || String(i.id).split('|').pop()] = 1; });
-    var pool = SUGG.filter(function (p) { return !inCart[p.art]; });
-    var cover = pool.filter(function (p) { return p.price >= left; }).sort(function (a, b) { return a.price - b.price; });
-    var rest = pool.filter(function (p) { return p.price < left; }).sort(function (a, b) { return b.price - a.price; });
-    var pick = cover.concat(rest).slice(0, 2);
-    box.hidden = !pick.length;
+    /* always two until shipping is free: products not in the cart first, then ones already there (adding one more raises its quantity) */
+    function rank(pool) {
+      var cover = pool.filter(function (p) { return p.price >= left; }).sort(function (a, b) { return a.price - b.price; });
+      return cover.concat(pool.filter(function (p) { return p.price < left; }).sort(function (a, b) { return b.price - a.price; }));
+    }
+    var pick = rank(SUGG.filter(function (p) { return !inCart[p.art]; })).concat(rank(SUGG.filter(function (p) { return inCart[p.art]; }))).slice(0, 2);
+    box.classList.remove('is-off');
     $('cart-ship-list').innerHTML = pick.map(function (p) {
-      return '<div class="cart-mini"><img src="' + esc(p.img) + '" alt=""><div class="cart-mini__t"><b>' + esc(p.name) + '</b><small>Art.nr ' + esc(p.art) + '</small><span>' + kr(p.price) + '</span></div><button type="button" class="btn btn--secondary btn--xs" data-sugg="' + esc(p.art) + '"><span class="btn__label">Lägg till</span></button></div>';
+      return '<div class="cart-mini"><img src="' + esc(p.img) + '" alt=""><div class="cart-mini__t"><b><a class="cart-mini__link" href="/pdp.html">' + esc(p.name) + '</a></b><small>Art.nr ' + esc(p.art) + '</small><span>' + kr(p.price) + '</span></div><div class="cart-mini__end"><span class="icon cart-mini__arrow" aria-hidden="true">arrow_right_alt</span><button type="button" class="btn btn--secondary btn--xs" data-sugg="' + esc(p.art) + '"><span class="btn__label">Lägg till</span></button></div></div>';
     }).join('');
   }
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-sugg]'); if (!b) return;
-    var p = SUGG.filter(function (x) { return x.art === b.dataset.sugg; })[0]; if (!p) return;
+    var p = SUGG.filter(function (x) { return x.art === b.dataset.sugg; })[0]; if (!p || b.getAttribute('aria-disabled')) return;
+    b.style.minWidth = b.offsetWidth + 'px'; b.setAttribute('aria-disabled', 'true'); b.setAttribute('aria-label', 'Tillagd');
+    b.querySelector('.btn__label').innerHTML = '<span class="icon cart-mini__ok" aria-hidden="true">check</span>';
+    suggHold = true; setTimeout(function () { suggHold = false; render(); }, 1200);
     C().add({ id: p.name + '|' + p.art, name: p.name, desc: 'Art.nr ' + p.art, img: p.img, price: p.price, old: 0, qty: 1, sku: p.art });
     toast(p.name, 'Lades i varukorgen');
   });
+
+  /* free-shipping icon (2026-12-03): the cart strokes reshape into the truck once the bar is full, and back. SMIL: morphs paths in every browser with the ECO easing. */
+  var SHIP_ICON = [   /* [element, attribute, cart, truck] in the order of the SVG children */
+    [0, 'd', 'M1 3 L3.4 3 L7.5 11.8 L6 14.7 L7.3 16 L19 16', 'M15 5 L15 9 L15 17 L13 17 L11 17 L9 17'],
+    [1, 'd', 'M7.5 12 L11.5 12 L15.8 12 L18 8.2 L20.4 4', 'M15 9 L19 9 L22 13 L22 17 L21 17'],
+    [2, 'd', 'M12 1 L12 9', 'M2 5 L2 17'], [3, 'd', 'M8 5 L16 5', 'M2 5 L15 5'],
+    [4, 'cx', 7, 6], [4, 'cy', 20, 18], [4, 'r', 1, 2], [5, 'cx', 17, 18], [5, 'cy', 20, 18], [5, 'r', 1, 2]
+  ], shipDone = null, shipTimers = [];
+  function shipIcon(done) {
+    if (done === shipDone) return;
+    var svg = $('cart-ship-ic'), glyph = $('cart-ship-glyph'), wrap = svg.parentNode, move = shipDone !== null && !matchMedia('(prefers-reduced-motion: reduce)').matches; shipDone = done;
+    var name = done ? 'local_shipping' : 'add_shopping_cart';
+    shipTimers.forEach(clearTimeout); shipTimers = []; svg.querySelectorAll('animate').forEach(function (a) { a.remove(); }); wrap.classList.remove('is-morph');
+    if (!move) { glyph.textContent = name; return; }
+    var css = getComputedStyle(document.documentElement), ms = function (n) { return parseFloat(css.getPropertyValue(n)); };
+    var dur = ms('--duration-slow-3') || 550, wait = done ? ms('--duration-medium-2') || 300 : 0;   /* the bar fills first, then the cart turns */
+    SHIP_ICON.forEach(function (m) {
+      var el = svg.firstElementChild.children[m[0]], from = m[done ? 2 : 3], to = m[done ? 3 : 2], a = document.createElementNS('http://www.w3.org/2000/svg', 'animate');
+      el.setAttribute(m[1], from);
+      [['attributeName', m[1]], ['from', from], ['to', to], ['dur', dur + 'ms'], ['fill', 'freeze'], ['begin', 'indefinite'], ['calcMode', 'spline'], ['keyTimes', '0;1'], ['keySplines', '.35 0 .35 1']].forEach(function (x) { a.setAttribute(x[0], x[1]); });   /* --ease-standard */
+      el.appendChild(a); a.beginElementAt(wait / 1000);
+    });
+    shipTimers.push(setTimeout(function () { wrap.classList.add('is-morph'); }, wait), setTimeout(function () {
+      glyph.textContent = name; wrap.classList.remove('is-morph');
+      if (done) glyph.animate([{ transform: 'none' }, { transform: 'translateX(4px)' }, { transform: 'none' }], { duration: dur, easing: 'cubic-bezier(.35, 0, .35, 1)' });   /* the truck pulls away and settles */
+    }, wait + dur));
+  }
+
+  var shipLeft = null;
+  function shipText(left) {
+    if (left === shipLeft) return;
+    var old = shipLeft, roll = old && left && !matchMedia('(prefers-reduced-motion: reduce)').matches; shipLeft = left;
+    $('cart-ship-text').innerHTML = left ? 'Handla för <b>' + (roll ? '<span class="cart-roll" aria-hidden="true"><span>' + kr(old) + '</span><span>' + kr(left) + '</span></span><span class="visually-hidden">' + kr(left) + '</span>' : kr(left)) + '</b> till och få <b>FRI FRAKT</b>' : 'Snyggt! Du har fått <b>FRI FRAKT</b>';
+    var r = roll && $('cart-ship-text').querySelector('.cart-roll'); if (r) { void r.offsetWidth; r.classList.add('is-rolling'); }
+  }
 
   function render() {
     var all = view(), n = C().items().length, units = C().count();
@@ -2761,7 +2842,7 @@
     var cd = code ? net * code.pct / 100 : 0; net -= cd; homeNet -= code ? homeNet * code.pct / 100 : 0; $('cs-code-li').hidden = !code; if (code) $('cs-code-v').textContent = code.code + ' -' + code.pct + '%';
     var ship = homeNet >= FREE_FROM || !homeN ? 0 : SHIP, vat = (net + ship) * VAT, left = Math.max(0, FREE_FROM - homeNet);
     $('cs-sub').textContent = kr(gross); var pd = gross ? Math.round((1 - (net + cd) / gross) * 100) : 0; $('cs-disc-li').hidden = pd <= 0; $('cs-disc').textContent = pd + '%';
-    $('cs-ship').textContent = ship ? kr(ship) : homeN ? 'Fri frakt' : 'Ingen frakt'; $('cs-vat').textContent = kr(vat); $('cs-total').textContent = kr(net + ship + vat);
+    $('cs-ship').textContent = ship ? kr(ship) : homeN ? 'Fri frakt' : 'Ingen frakt'; $('cs-vat').textContent = kr(vat); setTotal(kr(net + ship + vat));
     $('cart-ship-bar').style.width = Math.min(100, homeNet / FREE_FROM * 100) + '%';
     $('cart-ship-bar').parentNode.setAttribute('aria-valuenow', Math.round(Math.min(100, homeNet / FREE_FROM * 100)));
     document.querySelector('.cart-sum__ship').hidden = !homeN;   /* nothing is shipped: no free-shipping bar */
@@ -2772,9 +2853,9 @@
       sel.value = storeName();
       $('cart-split').textContent = (homeN ? homeN + (homeN === 1 ? ' vara levereras hem. ' : ' varor levereras hem. ') : '') + (pickN ? pickN + (pickN === 1 ? ' vara hämtas' : ' varor hämtas') + ' i ' + storeName() + ', kostnadsfritt.' : 'Ingen vara hämtas i butik.');
     }
-    $('cart-ship-text').innerHTML = left ? 'Handla för <b>' + kr(left) + '</b> till och få <b>FRI FRAKT</b>' : 'Snyggt! Du har fått <b>FRI FRAKT</b>';
+    shipText(left);
     $('cart-ship-bar').classList.toggle('is-done', !left);
-    $('cart-ship-ic').textContent = left ? 'add_shopping_cart' : 'local_shipping';
+    shipIcon(!left);
     renderSugg(left);
     /* checkout blocker: only a row that can be neither picked up nor shipped (fulfilment 'none') stops the checkout */
     var bl = C().items().filter(function (i) { return i.pick && fulOf(i) === 'none'; }), nb = bl.length, bx = $('cart-block'), go = $('cart-go'), sg = $('cart-sticky-go');
@@ -2858,6 +2939,15 @@
     C().add({ id: v, name: 'Carpenter soul hantverksbyxa stretch svart', desc: 'Storlek: C52/152', img: '/images/pdp-gallery-front.png', price: 1200, old: 1400, qty: 1 });
     $('cd-sku').value = ''; cdClose(); toast('Artikel ' + v, 'lades i varukorgen.');
   });
+  /* total: the old amount rolls up and out when it changes (not on first load) */
+  var shownTotal = null;
+  function setTotal(v) {
+    var el = $('cs-total'), old = shownTotal; if (v === old) return; shownTotal = v;
+    if (old === null || matchMedia('(prefers-reduced-motion: reduce)').matches) { el.textContent = v; return; }
+    el.innerHTML = '<span class="cart-roll" aria-hidden="true"><span>' + old + '</span><span>' + v + '</span></span><span class="visually-hidden">' + v + '</span>';
+    var roll = el.firstChild; void roll.offsetWidth; roll.classList.add('is-rolling');
+  }
+  function replay(el, cls) { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
   /* discount code */
   function codeUI() {
     var inp = $('cs-code-in'), btn = $('cs-code-btn'); inp.value = code ? code.code : inp.value; inp.readOnly = !!code;
@@ -2867,8 +2957,8 @@
     var inp = $('cs-code-in'), box = $('cs-code-box'), msg = $('cs-code-msg');
     if (code) { code = null; inp.value = ''; sessionStorage.removeItem('eco-cart-code'); codeUI(); render(); return; }
     var v = inp.value.trim();
-    if (v === '1234') { code = { code: v, pct: 40 }; sessionStorage.setItem('eco-cart-code', JSON.stringify(code)); box.classList.remove('input-box--error'); msg.hidden = true; codeUI(); render(); if (window.ECO_N) ECO_N.showEcomToast({ variant: 'info', name: 'Rabattkoden ' + v, text: 'är tillagd.' }); }
-    else { box.classList.add('input-box--error'); msg.hidden = false; msg.textContent = v ? 'Rabattkoden gäller inte.' : 'Fyll i en rabattkod.'; }
+    if (v === '1234') { code = { code: v, pct: 40 }; sessionStorage.setItem('eco-cart-code', JSON.stringify(code)); box.classList.remove('input-box--error'); msg.hidden = true; codeUI(); render(); replay($('cs-code-li'), 'is-in'); if (window.ECO_N) ECO_N.showEcomToast({ variant: 'info', name: 'Rabattkoden ' + v, text: 'är tillagd.' }); }
+    else { box.classList.add('input-box--error'); msg.hidden = false; msg.textContent = v ? 'Rabattkoden gäller inte.' : 'Fyll i en rabattkod.'; var c = $('cs-code'); c.style.maxHeight = c.scrollHeight + 'px'; replay(box, 'is-shake'); }
   });
   $('cs-code-in').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('cs-code-btn').click(); });
   $('cs-code-in').addEventListener('input', function () { $('cs-code-box').classList.remove('input-box--error'); $('cs-code-msg').hidden = true; });

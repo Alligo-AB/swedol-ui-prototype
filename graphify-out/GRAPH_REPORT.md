@@ -1,21 +1,21 @@
-# Graph Report - swedol-ui-prototype  (2026-12-02)
+# Graph Report - swedol-ui-prototype  (2026-12-03)
 
 ## Corpus Check
-- 418 files · ~2,705,474 words
+- 418 files · ~2,675,920 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 4056 nodes · 4787 edges · 365 communities (335 shown, 18 thin omitted)
-- Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 123 edges (avg confidence: 0.83)
+- 4058 nodes · 4791 edges · 370 communities (339 shown, 19 thin omitted)
+- Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 126 edges (avg confidence: 0.83)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `79047e01`
+- Built from commit: `72d5a577`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
-- input.css
+- Doc page generator (gen/)
 - gen_ah_group_card_widget.py
 - pageNav
 - Persona 2 – Lars, senior snickare och arbetsledare (kundtyp *Effektivitet och säkerhet*)
@@ -143,7 +143,7 @@
 - Dark mode
 - How to implement
 - Agentic JavaScript Tools
-- badge.css
+- input.css
 - CSS: Modern Architecture
 - How to implement
 - Build a popup menu
@@ -261,7 +261,7 @@
 - 2. Styles
 - Equal-Width Text Lines
 - Shaped Cutouts
-- segment-control.html
+- js/range.js
 - Animate to Intrinsic Sizes
 - Detecting support for at-rules when `@supports at-rule()` isn’t appropriate { #detecting-at-rules-without-supports-at-rule }
 - Implementation
@@ -368,6 +368,11 @@
 - Persistent Top Layer UI
 - Platform Controls Dismiss Dialog
 - Accessible generated content
+- tokens-loader.js
+- Icon picker (ECO Design System)
+- Range (ECO Design System)
+- Modal component
+- css-template.md
 
 ## God Nodes (most connected - your core abstractions)
 1. `input.css` - 39 edges
@@ -448,11 +453,11 @@
 - **Användare page versions** — mypages_users, mypages_users_v1, mypages_users_dashboard [INFERRED 0.85]
 - **Användare page versions** — mypages_users, mypages_users_v1, mypages_users_dashboard [INFERRED 0.85]
 
-## Communities (365 total, 18 thin omitted)
+## Communities (370 total, 19 thin omitted)
 
-### Community 0 - "input.css"
-Cohesion: 0.14
-Nodes (20): input.css, radio.css, Doc page generator (gen/), Badge (docs page), Checkbox: Code (docs page), Colors, Shadows &amp; Elevation, Motion (+12 more)
+### Community 0 - "Doc page generator (gen/)"
+Cohesion: 0.18
+Nodes (7): action-link.css, Doc page generator (gen/), Action link, Button, Button group, Collapsible, Generator for the three-page component docs
 
 ### Community 1 - "gen_ah_group_card_widget.py"
 Cohesion: 0.10
@@ -479,16 +484,16 @@ Cohesion: 0.05
 Nodes (16): crumbs(), emit(), head(), intro(), old_js(), page(), PG(), Frame for the three-page component docs (reference: tooltip.html / tooltip-… (+8 more)
 
 ### Community 7 - "eco-button skill"
-Cohesion: 0.17
-Nodes (20): Banner notification: CSS template, Contents, eco-banner-notification skill, eco-button skill, eco-inline-link skill, eco-inline-notification skill, eco-modal-ecom skill (E-Com Modal), eco-motion skill (easing, duration, campaign motion) (+12 more)
+Cohesion: 0.16
+Nodes (22): eco-banner-notification skill, eco-button skill, eco-inline-link skill, eco-inline-notification skill, eco-modal-ecom skill (E-Com Modal), eco-motion skill (easing, duration, campaign motion), eco-tile-link skill, Tile Link variants Brand/Label+Icon/Label Only (+14 more)
 
 ### Community 8 - "Public page template (Regular Page)"
 Cohesion: 0.10
 Nodes (30): Site overview (index.html), alligo-design-tokens (unpkg CSS), styles.css (shared page styles), Adressbok page, Cookie Banner page, Cookie Banner page (v1), Min sida dashboard test page, My Pages template (logged-in) (+22 more)
 
 ### Community 9 - "notifications.js"
-Cohesion: 0.22
-Nodes (24): B(), banner(), button(), closeBtn(), e(), ecom(), el(), ic() (+16 more)
+Cohesion: 0.20
+Nodes (26): B(), banner(), button(), closeBtn(), e(), ecom(), el(), ic() (+18 more)
 
 ### Community 10 - "kernel.js"
 Cohesion: 0.11
@@ -515,8 +520,8 @@ Cohesion: 0.13
 Nodes (15): box(), font(), panel(), Add a title strip above an image., sheet(), vbrace(), fig_pair(), AX() (+7 more)
 
 ### Community 16 - "CLAUDE.md (project design guidelines)"
-Cohesion: 0.15
-Nodes (13): Checkout leverans - tre forslag (page), CLAUDE.md (project design guidelines), eco-breadcrumb skill (Breadcrumb), eco-pagination skill (load more), eco-role-tier-card skill (Draft), Design-skill suggestions are proposals, ECO breakpoints (xs/sm/md/lg/xl, md=769px), Identity is fixed, solutions are open (+5 more)
+Cohesion: 0.12
+Nodes (15): Checkout leverans - tre forslag (page), CLAUDE.md (project design guidelines), eco-breadcrumb skill (Breadcrumb), eco-pagination skill (load more), eco-role-tier-card skill (Draft), eco-tooltip skill, Global data-tooltip, Design-skill suggestions are proposals (+7 more)
 
 ### Community 17 - "eco-doc-page skill (docs page structure)"
 Cohesion: 0.10
@@ -547,8 +552,8 @@ Cohesion: 0.15
 Nodes (13): Axes, CSS, Filter list in a drawer (reference: `eco-design-system/tokens.html`, 2026-10-23), Flags (for design), HTML structure, List Item (ECO Design System), Rules, Size model (+5 more)
 
 ### Community 24 - "Tabs (ECO Design System)"
-Cohesion: 0.13
-Nodes (14): Anatomy, Choosing Primary or Secondary, Flags for design, HTML structure, On-page navigation (docs), On-page navigation (`tab-bar--page`), Rules, Size model (+6 more)
+Cohesion: 0.17
+Nodes (12): Anatomy, Choosing Primary or Secondary, Flags for design, HTML structure, On-page navigation (docs), On-page navigation (`tab-bar--page`), Rules, Size model (+4 more)
 
 ### Community 25 - "attach"
 Cohesion: 0.35
@@ -567,8 +572,8 @@ Cohesion: 0.29
 Nodes (9): components css role tier stylesheet, components css section stylesheet, role-tier-card.html docs page, role-tier-card-code.html docs page, Role Tier Card component, role-tier-card-specifications.html docs page, section-code.html docs page, Section component (+1 more)
 
 ### Community 29 - "eco-pill-segment-control skill"
-Cohesion: 0.10
-Nodes (30): eco-checkbox skill, eco-elevation skill, eco-icon-picker skill, Behavior (same everywhere), Flags, Icon picker (ECO Design System), Rules, Use it (+22 more)
+Cohesion: 0.17
+Nodes (20): eco-checkbox skill, eco-elevation skill, eco-icon-picker skill, eco-input skill, eco-pill-segment-control skill, Fluid width at xs only, Sliding pill thumb, eco-radio skill (+12 more)
 
 ### Community 30 - "Docs shell: navigation, hub, footer, frame"
 Cohesion: 0.22
@@ -639,8 +644,8 @@ Cohesion: 0.50
 Nodes (5): Role tier comparison (Standard vs Administrator), Feature comparison page (permission levels), Feature comparison with role tiers page, Feature comparison roles (backup), Erbjudandedagar campaign page
 
 ### Community 49 - "select.css"
-Cohesion: 0.22
-Nodes (14): menu.css, range.css, select.css, ECO Select component, Banner: Code (docs page), modal-code.html docs page, Modal component, modal-specifications.html docs page (+6 more)
+Cohesion: 0.42
+Nodes (10): menu.css, range.css, select.css, Banner: Code (docs page), E-Com Toast, Toast: Specifications, Banner, Input (old docs page) (+2 more)
 
 ### Community 50 - "link_large"
 Cohesion: 0.33
@@ -747,8 +752,8 @@ Cohesion: 0.27
 Nodes (9): ARROW, CARET, flat(), G, GW(), lay(), LINES, mount() (+1 more)
 
 ### Community 91 - "docs.css"
-Cohesion: 0.14
-Nodes (21): action-link.css, inline-link.css, list-item.css, notifications.css, pagination.css, role-tier.css, docs.css, Divider (old docs page) (+13 more)
+Cohesion: 0.12
+Nodes (25): inline-link.css, list-item.css, notifications.css, pagination.css, role-tier.css, docs.css, Divider (old docs page), Icon picker (old docs page) (+17 more)
 
 ### Community 92 - "build-docs.mjs"
 Cohesion: 0.29
@@ -879,8 +884,8 @@ Cohesion: 0.83
 Nodes (3): init(), limits(), sync()
 
 ### Community 133 - "js/tabs.js"
-Cohesion: 0.15
-Nodes (24): textarea.css, tile-link.css, init(), choose(), close(), holder(), leave(), openMenu() (+16 more)
+Cohesion: 0.17
+Nodes (23): switch.css, textarea.css, tile-link.css, choose(), close(), holder(), leave(), openMenu() (+15 more)
 
 ### Community 134 - "Dark mode"
 Cohesion: 0.07
@@ -894,9 +899,9 @@ Nodes (23): Allow password pasting, Build a sign-up form that follows best pract
 Cohesion: 0.08
 Nodes (23): Agentic JavaScript Tools, API Notes, Cancelling in-flight executions, Controlling cross-origin tool exposure with `exposedTo`, Declaring Return Values with `outputSchema`, Defining Parameters, Discovering available tools with `getTools()`, Execution Patterns (+15 more)
 
-### Community 137 - "badge.css"
-Cohesion: 0.37
-Nodes (11): badge.css, button.css, divider.css, tabs.css, ECO Tabs component, Breadcrumb Bar: Code (docs page), Breadcrumb Base: Code (docs page), Button: Code (docs page) (+3 more)
+### Community 137 - "input.css"
+Cohesion: 0.27
+Nodes (17): badge.css, button.css, divider.css, input.css, radio.css, tabs.css, ECO Tabs component, Badge (docs page) (+9 more)
 
 ### Community 138 - "CSS: Modern Architecture"
 Cohesion: 0.09
@@ -911,8 +916,8 @@ Cohesion: 0.09
 Nodes (21): Align menu item content, Animate open and close, Build a popup menu, Commands, links, and what makes a menu, Fallback strategies, Fallbacks & browser support for Anchor positioning, Fallbacks & browser support for focusgroup, Fallbacks & browser support for `:has()` (+13 more)
 
 ### Community 141 - "eco-add-component skill"
-Cohesion: 0.14
-Nodes (22): design-review skill, eco-action-link skill, eco-add-component skill, eco-colors skill, eco-divider skill, eco-section skill, Section padding per breakpoint, eco-spacing skill (+14 more)
+Cohesion: 0.18
+Nodes (18): design-review skill, eco-action-link skill, eco-add-component skill, eco-colors skill, eco-divider skill, eco-section skill, Section padding per breakpoint, eco-spacing skill (+10 more)
 
 ### Community 142 - "Guidelines"
 Cohesion: 0.10
@@ -947,8 +952,8 @@ Cohesion: 0.11
 Nodes (17): Basic markup, Fades, or shadows on any background: `IntersectionObserver`, Fading the edges, Fallback strategies, Fallbacks & browser support for focusgroup, Fallbacks & browser support for `hidden=until-found`, Fallbacks & browser support for `interpolate-size`, Fallbacks & browser support for scroll-driven animations (+9 more)
 
 ### Community 150 - "collapsible-specifications.html"
-Cohesion: 0.19
-Nodes (13): components/css/collapsible.css, components/js/collapsible.js, Storyblok collapsible widget, section.css, switch.css, ECO Switch component, Collapsible: Code (docs page), Switch: Code (+5 more)
+Cohesion: 0.42
+Nodes (5): components/css/collapsible.css, components/js/collapsible.js, Storyblok collapsible widget, section.css, Collapsible: Code (docs page)
 
 ### Community 151 - "Design review: Modal (AE-3543)"
 Cohesion: 0.11
@@ -1366,9 +1371,9 @@ Nodes (8): Basic implementation, Equal-Width Text Lines, Fallback strategies, Fo
 Cohesion: 0.22
 Nodes (8): Adjacent Element SVG Masking, Direct Element SVG Masking, Fallback strategies, Implementation, Overview, Shaped Cutouts, Using a Single CSS Gradient for Simple Cutouts, Using an SVG Mask
 
-### Community 255 - "segment-control.html"
-Cohesion: 0.42
-Nodes (7): pill-segment-control.css, init(), move(), ECO Pill segment control component, Pill segment control: Code, Pill segment control: Specifications, Pill segment control (old docs page)
+### Community 255 - "js/range.js"
+Cohesion: 0.21
+Nodes (12): pill-segment-control.css, init(), move(), init(), ECO Pill segment control component, ECO Toast component, ECO E-Com Toast component, Pill segment control: Code (+4 more)
 
 ### Community 256 - "Animate to Intrinsic Sizes"
 Cohesion: 0.25
@@ -1790,25 +1795,41 @@ Nodes (3): Fallback strategies, Persistent Top Layer UI, Reparenting open top-la
 Cohesion: 0.50
 Nodes (3): Accessibility considerations, Fallback strategies, Platform Controls Dismiss Dialog
 
+### Community 365 - "tokens-loader.js"
+Cohesion: 0.31
+Nodes (7): Colors, Shadows &amp; Elevation, Motion, Foundations, Typography, watch(), ECO foundations: colors, typography, spacing, elevation, motion
+
+### Community 366 - "Icon picker (ECO Design System)"
+Cohesion: 0.40
+Nodes (5): Behavior (same everywhere), Flags, Icon picker (ECO Design System), Rules, Use it
+
+### Community 367 - "Range (ECO Design System)"
+Cohesion: 0.40
+Nodes (5): Flags, Range (ECO Design System), Rules, States, Use it
+
+### Community 368 - "Modal component"
+Cohesion: 0.60
+Nodes (4): modal-code.html docs page, Modal component, modal-specifications.html docs page, eco design system notifications css stylesheet
+
 ## Knowledge Gaps
 - **2120 isolated node(s):** `ARROW`, `G`, `PAGE`, `BTN`, `SNAP` (+2115 more)
   These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 2575 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **18 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **19 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `eco-doc-page skill (docs page structure)` connect `eco-doc-page skill (docs page structure)` to `Component pages: template and three-page split`, `Foundation pages`, `Building blocks, spacing and cards`, `eco-add-component skill`, `Header art`, `CLAUDE.md (project design guidelines)`, `Component families: what is specific to each`, `storyblok-widgets.md`, `eco-card-animation/SKILL.md`, `Tabs (ECO Design System)`, `Table (ECO Design System) — first version`, `Docs shell: navigation, hub, footer, frame`?**
+- **Why does `eco-doc-page skill (docs page structure)` connect `eco-doc-page skill (docs page structure)` to `Component pages: template and three-page split`, `Foundation pages`, `Building blocks, spacing and cards`, `eco-add-component skill`, `Header art`, `CLAUDE.md (project design guidelines)`, `Component families: what is specific to each`, `storyblok-widgets.md`, `eco-card-animation/SKILL.md`, `Table (ECO Design System) — first version`, `Docs shell: navigation, hub, footer, frame`?**
   _High betweenness centrality (0.003) - this node is a cross-community bridge._
-- **Why does `CLAUDE.md (project design guidelines)` connect `CLAUDE.md (project design guidelines)` to `Persona 2 – Lars, senior snickare och arbetsledare (kundtyp *Effektivitet och säkerhet*)`, `eco-button skill`, `eco-doc-page skill (docs page structure)`, `eco-card-animation/SKILL.md`, `Tabs (ECO Design System)`, `Table (ECO Design System) — first version`, `eco-pill-segment-control skill`?**
+- **Why does `CLAUDE.md (project design guidelines)` connect `CLAUDE.md (project design guidelines)` to `Persona 2 – Lars, senior snickare och arbetsledare (kundtyp *Effektivitet och säkerhet*)`, `eco-button skill`, `eco-doc-page skill (docs page structure)`, `eco-card-animation/SKILL.md`, `Table (ECO Design System) — first version`, `eco-pill-segment-control skill`?**
   _High betweenness centrality (0.002) - this node is a cross-community bridge._
 - **Why does `eco-add-component skill` connect `eco-add-component skill` to `Adding a component to the design system`, `eco-doc-page skill (docs page structure)`, `eco-pill-segment-control skill`, `eco-button skill`?**
   _High betweenness centrality (0.002) - this node is a cross-community bridge._
 - **What connects `ARROW`, `G`, `PAGE` to the rest of the system?**
   _2120 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `input.css` be split into smaller, more focused modules?**
-  _Cohesion score 0.1350806451612903 - nodes in this community are weakly interconnected._
 - **Should `gen_ah_group_card_widget.py` be split into smaller, more focused modules?**
   _Cohesion score 0.10256410256410256 - nodes in this community are weakly interconnected._
 - **Should `pageNav` be split into smaller, more focused modules?**
   _Cohesion score 0.10752688172043011 - nodes in this community are weakly interconnected._
+- **Should `Persona 2 – Lars, senior snickare och arbetsledare (kundtyp *Effektivitet och säkerhet*)` be split into smaller, more focused modules?**
+  _Cohesion score 0.041666666666666664 - nodes in this community are weakly interconnected._
