@@ -226,3 +226,13 @@
     return xhr.responseText;
   })());
 </script>
+
+<!-- Littera session bar + chooser (part of the header). -->
+<script>
+  document.write((function () {
+    var xhr = new XMLHttpRequest();
+    xhr.open('GET', '/mypages/partials/littera.html?v=' + Date.now(), false);
+    xhr.send(null);
+    return xhr.responseText;
+  })());
+</script>

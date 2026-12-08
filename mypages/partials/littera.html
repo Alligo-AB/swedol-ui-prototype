@@ -1,0 +1,94 @@
+<!-- Littera session (prototype, mock data). Loaded by header.html. Does nothing until a "login" with littera access
+     is simulated (sessionStorage eco-login = 'littera', set by the scenario select on dashboard_test.html).
+     eco-littera: absent = not chosen yet (dialog opens), '' = shop as usual, otherwise the littera name. -->
+<link rel="stylesheet" href="/components/css/radio.css">
+<style>
+  .lit-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--dimension-spacing-space-4) var(--dimension-spacing-space-12); padding: var(--dimension-spacing-space-8) var(--dimension-spacing-space-16); background: var(--color-surface-raised-primary); border-bottom: 1px solid var(--color-border-primary); font-size: 14px; line-height: 20px; color: var(--color-text-primary); }
+  .lit-bar[hidden] { display: none; }
+  .lit-bar__project { color: var(--color-text-secondary); }
+  .lit-bar .inline-link { margin-left: auto; }
+  @media (min-width: 640px) { .lit-bar { padding-inline: var(--dimension-spacing-space-32); } }
+  @media (min-width: 769px) { .lit-bar { padding-inline: var(--px-full); } }
+
+  .lit-dialog { width: min(440px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); margin: auto; padding: var(--dimension-spacing-space-16); border: 0; background: var(--color-surface-raised-primary); color: var(--color-text-primary); box-shadow: var(--shadow-elevation-b-100); }
+  .lit-dialog::backdrop { background: var(--color-surface-opacity-black-20); }
+  .lit-dialog h2 { margin: 0 0 var(--dimension-spacing-space-8); font-size: 18px; line-height: 22px; font-weight: 600; }
+  .lit-dialog form > p { margin: 0 0 var(--dimension-spacing-space-16); font-size: 16px; line-height: 22px; color: var(--color-text-secondary); }
+  .lit-dialog .form-radio-group { gap: var(--dimension-spacing-space-12); }
+  .lit-dialog__project { margin-top: var(--dimension-spacing-space-8); padding-top: var(--dimension-spacing-space-12); border-top: 1px solid var(--color-border-secondary); font-size: 14px; line-height: 20px; color: var(--color-text-secondary); }
+  /* some pages carry a page-local .btn that resets the primary colours */
+  .lit-dialog .btn { --btn-h: 40px; --btn-bg: var(--color-surface-action-1); --btn-fg: var(--color-text-action-primary-inverted); width: 100%; margin-top: var(--dimension-spacing-space-24); }
+  @media (min-width: 769px) {
+    .lit-dialog { padding: var(--dimension-spacing-space-24); }
+    .lit-dialog h2 { font-size: 20px; line-height: 24px; }
+    .lit-dialog form > p { font-size: 17px; line-height: 24px; }
+  }
+</style>
+
+<div class="lit-bar" id="lit-bar" role="status" hidden>
+  <span id="lit-bar-text"></span>
+  <button type="button" class="inline-link inline-link--small" id="lit-bar-change">Byt</button>
+</div>
+
+<dialog class="lit-dialog" id="lit-dialog" aria-labelledby="lit-title">
+  <form method="dialog">
+    <h2 id="lit-title">Hur vill du handla?</h2>
+    <p>Handlar du mot ett littera gäller inställningarna för det littera.</p>
+    <fieldset class="form-radio-group" id="lit-options"></fieldset>
+    <button class="btn btn--primary btn--sm" value="ok"><span class="btn__label">Fortsätt</span></button>
+  </form>
+</dialog>
+
+<script>
+(function () {
+  var PROJECTS = {
+    'Brobygge Södertälje': { 'Södertälje syd 33': 'Skor, Varselkläder', 'Södertälje norr 32': 'Skyddsutrustning, Handskar' },
+    'Tunnel Syd': { 'Schakt 2': 'Verktyg, Belysning' }
+  };
+  var dialog = document.getElementById('lit-dialog'), bar = document.getElementById('lit-bar');
+  var projectOf = {};
+
+  function radio(value, label, hint) {
+    return '<div class="form-radio-field"><label class="form-radio-item"><input type="radio" name="lit" value="' + value + '"><span>' + label + '</span></label>' +
+      '<p class="form-radio-message">' + hint + '</p></div>';
+  }
+  document.getElementById('lit-options').innerHTML = '<legend class="sr-only" style="position:absolute;clip-path:inset(50%)">Hur vill du handla?</legend>' +
+    radio('', 'Handla som vanligt', 'Företagets vanliga inställningar') +
+    Object.keys(PROJECTS).map(function (p) {
+      return '<div class="lit-dialog__project">Projekt: ' + p + '</div>' + Object.keys(PROJECTS[p]).map(function (l) {
+        projectOf[l] = p;
+        return radio(l, l, 'Webbsortiment: ' + PROJECTS[p][l]);
+      }).join('');
+    }).join('');
+
+  function render() {
+    var access = sessionStorage.getItem('eco-login') === 'littera';
+    var chosen = sessionStorage.getItem('eco-littera') || '';
+    bar.hidden = !access;
+    document.getElementById('lit-bar-text').innerHTML = projectOf[chosen]
+      ? 'Littera: <strong>' + chosen + '</strong> <span class="lit-bar__project">· ' + projectOf[chosen] + '</span>'
+      : 'Du handlar som vanligt';
+  }
+  function open() {
+    var chosen = sessionStorage.getItem('eco-littera') || '';
+    dialog.querySelectorAll('input').forEach(function (i) { i.checked = i.value === (projectOf[chosen] ? chosen : ''); });
+    dialog.returnValue = '';
+    dialog.showModal();
+  }
+  /* Esc keeps the current choice; on first login that is "as usual". */
+  dialog.addEventListener('close', function () {
+    var picked = dialog.returnValue === 'ok' && dialog.querySelector('input:checked');
+    sessionStorage.setItem('eco-littera', picked ? picked.value : (sessionStorage.getItem('eco-littera') || ''));
+    render();
+  });
+  document.getElementById('lit-bar-change').addEventListener('click', open);
+
+  window.ECO_LITTERA = {
+    login: function (type) { sessionStorage.setItem('eco-login', type); sessionStorage.removeItem('eco-littera'); render(); if (type === 'littera') open(); }
+  };
+  render();
+  if (sessionStorage.getItem('eco-login') === 'littera' && sessionStorage.getItem('eco-littera') === null) {
+    document.addEventListener('DOMContentLoaded', open);
+  }
+})();
+</script>

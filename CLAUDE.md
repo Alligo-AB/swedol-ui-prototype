@@ -530,3 +530,37 @@ Rules:
 **Arrow rests on the card button (2026-12-03, rule):** on a clickable card with its own button (replacement card on `pdp.html`, suggestion cards on `cart.html`) the arrow glides back while the pointer or keyboard focus is on the button, since the button does not lead to the product page (`:has(.btn:hover)`, `:has(.btn:focus-visible)`). The card border also returns to `border-primary` while the pointer is on the button, so border and arrow say the same thing.
 
 **Verified in Chrome (2026-12-03):** cart side padding (900/1150: card 24px, title and sticky button 32px; no horizontal overflow at 375/900/1150/1440), summary gaps (16px), suggestion cards and replacement card (arrow 4px on card hover, back on button hover). Keyboard focus not tested.
+
+**PDP no store shopping (2026-12-07):** `pdp.html?store=hide` (switcher "Butik: företaget kan inte handla i butik") is a company that cannot shop in stores: `body.pdp-nostore` hides the store block, the sticky bar's store links, the product cards' "Välj butik för butikssaldo" line and the header/menu store pickers; store stock counts as 0, sentences that point to a store are dropped (`noStore()`), a store-only item gets a disabled "Butiksartikel" button. The header pickers are hidden on this page only; the cart page does not know about the scenario.
+
+**Replacement keeps the delivery choice (2026-12-07):** the replacement added from `pdp.html` or `cart.html` carries its own `pick` (mock store stock in `replData()`), so its cart row has Hemleverans / Hämta i butik. No `pick` when the company cannot shop in stores.
+
+**One delivery method per order (2026-12-07, user decision, replaces "mixed per row" of 2026-11-27 and the per-row radios):** on `cart.html` the summary has one radio group "Leveranssätt" (Hemleverans / Hämta i butik; "Hämtbutik" shows only for pickup), stored in `sessionStorage` `eco-delivery`; default pickup when every row is in stock in the store, else home. Rows have no radios, only the pickup status line. A row that does not fit the chosen method is blocked (`fulOf` = `none`), and the blocker offers the other method (only if every row fits it), "Byt hämtbutik" and "Gå till raden". Rows without `item.pick` cannot be picked up; the suggestions under "Passar bra till din order" get mock store stock (6 st per store) when added. The store-change toast and the "flipped" row note are gone. This supersedes the per-row fulfilment text in the Köp & Hämta paragraphs above.
+
+**Littera session (2026-12-07, prototype, mock data):** `mypages/dashboard_test.html` has a scenario select bottom left (`?scenario=foretag|littera`). A user with littera access chooses after login in a dialog: "Handla som vanligt" (default) or one littera (grouped under its project; the littera's settings apply). `mypages/partials/littera.html` (loaded by `header.html`) holds the dialog, the bar under the header (littera name first, project secondary, "Byt") and the state (`sessionStorage` `eco-login`, `eco-littera`), so the choice follows to every page with the header. Not browser-verified.
+
+**Webblager wording (2026-12-07):** on `cart.html`, with Hemleverans chosen, the row stock line says "i webblager" instead of "i lager".
+
+**Företagsleverans (2026-12-07):** on `cart.html` the delivery method "Hemleverans" is now named "Företagsleverans" (value stays `home`); related copy says "till företaget". Read "Hemleverans" in the cart paragraphs above as "Företagsleverans".
+
+**Cart default delivery (2026-12-07):** `mode()` on `cart.html` defaults to Företagsleverans; pickup only when some row cannot be shipped and every row can be picked up. A choice made by the user is kept for the session (`eco-delivery-v2`, key bumped so old saved choices are dropped). Replaces "default pickup when every row is in stock".
+
+**No-variant buy button (2026-12-07):** on `pdp.html` the disabled buy button without a chosen variant reads "Lägg i varukorgen" (page top and sticky bar, all breakpoints), not "Välj variant": the imperative made people think the button chooses the variant (user feedback). The size row and the "Välj produktvariant…" link do the choosing. This replaces the "Välj variant" notes above.
+
+**C52 is utgående (2026-12-07):** the variant mock on `pdp.html` maps C52 to `utgaende-lager` (was `lager4`; that case is still in the scenario switcher).
+
+**Sticky web line shows date / days (2026-12-07):** on `pdp.html` the sticky bar's "Webb" / "Kundunikt lager" line carries the same date or delivery days as the page top (`when()` beside `lines()`: the parenthesis in the scenario text that contains a number). Variant table and cards keep the short text.
+
+**Sticky store line (2026-12-07):** on `pdp.html` the sticky bar says only "Ej i lager" for the selected store, never "finns i N andra butiker" (the page top, table and drawer keep it).
+
+**Bra köp only on C42 and C54 (2026-12-07):** quantity tiers in the `pdp.html` mock exist for these two variants only.
+
+**C50 button "Beställ" (2026-12-07):** a Normalartikel at 0 web stock with no date (`slut` on `pdp.html`) has an enabled Primary "Beställ" (page, sticky bar, variant rows): it adds to the cart, and Köp & Hämta can be chosen there. Replaces the disabled "Tillfälligt slut" (button rule of 2026-11-25).
+
+**Sticky order (2026-12-07):** on `pdp.html` the sticky bar shows "Slut på centrallagret" before the store status.
+
+**Utgående, slut everywhere (2026-12-07):** `utgaende-centrallager` on `pdp.html` is now sold out centrally AND in every store (`noStores`), with a disabled "Utgått" button. It replaces the earlier "knapp på (Figma)" variant of that scenario.
+
+**Sticky, utgående and gone (2026-12-07):** on `pdp.html` the sticky button is a disabled "Utgått" (no "Visa ersättare" button any more) and the stock list shows the blue-dot line "Utgående, se ersättare" (link scrolls to `#pdp-repl`), the same as for a buyable closing item. Replaces the "Visa ersättare" text above.
+
+**Utgående motion (2026-12-07):** on `pdp.html` "se ersättare" gives the replacement card a 2px `border-selected` ring for 1.6s (off under reduced motion). A sticky line fade and button label cross-fade on variant change were built and removed the same day: the sticky bar is hidden while a variant is chosen, so nobody saw them.

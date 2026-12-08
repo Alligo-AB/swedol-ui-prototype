@@ -4692,5 +4692,26 @@
     /* openAccountNavDrawer / closeAccountNavDrawer / syncAccountNavDrawerActive samt footer-skuggans scroll-logik ligger nu i partials/account-nav-drawer.html */
   </script>
 
+  <!-- Prototype only: scenario = what kind of login. ?scenario=foretag|littera -->
+  <div class="scn-switch"><span>Scenario</span>
+    <select id="scn-select" aria-label="Scenario">
+      <option value="foretag">Inloggning: vanligt företag</option>
+      <option value="littera">Inloggning: användare med littera</option>
+    </select>
+  </div>
+  <style>
+    .scn-switch { position: fixed; left: var(--dimension-spacing-space-16); bottom: var(--dimension-spacing-space-16); z-index: 90; display: flex; align-items: center; gap: var(--dimension-spacing-space-8); padding: var(--dimension-spacing-space-8) var(--dimension-spacing-space-12); background: var(--color-surface-100); color: var(--color-text-primary-inverted); font-size: 14px; line-height: 20px; max-width: calc(100vw - 32px); }
+    .scn-switch span { text-transform: uppercase; letter-spacing: 0.42px; font-weight: 600; font-size: 12px; }
+    .scn-switch select { max-width: 60vw; font: inherit; padding: var(--dimension-spacing-space-4); }
+  </style>
+  <script>
+    (function () {
+      var sel = document.getElementById('scn-select');
+      var q = new URLSearchParams(location.search).get('scenario');
+      sel.value = (q || sessionStorage.getItem('eco-login')) === 'littera' ? 'littera' : 'foretag';
+      if (sel.value !== (sessionStorage.getItem('eco-login') || 'foretag')) ECO_LITTERA.login(sel.value);
+      sel.addEventListener('change', function () { history.replaceState(null, '', location.pathname + '?scenario=' + sel.value); ECO_LITTERA.login(sel.value); });
+    })();
+  </script>
 </body>
 </html>
