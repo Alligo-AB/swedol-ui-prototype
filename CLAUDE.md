@@ -564,3 +564,5 @@ Rules:
 **Sticky, utgående and gone (2026-12-07):** on `pdp.html` the sticky button is a disabled "Utgått" (no "Visa ersättare" button any more) and the stock list shows the blue-dot line "Utgående, se ersättare" (link scrolls to `#pdp-repl`), the same as for a buyable closing item. Replaces the "Visa ersättare" text above.
 
 **Utgående motion (2026-12-07):** on `pdp.html` "se ersättare" gives the replacement card a 2px `border-selected` ring for 1.6s (off under reduced motion). A sticky line fade and button label cross-fade on variant change were built and removed the same day: the sticky bar is hidden while a variant is chosen, so nobody saw them.
+
+**Impersonation banner (2026-12-08):** the "agerar tillfälligt som" banner (markup in `mypages/partials/header.html`) is styled only in `components/css/header.css` (Banner Small, Informational, Strong, Figma ECO `23531:46139`); the per-page copies are removed. The placeholder follows the banner height (text wraps on xs).
