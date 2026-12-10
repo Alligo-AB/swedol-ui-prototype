@@ -1,16 +1,16 @@
-# Graph Report - swedol-ui-prototype  (2026-12-07)
+# Graph Report - swedol-ui-prototype  (2026-12-09)
 
 ## Corpus Check
-- 422 files · ~2,681,999 words
+- 423 files · ~2,677,553 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 4100 nodes · 4829 edges · 371 communities (339 shown, 19 thin omitted)
+- 4101 nodes · 4829 edges · 372 communities (339 shown, 19 thin omitted)
 - Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 126 edges (avg confidence: 0.83)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `8b0f94d1`
+- Built from commit: `7a3ff168`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -453,7 +453,7 @@
 - **Användare page versions** — mypages_users, mypages_users_v1, mypages_users_dashboard [INFERRED 0.85]
 - **Användare page versions** — mypages_users, mypages_users_v1, mypages_users_dashboard [INFERRED 0.85]
 
-## Communities (371 total, 19 thin omitted)
+## Communities (372 total, 19 thin omitted)
 
 ### Community 1 - "gen_ah_group_card_widget.py"
 Cohesion: 0.10
@@ -1813,7 +1813,7 @@ Nodes (6): Buttons, Design review: Buttons, letter spacing (AE-3810), 🟠 Major
 
 ## Knowledge Gaps
 - **2147 isolated node(s):** `ARROW`, `G`, `PAGE`, `BTN`, `SNAP` (+2142 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 2606 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 2607 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **19 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
@@ -1821,9 +1821,9 @@ _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `CLAUDE.md (project design guidelines)` connect `CLAUDE.md (project design guidelines)` to `Persona 2 – Lars, senior snickare och arbetsledare (kundtyp *Effektivitet och säkerhet*)`, `eco-button skill`, `eco-doc-page skill (docs page structure)`, `eco-card-animation/SKILL.md`, `Tabs (ECO Design System)`, `Table (ECO Design System) — first version`, `eco-pill-segment-control skill`?**
   _High betweenness centrality (0.001) - this node is a cross-community bridge._
-- **Why does `docs.css` connect `docs.css` to `segment-control.html`?**
+- **Why does `eco-doc-page skill (docs page structure)` connect `eco-doc-page skill (docs page structure)` to `Component pages: template and three-page split`, `Foundation pages`, `Building blocks, spacing and cards`, `eco-add-component skill`, `Header art`, `CLAUDE.md (project design guidelines)`, `Component families: what is specific to each`, `storyblok-widgets.md`, `eco-card-animation/SKILL.md`, `Tabs (ECO Design System)`, `Table (ECO Design System) — first version`, `Docs shell: navigation, hub, footer, frame`?**
   _High betweenness centrality (0.001) - this node is a cross-community bridge._
-- **Why does `eco-select skill (Select)` connect `eco-pill-segment-control skill` to `CLAUDE.md (project design guidelines)`, `eco-button skill`?**
+- **Why does `eco-pill-segment-control skill` connect `eco-pill-segment-control skill` to `Tabs (ECO Design System)`, `Pill Segment Control (ECO Design System)`, `eco-add-component skill`, `eco-button skill`?**
   _High betweenness centrality (0.001) - this node is a cross-community bridge._
 - **What connects `ARROW`, `G`, `PAGE` to the rest of the system?**
   _2147 weakly-connected nodes found - possible documentation gaps or missing edges._

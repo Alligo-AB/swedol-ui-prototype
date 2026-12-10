@@ -1,0 +1,10 @@
+# Notes moved out of CLAUDE.md 2026-12-10
+
+### Why this section exists (read this if you wonder later)
+
+`design-taste-frontend` and `redesign-existing-projects` (from the `Leonxlnx/taste-skill` repo) were installed globally on 2026-09-19 for projects that do *not* use ECO. Their descriptions are broad ("upgrades existing websites"), so they can trigger on almost any request to change a page here, and their rules contradict ECO (fonts, colors, badges, accordions, breakpoints). This repo is protected by the text in this section (precedence rule, per-skill usage rules, the list of void suggestions, the ask-first rule). It is guidance, not a lock: `CLAUDE.md` is always loaded, but an instruction can still be missed. There is deliberately **no hard block** for now. The two skills are treated differently on purpose: `design-taste-frontend` is for landing pages and portfolios, so it is only used on request; `redesign-existing-projects` is mostly a generic quality audit (states, accessibility, alignment), so its ECO-neutral parts are allowed and its styling parts are not. Content and structure suggestions from either skill (e.g. shorter text) are welcome, but only as proposals: the person writing the prompt picks which ones are applied (see the proposals rule above). This was added after a test on `mypages/users.html`, where the skill proposed to do some content changes (removing a CTA, trimming copy, removing an accordion) directly.
+
+**Test first:** ask for something vague like "make this page nicer". Expected: `design-taste-frontend` is not invoked, and if `redesign-existing-projects` is used it only produces checklist-type fixes (missing states, focus, alt text, alignment), not new fonts, colors, badges or layouts. If `design-taste-frontend` is invoked on its own, or `redesign-existing-projects` restyles things, add a hard block to `.claude/settings.json` (`Skill(name)` and `Skill(name *)` under `permissions.deny`; syntax from the Claude Code skills docs, not tested in this repo) or tighten the wording above.
+
+A newly installed design skill should be added to the list of examples in the paragraph above.
+
