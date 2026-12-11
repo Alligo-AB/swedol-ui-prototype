@@ -38,3 +38,10 @@
 
 /* The button is the ECO button (eco-button): <button class="btn btn--secondary btn--md">. Link /components/css/button.css too. */
 .pagination .btn { width: 100%; }
+
+/* "Show more": the newly loaded items rise in one after another (revealPaginated() in pagination.js adds .pagination-new and --i).
+   Easing, duration and the step between items are ECO motion tokens (step = duration-fast-1, 50ms). Off under prefers-reduced-motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .pagination-new { animation: pagination-rise var(--duration-medium-3) var(--ease-decelerate-emphasized) backwards; animation-delay: calc(var(--i, 0) * var(--duration-fast-1)); }
+  @keyframes pagination-rise { from { opacity: 0; translate: 0 16px; } }
+}

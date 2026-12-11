@@ -44,6 +44,7 @@
   <link rel="stylesheet" href="/components/css/section.css">
   <link rel="stylesheet" href="/components/css/spacing.css">
   <link rel="stylesheet" href="/components/css/tabs.css">
+  <link rel="stylesheet" href="/components/css/fav-store.css">
   <script src="/components/js/collapsible.js"></script>
   <script src="/components/js/tooltip.js"></script>
   <script src="/components/js/chip.js" defer></script>
@@ -156,7 +157,7 @@
       --color-surface-raised-primary:   #ffffff;
       --color-surface-raised-secondary: #f6f6f6;
       --color-surface-disabled:         #e5e5e5;
-      --color-surface-navigation-hover: #fafafa;
+      --color-surface-navigation-hover: rgba(0, 0, 0, 0.02);
 
       /* Surface – semantic status */
       --color-surface-danger-default:       #d90000;
@@ -464,11 +465,13 @@
     }
     /* Account-nav tabs: the shared tabs component (/components/css/tabs.css, skill eco-tabs, Primary / Large). Page-local layout only. */
     .account-nav .tab-bar {
-      flex: 1; min-width: 0; justify-content: center;
+      flex: 1; min-width: 0; justify-content: flex-start;   /* centred by the auto margins below: justify-content:center would clip both ends of an overflowing bar where scrolling cannot reach them */
       border-bottom: 0;                          /* the account nav has its own divider */
       --tab-line-active: var(--brand);           /* My Pages: brand coloured active line (Swedol / Tools set --brand) */
       align-self: flex-start; margin-top: 11px;  /* the label (not label + line) is centred in the 48px row, level with the more button */
     }
+    .account-nav .tab-bar > .tab:first-child { margin-left: auto; }
+    .account-nav .tab-bar > .tab:last-child { margin-right: auto; }
 
     .account-nav__right {
       display: flex;
@@ -566,6 +569,11 @@
       padding: 24px var(--px-page) 0; /* xs + sm: 24px top */
       background: var(--color-background-secondary);
     }
+    /* The space above "Besök din hembutik" is the content's bottom padding, as a section's (eco-section: 40 / 48 / 64 / 80 px). The block itself has no top space. */
+    .main-content { padding-bottom: var(--dimension-spacing-space-40); }
+    @media (min-width: 640px)  { .main-content { padding-bottom: var(--dimension-spacing-space-48); } }
+    @media (min-width: 769px)  { .main-content { padding-bottom: var(--dimension-spacing-space-64); } }
+    @media (min-width: 1024px) { .main-content { padding-bottom: var(--dimension-spacing-space-80); } }
 
     /* Mobile: headline-lg (28px/32px) */
     .page-title {
@@ -930,145 +938,6 @@
       to   { transform: translateY(-100%); }
     }
 
-    /* ── Impersonation banner — Type: Banner, Emphasis: System Extra Strong, Status: Informational ── */
-
-    /* Outer wrapper: fixed bottom, slides up when active */
-    .impersonation-banner-wrap {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 101;
-      transform: translateY(-100%);
-      transition: transform var(--duration-medium-3) var(--ease-decelerate-emphasized);
-      pointer-events: none;
-    }
-    .impersonation-banner-wrap.is-visible {
-      transform: translateY(0);
-      pointer-events: auto;
-    }
-
-    /* Placeholder — reserves space so content is pushed down */
-    .impersonation-banner-placeholder {
-      display: none;
-      height: 40px;   /* matches min-height of banner body (mobile) */
-      flex-shrink: 0;
-    }
-    @media (min-width: 769px) {
-      .impersonation-banner-placeholder { height: 48px; }
-    }
-
-    /* When banner is active, show placeholder and shift sticky header down */
-    body.has-impersonation-banner .impersonation-banner-placeholder {
-      display: block;
-    }
-    
-    
-
-    /* Inner banner */
-    .impersonation-banner {
-      width: 100%;
-      background: var(--color-surface-information-default); /* #0066ff */
-      box-shadow: 0px 2px 8px 0px rgba(0,0,0,0.10), 0px 0px 1px 0px rgba(0,0,0,0.05);
-    }
-
-    /* Body: icon + message-group, left-aligned with LOGGA UT pushed right */
-    .impersonation-banner__body {
-      display: flex;
-      align-items: center;
-      justify-content: flex-start;
-      gap: 8px;
-      padding: 8px 16px;
-      min-height: 40px;
-      box-sizing: border-box;
-      width: 100%;
-    }
-    @media (min-width: 769px) {
-      .impersonation-banner__body { min-height: 48px; }
-    }
-
-    .impersonation-banner__icon {
-      font-size: 24px;
-      font-variation-settings: 'FILL' 1, 'wght' 300, 'GRAD' 0, 'opsz' 24;
-      color: var(--color-text-primary-inverted);
-      flex-shrink: 0;
-    }
-
-    /* Text left, LOGGA UT pushed to the right */
-    .impersonation-banner__text-group {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex: 1;
-      gap: 16px;
-    }
-
-    .impersonation-banner__text {
-      font-family: 'Breuer Condensed', Arial, sans-serif;
-      font-size: 14px;
-      font-weight: 400;
-      line-height: 20px;
-      letter-spacing: 0.36px;
-      color: var(--color-text-primary-inverted);
-      white-space: nowrap;
-      font-feature-settings: 'ss02' 1, 'ss03' 1, 'ss06' 1;
-    }
-
-    .impersonation-banner__title {
-      font-weight: 600;
-      letter-spacing: 0.56px;
-      text-transform: uppercase;
-      font-feature-settings: 'ss02' 1, 'ss03' 1;
-    }
-
-    /* LOGGA UT: text-action-primary-inverted, body-sm--bold-underline */
-    .impersonation-banner__link {
-      font-family: 'Breuer Condensed', Arial, sans-serif;
-      font-size: 14px;
-      font-weight: 600;
-      line-height: 20px;
-      letter-spacing: 0.36px;
-      color: var(--color-text-action-primary-inverted); /* #fff */
-      text-decoration: underline;
-      text-decoration-skip-ink: none;
-      background: none;
-      border: none;
-      padding: 0;
-      cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
-      font-feature-settings: 'ss02' 1, 'ss03' 1, 'ss06' 1;
-      transition: color var(--duration-fast-3) var(--ease-standard);
-    }
-    .impersonation-banner__link:hover {
-      color: var(--color-text-action-primary-inverted-hover);
-      text-decoration: none;
-    }
-
-
-    /* Mobile/Tablet (≤768px) */
-    @media (max-width: 768px) {
-      .impersonation-banner__body {
-        padding: 8px 16px;
-        align-items: flex-start;
-        justify-content: flex-start;
-      }
-      .impersonation-banner__text-group {
-        align-items: flex-start;
-        gap: 16px;             /* 16px gap text↔länk på mobil */
-        width: 100%;           /* sträck ut så LOGGA UT kan pushas till höger */
-        justify-content: space-between;
-        padding-top: 2px;      /* centrera första textraden (20px lh) mot ikonen (24px) */
-      }
-      .impersonation-banner__text {
-        white-space: normal;   /* text radbryts på mobil */
-        flex: 1;
-      }
-      .impersonation-banner__link {
-        flex-shrink: 0;
-      }
-    }
-
     /* ── Delete confirmation modal ───────────────────────────── */
 
     /* lg-md (≥769px): centered modal, 440px, padding 24px */
@@ -1150,106 +1019,6 @@
     ══════════════════════════════════════════════════════════ */
     /* .page-divider: /components/css/section.css */
 
-    /* ══════════════════════════════════════════════════════════
-       CONTACT SECTION
-    ══════════════════════════════════════════════════════════ */
-    .contact-section {
-      padding: 0 var(--px-page) 40px; /* xs: section bottom 40px */
-      background: var(--surface-secondary);
-    }
-
-    .contact-card {
-      background: var(--white);
-      display: flex;
-      box-shadow: var(--elevation-b-20);
-    }
-
-    .contact-info {
-      flex: 1;
-      padding: 32px 24px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      gap: 16px;
-    }
-    .contact-info__header {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-      padding: 0 8px 16px;
-      width: 100%;
-    }
-    .contact-info__title {
-      font-size: 24px;
-      font-weight: 600;
-      line-height: 28px;
-      color: var(--black);
-    }
-    .contact-info__desc {
-      font-size: 16px;
-      line-height: 22px;
-      letter-spacing: 0.32px;
-      color: var(--text-secondary);
-      max-width: 360px;
-    }
-    @media (min-width: 769px) { .contact-info__desc { font-size: 17px; line-height: 24px; } }
-    .contact-links {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 16px;
-      padding-right: 8px;
-    }
-    .contact-link {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 16px;
-      color: var(--black);
-      cursor: pointer;
-    }
-    .contact-link .ms { color: var(--black); font-size: 20px; font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20; }
-    .contact-divider-v {
-      width: 1px;
-      height: 20px;
-      background: var(--grey-15);
-    }
-
-    .avatars-group {
-      display: flex;
-      padding-top: 16px;
-    }
-    .avatars-group .avatar--lg {
-      width: 48px;
-      height: 48px;
-      border-radius: 100px;
-      border: 2px solid var(--white);
-      overflow: hidden;
-      margin-right: -8px;
-      box-shadow: var(--elevation-b-40);
-      flex-shrink: 0;
-    }
-    .avatars-group .avatar--lg:last-child { margin-right: 0; }
-    .avatars-group .avatar--lg img { width: 100%; height: 100%; object-fit: cover; display: block; }
-
-    .contact-divider {
-      width: 1px;
-      background: var(--grey-10);
-      align-self: stretch;
-      margin: 32px 0;
-    }
-
-    .collapsibles {
-      flex: 1;
-      padding: 32px;
-      display: flex;
-      flex-direction: column;
-      gap: 0;
-    }
 
     /* ══════════════════════════════════════════════════════════
        CTA BANNER
@@ -2015,10 +1784,6 @@
 
     .users-table { display: block; overflow-x: auto; }
 
-    .contact-card { flex-direction: column; }
-    .contact-info { padding-top: 24px; padding-bottom: 24px; }
-    .contact-divider { display: none; }
-    .collapsibles { padding-top: 0; padding-left: 24px; padding-right: 24px; padding-bottom: 24px; }
 
     /* Footer xs/mobile overrides */
     .footer-top { flex-direction: column; }
@@ -2123,7 +1888,6 @@
 
     /* sm (min-width: 640px) – tablet */
     @media (min-width: 640px) {
-      .contact-section { padding-bottom: 48px; } /* sm: section bottom 48px */
       .page-preamble { margin-bottom: 32px; }
 
       /* CTA banner — centered, 32px horizontal padding */
@@ -2151,7 +1915,6 @@
 
     /* md (min-width: 769px) – desktop small: restore desktop layout */
     @media (min-width: 769px) {
-      .contact-section { padding-bottom: 64px; } /* md: section bottom 64px */
       .main-content { padding-top: 40px; } /* md+: restore original top padding */
       .page-preamble { margin-bottom: 40px; }
 
@@ -2177,10 +1940,6 @@
 
       .users-table { display: table; overflow-x: visible; }
 
-      .contact-card { flex-direction: row; }
-      .contact-info { padding: 32px 24px; }
-      .contact-divider { display: block; }
-      .collapsibles { padding: 32px; }
 
       /* Restore desktop CTA banner */
       .cta-banner { padding: 56px var(--px-full) 64px; align-items: center; text-align: center; }
@@ -2222,7 +1981,6 @@
     }
 
     @media (min-width: 1024px) { /* lg + xl: section padding 72px/80px */
-      .contact-section { padding-bottom: 80px; }
       .cta-banner { padding: 72px var(--px-full) 80px; }
     }
 
@@ -2386,7 +2144,7 @@
     <!-- Tabs + overflow menu -->
     <div class="tab-bar-wrap">
       <nav class="tab-bar tab-bar--primary" aria-label="Kontomeny">
-        <a class="tab" href="#"><span class="tab__label">Översikt</span></a>
+        <a class="tab" href="/mypages/startsida.html"><span class="tab__label">Översikt</span></a>
         <a class="tab" href="#"><span class="tab__label">Mina Favoriter</span></a>
         <a class="tab" href="/mypages/addressbook.html"><span class="tab__label">Adressbok</span></a>
         <a class="tab" href="/mypages/users.html"><span class="tab__label">Användare</span></a>
@@ -2438,108 +2196,27 @@
 
   <!-- CONTENT -->
 
-  <section class="contact-section">
-    <div class="contact-card">
-      <!-- Left: Info -->
-      <div class="contact-info">
-        <div class="contact-info__header">
-          <h2 class="contact-info__title">Hur man kontaktar oss</h2>
-          <p class="contact-info__desc">Du är varmt välkommen att kontakta vår kundtjänst om du behöver hjälp med returer, reklamationer eller har övriga frågor kring ditt kundunika avtal.</p>
-        </div>
+  <main class="main-content">
+    <h1 class="page-title">Sidans rubrik</h1>
+    <p class="page-preamble">Ingress. Sidans innehåll ersätter detta.</p>
+  </main>
 
-        <div class="contact-links">
-          <span class="contact-link">
-            <span class="ms">chat</span>
-            Chatta
-          </span>
-          <div class="contact-divider-v"></div>
-          <span class="contact-link">
-            <span class="ms">mail</span>
-            kontakt@alligo.se
-          </span>
-          <div class="contact-divider-v"></div>
-          <span class="contact-link">
-            <span class="ms">phone_iphone</span>
-            020-71 20 10
-          </span>
-        </div>
-
-        <div class="avatars-group">
-          <div class="avatar--lg"><img src="/images/kundtjanst-1.png" alt="Kundtjänst" /></div>
-          <div class="avatar--lg"><img src="/images/kundtjanst-2.png" alt="Kundtjänst" /></div>
-          <div class="avatar--lg"><img src="/images/kundtjanst-3.png" alt="Kundtjänst" /></div>
-        </div>
-      </div>
-
-      <div class="contact-divider"></div>
-
-      <!-- Right: Collapsibles -->
-      <div class="collapsibles">
-        <div class="collapsible-wrap">
-          <div class="collapsible-item" onclick="toggleCollapsible(this)">
-            <div class="collapsible-item__left">
-              <span class="ms">schedule</span>
-              <span class="collapsible-item__label">Öppettider kundtjänst</span>
-            </div>
-            <div class="collapsible-item__chevron"><span class="ms">expand_more</span></div>
-          </div>
-          <div class="collapsible-item__content">
-            Måndag–fredag: 07:00–18:00<br>Lördag: 09:00–14:00<br>Söndag: Stängt
-          </div>
-        </div>
-        <div class="collapsible-wrap">
-          <div class="collapsible-item" onclick="toggleCollapsible(this)">
-            <div class="collapsible-item__left">
-              <span class="ms">perm_contact_calendar</span>
-              <span class="collapsible-item__label">Fler kontaktalternativ</span>
-            </div>
-            <div class="collapsible-item__chevron"><span class="ms">expand_more</span></div>
-          </div>
-          <div class="collapsible-item__content">
-            Chatt, e-post eller besök ett av våra varuhus. Vi finns här för att hjälpa dig.
-          </div>
-        </div>
-        <div class="collapsible-wrap">
-          <div class="collapsible-item" onclick="toggleCollapsible(this)">
-            <div class="collapsible-item__left">
-              <span class="ms">quiz</span>
-              <span class="collapsible-item__label">FAQ</span>
-            </div>
-            <div class="collapsible-item__chevron"><span class="ms">expand_more</span></div>
-          </div>
-          <div class="collapsible-item__content">
-            Hitta svar på de vanligaste frågorna om beställningar, leveranser och returer i vår FAQ.
-          </div>
-        </div>
-        <div class="collapsible-wrap">
-          <div class="collapsible-item" onclick="toggleCollapsible(this)">
-            <div class="collapsible-item__left">
-              <span class="ms">phone_callback</span>
-              <span class="collapsible-item__label">Ordna återuppringning</span>
-            </div>
-            <div class="collapsible-item__chevron"><span class="ms">expand_more</span></div>
-          </div>
-          <div class="collapsible-item__content">
-            Lämna ditt nummer så ringer vi upp dig inom 24 timmar under vardagar.
-          </div>
-        </div>
-        <div class="collapsible-wrap" style="border-bottom: none;">
-          <div class="collapsible-item" onclick="toggleCollapsible(this)">
-            <div class="collapsible-item__left">
-              <span class="ms">forum</span>
-              <span class="collapsible-item__label">Ge feedback</span>
-            </div>
-            <div class="collapsible-item__chevron"><span class="ms">expand_more</span></div>
-          </div>
-          <div class="collapsible-item__content">
-            Vi uppskattar din feedback! Berätta hur vi kan förbättra din upplevelse.
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
+  <!-- ══ FAVOURITE STORE SECTION ═════════════════════════════ -->
 </div><!-- /.page -->
+
+  <!-- ══ PAGE END (global partial) ═══════════════════════════════
+       Innehåll: partials/page-end.html — enda källan för "Besök din hembutik"
+       + "Hur man kontaktar oss" (en section, .page-end). Redigera ENDAST där;
+       ändringen slår igenom i alla My Pages-sidor som inkluderar partialen.
+  ════════════════════════════════════════════════════════════ -->
+  <script>
+    document.write((function () {
+      var xhr = new XMLHttpRequest();
+      xhr.open('GET', '/mypages/partials/page-end.html?v=' + Date.now(), false);
+      xhr.send(null);
+      return xhr.responseText;
+    })());
+  </script>
 
   <!-- ══ SITE FOOTER (global partial) ═══════════════════════════
        Innehåll: partials/footer.html — enda källan (single source
@@ -2701,7 +2378,7 @@
 
     // ── Tab overflow menu ──────────────────────────────────────
     (function() {
-      const tabBar   = document.querySelector('.tab-bar');
+      const tabBar   = document.querySelector('.account-nav .tab-bar');   /* not the search panel's tab bar, which comes first in the DOM */
       const tabMore  = document.getElementById('tab-more');
       const moreBtn  = document.getElementById('tab-more-btn');
       const moreMenu = document.getElementById('tab-more-menu');

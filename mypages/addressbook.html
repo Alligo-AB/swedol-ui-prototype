@@ -5,11 +5,53 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Swedol – Adressbok</title>
   <script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
-  <link rel="stylesheet" href="/components/css/tooltip.css">
   <link rel="stylesheet" href="https://unpkg.com/alligo-design-tokens@latest/dist/css/fonts.css">
   <link rel="stylesheet" href="https://unpkg.com/alligo-design-tokens@latest/dist/css/index.css">
+  <!-- ECO component CSS, shared with the docs pages (see skills eco-button, eco-input, …). Link it, do not copy it. -->
+  <!-- Notifications (toast, modal, banner, inline): linked BEFORE the component CSS. Its global .btn (32px) must lose to button.css;
+       buttons inside a notification keep their size through the scoped rules in that file. -->
+  <link rel="stylesheet" href="/eco-design-system/notifications.css">
+  <script src="/eco-design-system/notifications.js" defer></script>
+  <link rel="stylesheet" href="/components/css/button.css">
+  <link rel="stylesheet" href="/components/css/input.css">
+  <link rel="stylesheet" href="/components/css/select.css">
+  <link rel="stylesheet" href="/components/css/textarea.css">
+  <link rel="stylesheet" href="/components/css/checkbox.css">
+  <link rel="stylesheet" href="/components/css/radio.css">
+  <link rel="stylesheet" href="/components/css/switch.css">
+  <link rel="stylesheet" href="/components/css/list-item.css">
+  <link rel="stylesheet" href="/components/css/chip.css">
+  <link rel="stylesheet" href="/components/css/icon-button-compact.css">
+  <link rel="stylesheet" href="/components/css/icon.css">
+  <link rel="stylesheet" href="/components/css/divider.css">
+  <link rel="stylesheet" href="/components/css/menu.css">
+  <link rel="stylesheet" href="/components/css/collapsible.css">
+  <link rel="stylesheet" href="/components/css/tooltip.css">
+  <link rel="stylesheet" href="/components/css/pagination.css">
+  <link rel="stylesheet" href="/components/css/rating-stars.css">
+  <link rel="stylesheet" href="/components/css/picker-stepper.css">
+  <link rel="stylesheet" href="/components/css/price.css">
+  <link rel="stylesheet" href="/components/css/drawer-link.css">
+  <link rel="stylesheet" href="/components/css/inline-link.css">
+  <link rel="stylesheet" href="/components/css/badge.css">
+  <link rel="stylesheet" href="/components/css/tag.css">
+  <link rel="stylesheet" href="/components/css/action-link.css">
+  <link rel="stylesheet" href="/components/css/tile-link.css">
+  <link rel="stylesheet" href="/components/css/breadcrumb.css">
+  <link rel="stylesheet" href="/components/css/pill-segment-control.css">
+  <link rel="stylesheet" href="/components/css/role-tier.css">
+  <link rel="stylesheet" href="/components/css/table.css">
+  <link rel="stylesheet" href="/components/css/section.css">
+  <link rel="stylesheet" href="/components/css/spacing.css">
   <link rel="stylesheet" href="/components/css/tabs.css">
+  <link rel="stylesheet" href="/components/css/fav-store.css">
+  <script src="/components/js/collapsible.js"></script>
+  <script src="/components/js/tooltip.js"></script>
+  <script src="/components/js/chip.js" defer></script>
+  <script src="/components/js/pagination.js"></script>
+  <script src="/components/js/pill-segment-control.js"></script>
   <script src="/components/js/tabs.js"></script>
+  <script src="/components/js/picker-stepper.js" defer></script>
   <link rel="stylesheet" href="../styles.css">
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap');
@@ -48,6 +90,7 @@
 
     body {
       font-family: 'Breuer Condensed', Arial, Helvetica, sans-serif;
+      -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;   /* as the live swedol.se body: without it text renders heavier on macOS */
       font-feature-settings: 'ss02' 1, 'ss03' 1;
       background: var(--color-background-secondary);
       color: var(--color-text-primary);
@@ -86,6 +129,7 @@
       --color-text-secondary-inverted:  rgba(255,255,255,0.78);
       --color-text-tertiary:            #737373;
       --color-text-tertiary-inverted:   #999999;
+      --color-text-action-primary:      #000000;
       --color-text-action-primary-inverted: #ffffff;
       --color-text-action-primary-inverted-hover: rgba(255,255,255,0.78);
       --color-text-disabled:            #939595;
@@ -113,7 +157,7 @@
       --color-surface-raised-primary:   #ffffff;
       --color-surface-raised-secondary: #f6f6f6;
       --color-surface-disabled:         #e5e5e5;
-      --color-surface-navigation-hover: #fafafa;
+      --color-surface-navigation-hover: rgba(0, 0, 0, 0.02);
 
       /* Surface – semantic status */
       --color-surface-danger-default:       #d90000;
@@ -146,6 +190,13 @@
       --color-border-disabled:      #dad9d7;
       --color-border-input-default: #939595;
       --color-border-focus:         #455efb;
+      --color-border-action-1:      #000000;
+      --color-border-action-2:      #ffffff;
+      --color-border-action-3:      rgba(0,0,0,0.10);
+      --color-border-information-weak: #d0e9ff;
+      --color-border-success-weak:     #daf6d0;
+      --color-border-warning-weak:     #ffe167;
+      --color-border-danger-weak:      #ffbdc0;
 
       /* ── Elevation / Shadows ────────────────────────────────── */
       --elevation-b-20:  0px 1px 3px 0px rgba(0,0,0,0.10), 0px 0px 1px 0px rgba(0,0,0,0.05);
@@ -224,9 +275,6 @@
     
 
     /* Top row: logo + search + user icons */
-    /* Tooltips (components/css/tooltip.css, components/js/tooltip.js): below the sticky header, and room above counts from below it (from 769px) */
-    :root { --tooltip-z: 98; }
-    @media (min-width: 769px) { :root { --tooltip-safe-top: 81px; } }
     
 
     
@@ -310,7 +358,7 @@
       box-sizing: border-box;
     }
     .badge--white {
-      background: #fff;
+      background: var(--color-surface-raised-primary);
       color: var(--black);
     }
 
@@ -417,11 +465,13 @@
     }
     /* Account-nav tabs: the shared tabs component (/components/css/tabs.css, skill eco-tabs, Primary / Large). Page-local layout only. */
     .account-nav .tab-bar {
-      flex: 1; min-width: 0; justify-content: center;
+      flex: 1; min-width: 0; justify-content: flex-start;   /* centred by the auto margins below: justify-content:center would clip both ends of an overflowing bar where scrolling cannot reach them */
       border-bottom: 0;                          /* the account nav has its own divider */
       --tab-line-active: var(--brand);           /* My Pages: brand coloured active line (Swedol / Tools set --brand) */
       align-self: flex-start; margin-top: 11px;  /* the label (not label + line) is centred in the 48px row, level with the more button */
     }
+    .account-nav .tab-bar > .tab:first-child { margin-left: auto; }
+    .account-nav .tab-bar > .tab:last-child { margin-right: auto; }
 
     .account-nav__right {
       display: flex;
@@ -461,7 +511,7 @@
     /* Dropdown menu */
     .tab-more__menu {
       position: fixed;
-      background: #fff;
+      background: var(--color-surface-raised-primary);
       box-shadow: 0px 4px 8px 0px rgba(0,0,0,0.10), 0px 0px 1px 0px rgba(0,0,0,0.05);
       width: 152px;
       z-index: 500;
@@ -546,120 +596,9 @@
     }
 
     /* Account stats */
-    .account-stats {
-      display: flex;
-      gap: 12px;
-      align-items: stretch;
-      width: 100%;
-      margin-bottom: 24px;
-    }
-    .stat-card {
-      background: #ffffff;
-      box-shadow: 0px 1px 3px 0px rgba(0,0,0,0.10), 0px 0px 1px 0px rgba(0,0,0,0.05);
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-    }
     /* TOTALT — spreads content top/bottom */
-    .stat-card--totalt {
-      flex: 1 0 0;
-      min-width: 0;
-      justify-content: space-between;
-    }
-    .stat-card--totalt .stat-card__top {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
     /* Middle column: two compact cards stacked */
-    .stat-card-group {
-      flex: 1 0 0;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .stat-card--compact {
-      flex: 1;
-      gap: 12px;
-    }
     /* SAKNAR WEBBKOPPLING */
-    .stat-card--info-card {
-      flex: 1 0 0;
-      min-width: 0;
-      gap: 12px;
-    }
-    .stat-card__header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .stat-card__label {
-      font-size: 14px;
-      font-weight: 600;
-      line-height: 14px;
-      letter-spacing: 0.56px;
-      text-transform: uppercase;
-      color: #737373;
-      font-feature-settings: 'ss02' 1, 'ss03' 1;
-    }
-    .stat-card__icon {
-      font-size: 20px;
-      color: #939595;
-      flex-shrink: 0;
-      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20;
-    }
-    .stat-card__icon--info { color: var(--color-text-information-default); }
-    .stat-card__value {
-      font-size: 36px;
-      font-weight: 600;
-      line-height: 36px;
-      letter-spacing: 0px;
-      text-transform: uppercase;
-      color: #000000;
-      font-feature-settings: 'ss02' 1, 'ss03' 1;
-    }
-    .stat-card__value--info { color: var(--color-text-information-default); }
-    .stat-card__sub {
-      font-size: 14px;
-      font-weight: 400;
-      line-height: 20px;
-      letter-spacing: 0.36px;
-      color: #737373;
-      font-feature-settings: 'ss02' 1, 'ss03' 1, 'ss06' 1;
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
-    .stat-card__sub--info { color: var(--color-text-information-default); }
-    .stat-card__sub .ms {
-      font-size: 20px;
-      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20;
-    }
-    .stat-card__bar {
-      height: 2px;
-      background: #e5e5e5;
-      position: relative;
-      overflow: hidden;
-    }
-    .stat-card__bar-fill {
-      position: absolute;
-      left: 0;
-      top: 0;
-      height: 100%;
-      background: #000000;
-    }
-    .stat-card__bar-fill--info { background: #0066ff; }
-    @media (max-width: 768px) {
-      .account-stats { flex-wrap: wrap; gap: 8px; margin-bottom: 16px; align-items: flex-start; width: 100%; }
-      .stat-card--totalt { flex: 1 0 calc(50% - 4px); max-width: calc(50% - 4px); order: 1; }
-      .stat-card--info-card { flex: 1 0 calc(50% - 4px); max-width: calc(50% - 4px); order: 2; }
-      .stat-card-group { flex: 1 0 100%; flex-direction: row; order: 3; }
-      .stat-card--compact { flex: 1; }
-      .stat-card { padding: 12px; }
-      .stat-card__label { font-size: 12px; line-height: 12px; letter-spacing: 0.48px; }
-      .stat-card__value { font-size: 28px; line-height: 28px; }
-    }
 
     /* Filter bar */
     .filter-bar {
@@ -755,15 +694,38 @@
       font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
     }
     .action-btn:hover {
-      background-image: linear-gradient(90deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0.2) 100%), linear-gradient(90deg, #000 0%, #000 100%);
+      background-image: linear-gradient(90deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0.2) 100%), linear-gradient(90deg, var(--color-surface-action-1) 0%, var(--color-surface-action-1) 100%);
     }
 
+    /* Tooltip */
+    /* Bottom: tooltip below element, beak at top pointing up */
+    /* Top: tooltip above element, beak at bottom pointing down */
+    /* Fixed tooltip for table row buttons — rendered on body, decoupled from scroll container */
+    .row-tooltip {
+      position: fixed;
+      z-index: 9999;
+      visibility: hidden;   /* hidden but always in layout — so offsetWidth/Height are always valid */
+      background: rgba(0,0,0,0.9);
+      color: var(--color-text-primary-inverted);
+      font-family: 'Breuer Condensed', Arial, sans-serif;
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 20px;
+      letter-spacing: 0.36px;
+      white-space: nowrap;
+      pointer-events: none;
+      padding: 8px 12px;
+      box-shadow: 0px 2px 4px rgba(0,0,0,0.10), 0px 0px 1px rgba(0,0,0,0.05);
+      font-feature-settings: 'ss02' 1, 'ss03' 1, 'ss06' 1;
+    }
+    .row-tooltip__beak {
+      position: absolute;
+      width: 0;
+      height: 0;
+      /* All border properties set by JS per placement — top/left/right variants differ */
+    }
 
     /* Table */
-    .users-table-wrap {
-      overflow-x: auto;
-      box-shadow: 0px 1px 3px 0px rgba(0,0,0,0.10), 0px 0px 1px 0px rgba(0,0,0,0.05);
-    }
     .users-table {
       width: 100%;
       border-collapse: collapse;
@@ -790,45 +752,10 @@
     }
 
     /* Sticky åtgärdskolumn — padding-right:16px täcker gapet mot tabellkanten */
-    .users-table th.col-action,
-    .users-table td.col-action {
-      position: sticky;
-      right: 0;
-      z-index: 2;
-      padding: 0 16px 0 16px;
-      width: 64px;
-      min-width: 64px;
-      overflow: visible;
-    }
-    .users-table thead th.col-action { background: var(--color-accent-light); }
-    .users-table tbody tr td.col-action { background: var(--color-background-primary); }
-    .users-table tbody tr:nth-child(even) td.col-action { background: var(--surface-secondary); }
 
     /* Vänsterskugga på sticky åtgärdskolumn */
-    .users-table th.col-action::before,
-    .users-table td.col-action::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: -12px;
-      bottom: 0;
-      width: 12px;
-      background: linear-gradient(to left, rgba(0,0,0,0.10), rgba(0,0,0,0.05) 40%, transparent);
-      z-index: 2;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity var(--duration-fast-3) var(--ease-standard);
-    }
-    .users-table-wrap.has-right-overflow .users-table th.col-action::before,
-    .users-table-wrap.has-right-overflow .users-table td.col-action::before {
-      opacity: 1;
-    }
 
     /* Sticky spacer — dold (behöver ingen visad bredd, bakgrunden täcks av col-action) */
-    .users-table th.col-right-spacer,
-    .users-table td.col-right-spacer {
-      display: none;
-    }
 
 
     /* Skugga på sticky Namn-kolumn via ::after */
@@ -851,16 +778,8 @@
       transition: opacity var(--duration-fast-3) var(--ease-standard);
     }
     /* Visa skugga när tabellen har horisontellt overflow */
-    .users-table-wrap.has-left-overflow .users-table th:first-child::after,
-    .users-table-wrap.has-left-overflow .users-table td:first-child::after {
-      opacity: 1;
-    }
 
     /* Cursor-indikator när tabellen har horisontellt overflow */
-    .users-table-wrap.has-overflow { cursor: grab; }
-    .users-table-wrap.is-grabbing,
-    .users-table-wrap.is-grabbing * { cursor: grabbing !important; }
-    .users-table-wrap.is-grabbing { user-select: none; }
 
     .users-table thead tr {
       background: var(--color-accent-light);
@@ -930,13 +849,13 @@
       height: 32px;            /* btn--xs */
       padding: 6px;            /* btn--xs */
       background: transparent; /* btn--blank */
-      color: #000000;          /* text-primary */
+      color: var(--color-text-primary);          /* text-primary */
       border: none;
       cursor: pointer;
       transition: background-image var(--duration-fast-3) var(--ease-standard);
     }
     .btn-row-action:hover {
-      background: #0000000d; /* surface-opacity-black-05 — Blank hover per Figma */
+      background: var(--color-surface-opacity-black-05); /* surface-opacity-black-05 — Blank hover per Figma */
     }
     /* focus-visible hanteras globalt på button-elementet */
 
@@ -972,242 +891,18 @@
     }
 
     /* ── Mobile / Tablet User Cards (xs + sm, max-width: 768px) ─── */
-    .users-mobile-cards {
-      display: none; /* shown via @media max-width:768px */
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    @media (min-width: 640px) {
-      .users-mobile-cards { gap: 16px; }
-    }
-
-    .user-card {
-      background: #fff;
-      border: 1px solid #f6f6f6;
-      box-shadow: 0px 0px 1px 0px rgba(0,0,0,0.05), 0px 1px 3px 0px rgba(0,0,0,0.10);
-    }
-
-    .user-card__body {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      padding: 24px;
-    }
-
-    .user-card__header {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .user-card__name {
-      font-family: 'Breuer Condensed', Arial, sans-serif;
-      font-size: 18px;
-      font-weight: 600;
-      line-height: 22px;
-      letter-spacing: 0px;
-      color: #000;
-      font-feature-settings: 'ss02' 1, 'ss03' 1;
-      white-space: nowrap;
-    }
-
-    .user-card__email {
-      font-family: 'Breuer Condensed', Arial, sans-serif;
-      font-size: 14px;
-      font-weight: 400;
-      line-height: 14px;
-      letter-spacing: 0.28px;
-      color: #4f4f4f;
-      text-decoration: underline;
-      font-feature-settings: 'ss02' 1, 'ss03' 1, 'ss06' 1;
-    }
-
-    .user-card__access {
-      display: flex;
-      gap: 24px;
-      align-items: center;
-    }
-
-    .user-card__checkbox-item {
-      display: flex;
-      gap: 4px;
-      align-items: center;
-      cursor: default;
-    }
-
-    .user-card__checkbox-item input[type="checkbox"] {
-      appearance: none;
-      -webkit-appearance: none;
-      width: 16px;
-      height: 16px;
-      border: 1.5px solid #dad9d7;
-      background: #fff;
-      cursor: not-allowed;
-      flex-shrink: 0;
-      margin: 4px;
-    }
-
-    .user-card__checkbox-item input[type="checkbox"]:checked {
-      background-color: #e5e5e5;
-      border-color: #e5e5e5;
-      background-image: url("data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 16 16' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M2.5 8L6.5 12L13.5 4' stroke='%23939595' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: center;
-    }
-
-    .user-card__checkbox-label {
-      font-family: 'Breuer Condensed', Arial, sans-serif;
-      font-size: 14px;
-      font-weight: 400;
-      line-height: 20px;
-      letter-spacing: 0.36px;
-      color: #939595;
-      font-feature-settings: 'ss02' 1, 'ss03' 1, 'ss06' 1;
-      white-space: nowrap;
-    }
 
     /* Data section: shared grid + expand button */
-    .user-card__data-section {
-      display: flex;
-      align-items: flex-start;
-      gap: 16px;
-    }
 
     /* Two-column grid shared by Roll row and expanded detail rows */
-    .user-card__data-grid {
-      display: grid;
-      grid-template-columns: max-content 1fr;
-      column-gap: 16px;
-      row-gap: 0;
-      flex: 1;
-      min-width: 0;
-      font-family: 'Breuer Condensed', Arial, sans-serif;
-      font-size: 16px;
-      line-height: 22px;
-      letter-spacing: 0.32px;
-      color: #000;
-      font-feature-settings: 'ss02' 1, 'ss03' 1, 'ss06' 1;
-    }
-
-    .user-card__expand-btn {
-      background: transparent;
-      border: none;
-      cursor: pointer;
-      padding: 2px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #000;
-      flex-shrink: 0;
-      transition: background var(--duration-fast-3) var(--ease-standard);
-    }
-
-    .user-card__expand-btn:hover { background: rgba(0,0,0,0.05); }
-
-    .user-card__expand-icon {
-      font-size: 20px;
-      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20;
-      transition: transform var(--duration-fast-4) var(--ease-standard);
-      display: block;
-    }
-
-    .user-card.is-open .user-card__expand-icon {
-      transform: rotate(180deg);
-    }
-
-    .user-card__divider {
-      height: 1px;
-      background: #e5e5e5;
-      flex-shrink: 0;
-    }
 
     /* Animated expand/collapse wrapper — spans full grid width */
-    .user-card__expanded-wrap {
-      grid-column: 1 / -1;
-      display: grid;
-      grid-template-columns: subgrid;
-      grid-template-rows: 0fr;
-      overflow: hidden;
-      margin-top: 0;
-      transition: grid-template-rows var(--duration-fast-4) var(--ease-decelerate-generic);
-    }
-
-    .user-card.is-open .user-card__expanded-wrap {
-      grid-template-rows: 1fr;
-      margin-top: 8px;
-      transition-duration: var(--duration-fast-3);
-      transition-timing-function: var(--ease-standard);
-    }
 
     /* Inner expanded grid — min-height:0 required for 0fr to collapse fully */
-    .user-card__expanded {
-      min-height: 0;
-      display: grid;
-      grid-template-columns: subgrid;
-      grid-column: 1 / -1;
-      row-gap: 8px;
-      align-content: start;
-    }
-
-    .user-card__detail-label {
-      font-weight: 600;
-      white-space: nowrap;
-      font-feature-settings: 'ss02' 1, 'ss03' 1;
-    }
-
-    .user-card__detail-value {
-      font-weight: 400;
-      min-width: 0;
-    }
-
-    .user-card__actions {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .user-card__actions-left {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
-
-    .user-card__action-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: transparent;
-      border: none;
-      cursor: pointer;
-      padding: 6px;
-      color: #000;
-      transition: background var(--duration-fast-3) var(--ease-standard);
-    }
-
-    .user-card__action-btn:hover { background: rgba(0,0,0,0.05); }
 
     /* ── Logout confirm toast – knappar ─────────────────────── */
     /* Stäng × — Blank på ljus bakgrund */
-    /* ── ECO notification buttons (eco-button): Secondary/Primary at xs (769px+) / sm, 32px high, and the Close icon button ── */
-    .btn {
-      --btn-h: 32px; --btn-pad: var(--dimension-spacing-space-4); --btn-tx: 6px; /* 6px: no spacing token */
-      --btn-fs: 14px; --btn-lh: 14px; --btn-ls: 0.42px; --btn-ff: normal;          /* label-md (Small, mobile) */
-      --btn-bg: transparent; --btn-fg: var(--color-text-action-primary); --btn-line: transparent; --btn-hover: var(--color-surface-opacity-black-05);
-      box-sizing: border-box; position: relative; display: inline-flex; align-items: center; justify-content: center;
-      height: var(--btn-h); margin: 0; padding: 0 var(--btn-pad); border: 0; border-radius: 0; cursor: pointer;
-      background-color: var(--btn-bg); color: var(--btn-fg); box-shadow: inset 0 0 0 1px var(--btn-line);
-      font-family: 'Breuer Condensed', Arial, sans-serif; font-weight: 600; font-size: var(--btn-fs); line-height: var(--btn-lh); letter-spacing: var(--btn-ls);
-      font-feature-settings: var(--btn-ff); text-transform: uppercase; white-space: nowrap; text-decoration: none;
-      outline: 2px solid transparent; outline-offset: 2px; isolation: isolate; transition: outline-color var(--duration-fast-2) var(--ease-standard), box-shadow var(--duration-fast-2) var(--ease-standard);
-    }
-    .btn__label { padding: 0 var(--btn-tx); }
-    @media (min-width: 769px) { .btn { --btn-pad: 6px; --btn-tx: var(--dimension-spacing-space-4); --btn-ls: 0.56px; --btn-ff: 'ss02' 1, 'ss03' 1; } } /* XSmall, label-sm */
-    .btn--primary   { --btn-bg: var(--color-surface-action-1); --btn-fg: var(--color-text-action-primary-inverted); --btn-hover: var(--color-surface-opacity-white-20); }
-    .btn--secondary { --btn-bg: var(--color-surface-opacity-white-0); --btn-fg: var(--color-text-action-primary); --btn-line: var(--color-border-action-1); --btn-hover: var(--color-surface-opacity-black-05); }
-    .btn--blank     { --btn-bg: var(--color-surface-opacity-white-0); --btn-fg: var(--color-text-action-primary); --btn-hover: var(--color-surface-opacity-black-05); }
-    .btn::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--btn-hover); opacity: 0; transition: opacity var(--duration-fast-2) var(--ease-standard); } /* hover dissolve, as in Figma: bezier .35, 0, .35, 1, 100ms */
-    .btn:hover:not(:disabled)::before { opacity: 1; }
+    /* ── Buttons: .btn comes from /components/css/button.css (eco-button). Only the Close icon button needs the page-local override below ── */
     body.keyboard-nav .btn:focus, body.keyboard-nav .icon-btn.icon-btn--close:focus { outline-color: var(--color-border-focus); }
     /* Close: Blank icon button. This page already has a header .icon-btn, so the rules are doubled up (.icon-btn.icon-btn--close) to win over it. */
     .icon-btn.icon-btn--close {
@@ -1216,10 +911,6 @@
     }
     .icon-btn.icon-btn--close .ms { font-size: 20px; color: var(--color-icon-primary); font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20; }
     .icon-btn.icon-btn--close:hover { background: var(--color-surface-opacity-black-05); }
-    .delete-modal__btn-confirm, .bankid-modal__open-btn { flex: 1; }
-    .delete-modal__btn-cancel, .bankid-modal__cancel { flex-shrink: 0; }
-    .bankid-modal__open-btn { gap: 8px; }
-    .bankid-modal__open-btn img { width: 20px; height: 20px; object-fit: contain; }
 
     /* OK — Secondary xs */
 
@@ -1242,284 +933,27 @@
       to   { transform: translateY(-100%); }
     }
 
-    /* ── Impersonation banner — Type: Banner, Emphasis: System Extra Strong, Status: Informational ── */
-
-    /* Outer wrapper: fixed bottom, slides up when active */
-    .impersonation-banner-wrap {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 101;
-      transform: translateY(-100%);
-      transition: transform var(--duration-medium-3) var(--ease-decelerate-emphasized);
-      pointer-events: none;
-    }
-    .impersonation-banner-wrap.is-visible {
-      transform: translateY(0);
-      pointer-events: auto;
-    }
-
-    /* Placeholder — reserves space so content is pushed down */
-    .impersonation-banner-placeholder {
-      display: none;
-      height: 40px;   /* matches min-height of banner body (mobile) */
-      flex-shrink: 0;
-    }
-    @media (min-width: 769px) {
-      .impersonation-banner-placeholder { height: 48px; }
-    }
-
-    /* When banner is active, show placeholder and shift sticky header down */
-    body.has-impersonation-banner .impersonation-banner-placeholder {
-      display: block;
-    }
-    
-    
-
-    /* Inner banner */
-    .impersonation-banner {
-      width: 100%;
-      background: var(--color-surface-information-default); /* #0066ff */
-      box-shadow: 0px 2px 8px 0px rgba(0,0,0,0.10), 0px 0px 1px 0px rgba(0,0,0,0.05);
-    }
-
-    /* Body: icon + message-group, left-aligned with LOGGA UT pushed right */
-    .impersonation-banner__body {
-      display: flex;
-      align-items: center;
-      justify-content: flex-start;
-      gap: 8px;
-      padding: 8px 16px;
-      min-height: 40px;
-      box-sizing: border-box;
-      width: 100%;
-    }
-    @media (min-width: 769px) {
-      .impersonation-banner__body { min-height: 48px; }
-    }
-
-    .impersonation-banner__icon {
-      font-size: 24px;
-      font-variation-settings: 'FILL' 1, 'wght' 300, 'GRAD' 0, 'opsz' 24;
-      color: #fff;
-      flex-shrink: 0;
-    }
-
-    /* Text left, LOGGA UT pushed to the right */
-    .impersonation-banner__text-group {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex: 1;
-      gap: 16px;
-    }
-
-    .impersonation-banner__text {
-      font-family: 'Breuer Condensed', Arial, sans-serif;
-      font-size: 14px;
-      font-weight: 400;
-      line-height: 20px;
-      letter-spacing: 0.36px;
-      color: #fff;
-      white-space: nowrap;
-      font-feature-settings: 'ss02' 1, 'ss03' 1, 'ss06' 1;
-    }
-
-    .impersonation-banner__title {
-      font-weight: 600;
-      letter-spacing: 0.56px;
-      text-transform: uppercase;
-      font-feature-settings: 'ss02' 1, 'ss03' 1;
-    }
-
-    /* LOGGA UT: text-action-primary-inverted, body-sm--bold-underline */
-    .impersonation-banner__link {
-      font-family: 'Breuer Condensed', Arial, sans-serif;
-      font-size: 14px;
-      font-weight: 600;
-      line-height: 20px;
-      letter-spacing: 0.36px;
-      color: var(--color-text-action-primary-inverted); /* #fff */
-      text-decoration: underline;
-      text-decoration-skip-ink: none;
-      background: none;
-      border: none;
-      padding: 0;
-      cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
-      font-feature-settings: 'ss02' 1, 'ss03' 1, 'ss06' 1;
-      transition: color var(--duration-fast-3) var(--ease-standard);
-    }
-    .impersonation-banner__link:hover {
-      color: var(--color-text-action-primary-inverted-hover);
-      text-decoration: none;
-    }
-
-
-    /* Mobile/Tablet (≤768px) */
-    @media (max-width: 768px) {
-      .impersonation-banner__body {
-        padding: 8px 16px;
-        align-items: flex-start;
-        justify-content: flex-start;
-      }
-      .impersonation-banner__text-group {
-        align-items: flex-start;
-        gap: 16px;             /* 16px gap text↔länk på mobil */
-        width: 100%;           /* sträck ut så LOGGA UT kan pushas till höger */
-        justify-content: space-between;
-        padding-top: 2px;      /* centrera första textraden (20px lh) mot ikonen (24px) */
-      }
-      .impersonation-banner__text {
-        white-space: normal;   /* text radbryts på mobil */
-        flex: 1;
-      }
-      .impersonation-banner__link {
-        flex-shrink: 0;
-      }
-    }
-
     /* ── Delete confirmation modal ───────────────────────────── */
-    .delete-modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.2);
-      z-index: 9998;
-      display: none;
-    }
-    .delete-modal-overlay.is-open { display: block; }
 
     /* lg-md (≥769px): centered modal, 440px, padding 24px */
-    .delete-modal {
-      position: fixed;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      z-index: 9999;
-      background: #ffffff;
-      padding: 24px;
-      display: none;
-      flex-direction: column;
-      align-items: flex-start;
-      box-shadow: 0px 16px 24px 0px rgba(0,0,0,0.10),
-                  0px 0px 1px 0px rgba(0,0,0,0.05);
-      width: 440px;
-      min-width: 440px;
-      max-width: 800px;
-      box-sizing: border-box;
-    }
-    .delete-modal.is-open { display: flex; }
 
     /* sm (640–768px): centered modal, 440px, padding 24px */
-    @media (max-width: 768px) {
-      .delete-modal {
-        width: 440px;
-        min-width: 375px;
-        max-width: 639px;
-        padding: 24px;
-      }
-    }
 
     /* xs (<640px): full viewport, pinned top:0 left:0 */
-    @media (max-width: 639px) {
-      .delete-modal {
-        top: 0;
-        left: 0;
-        transform: none;
-        width: 100%;
-        height: 100dvh;
-        min-width: unset;
-        max-width: unset;
-        padding: 16px;
-      }
-    }
 
     /* Inner container */
-    .delete-modal__container {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      width: 100%;
-    }
-    @media (max-width: 639px) {
-      .delete-modal__container { height: 100%; }
-    }
 
     /* Header + Body — flex:1 on xs to push footer down */
-    .delete-modal__header-body {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      align-items: flex-start;
-      width: 100%;
-    }
-    @media (max-width: 639px) {
-      .delete-modal__header-body { flex: 1; }
-    }
 
     /* Header row */
-    .delete-modal__header {
-      display: flex;
-      gap: 12px;
-      align-items: flex-start;
-      width: 100%;
-    }
-
-    .delete-modal__header-text {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      flex: 1;
-      padding-top: 2px;
-    }
 
     /* title-md: 20px/24px desktop — 18px/22px tablet+mobile */
-    .delete-modal__title {
-      font-family: 'Breuer Condensed', Arial, sans-serif;
-      font-size: 20px;
-      font-weight: 600;
-      line-height: 24px;
-      letter-spacing: 0px;
-      color: #000;
-      font-feature-settings: 'ss02' 1, 'ss03' 1;
-      width: 100%;
-    }
-    @media (max-width: 768px) {
-      .delete-modal__title { font-size: 18px; line-height: 22px; }
-    }
 
     /* focus-visible hanteras globalt på button-elementet */
 
     /* body-md: 16px/24px desktop — 16px/22px tablet+mobile */
-    .delete-modal__body {
-      font-family: 'Breuer Condensed', Arial, sans-serif;
-      font-size: 16px;
-      font-weight: 400;
-      line-height: 22px;
-      letter-spacing: 0.32px;
-      color: #4f4f4f;
-      font-feature-settings: 'ss02' 1, 'ss03' 1, 'ss06' 1;
-      width: 100%;
-    }
-    @media (min-width: 769px) { .delete-modal__body { font-size: 17px; line-height: 24px; } }
-    @media (max-width: 768px) {
-      .delete-modal__body { line-height: 22px; }
-    }
 
     /* Button group: pt-32px desktop — pt-24px tablet+mobile */
-    .delete-modal__footer {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      padding-top: 32px;
-      width: 100%;
-      flex-shrink: 0;
-    }
-    @media (max-width: 768px) {
-      .delete-modal__footer { padding-top: 24px; }
-    }
 
     /* Shared button base */
     /* sm-xs: label-md 14px 0.48px */
@@ -1558,54 +992,6 @@
     }
 
     /* Pagination */
-    .pagination-area {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      margin-top: 40px;
-      padding-bottom: 80px;
-    }
-    .pagination-inner {
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-      align-items: center;
-      width: 190px;
-    }
-    .pagination-top {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      align-items: center;
-      width: 100%;
-    }
-    .pagination-count {
-      font-size: 16px;
-      font-weight: 400;
-      line-height: 22px;
-      letter-spacing: 0.32px;
-      color: var(--color-surface-60);
-      text-align: center;
-      width: 100%;
-    }
-    .pagination-bar {
-      position: relative;
-      width: 100%;
-      height: 2px;
-    }
-    .pagination-bar__track {
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 2px;
-      background: var(--color-surface-10);
-    }
-    .pagination-bar__fill {
-      position: absolute;
-      top: 0; left: 0;
-      height: 2px;
-      width: 0.5%;
-      background: var(--black);
-    }
     .show-more-btn {
       border: 1px solid var(--black);
       background: none;
@@ -1626,280 +1012,8 @@
     /* ══════════════════════════════════════════════════════════
        FAVOURITE STORE SECTION
     ══════════════════════════════════════════════════════════ */
-    .fav-store-section {
-      padding: 0 var(--px-page);
-    }
-    .page-divider { padding: 48px var(--px-full); }
-    .page-divider__line { height: 1px; background: var(--color-border-primary); }
-    .fav-store { display: flex; flex-direction: column; gap: 24px; }
-    .fav-store__header { display: flex; flex-direction: column; gap: 8px; }
-    .fav-store__title {
-      font-size: 24px;
-      font-weight: 600;
-      line-height: 28px;
-      color: var(--color-text-primary);
-    }
-    .fav-store__desc {
-      font-size: 16px;
-      font-weight: 400;
-      line-height: 22px;
-      letter-spacing: 0.32px;
-      color: var(--color-text-primary);
-      max-width: calc(100% - 380px - 24px);
-    }
-    @media (min-width: 769px) { .fav-store__desc { font-size: 17px; line-height: 24px; } }
-    .fav-store__body {
-      display: flex;
-      align-items: stretch;
-    }
-    .fav-store__image {
-      flex: 1;
-      min-width: 0;
-      overflow: hidden;
-      background: var(--color-surface-90);
-      position: relative;
-    }
-    .fav-store__image img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .fav-store__card {
-      width: 380px;
-      flex-shrink: 0;
-      background: #fff;
-      padding: 32px;
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-      box-shadow: var(--elevation-b-20);
-    }
-    .fav-store__card-info { display: flex; flex-direction: column; }
-    .fav-store__card-title {
-      font-size: 20px;
-      font-weight: 600;
-      line-height: 24px;
-      text-align: center;
-      color: var(--color-text-primary);
-      padding-bottom: 8px;
-    }
-    .fav-store__info-group {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      width: fit-content;
-      margin: 0 auto;
-    }
-    .fav-store__status {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
-    .fav-store__status-dot { width: 8px; height: 8px; flex-shrink: 0; display: block; border-radius: 50%; background: #248616; }
-    .fav-store__status-row {
-      display: flex;
-      justify-content: space-between;
-      width: 167px;
-      font-size: 16px;
-      font-weight: 600;
-      line-height: 24px;
-      letter-spacing: 0.32px;
-      color: var(--color-text-primary);
-    }
-    .fav-store__hours {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      font-size: 16px;
-      line-height: 22px;
-      letter-spacing: 0.32px;
-      padding-left: 16px;
-    }
-    @media (min-width: 769px) { .fav-store__hours { font-size: 17px; line-height: 24px; } }
-    .fav-store__hours-row { display: flex; gap: 16px; }
-    .fav-store__hours-day { width: 80px; color: var(--color-text-secondary); font-weight: 400; flex-shrink: 0; }
-    .fav-store__hours-time { color: var(--color-text-primary); font-weight: 400; white-space: nowrap; }
-    .fav-store__card-actions { display: flex; flex-direction: column; gap: 8px; }
-    .fav-store__btn-primary {
-      background: var(--color-surface-100);
-      color: var(--color-text-primary-inverted);
-      border: none;
-      height: 40px;
-      padding: 0 8px;
-      width: 100%;
-      font-family: 'Breuer Condensed', Arial, sans-serif;
-      font-size: 16px;
-      font-weight: 600;
-      line-height: 40px;
-      text-transform: uppercase;
-      letter-spacing: 0.48px;
-      cursor: pointer;
-    }
-    .fav-store__btn-primary:hover {
-      background-image: linear-gradient(90deg, rgba(255,255,255,0.2), rgba(255,255,255,0.2)), linear-gradient(90deg, #000, #000);
-    }
-    .fav-store__btn-outline {
-      background: none;
-      border: 1px solid var(--color-border-selected);
-      color: var(--color-text-primary);
-      padding: 8px;
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      font-family: 'Breuer Condensed', Arial, sans-serif;
-      font-size: 16px;
-      font-weight: 600;
-      line-height: 16px;
-      text-transform: uppercase;
-      letter-spacing: 0.48px;
-      cursor: pointer;
-      box-sizing: border-box;
-    }
-    .fav-store__btn-outline:hover { background: var(--color-surface-opacity-black-05); }
-    .fav-store__btn-outline .ms { font-size: 20px; font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20; }
+    /* .page-divider: /components/css/section.css */
 
-    /* ══════════════════════════════════════════════════════════
-       CONTACT SECTION
-    ══════════════════════════════════════════════════════════ */
-    .contact-section {
-      padding: 0 var(--px-page) 40px; /* xs: section bottom 40px */
-      background: var(--surface-secondary);
-    }
-
-    .contact-card {
-      background: var(--white);
-      display: flex;
-      box-shadow: var(--elevation-b-20);
-    }
-
-    .contact-info {
-      flex: 1;
-      padding: 32px 24px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      gap: 16px;
-    }
-    .contact-info__header {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-      padding: 0 8px 16px;
-      width: 100%;
-    }
-    .contact-info__title {
-      font-size: 24px;
-      font-weight: 600;
-      line-height: 28px;
-      color: var(--black);
-    }
-    .contact-info__desc {
-      font-size: 16px;
-      line-height: 22px;
-      letter-spacing: 0.32px;
-      color: var(--text-secondary);
-      max-width: 360px;
-    }
-    @media (min-width: 769px) { .contact-info__desc { font-size: 17px; line-height: 24px; } }
-    .contact-links {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 16px;
-      padding-right: 8px;
-    }
-    .contact-link {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 16px;
-      color: var(--black);
-      cursor: pointer;
-    }
-    .contact-link .ms { color: var(--black); font-size: 20px; font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20; }
-    .contact-divider-v {
-      width: 1px;
-      height: 20px;
-      background: var(--grey-15);
-    }
-
-    .avatars-group {
-      display: flex;
-      padding-top: 16px;
-    }
-    .avatars-group .avatar--lg {
-      width: 48px;
-      height: 48px;
-      border-radius: 100px;
-      border: 2px solid var(--white);
-      overflow: hidden;
-      margin-right: -8px;
-      box-shadow: var(--elevation-b-40);
-      flex-shrink: 0;
-    }
-    .avatars-group .avatar--lg:last-child { margin-right: 0; }
-    .avatars-group .avatar--lg img { width: 100%; height: 100%; object-fit: cover; display: block; }
-
-    .contact-divider {
-      width: 1px;
-      background: var(--grey-10);
-      align-self: stretch;
-      margin: 32px 0;
-    }
-
-    .collapsibles {
-      flex: 1;
-      padding: 32px;
-      display: flex;
-      flex-direction: column;
-      gap: 0;
-    }
-    .collapsible-wrap {
-      border-bottom: 1px solid var(--color-border-primary);
-      transition: padding-bottom var(--duration-fast-4) var(--ease-standard);
-    }
-    .collapsible-wrap--open { padding-bottom: 32px; }
-    .collapsible-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 24px 0;
-      cursor: pointer;
-      height: 72px;
-      box-sizing: border-box;
-    }
-    .collapsible-item__left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .collapsible-item__left .ms { color: var(--black); }
-    .collapsible-item__label {
-      font-size: 16px;
-      font-weight: 600;
-      line-height: 24px;
-      color: var(--black);
-    }
-    .collapsible-item__chevron .ms { color: var(--black); font-size: 24px; transition: transform var(--duration-fast-4) var(--ease-standard); }
-    .collapsible-wrap--open .collapsible-item__chevron .ms { transform: rotate(180deg); }
-    .collapsible-item__content {
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height var(--duration-fast-4) var(--ease-standard);
-      font-size: 14px;
-      font-weight: 400;
-      line-height: 20px;
-      color: var(--color-text-tertiary);
-    }
 
     /* ══════════════════════════════════════════════════════════
        CTA BANNER
@@ -2354,7 +1468,7 @@
       right: 0;
       width: min(500px, 100%);
       height: 100vh;
-      background: #fff;
+      background: var(--color-surface-raised-primary);
       z-index: 1001;
       display: flex;
       flex-direction: column;
@@ -2413,7 +1527,7 @@
 
     .drawer-footer {
       padding: 24px 32px;
-      background: #fff;
+      background: var(--color-surface-raised-primary);
       flex-shrink: 0;
       position: relative;
       z-index: 1;
@@ -2422,7 +1536,7 @@
     .drawer-save-btn {
       width: 100%;
       background: var(--color-surface-100);
-      color: #fff;
+      color: var(--color-text-primary-inverted);
       border: none;
       height: 40px; /* btn--sm desktop */
       padding: 8px 16px;
@@ -2454,7 +1568,7 @@
     }
 
     .drawer-save-btn:hover:not(:disabled) {
-      background-image: linear-gradient(90deg, rgba(255,255,255,0.2), rgba(255,255,255,0.2)), linear-gradient(90deg, #000, #000);
+      background-image: linear-gradient(90deg, rgba(255,255,255,0.2), rgba(255,255,255,0.2)), linear-gradient(90deg, var(--color-surface-action-1), var(--color-surface-action-1));
     }
     .drawer-save-btn:disabled {
       background: var(--color-surface-disabled, #e5e5e5);
@@ -2462,26 +1576,170 @@
       cursor: not-allowed;
     }
 
-    /* Form fields */
-    .form-field { display: flex; flex-direction: column; gap: 4px; }
-    .form-field--pt { padding-top: 0; }
-    .form-row { display: flex; gap: 24px; }
-    .form-row .form-field { flex: 1; min-width: 0; }
+    /* ══════════════════════════════════════════════════════════
+       HUVUDMENY-DRAWER (ECO Design System)
+       Nivå 1 glider in från vänster; Nivå 2 glider in från höger
+       inuti samma drawer-container.
+    ══════════════════════════════════════════════════════════ */
+    .drawer-panel--left { left: 0; right: auto; transform: translateX(-100%); }
+    .drawer-panel--left.is-open { transform: translateX(0); box-shadow: var(--elevation-drawer-left); }
 
-    .form-label {
+    .menu-level {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      background: var(--color-surface-raised-primary);
+      transition: transform var(--duration-medium-3) var(--ease-decelerate-emphasized);
+      overflow: hidden;
+    }
+    .menu-level--2 { transform: translateX(100%); z-index: 2; }
+    .menu-level--2.is-active { transform: translateX(0); }
+    /* Nivå 2 trycker undan föregående nivå — den glider ut åt vänster samtidigt */
+    .menu-level--pushed { transform: translateX(-100%); }
+
+    .menu-drawer__logo { width: 100px; height: 20px; object-fit: contain; display: block; }
+
+    .menu-drawer__content {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      padding-bottom: 24px;
+    }
+    .menu-main-nav,
+    .menu-meta-nav,
+    .menu-level2-list { display: flex; flex-direction: column; }
+    .menu-main-nav { padding-top: 8px; }
+
+    .menu-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 8px 32px 8px 24px;   /* Mobil/Tablet */
+      background: none;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      width: 100%;
+      box-sizing: border-box;
+      text-align: left;
       font-family: 'Breuer Condensed', Arial, sans-serif;
-      font-size: 16px;            /* Desktop Large: label-md */
+    }
+    .menu-item:hover { background: var(--color-surface-navigation-hover); }
+    @media (min-width: 769px) {
+      .menu-item { padding-left: 32px; padding-right: 40px; } /* Desktop */
+    }
+    .menu-item__icon { width: 32px; height: 32px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+    .menu-item__icon .ms { font-size: 28px; color: var(--color-text-tertiary); font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24; }
+    .menu-item__icon img { width: 100%; height: 100%; object-fit: contain; display: block; pointer-events: none; }
+    .menu-item__label { flex: 1; min-width: 0; color: var(--color-text-primary); }
+    .menu-item__chevron { font-size: 24px; color: var(--color-text-primary); flex-shrink: 0; }
+
+    .menu-item--lg { height: 48px; padding-top: 0; padding-bottom: 0; }
+    .menu-item--lg .menu-item__label {
+      font-size: 20px;      /* Mobil/Tablet */
       font-weight: 600;
-      color: var(--color-text-primary);
+      line-height: 20px;
       text-transform: uppercase;
-      letter-spacing: 0.48px;
-      line-height: 16px;
       font-feature-settings: 'ss02' 1, 'ss03' 1;
+    }
+    @media (min-width: 769px) {
+      .menu-item--lg .menu-item__label { font-size: 24px; line-height: 24px; } /* Desktop */
+    }
+
+    .menu-item--sm { padding-top: 4px; padding-bottom: 4px; }         /* Meta nav (utan ikon) */
+    .menu-item--sm:has(.menu-item__icon) { padding-top: 8px; padding-bottom: 8px; } /* Nivå 2-listor (med ikon) */
+    .menu-item--sm .menu-item__label {
+      padding: 5px 0;        /* inre "Text"-wrapper i Figma, utöver radens egen padding */
+      font-size: 16px;       /* body-md */
+      font-weight: 400;
+      line-height: 22px;     /* body-md Mobil */
+      letter-spacing: 0.32px;
+      font-feature-settings: 'ss02' 1, 'ss03' 1, 'ss06' 1;
+    }
+    @media (min-width: 769px) {
+      .menu-item--sm .menu-item__label { line-height: 24px; } /* body-md Desktop */
+    }
+
+    .menu-store-select {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      height: 56px;           /* Mobil/Tablet */
+      padding: 16px 32px 16px 24px;
+      flex-shrink: 0;
+      cursor: pointer;
+      background: var(--color-surface-raised-primary);
+      border: none;
+      border-top: 1px solid var(--color-border-secondary);
+      width: 100%;
+      box-sizing: border-box;
+      text-align: left;
+      position: relative;
+      z-index: 1;
+    }
+    .menu-store-select:hover { background: var(--color-surface-navigation-hover); }
+    .menu-store-select .ms { font-size: 24px; color: var(--color-text-primary); flex-shrink: 0; }
+    .menu-store-select__left {
+      display: flex;
+      align-items: flex-start;
+      gap: 4px;
+      flex: 1;
+      min-width: 0;
+    }
+    .menu-store-select__right {
       display: flex;
       align-items: center;
       gap: 2px;
-      white-space: nowrap;
+      flex-shrink: 0;
     }
+    .menu-store-select__label {
+      flex: 1;
+      min-width: 0;
+      font-family: 'Breuer Condensed', Arial, sans-serif;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 22px;
+      letter-spacing: 0.32px;
+      color: var(--color-text-primary);
+      font-feature-settings: 'ss02' 1, 'ss03' 1, 'ss06' 1;
+    }
+    @media (min-width: 769px) {
+      .menu-store-select { height: 72px; padding: 24px 40px 24px 32px; }
+      .menu-store-select__label { line-height: 24px; }
+    }
+
+    /* Nivå 2 — header med tillbaka-länk + titel */
+    .menu-level2__header {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding: 24px 32px;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 1;
+      transition: box-shadow var(--duration-fast-3) var(--ease-standard);
+    }
+    .menu-level2__nav-row { display: flex; align-items: center; justify-content: space-between; }
+    .menu-level2__title {
+      font-family: 'Breuer Condensed', Arial, sans-serif;
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 18px;
+      letter-spacing: 0.18px;
+      text-transform: uppercase;
+      color: var(--color-text-primary);
+      font-feature-settings: 'ss02' 1, 'ss03' 1;
+    }
+
+    /* Action Link: components/css/action-link.css (the page-local copy was removed 2026-11-12) */
+
+    /* Form fields: .form-field, .form-label, .form-helper, .input-wrap, .form-input, .form-select, checkbox and radio come from /components/css/*.css. Page-local extras: */
+    .form-field--pt { padding-top: 0; }
+    .form-row { display: flex; gap: 24px; }
+    .form-row .form-field { flex: 1; min-width: 0; }
     .form-label__req { color: var(--color-text-danger-default); }
     .form-label__optional {
       font-family: 'Breuer Condensed', Arial, sans-serif;
@@ -2493,130 +1751,6 @@
       font-feature-settings: 'ss02' 1, 'ss03' 1, 'ss06' 1;
       color: var(--color-text-primary);
     }
-
-    /* Input wrapper — provides focus ring via ::after */
-    .input-wrap {
-      position: relative;
-    }
-    .input-wrap::after {
-      content: '';
-      position: absolute;
-      inset: -3px;
-      border: 2px solid var(--color-border-focus);
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity var(--duration-fast-2) var(--ease-standard);
-    }
-    .input-wrap:focus-within::after { opacity: 0; }
-    body.keyboard-nav :focus-within::after { opacity: 1; }
-
-    .form-input,
-    .form-select {
-      height: 48px;               /* Desktop Large */
-      border: 1px solid var(--color-border-input-default);
-      background: var(--color-surface-raised-primary, #ffffff);
-      padding: 8px 12px;          /* space-8 vert, space-12 horiz */
-      font-family: 'Breuer Condensed', Arial, sans-serif;
-      font-size: 16px;            /* body-md Desktop */
-      font-weight: 400;
-      line-height: 22px;
-      color: var(--color-text-primary);
-      letter-spacing: 0.32px;
-      font-feature-settings: 'ss02' 1, 'ss03' 1, 'ss06' 1;
-      transition: border-color var(--duration-fast-3) var(--ease-standard);
-      outline: none;
-      width: 100%;
-      box-sizing: border-box;
-    }
-    @media (min-width: 769px) { .form-input,
-    .form-select { font-size: 17px; line-height: 24px; } }
-    .form-input::placeholder { color: var(--color-text-tertiary); }
-
-    /* Hover */
-    .form-input:hover, .form-select:hover { border-color: var(--color-border-dark); }
-
-    /* Active — has value (placeholder not shown) */
-    .form-input:not(:placeholder-shown) {
-      border-color: var(--color-border-selected);
-      color: var(--color-text-primary);
-    }
-
-    /* Focus — selected border on click or keyboard; blue ring only on keyboard (via body.keyboard-nav) */
-    .form-input:focus { border-color: var(--color-border-selected); }
-
-    /* Error */
-    .form-input--error { border-color: var(--color-border-danger-default) !important; }
-
-    /* Success */
-    .form-input--success { border-color: var(--color-border-success-default) !important; }
-
-    /* Disabled */
-    .form-input:disabled {
-      background: var(--color-surface-raised-secondary, #f6f6f6);
-      border-color: var(--color-border-disabled);
-      color: var(--color-text-disabled);
-      cursor: not-allowed;
-    }
-
-    .form-select {
-      appearance: none;
-      cursor: pointer;
-      padding-right: 40px;            /* utrymme för dropdown-pil */
-    }
-
-    /* Focus — selected border on click or keyboard */
-    .form-select:focus { border-color: var(--color-border-selected); }
-
-    /* Active — icke-default alternativ valt (JS-togglad klass på wrappern) */
-    .form-select-wrap.is-active .form-select { border-color: var(--color-border-selected); }
-
-    /* Error */
-    .form-select--error { border-color: var(--color-border-danger-default) !important; }
-
-    /* Success */
-    .form-select--success { border-color: var(--color-border-success-default) !important; }
-
-    /* Disabled */
-    .form-select:disabled {
-      background: var(--color-surface-raised-secondary, #f6f6f6);
-      border-color: var(--color-border-disabled);
-      color: var(--color-text-disabled);
-      cursor: not-allowed;
-    }
-
-    .form-select-wrap { position: relative; }
-    .form-select-arrow {
-      position: absolute;
-      right: 12px;
-      top: 50%;
-      transform: translateY(-50%);
-      pointer-events: none;
-      font-size: 24px;
-      line-height: 1;
-      color: var(--color-text-primary);
-    }
-    .form-select:disabled ~ .form-select-arrow {
-      color: var(--color-text-disabled);
-    }
-
-    .form-helper {
-      font-family: 'Breuer Condensed', Arial, sans-serif;
-      font-size: 14px;            /* body-sm */
-      font-weight: 400;
-      color: var(--color-text-tertiary);
-      line-height: 20px;
-      letter-spacing: 0.36px;
-      font-feature-settings: 'ss02' 1, 'ss03' 1, 'ss06' 1;
-    }
-    .form-helper--error {
-      color: var(--color-text-danger-default);
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
-    .form-helper--success  { color: var(--color-text-success-default); }
-    .form-helper--disabled { color: var(--color-text-disabled); }
-
     .form-checkboxes {
       display: flex;
       flex-wrap: wrap;
@@ -2624,93 +1758,13 @@
       margin-top: 4px;
       margin-bottom: 4px;
     }
-    .form-checkbox-item {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      cursor: pointer;
-    }
-    .form-checkbox-item input[type="checkbox"],
-    .check-icon input[type="checkbox"] {
-      appearance: none;
-      -webkit-appearance: none;
-      width: 16px;
-      height: 16px;
-      border: 1.5px solid var(--color-border-selected);
-      background: var(--color-background-primary);
-      cursor: pointer;
-      flex-shrink: 0;
-      /* 4px margin on all sides: 16px box + 4+4 = 24px total incl. space for focus ring */
-      margin: 4px;
-    }
-    .form-checkbox-item input[type="checkbox"]:hover {
-      border-width: 2px;
-    }
-    .form-checkbox-item input[type="checkbox"]:focus-visible {
-      /* 2px gap (outline-offset) + 2px ring = 4px — fills the margin exactly → 24px total */
-      outline: 2px solid var(--color-border-focus);
-      outline-offset: 2px;
-    }
-    .form-checkbox-item input[type="checkbox"]:checked,
-    .check-icon input[type="checkbox"]:checked {
-      background-color: var(--color-surface-100);
-      border-color: var(--color-border-selected);
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5L6 11.5L13 4' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: center;
-      background-size: 14px 14px;
-    }
-    .form-checkbox-item input[type="checkbox"]:checked:hover:not(:disabled),
-    .check-icon input[type="checkbox"]:checked:hover:not(:disabled) {
-      background-color: var(--color-text-disabled, #939595);
-      border-color: var(--color-text-disabled, #939595);
-    }
-    .form-checkbox-item input[type="checkbox"]:indeterminate {
-      background-color: var(--color-surface-100);
-      border-color: var(--color-border-selected);
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cline x1='3' y1='8' x2='13' y2='8' stroke='white' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: center;
-      background-size: 14px 14px;
-    }
-    .form-checkbox-item input[type="checkbox"]:disabled,
-    .check-icon input[type="checkbox"]:disabled {
-      border-color: var(--color-border-disabled);
-      background-color: var(--color-background-primary);
-      cursor: not-allowed;
-    }
-    .form-checkbox-item input[type="checkbox"]:disabled:checked,
-    .check-icon input[type="checkbox"]:disabled:checked {
-      background-color: var(--color-surface-disabled, #e5e5e5);
-      border-color: var(--color-surface-disabled, #e5e5e5);
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5L6 11.5L13 4' stroke='%23939595' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: center;
-      background-size: 14px 14px;
-    }
-    .form-checkbox-item:has(input:disabled) {
-      cursor: not-allowed;
-    }
-    .form-checkbox-item span {
-      font-family: 'Breuer Condensed', Arial, sans-serif;
-      font-size: 16px;
-      font-weight: 400;
-      color: var(--color-text-primary);
-      letter-spacing: 0.32px;
-      line-height: 22px;
-      white-space: nowrap;
-    }
-    @media (min-width: 769px) { .form-checkbox-item span { font-size: 17px; line-height: 24px; } }
-    .form-checkbox-item:has(input:disabled) span {
-      color: var(--color-text-disabled);
-    }
 
     /* ── Responsive (mobile-first) ───────────────────────── */
 
     /* xs default – mobile base styles */
-    
-    
-    
+
+
+
 
     .account-nav { padding-top: 16px; padding-bottom: 16px; }
     .tab-bar-wrap { display: none; }
@@ -2718,22 +1772,13 @@
     .account-nav__profile { gap: 8px; }
     .account-nav__name { line-height: 22px; }
     .account-nav__sub { font-size: 14px; letter-spacing: 0.4px; }
-    
+
 
     .filter-bar { flex-direction: column; align-items: flex-start; gap: 12px; }
     .search-input { width: 100%; }
 
     .users-table { display: block; overflow-x: auto; }
 
-    .fav-store__body { flex-direction: column; }
-    .fav-store__image { min-height: 240px; }
-    .fav-store__card { width: 100%; padding: 24px; }
-    .fav-store__desc { max-width: 100%; }
-
-    .contact-card { flex-direction: column; }
-    .contact-info { padding-top: 24px; padding-bottom: 24px; }
-    .contact-divider { display: none; }
-    .collapsibles { padding-top: 0; padding-left: 24px; padding-right: 24px; padding-bottom: 24px; }
 
     /* Footer xs/mobile overrides */
     .footer-top { flex-direction: column; }
@@ -2838,7 +1883,6 @@
 
     /* sm (min-width: 640px) – tablet */
     @media (min-width: 640px) {
-      .contact-section { padding-bottom: 48px; } /* sm: section bottom 48px */
       .page-preamble { margin-bottom: 32px; }
 
       /* CTA banner — centered, 32px horizontal padding */
@@ -2866,18 +1910,17 @@
 
     /* md (min-width: 769px) – desktop small: restore desktop layout */
     @media (min-width: 769px) {
-      .contact-section { padding-bottom: 64px; } /* md: section bottom 64px */
       .main-content { padding-top: 40px; } /* md+: restore original top padding */
       .page-preamble { margin-bottom: 40px; }
 
       /* Restore desktop header, hide mobile header */
-      
-      
-      
+  
+  
+  
 
-      
-      
-      
+  
+  
+  
 
       .account-nav { padding-top: 24px; padding-bottom: 24px; }
       .tab-bar-wrap { display: flex; }
@@ -2885,22 +1928,13 @@
       .account-nav__profile { gap: 12px; }
       .account-nav__name { line-height: 24px; }
       .account-nav__sub { font-size: 16px; letter-spacing: 0.32px; }
-      
+  
 
       .filter-bar { flex-direction: row; align-items: center; gap: 0; }
       .search-input { width: min(384px, 100%); }
 
       .users-table { display: table; overflow-x: visible; }
 
-      .fav-store__body { flex-direction: row; }
-      .fav-store__image { min-height: 0; }
-      .fav-store__card { width: 380px; padding: 32px; }
-      .fav-store__desc { max-width: calc(100% - 380px - 24px); }
-
-      .contact-card { flex-direction: row; }
-      .contact-info { padding: 32px 24px; }
-      .contact-divider { display: block; }
-      .collapsibles { padding: 32px; }
 
       /* Restore desktop CTA banner */
       .cta-banner { padding: 56px var(--px-full) 64px; align-items: center; text-align: center; }
@@ -2942,173 +1976,112 @@
     }
 
     @media (min-width: 1024px) { /* lg + xl: section padding 72px/80px */
-      .contact-section { padding-bottom: 80px; }
       .cta-banner { padding: 72px var(--px-full) 80px; }
     }
 
     /* ══════════════════════════════════════════════════════════
        SITE-HEADER SM (3-row mobile layout, xs + sm)
     ══════════════════════════════════════════════════════════ */
-    
+
 
     /* ── Row 1: icons | logo | account + cart + menu ── */
-    
-    
+
+
 
     /* Push bar2 + bar3 down so they don't hide under the fixed bar1 */
-    
-    
-    
-    
-    
-    
+
+
+
+
+
+
 
     /* Icon buttons – 20px icon, space-12 padding = 44px */
-    
+
     /* 24px icon, space-12 padding = 48px */
-    
-    
-    
-    
+
+
+
+
 
     /* Badge on icon buttons */
-    
+
 
     /* Account button: avatar + name + sub */
-    
-    
-    
-    
-    
+
+
+
+
+
 
     /* Hamburger menu button */
-    
-    
-    
+
+
+
 
     /* ── Row 2: search bar ── */
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /* ── Row 3: store nav ── */
-    
-    
-    
-    
-    
-    
-    
+
+
+
+
+
+
+
 
     /* ── Show/hide at breakpoints ── */
-    
+
 
     /* ── xs + sm (max-width: 768px): show cards, hide desktop table ── */
-    @media (max-width: 768px) {
-      .users-table-wrap { display: none; }
-      .users-mobile-cards { display: flex; }
-    }
 
     /* ── xs only (max-width: 639px) – mobile overrides ── */
     @media (max-width: 639px) {
       /* Bar1: 56px (8px padding + 40px buttons) */
-      
-      
-      
+  
+  
+  
 
       /* Icon buttons → mobile medium (8px padding, 24px icon = 40px) */
-      
-      
-      
-      
+  
+  
+  
+  
 
       /* Bar1: collapse account btn to avatar-only */
-      
-      
+  
+  
 
       /* Bar2: hide location button */
-      
+  
 
       /* Bar3: left-align store button, label-sm (12px) text */
-      
-      
-      
+  
+  
+  
 
       /* CTA banner: center text */
       .cta-banner__text { align-items: center; text-align: center; }
     }
 
     /* ── Col-hidden utility ─────────────────────────────── */
-    .col-hidden { display: none !important; }
 
     /* ── Column settings drawer ─────────────────────────── */
-    .col-drawer-desc {
-      font-family: 'Breuer Condensed', Arial, sans-serif;
-      font-size: 16px;           /* body-md desktop */
-      font-weight: 400;
-      line-height: 22px;
-      letter-spacing: 0.32px;
-      color: #4f4f4f;            /* text-secondary */
-      font-feature-settings: 'ss02' 1, 'ss03' 1, 'ss06' 1;
-    }
-    @media (min-width: 769px) { .col-drawer-desc { font-size: 17px; line-height: 24px; } }
-
-    .col-item-list {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;                 /* space-16 */
-      padding-bottom: 8px;       /* space-8 */
-    }
-
-    .col-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;                  /* space-8 */
-    }
-
-    .col-item--fixed .form-checkbox-item span {
-      color: #939595;            /* text-disabled */
-    }
-
-    .col-item-handle {
-      font-size: 24px;
-      color: #e5e5e5;            /* surface-disabled: inactive */
-      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
-      flex-shrink: 0;
-      cursor: default;
-      user-select: none;
-      -webkit-user-select: none;
-      transition: color var(--duration-fast-3) var(--ease-standard);
-    }
-
-    .col-sort-enabled .col-item-handle {
-      color: #000000;            /* surface-action-1: active */
-      cursor: grab;
-    }
-
-    .col-item.is-dragging { opacity: 0.4; }
-
-    .col-item.drag-over {
-      border-top: 2px solid #455efb; /* border-focus */
-    }
-
-    .col-drawer-separator {
-      height: 1px;
-      background: #e5e5e5;       /* border-primary */
-    }
 
 
 
@@ -3118,196 +2091,9 @@
     /* Flyttad till partials/account-nav-drawer.html (CSS + HTML + JS, inkluderas via JS längre ner på sidan) */
 
     /* ── Upload users drawer ─────────────────────────── */
-    .upload-drawer-desc {
-      font-size: 16px; font-weight: 400; line-height: 22px; letter-spacing: 0.32px;
-      color: var(--color-text-secondary);
-      font-feature-settings: 'ss02' 1, 'ss03' 1, 'ss06' 1;
-    }
-    @media (min-width: 769px) { .upload-drawer-desc { font-size: 17px; line-height: 24px; } }
-    .upload-dropzone {
-      border: 1.5px dashed var(--color-border-input-default);
-      background: var(--color-surface-raised-secondary);
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      gap: 8px; padding: 32px 24px; text-align: center;
-      cursor: pointer;
-      transition: border-color var(--duration-fast-3) var(--ease-standard),
-                  background var(--duration-fast-3) var(--ease-standard);
-    }
-    .upload-dropzone.is-dragging {
-      border-color: var(--color-border-focus);
-      background: var(--color-surface-information-weaker);
-    }
-    .upload-dropzone__icon {
-      font-size: 40px !important; color: var(--color-text-tertiary);
-      font-variation-settings: 'FILL' 0, 'wght' 200, 'GRAD' 0, 'opsz' 40 !important;
-    }
-    .upload-dropzone__title {
-      font-size: 16px; font-weight: 600; color: var(--color-text-primary);
-      text-transform: uppercase; letter-spacing: 0.48px; line-height: 16px;
-      font-feature-settings: 'ss02' 1, 'ss03' 1; margin-top: 4px;
-    }
-    .upload-dropzone__sub {
-      font-size: 14px; font-weight: 400; color: var(--color-text-tertiary);
-      line-height: 20px; letter-spacing: 0.36px;
-      font-feature-settings: 'ss02' 1, 'ss03' 1, 'ss06' 1;
-    }
-    .upload-dropzone__browse {
-      background: transparent; border: 1px solid #000; cursor: pointer;
-      padding: 6px 16px; font-family: 'Breuer Condensed', Arial, sans-serif;
-      font-size: 14px; font-weight: 600; line-height: 14px; letter-spacing: 0.56px;
-      text-transform: uppercase; color: #000; white-space: nowrap;
-      font-feature-settings: 'ss02' 1, 'ss03' 1; height: 32px;
-    }
-    .upload-dropzone__browse:hover { background: rgba(0,0,0,0.05); }
-    .upload-dropzone__formats {
-      font-size: 12px; color: var(--color-text-tertiary); font-weight: 400;
-      line-height: 18px; letter-spacing: 0.24px;
-      font-feature-settings: 'ss02' 1, 'ss03' 1;
-    }
-    .upload-template-link { display: flex; align-items: center; gap: 6px; }
-    .upload-template-link .ms { font-size: 20px; color: var(--color-text-tertiary); }
-    .inline-link {
-      color: #000000; text-decoration: underline; cursor: pointer;
-      font-family: 'Breuer Condensed', Arial, sans-serif; font-weight: 400;
-      transition: color var(--duration-fast-3) var(--ease-standard);
-    }
-    .inline-link:hover { color: #737373; text-decoration: none; }
-    .inline-link--medium { font-size: 16px; line-height: 22px; letter-spacing: 0.32px; font-feature-settings: 'ss02' 1, 'ss03' 1, 'ss06' 1; }
-    @media (min-width: 769px) { .inline-link--medium { font-size: 17px; line-height: 24px; } }
-    .inline-link--secondary { color: #4f4f4f; }
-    .inline-link--secondary:hover { color: #737373; }
-    .upload-file-chip {
-      display: flex; align-items: center; gap: 8px; padding: 8px 12px;
-      background: var(--color-surface-raised-secondary);
-      border: 1px solid var(--color-border-primary);
-    }
-    .upload-file-chip .ms { color: var(--color-text-tertiary); }
-    .upload-file-chip__name {
-      flex: 1; font-size: 16px; font-weight: 400; color: var(--color-text-primary);
-      line-height: 22px; letter-spacing: 0.32px;
-      font-feature-settings: 'ss02' 1, 'ss03' 1, 'ss06' 1;
-      min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-    }
-    @media (min-width: 769px) { .upload-file-chip__name { font-size: 17px; line-height: 24px; } }
-    .upload-file-chip__remove {
-      background: transparent; border: none; cursor: pointer; padding: 2px;
-      display: flex; align-items: center; flex-shrink: 0;
-    }
-    .upload-file-chip__remove .ms { color: var(--color-text-tertiary); font-size: 18px; }
-    .upload-file-chip__remove:hover .ms { color: var(--color-text-primary); }
-    .upload-bankid-notice {
-      display: flex; align-items: flex-start; gap: 8px; padding: 12px;
-      background: var(--color-surface-information-weaker);
-      border: 1px solid #d0e9ff; border-left: 2px solid var(--color-surface-information-default);
-    }
-    .upload-bankid-notice .ms {
-      color: var(--color-surface-information-default); font-size: 20px; flex-shrink: 0; margin-top: 1px;
-    }
-    .upload-bankid-notice__text {
-      font-size: 16px; font-weight: 400; color: var(--color-text-primary);
-      line-height: 22px; letter-spacing: 0.32px;
-      font-feature-settings: 'ss02' 1, 'ss03' 1, 'ss06' 1;
-    }
-    @media (min-width: 769px) { .upload-bankid-notice__text { font-size: 17px; line-height: 24px; } }
-    .upload-bankid-notice__text strong {
-      font-weight: 600; text-transform: uppercase; letter-spacing: 0.56px;
-      font-feature-settings: 'ss02' 1, 'ss03' 1; font-size: 12px;
-    }
-    .upload-summary {
-      font-size: 14px; font-weight: 600; color: var(--color-text-secondary);
-      text-transform: uppercase; letter-spacing: 0.56px; line-height: 14px;
-      font-feature-settings: 'ss02' 1, 'ss03' 1;
-    }
-    .upload-table-scroll {
-      overflow-x: auto; border: 1px solid var(--color-border-primary);
-      max-height: 240px; overflow-y: auto;
-    }
-    .upload-preview-table {
-      width: 100%; border-collapse: collapse;
-      font-family: 'Breuer Condensed', Arial, sans-serif;
-      font-feature-settings: 'ss02' 1, 'ss03' 1, 'ss06' 1;
-    }
-    .upload-preview-table thead { position: sticky; top: 0; z-index: 1; }
-    .upload-preview-table thead th {
-      background: var(--color-accent-light); padding: 8px 12px; text-align: left;
-      font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.48px;
-      line-height: 12px; color: var(--color-text-primary);
-      font-feature-settings: 'ss02' 1, 'ss03' 1; white-space: nowrap;
-      border-bottom: 1px solid var(--color-border-primary);
-    }
-    .upload-preview-table tbody tr:nth-child(even) { background: var(--color-surface-raised-secondary); }
-    .upload-preview-table tbody td {
-      padding: 8px 12px; border-bottom: 1px solid var(--color-border-secondary);
-      font-size: 14px; color: var(--color-text-primary); font-weight: 400;
-      line-height: 20px; letter-spacing: 0.36px; white-space: nowrap; vertical-align: middle;
-    }
-    .upload-preview-table tbody tr:last-child td { border-bottom: none; }
-    .upload-preview-table td.tc { text-align: center; }
-    .upload-footer-col { display: flex; flex-direction: column; gap: 12px; }
-    .upload-skip-btn {
-      background: transparent; border: none; cursor: pointer;
-      font-family: 'Breuer Condensed', Arial, sans-serif;
-      font-size: 16px; font-weight: 400; line-height: 22px; letter-spacing: 0.32px;
-      color: var(--color-text-tertiary); text-decoration: underline;
-      text-align: center; padding: 0; width: 100%;
-      font-feature-settings: 'ss02' 1, 'ss03' 1, 'ss06' 1;
-    }
-    @media (min-width: 769px) { .upload-skip-btn { font-size: 17px; line-height: 24px; } }
-    .upload-skip-btn:hover { color: var(--color-text-primary); }
 
     /* ── BankID signing modal ─────────────────────────── */
-    .bankid-modal-overlay {
-      position: fixed; inset: 0; background: var(--color-surface-opacity-black-20); z-index: 10000;
-      opacity: 0; pointer-events: none;
-      transition: opacity var(--duration-medium-2) var(--ease-standard);
-    }
-    .bankid-modal-overlay.is-open { opacity: 1; pointer-events: all; }
-    .bankid-modal {
-      position: fixed; top: 50%; left: 50%;
-      transform: translate(-50%, calc(-50% + 12px));
-      z-index: 10001; background: var(--color-surface-raised-primary); width: 440px;
-      max-width: calc(100vw - var(--dimension-spacing-space-32)); padding: var(--dimension-spacing-space-24);
-      box-shadow: var(--shadow-elevation-b-100);
-      display: flex; flex-direction: column;
-      opacity: 0; pointer-events: none;
-      transition: opacity var(--duration-medium-2) var(--ease-decelerate-emphasized),
-                  transform var(--duration-medium-2) var(--ease-decelerate-emphasized);
-    }
-    .bankid-modal.is-open { opacity: 1; pointer-events: all; transform: translate(-50%, -50%); }
-    @media (max-width: 639px) { .bankid-modal { padding: var(--dimension-spacing-space-16); } }   /* as .modal: 16px on xs, 24px from 640px */
-    /* Header, title, body and footer: ECO modal classes (.modal__*) from eco-design-system/notifications.css */
-    .bankid-waiting {
-      display: flex; flex-direction: column; align-items: center;
-      gap: 16px; padding: 8px 0 32px; text-align: center;
-    }
-    .bankid-spinner {
-      width: 36px; height: 36px;
-      border: 3px solid var(--color-border-primary);
-      border-top-color: var(--color-surface-information-default);
-      border-radius: 50%; animation: upload-spin 0.8s linear infinite;
-    }
     @keyframes upload-spin { to { transform: rotate(360deg); } }
-    .bankid-waiting__label {
-      font-size: 14px; font-weight: 400; color: var(--color-text-tertiary);
-      line-height: 20px; letter-spacing: 0.36px;
-      font-feature-settings: 'ss02' 1, 'ss03' 1, 'ss06' 1;
-    }
-    .bankid-waiting__cancel-link {
-      background: transparent; border: none; cursor: pointer;
-      font-family: 'Breuer Condensed', Arial, sans-serif;
-      font-size: 14px; font-weight: 400; color: var(--color-text-tertiary);
-      text-decoration: underline; letter-spacing: 0.28px;
-      font-feature-settings: 'ss02' 1, 'ss03' 1, 'ss06' 1; padding: 0;
-    }
-    .bankid-waiting__cancel-link:hover { color: var(--color-text-primary); }
-    @media (max-width: 768px) {
-      .upload-dropzone { padding: 24px 16px; }
-      .upload-drawer-desc,
-      .inline-link--medium,
-      .upload-file-chip__name,
-      .upload-bankid-notice__text,
-      .upload-skip-btn { line-height: 22px; }
-    }
 
     /* ── Help guide drawer ───────────────────────────────── */
     .page-title-row {
@@ -3318,472 +2104,176 @@
     }
     .page-title-row .page-title { margin-bottom: 0; }
 
-    .help-guide-btn {
-      background: transparent;
-      border: none;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 32px;
-      height: 32px;
-      padding: 4px;
-      flex-shrink: 0;
-    }
-    .help-guide-btn .ms { color: var(--color-text-tertiary); font-size: 24px; font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24; }
-    .help-guide-btn:hover { background: rgba(0,0,0,0.05); }
-    .help-guide-btn:hover .ms { color: var(--color-text-primary); }
-
-    .help-section-label {
-      font-size: 14px;
-      font-weight: 600;
-      line-height: 14px;
-      letter-spacing: 0.56px;
-      text-transform: uppercase;
-      color: var(--color-text-secondary);
-      font-feature-settings: 'ss02' 1, 'ss03' 1;
-    }
-
-    .help-separator {
-      height: 1px;
-      background: var(--color-border-primary);
-    }
-
-    .help-item {
-      display: flex;
-      gap: 16px;
-      align-items: flex-start;
-    }
-
-    .help-item__icon-wrap {
-      width: 24px;
-      height: 24px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      margin-top: 2px;
-    }
-    .help-item__icon-wrap .ms { font-size: 24px; color: var(--color-text-primary); font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24; }
-    .help-item__icon-wrap--danger .ms { color: var(--color-text-danger-default); }
-
-    .help-item__text {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      padding-top: 6px;
-    }
-
-    .help-item__title {
-      font-size: 16px;
-      font-weight: 600;
-      line-height: 16px;
-      letter-spacing: 0.48px;
-      text-transform: uppercase;
-      color: var(--color-text-primary);
-      font-feature-settings: 'ss02' 1, 'ss03' 1;
-    }
-
-    .help-item__desc {
-      font-size: 16px;
-      font-weight: 400;
-      line-height: 22px;
-      letter-spacing: 0.32px;
-      color: var(--color-text-tertiary);
-      font-feature-settings: 'ss02' 1, 'ss03' 1, 'ss06' 1;
-    }
-    @media (min-width: 769px) { .help-item__desc { font-size: 17px; line-height: 24px; } }
-
 
     /* ═══════════════════════════════════════════════════════════
-       ADRESSBOK – Page-specific styles
+       ADRESSBOK – page-specific styles (Figma My Account 4335:103926 xl, 4372:131647 md, 4369:14850 sm, 4369:14755 xs)
+       Mobile-first; desktop from 769px. Tokens only.
     ═══════════════════════════════════════════════════════════ */
+    /* Pagination is the last element of the section: the section's own bottom padding (eco-section: 40 / 48 / 64 / 80 px) is the space below it; the space above comes from pagination.css (24 / 32 / 40 px) */
+    .addr-main { padding-bottom: var(--dimension-spacing-space-40); }
+    @media (min-width: 640px)  { .addr-main { padding-bottom: var(--dimension-spacing-space-48); } }
+    @media (min-width: 769px)  { .addr-main { padding-bottom: var(--dimension-spacing-space-64); } }
+    @media (min-width: 1024px) { .addr-main { padding-bottom: var(--dimension-spacing-space-80); } }
 
-    /* Dashboard: two cards side-by-side on desktop */
+    /* Top cards: stacked xs/sm, 3 across from md */
     .addr-dashboard {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 24px;
-      margin-bottom: 32px;
+      display: grid; grid-template-columns: 1fr;
+      gap: var(--dimension-spacing-space-12);
+      margin-bottom: var(--dimension-spacing-space-32);
     }
-    @media (max-width: 768px) {
-      .addr-dashboard { grid-template-columns: 1fr; gap: 16px; margin-bottom: 24px; }
-    }
+    @media (min-width: 640px) { .addr-dashboard { gap: var(--dimension-spacing-space-16); margin-bottom: var(--dimension-spacing-space-40); } }
+    @media (min-width: 769px) { .addr-dashboard { grid-template-columns: repeat(3, 1fr); gap: var(--dimension-spacing-space-24); margin-bottom: var(--dimension-spacing-space-48); } }
+    @media (min-width: 1024px) { .addr-dashboard { margin-bottom: var(--dimension-spacing-space-56); } }
 
-    /* Dashboard card */
     .addr-card {
-      background: #fff;
-      border: 1px solid var(--color-border-primary);
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
+      background: var(--color-surface-raised-primary);
       box-shadow: var(--elevation-b-20);
+      padding: var(--dimension-spacing-space-16);
+      display: flex; flex-direction: column; gap: var(--dimension-spacing-space-12);
+      min-width: 0;
     }
+    @media (min-width: 769px) { .addr-card { padding: var(--dimension-spacing-space-24); } }
+    .addr-card__head { display: flex; align-items: center; justify-content: space-between; gap: var(--dimension-spacing-space-8); min-height: 24px; }
     .addr-card__label {
-      font-size: 12px;
-      font-weight: 600;
-      line-height: 12px;
-      letter-spacing: 0.48px;
-      text-transform: uppercase;
-      color: var(--color-text-tertiary);
-      font-feature-settings: 'ss02' 1, 'ss03' 1;
-      margin-bottom: 4px;
+      font-size: 12px; line-height: 12px; letter-spacing: 0.48px; font-weight: 600; text-transform: uppercase;   /* label-sm */
+      color: var(--color-text-secondary); font-feature-settings: 'ss02' 1, 'ss03' 1;
     }
-    .addr-card__name {
-      font-size: 16px;
-      font-weight: 600;
-      line-height: 24px;
-      color: var(--color-text-primary);
+    @media (min-width: 769px) { .addr-card__label { font-size: 14px; line-height: 14px; letter-spacing: 0.56px; } }
+    .addr-card__body { display: flex; flex-direction: column; gap: var(--dimension-spacing-space-4); }
+    .addr-card__title {
+      font-size: 18px; line-height: 22px; font-weight: 600; color: var(--color-text-primary);   /* title-md */
       font-feature-settings: 'ss02' 1, 'ss03' 1;
     }
-    .addr-card__detail {
-      font-size: 14px;
-      font-weight: 400;
-      line-height: 20px;
-      letter-spacing: 0.36px;
-      color: var(--color-text-secondary);
+    @media (min-width: 769px) { .addr-card__title { font-size: 20px; line-height: 24px; } }
+    #card-method-text { margin-top: var(--dimension-spacing-space-20, 20px); }
+    .addr-card__title-muted { color: var(--color-text-tertiary); }
+    .addr-card__text {
+      font-size: 16px; line-height: 22px; letter-spacing: 0.32px; color: var(--color-text-secondary);   /* body-md */
       font-feature-settings: 'ss02' 1, 'ss03' 1, 'ss06' 1;
     }
-    .addr-card__btn {
-      background: transparent;
-      border: 1px solid #000;
-      cursor: pointer;
-      padding: 6px 16px;
-      font-family: 'Breuer Condensed', Arial, sans-serif;
-      font-size: 14px;
-      font-weight: 600;
-      line-height: 14px;
-      letter-spacing: 0.56px;
-      text-transform: uppercase;
-      color: #000;
-      white-space: nowrap;
-      font-feature-settings: 'ss02' 1, 'ss03' 1;
-      height: 32px;
-      flex-shrink: 0;
-    }
-    .addr-card__btn:hover { background: rgba(0,0,0,0.05); }
+    @media (min-width: 769px) { .addr-card__text { font-size: 17px; line-height: 24px; } }
+    .addr-card__text--tertiary { color: var(--color-text-tertiary); }
+    .addr-card__footer-link { margin-top: auto; }
+    .addr-card__divider { height: 1px; background: var(--color-border-primary); margin-top: auto; }
+    .addr-card__links { margin-top: calc(-1 * var(--dimension-spacing-space-4)); display: flex; flex-direction: column; gap: var(--dimension-spacing-space-8); align-items: flex-start; }
+    .addr-card .action-link { text-align: left; }
+    /* Wrapped label: icon stays level with the first line (icon box = the link's line-height) */
+    .addr-card .action-link { align-items: flex-start; }
+    .addr-card .action-link__icon { line-height: 22px; }
+    @media (min-width: 769px) { .addr-card .action-link__icon { line-height: 24px; } }
 
-    /* Section heading + action row */
+    /* Section head: title + search + add button */
     .addr-section-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 16px;
+      display: flex; flex-direction: column; gap: var(--dimension-spacing-space-16);
+      margin-bottom: var(--dimension-spacing-space-16);
     }
     .addr-section-title {
-      font-family: 'Breuer Condensed', Arial, sans-serif;
-      font-size: 20px;
-      font-weight: 600;
-      line-height: 24px;
-      color: var(--color-text-primary);
-      font-feature-settings: 'ss02' 1, 'ss03' 1;
-      margin: 0;
-    }
-    .addr-add-btn {
-      background: #000;
-      border: none;
-      cursor: pointer;
-      padding: 8px 16px;
-      font-family: 'Breuer Condensed', Arial, sans-serif;
-      font-size: 14px;
-      font-weight: 600;
-      line-height: 14px;
-      letter-spacing: 0.56px;
-      text-transform: uppercase;
-      color: #fff;
-      white-space: nowrap;
-      font-feature-settings: 'ss02' 1, 'ss03' 1;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      height: 40px;
-    }
-    .addr-add-btn:hover {
-      background-image: linear-gradient(rgba(255,255,255,0.2),rgba(255,255,255,0.2)),
-                        linear-gradient(#000,#000);
-    }
-    @media (max-width: 768px) {
-      .addr-add-btn { height: 32px; padding: 6px 12px; }
-    }
-
-    /* Address table */
-    .addr-table-wrap {
-      overflow-x: auto;
-      box-shadow: var(--elevation-b-20);
-      margin-bottom: 40px;
-    }
-    .addr-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-family: 'Breuer Condensed', Arial, sans-serif;
-      font-feature-settings: 'ss02' 1, 'ss03' 1, 'ss06' 1;
-      background: #fff;
-    }
-    .addr-table thead tr { background: var(--color-accent-light); }
-    .addr-table thead th {
-      padding: 8px 16px;
-      text-align: left;
-      font-size: 12px;
-      font-weight: 600;
-      line-height: 12px;
-      letter-spacing: 0.48px;
-      text-transform: uppercase;
-      color: var(--color-text-primary);
-      font-feature-settings: 'ss02' 1, 'ss03' 1;
-      white-space: nowrap;
-      border-bottom: 1px solid var(--color-border-primary);
-    }
-    .addr-table tbody tr:hover { background: var(--color-surface-navigation-hover); }
-    .addr-table tbody td {
-      padding: 12px 16px;
-      font-size: 14px;
-      font-weight: 400;
-      line-height: 20px;
-      letter-spacing: 0.36px;
-      color: var(--color-text-primary);
-      border-bottom: 1px solid var(--color-border-secondary);
-      vertical-align: middle;
-    }
-    .addr-table tbody tr:last-child td { border-bottom: none; }
-    .addr-table .addr-td-actions {
-      padding: 8px 16px;
-      white-space: nowrap;
-      text-align: right;
-    }
-
-    /* E-faktura badge */
-    .einvoice-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      background: var(--color-surface-success-weaker);
-      border: 1px solid var(--color-border-success-weak);
-      padding: 2px 8px;
-      font-size: 12px;
-      font-weight: 600;
-      line-height: 12px;
-      letter-spacing: 0.48px;
-      text-transform: uppercase;
-      color: var(--color-text-success-default);
+      font-size: 22px; line-height: 24px; font-weight: 600; color: var(--color-text-primary);   /* headline-sm mobile */
       font-feature-settings: 'ss02' 1, 'ss03' 1;
     }
-
-    /* Store picker list */
-    .store-picker-list { display: flex; flex-direction: column; }
-    .store-picker-item {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 12px 0;
-      border-bottom: 1px solid var(--color-border-primary);
-      cursor: pointer;
-      transition: background-color var(--duration-fast-3) var(--ease-standard);
-    }
-    .store-picker-item:hover { background: var(--color-surface-navigation-hover); margin: 0 -32px; padding: 12px 32px; }
-    .store-picker-item:last-child { border-bottom: none; }
-    .store-picker-item__info { flex: 1; }
-    .store-picker-item__name {
-      font-size: 16px;
-      font-weight: 600;
-      line-height: 24px;
-      color: var(--color-text-primary);
-      font-feature-settings: 'ss02' 1, 'ss03' 1;
-    }
-    .store-picker-item__addr {
-      font-size: 14px;
-      font-weight: 400;
-      line-height: 20px;
-      letter-spacing: 0.36px;
-      color: var(--color-text-tertiary);
-      font-feature-settings: 'ss02' 1, 'ss03' 1, 'ss06' 1;
-    }
-    @media (max-width: 768px) {
-      .store-picker-item:hover { margin: 0 -24px; padding: 12px 24px; }
-    }
-
-    /* Billing BankID spinner */
-    .billing-spinner {
-      width: 40px;
-      height: 40px;
-      border: 3px solid var(--color-border-primary);
-      border-top-color: #000;
-      border-radius: 50%;
-      animation: billing-spin 0.8s linear infinite;
-    }
-    @keyframes billing-spin { to { transform: rotate(360deg); } }
-
-    /* ══════════════════════════════════════════════════════════
-       HUVUDMENY-DRAWER (ECO Design System)
-       Nivå 1 glider in från vänster; Nivå 2 glider in från höger
-       inuti samma drawer-container.
-    ══════════════════════════════════════════════════════════ */
-    .drawer-panel--left { left: 0; right: auto; transform: translateX(-100%); }
-    .drawer-panel--left.is-open { transform: translateX(0); box-shadow: var(--elevation-drawer-left); }
-
-    .menu-level {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      background: #fff;
-      transition: transform var(--duration-medium-3) var(--ease-decelerate-emphasized);
-      overflow: hidden;
-    }
-    .menu-level--2 { transform: translateX(100%); z-index: 2; }
-    .menu-level--2.is-active { transform: translateX(0); }
-    /* Nivå 2 trycker undan föregående nivå — den glider ut åt vänster samtidigt */
-    .menu-level--pushed { transform: translateX(-100%); }
-
-    .menu-drawer__logo { width: 100px; height: 20px; object-fit: contain; display: block; }
-
-    .menu-drawer__content {
-      flex: 1;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-      padding-bottom: 24px;
-    }
-    .menu-main-nav,
-    .menu-meta-nav,
-    .menu-level2-list { display: flex; flex-direction: column; }
-    .menu-main-nav { padding-top: 8px; }
-
-    .menu-item {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      padding: 8px 32px 8px 24px;   /* Mobil/Tablet */
-      background: none;
-      border: none;
-      cursor: pointer;
-      text-decoration: none;
-      width: 100%;
-      box-sizing: border-box;
-      text-align: left;
-      font-family: 'Breuer Condensed', Arial, sans-serif;
-    }
-    .menu-item:hover { background: var(--color-surface-navigation-hover); }
-    @media (min-width: 769px) {
-      .menu-item { padding-left: 32px; padding-right: 40px; } /* Desktop */
-    }
-    .menu-item__icon { width: 32px; height: 32px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
-    .menu-item__icon .ms { font-size: 28px; color: var(--color-text-tertiary); font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24; }
-    .menu-item__icon img { width: 100%; height: 100%; object-fit: contain; display: block; pointer-events: none; }
-    .menu-item__label { flex: 1; min-width: 0; color: var(--color-text-primary); }
-    .menu-item__chevron { font-size: 24px; color: var(--color-text-primary); flex-shrink: 0; }
-
-    .menu-item--lg { height: 48px; padding-top: 0; padding-bottom: 0; }
-    .menu-item--lg .menu-item__label {
-      font-size: 20px;      /* Mobil/Tablet */
-      font-weight: 600;
-      line-height: 20px;
-      text-transform: uppercase;
-      font-feature-settings: 'ss02' 1, 'ss03' 1;
+    .addr-section-actions { display: flex; align-items: center; gap: var(--dimension-spacing-space-12); flex-direction: column; align-items: stretch; }
+    .addr-section-actions .search-input { width: 100%; height: 32px; }
+    .addr-section-actions .addr-divider { height: 1px; background: var(--color-border-primary); }
+    .addr-section-actions .btn { width: 100%; }
+    @media (min-width: 640px) {
+      .addr-section-actions { flex-direction: row; align-items: center; gap: var(--dimension-spacing-space-12); }
+      .addr-section-actions .search-input { flex: 1 1 0; width: auto; height: 40px; }
+      .addr-section-actions .addr-divider { width: 1px; height: 40px; flex-shrink: 0; }
+      .addr-section-actions .btn { flex: 1 1 0; width: auto; }
     }
     @media (min-width: 769px) {
-      .menu-item--lg .menu-item__label { font-size: 24px; line-height: 24px; } /* Desktop */
+      .addr-section-head { flex-direction: row; align-items: center; justify-content: space-between; margin-bottom: var(--dimension-spacing-space-24); }
+      .addr-section-title { font-size: 28px; line-height: 32px; }   /* headline-sm desktop */
+      .addr-section-actions .search-input { flex: 0 0 240px; }
+      .addr-section-actions .btn { flex: 0 0 auto; }
     }
 
-    .menu-item--sm { padding-top: 4px; padding-bottom: 4px; }         /* Meta nav (utan ikon) */
-    .menu-item--sm:has(.menu-item__icon) { padding-top: 8px; padding-bottom: 8px; } /* Nivå 2-listor (med ikon) */
-    .menu-item--sm .menu-item__label {
-      padding: 5px 0;        /* inre "Text"-wrapper i Figma, utöver radens egen padding */
-      font-size: 16px;       /* body-md */
-      font-weight: 400;
-      line-height: 22px;     /* body-md Mobil */
-      letter-spacing: 0.32px;
-      font-feature-settings: 'ss02' 1, 'ss03' 1, 'ss06' 1;
+    /* Delivery address cards: 1 col xs, 2 sm, 3 md, 4 lg */
+    .addr-list { display: grid; grid-template-columns: 1fr; gap: var(--dimension-spacing-space-12); }
+    @media (min-width: 640px) { .addr-list { grid-template-columns: repeat(2, 1fr); gap: var(--dimension-spacing-space-16); } }
+    @media (min-width: 769px) { .addr-list { grid-template-columns: repeat(3, 1fr); gap: var(--dimension-spacing-space-24); } }
+    @media (min-width: 1024px) { .addr-list { grid-template-columns: repeat(4, 1fr); } }
+    .addr-item {
+      position: relative; background: var(--color-surface-raised-primary); box-shadow: var(--elevation-b-20);
+      padding: var(--dimension-spacing-space-16); min-width: 0;
     }
+    @media (min-width: 769px) { .addr-item { padding: var(--dimension-spacing-space-24); } }
+    .addr-item__body { display: flex; flex-direction: column; gap: var(--dimension-spacing-space-4); padding-right: 80px; min-height: 92px; }
+    @media (min-width: 769px) { .addr-item__body { padding-right: 72px; min-height: 100px; } }
+    .addr-item__text { overflow-wrap: anywhere; }
+    .addr-empty { grid-column: 1 / -1; color: var(--color-text-secondary); padding: var(--dimension-spacing-space-24) 0; }
+
+    /* Row actions: xs/sm = delete + edit bottom right; md+ = "…" popover menu (click, tap, Enter, ArrowDown) */
+    .addr-item__actions { position: absolute; right: var(--dimension-spacing-space-16); bottom: var(--dimension-spacing-space-16); display: flex; gap: var(--dimension-spacing-space-8); }
+    .addr-item__more { display: none; }
     @media (min-width: 769px) {
-      .menu-item--sm .menu-item__label { line-height: 24px; } /* body-md Desktop */
+      .addr-item__actions { display: none; }
+      .addr-item__more { display: block; position: absolute; top: var(--dimension-spacing-space-24); right: var(--dimension-spacing-space-24); width: 32px; height: 32px; }
+      .addr-item__menu { margin: 0; padding: 0; border: 0; inset: auto; top: anchor(top); right: anchor(right); /* covers the "…" button, like Figma's hover overlay */
+        background: var(--color-surface-raised-primary); overflow: visible; }
+      .addr-item__menu [focusgroup] { display: flex; }
     }
+    .addr-item__more .btn-row-action[data-more] { position: relative; }
 
-    .menu-store-select {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      height: 56px;           /* Mobil/Tablet */
-      padding: 16px 32px 16px 24px;
-      flex-shrink: 0;
-      cursor: pointer;
-      background: #fff;
-      border: none;
-      border-top: 1px solid var(--color-border-secondary);
-      width: 100%;
-      box-sizing: border-box;
-      text-align: left;
-      position: relative;
-      z-index: 1;
-    }
-    .menu-store-select:hover { background: var(--color-surface-navigation-hover); }
-    .menu-store-select .ms { font-size: 24px; color: var(--color-text-primary); flex-shrink: 0; }
-    .menu-store-select__left {
-      display: flex;
-      align-items: flex-start;
-      gap: 4px;
-      flex: 1;
-      min-width: 0;
-    }
-    .menu-store-select__right {
-      display: flex;
-      align-items: center;
-      gap: 2px;
-      flex-shrink: 0;
-    }
-    .menu-store-select__label {
-      flex: 1;
-      min-width: 0;
-      font-family: 'Breuer Condensed', Arial, sans-serif;
-      font-size: 16px;
-      font-weight: 400;
-      line-height: 22px;
-      letter-spacing: 0.32px;
-      color: var(--color-text-primary);
-      font-feature-settings: 'ss02' 1, 'ss03' 1, 'ss06' 1;
-    }
-    @media (min-width: 769px) {
-      .menu-store-select { height: 72px; padding: 24px 40px 24px 32px; }
-      .menu-store-select__label { line-height: 24px; }
-    }
+    .addr-pagination[hidden] { display: none; }
+    .toast__text { white-space: pre-line; }
 
-    /* Nivå 2 — header med tillbaka-länk + titel */
-    .menu-level2__header {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      padding: 24px 32px;
-      flex-shrink: 0;
-      position: relative;
-      z-index: 1;
-      transition: box-shadow var(--duration-fast-3) var(--ease-standard);
-    }
-    .menu-level2__nav-row { display: flex; align-items: center; justify-content: space-between; }
-    .menu-level2__title {
-      font-family: 'Breuer Condensed', Arial, sans-serif;
-      font-size: 18px;
-      font-weight: 600;
-      line-height: 18px;
-      letter-spacing: 0.18px;
-      text-transform: uppercase;
-      color: var(--color-text-primary);
-      font-feature-settings: 'ss02' 1, 'ss03' 1;
-    }
+    /* Drawer chrome (.drawer-*) comes from the page template, same as mypages/users.html. Only the content below is page-local. */
+    .drawer-intro { font-size: 16px; line-height: 22px; letter-spacing: 0.32px; color: var(--color-text-primary); font-feature-settings: 'ss02' 1, 'ss03' 1, 'ss06' 1; }
+    @media (min-width: 769px) { .drawer-intro { font-size: 17px; line-height: 24px; } }
+    /* Info drawer text (Figma 6810:113395): left-aligned, heading Bold 16/20 (17/20 from 769px) directly above its text, 16px between blocks */
+    .drawer-info { text-align: left; }
+    .drawer-info h3 { font-size: 16px; line-height: 20px; letter-spacing: 0.32px; font-weight: 600; margin: 0; font-feature-settings: 'ss02' 1, 'ss03' 1; }
+    @media (min-width: 769px) { .drawer-info h3 { font-size: 17px; } }
+    .drawer-info strong { font-weight: 600; }
+    .drawer-info p + h3, .drawer-info h3 + p { margin-top: 0; }
+    .drawer-info section { display: flex; flex-direction: column; gap: 0; }
+    .drawer-info { gap: var(--dimension-spacing-space-16); }
+    .drawer-info a { color: inherit; text-decoration: underline; }
 
+    /* ── Form fields in the drawers: ECO input / select (/components/css/input.css, select.css), nothing re-defined here ── */
+    .drawer-content .form-field { text-align: left; }   /* the drawer chrome centres text; fields read left-aligned */
+    .form-field.is-disabled .form-label { color: var(--color-text-disabled); }
+    [hidden]:not(.form-field) { display: none !important; }
+    .form-field[hidden] { display: none; }
+    .input-box:has(.form-input:user-invalid) { border-color: var(--color-border-danger-default); }
+
+    /* Modern Web Guidance: entry/exit of drawer fields (@starting-style + allow-discrete), card add/remove (view transitions). ECO tokens only; off under reduced motion. */
+    @media (prefers-reduced-motion: no-preference) {
+      .form-field { transition: opacity var(--duration-fast-3) var(--ease-standard), translate var(--duration-fast-3) var(--ease-standard), display var(--duration-fast-3); transition-behavior: allow-discrete; }
+      .form-field[hidden] { opacity: 0; translate: 0 -8px; }
+      @starting-style { .form-field { opacity: 0; translate: 0 -8px; } }
+      .addr-item { view-transition-class: addr-item; }
+      ::view-transition-group(.addr-item) { animation-duration: var(--duration-medium-3); animation-timing-function: var(--ease-standard); }
+      ::view-transition-new(.addr-item):only-child { animation: addr-in var(--duration-medium-3) var(--ease-decelerate-emphasized); }
+      ::view-transition-old(.addr-item):only-child { animation: addr-out var(--duration-fast-3) var(--ease-standard) forwards; }
+      @keyframes addr-in { from { opacity: 0; scale: .96; } }
+      @keyframes addr-out { to { opacity: 0; scale: .96; } }
+    }
+    ::view-transition { pointer-events: none; }
+    :root { view-transition-name: none; }
+    /* "Redigera" shows icon only on xs (Figma 4369:14755) */
+    @media (max-width: 639px) { .addr-edit-label { display: none; } }
+
+    /* sm (640–768px): Medium button (40px) beside the 40px search field, Figma 4369:14850 */
+    @media (min-width: 640px) and (max-width: 768px) { .addr-section-actions .btn { --btn-h: 40px; } }
+
+    /* Prototype scenario switch (same as mypages/users.html) */
+    .scn-switch { position: fixed; left: var(--dimension-spacing-space-16); bottom: var(--dimension-spacing-space-16); z-index: 90; display: flex; align-items: center; gap: var(--dimension-spacing-space-8); padding: var(--dimension-spacing-space-8) var(--dimension-spacing-space-12); background: var(--color-surface-100); color: var(--color-text-primary-inverted); font-size: 14px; line-height: 20px; max-width: calc(100vw - 32px); }
+    .scn-switch span { text-transform: uppercase; letter-spacing: 0.42px; font-weight: 600; font-size: 12px; }
+    .scn-switch select { max-width: 60vw; font: inherit; padding: var(--dimension-spacing-space-4); }
+    .drawer-intro { text-align: left; }
 
   </style>
-  <link rel="stylesheet" href="/eco-design-system/notifications.css">
-  <script src="/eco-design-system/notifications.js" defer></script>
 </head>
 <body>
 
-  <!-- ══ SITE HEADER (global partial) ════════════════════════════════════════════
-       Innehåll: mypages/partials/header.html — enda källan (single
-       source of truth). Redigera ENDAST där; ändringen slår igenom
-       automatiskt i alla sidor som inkluderar partialen.
-  ════════════════════════════════════════════ -->
+  <!-- ══ SITE HEADER (global partial) ═══════════════════════════
+       Innehåll: partials/header.html — enda källan (single source
+       of truth). Redigera ENDAST där; ändringen slår igenom
+       automatiskt i alla sidor som inkluderar partialen (för
+       närvarande template.html och mypages/mypages-template.html).
+  ════════════════════════════════════════════════════════════ -->
   <script>
     document.write((function () {
       var xhr = new XMLHttpRequest();
@@ -3792,7 +2282,6 @@
       return xhr.responseText;
     })());
   </script>
-
 
   <!-- ══ ACCOUNT NAV ══════════════════════════════════════════ -->
   <nav class="account-nav">
@@ -3810,7 +2299,7 @@
     <!-- Tabs + overflow menu -->
     <div class="tab-bar-wrap">
       <nav class="tab-bar tab-bar--primary" aria-label="Kontomeny">
-        <a class="tab" href="#"><span class="tab__label">Översikt</span></a>
+        <a class="tab" href="/mypages/startsida.html"><span class="tab__label">Översikt</span></a>
         <a class="tab" href="#"><span class="tab__label">Mina Favoriter</span></a>
         <a class="tab" href="/mypages/addressbook.html" aria-current="page"><span class="tab__label">Adressbok</span></a>
         <a class="tab" href="/mypages/users.html"><span class="tab__label">Användare</span></a>
@@ -3845,245 +2334,242 @@
 <div class="page">
 
   <!-- ══ MAIN CONTENT ═════════════════════════════════════════ -->
-  <main class="main-content">
+  <main class="main-content addr-main">
 
-    <!-- Page title -->
     <h1 class="page-title">Adressbok</h1>
-    <p class="page-preamble">Hantera din faktureringsadress, hembutik och leveransadresser.</p>
+    <p class="page-preamble">Hantera adresser.</p>
 
-    <!-- ── Dashboard: billing + store cards ───────────────── -->
+    <!-- ── Fakturametod, fakturaadress, min butik ───────────── -->
     <div class="addr-dashboard">
 
-      <!-- Billing card -->
-      <div class="addr-card">
-        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;">
-          <div>
-            <p class="addr-card__label">Faktureringsadress</p>
-            <p class="addr-card__name">Samhall AB</p>
-            <p class="addr-card__detail">Org.nr 556027-7385</p>
-            <p class="addr-card__detail">Storgatan 1</p>
-            <p class="addr-card__detail">111 22 Stockholm</p>
-          </div>
-          <button class="addr-card__btn" onclick="openBillingBankIdModal()">Redigera</button>
+      <section class="addr-card" aria-labelledby="card-method-label">
+        <div class="addr-card__head">
+          <h2 class="addr-card__label" id="card-method-label">Fakturametoder</h2>
+          <button type="button" class="action-link action-link--medium" aria-label="Redigera fakturametod" data-open-drawer="bill-method-drawer" data-sign="true">
+            <span class="material-symbols-outlined action-link__icon" aria-hidden="true">edit</span>
+            <span class="action-link__label addr-edit-label">Redigera</span>
+          </button>
         </div>
-      </div>
+        <div class="addr-card__body">
+          <p class="addr-card__title"><span class="addr-card__title-muted">Vald metod:</span> <span id="card-method-name">Pappersfaktura</span></p>
+          <p class="addr-card__text" id="card-method-text">Valet pappersfaktura medför en kostnad på 39kr + moms per faktura.</p>
+        </div>
+        <button type="button" class="action-link action-link--medium addr-card__footer-link" data-open-drawer="bill-info-drawer">
+          <span class="material-symbols-outlined action-link__icon" aria-hidden="true">info</span>
+          <span class="action-link__label">Läs mer om våra fakturametoder</span>
+        </button>
+      </section>
 
-      <!-- Store card -->
-      <div class="addr-card">
-        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;">
-          <div>
-            <p class="addr-card__label">Min butik</p>
-            <p class="addr-card__name" id="store-card-name">Swedol Borås</p>
-            <p class="addr-card__detail" id="store-card-address">Industrivägen 12</p>
-            <p class="addr-card__detail" id="store-card-city">Borås</p>
-          </div>
-          <button class="addr-card__btn" onclick="openStorePicker()">Byt butik</button>
+      <section class="addr-card" aria-labelledby="card-billing-label">
+        <div class="addr-card__head">
+          <h2 class="addr-card__label" id="card-billing-label">Fakturaadress</h2>
+          <button type="button" class="action-link action-link--medium" aria-label="Redigera fakturaadress" data-open-drawer="bill-addr-drawer">
+            <span class="material-symbols-outlined action-link__icon" aria-hidden="true">edit</span>
+            <span class="action-link__label addr-edit-label">Redigera</span>
+          </button>
         </div>
-      </div>
+        <div class="addr-card__body">
+          <p class="addr-card__title" id="card-billing-name">Granitor Electro AB</p>
+          <p class="addr-card__text" id="card-billing-text">Box 501<br>Sandviken 811 25<br>Sverige</p>
+        </div>
+      </section>
+
+      <section class="addr-card" aria-labelledby="card-store-label">
+        <div class="addr-card__head">
+          <h2 class="addr-card__label" id="card-store-label">Min butik</h2>
+        </div>
+        <div class="addr-card__body">
+          <p class="addr-card__title">Swedol Borås</p>
+        </div>
+        <div class="addr-card__links">
+          <a href="#" class="action-link action-link--medium">
+            <span class="material-symbols-outlined action-link__icon" aria-hidden="true">location_on</span>
+            <span class="action-link__label">Göteborgsvägen 185, 504 63 Borås, Västra Götalands län</span>
+          </a>
+          <a href="tel:+4633442680" class="action-link action-link--medium">
+            <span class="material-symbols-outlined action-link__icon" aria-hidden="true">smartphone</span>
+            <span class="action-link__label">033-44 26 80</span>
+          </a>
+          <a href="mailto:info.boras@swedol.se" class="action-link action-link--medium">
+            <span class="material-symbols-outlined action-link__icon" aria-hidden="true">mail</span>
+            <span class="action-link__label">info.borås@swedol.se</span>
+          </a>
+        </div>
+        <div class="addr-card__divider"></div>
+        <p class="addr-card__text addr-card__text--tertiary">Dina varor skickas från din butik.</p>
+      </section>
 
     </div><!-- /.addr-dashboard -->
 
     <!-- ── Leveransadresser ─────────────────────────────────── -->
     <div class="addr-section-head">
       <h2 class="addr-section-title">Leveransadresser</h2>
-      <button class="addr-add-btn" onclick="openAddressDrawer(null)">
-        <span class="ms" style="font-size:20px;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20">add</span>
-        Lägg till adress
-      </button>
+      <div class="addr-section-actions">
+        <div class="search-input">
+          <span class="ms" aria-hidden="true">search</span>
+          <input type="search" id="addr-search" placeholder="Hitta adress" aria-label="Hitta adress" autocomplete="off" />
+        </div>
+        <div class="addr-divider" role="separator"></div>
+        <button type="button" class="btn btn--primary btn--sm" id="addr-add-btn">
+          <span class="btn__icon" aria-hidden="true">add_home</span>
+          <span class="btn__label">Lägg till ny adress</span>
+        </button>
+      </div>
     </div>
 
-    <div class="addr-table-wrap">
-      <table class="addr-table">
-        <thead>
-          <tr>
-            <th>Namn</th>
-            <th>Adress</th>
-            <th>Postnummer</th>
-            <th>Ort</th>
-            <th>Land</th>
-            <th></th>
-          </tr>
-        </thead>
-        <tbody id="addr-tbody">
-          <!-- Populated by JS -->
-        </tbody>
-      </table>
+    <div class="addr-list" id="addr-list"></div>
+
+    <div class="pagination addr-pagination" id="pagination-addr">
+      <div class="pagination__info">
+        <p class="pagination__count" aria-live="polite">Visar <span id="addr-pagination-count">0</span> av <span id="addr-pagination-total">0</span> adresser</p>
+        <div class="pagination__progress" aria-hidden="true">
+          <div class="pagination__progress-bar" id="addr-pagination-bar" style="width:0%"></div>
+        </div>
+      </div>
+      <button type="button" class="btn btn--secondary btn--md" id="addr-show-more"><span class="btn__label">Visa fler</span></button>
     </div>
 
   </main>
 
-
-  <!-- ══ FAVOURITE STORE SECTION ═════════════════════════════ -->
-  <section class="fav-store-section">
-    <div class="fav-store">
-      <!-- Header -->
-      <div class="fav-store__header">
-        <h2 class="fav-store__title">Besök din hembutik i Borås</h2>
-        <p class="fav-store__desc">Besök din hembutik. Vi bjuder på kaffet! Det skulle vara ett stort nöje att välkomna dig till vår 5 200 m² butik i Borås! Där kan du kolla in verktygen vi saluför och vår kunniga personal är såklart redo att hjälpa dig.</p>
-      </div>
-      <!-- Image + Card -->
-      <div class="fav-store__body">
-        <div class="fav-store__image">
-          <img src="/images/butik-boras.jpg" alt="Butik Borås" />
-        </div>
-        <div class="fav-store__card">
-          <div class="fav-store__card-info">
-            <p class="fav-store__card-title">Öppettider Borås</p>
-            <div class="fav-store__info-group">
-              <div class="fav-store__status">
-                <span class="fav-store__status-dot"></span>
-                <div class="fav-store__status-row">
-                  <span>Öppet idag</span>
-                  <span>06:30 - 17:00</span>
-                </div>
-              </div>
-              <div class="fav-store__hours">
-                <div class="fav-store__hours-row">
-                  <span class="fav-store__hours-day">Mån - Fre</span>
-                  <span class="fav-store__hours-time">06:30 - 17:00</span>
-                </div>
-                <div class="fav-store__hours-row">
-                  <span class="fav-store__hours-day">Lör - Sön</span>
-                  <span class="fav-store__hours-time">Stängt</span>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="fav-store__card-actions">
-            <button class="fav-store__btn-primary">Besök butikssidan</button>
-            <button class="fav-store__btn-outline">
-              <span class="ms">directions</span>
-              Få vägbeskrivning
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <div class="page-divider"><div class="page-divider__line"></div></div>
-
-  <!-- ══ CONTACT SECTION ══════════════════════════════════════ -->
-  <section class="contact-section">
-    <div class="contact-card">
-      <!-- Left: Info -->
-      <div class="contact-info">
-        <div class="contact-info__header">
-          <h2 class="contact-info__title">Hur man kontaktar oss</h2>
-          <p class="contact-info__desc">Du är varmt välkommen att kontakta vår kundtjänst om du behöver hjälp med returer, reklamationer eller har övriga frågor kring ditt kundunika avtal.</p>
-        </div>
-
-        <div class="contact-links">
-          <span class="contact-link">
-            <span class="ms">chat</span>
-            Chatta
-          </span>
-          <div class="contact-divider-v"></div>
-          <span class="contact-link">
-            <span class="ms">mail</span>
-            kontakt@alligo.se
-          </span>
-          <div class="contact-divider-v"></div>
-          <span class="contact-link">
-            <span class="ms">phone_iphone</span>
-            020-71 20 10
-          </span>
-        </div>
-
-        <div class="avatars-group">
-          <div class="avatar--lg"><img src="/images/kundtjanst-1.png" alt="Kundtjänst" /></div>
-          <div class="avatar--lg"><img src="/images/kundtjanst-2.png" alt="Kundtjänst" /></div>
-          <div class="avatar--lg"><img src="/images/kundtjanst-3.png" alt="Kundtjänst" /></div>
-        </div>
-      </div>
-
-      <div class="contact-divider"></div>
-
-      <!-- Right: Collapsibles -->
-      <div class="collapsibles">
-        <div class="collapsible-wrap">
-          <div class="collapsible-item" onclick="toggleCollapsible(this)">
-            <div class="collapsible-item__left">
-              <span class="ms">schedule</span>
-              <span class="collapsible-item__label">Öppettider kundtjänst</span>
-            </div>
-            <div class="collapsible-item__chevron"><span class="ms">expand_more</span></div>
-          </div>
-          <div class="collapsible-item__content">
-            Måndag–fredag: 07:00–18:00<br>Lördag: 09:00–14:00<br>Söndag: Stängt
-          </div>
-        </div>
-        <div class="collapsible-wrap">
-          <div class="collapsible-item" onclick="toggleCollapsible(this)">
-            <div class="collapsible-item__left">
-              <span class="ms">perm_contact_calendar</span>
-              <span class="collapsible-item__label">Fler kontaktalternativ</span>
-            </div>
-            <div class="collapsible-item__chevron"><span class="ms">expand_more</span></div>
-          </div>
-          <div class="collapsible-item__content">
-            Chatt, e-post eller besök ett av våra varuhus. Vi finns här för att hjälpa dig.
-          </div>
-        </div>
-        <div class="collapsible-wrap">
-          <div class="collapsible-item" onclick="toggleCollapsible(this)">
-            <div class="collapsible-item__left">
-              <span class="ms">quiz</span>
-              <span class="collapsible-item__label">FAQ</span>
-            </div>
-            <div class="collapsible-item__chevron"><span class="ms">expand_more</span></div>
-          </div>
-          <div class="collapsible-item__content">
-            Hitta svar på de vanligaste frågorna om beställningar, leveranser och returer i vår FAQ.
-          </div>
-        </div>
-        <div class="collapsible-wrap">
-          <div class="collapsible-item" onclick="toggleCollapsible(this)">
-            <div class="collapsible-item__left">
-              <span class="ms">phone_callback</span>
-              <span class="collapsible-item__label">Ordna återuppringning</span>
-            </div>
-            <div class="collapsible-item__chevron"><span class="ms">expand_more</span></div>
-          </div>
-          <div class="collapsible-item__content">
-            Lämna ditt nummer så ringer vi upp dig inom 24 timmar under vardagar.
-          </div>
-        </div>
-        <div class="collapsible-wrap" style="border-bottom: none;">
-          <div class="collapsible-item" onclick="toggleCollapsible(this)">
-            <div class="collapsible-item__left">
-              <span class="ms">forum</span>
-              <span class="collapsible-item__label">Ge feedback</span>
-            </div>
-            <div class="collapsible-item__chevron"><span class="ms">expand_more</span></div>
-          </div>
-          <div class="collapsible-item__content">
-            Vi uppskattar din feedback! Berätta hur vi kan förbättra din upplevelse.
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
 </div><!-- /.page -->
 
-  <!-- ══ CTA BANNER ═══════════════════════════════════════════ -->
-  <section class="cta-banner">
-    <div class="cta-banner__text">
-      <h2 class="cta-banner__title">Ta steget – skapa företagskonto nu!</h2>
-      <p class="cta-banner__sub">Förenkla beställningar och följ upp alla inköp. Integrera e-handeln med ert system och handla var ni än är.</p>
-    </div>
-    <div class="cta-buttons">
-      <button class="btn-blank">Hitta närmaste butik</button>
-      <button class="btn-primary">Skapa företagskonto</button>
-    </div>
-  </section>
+  <label class="scn-switch"><span>Fakturametod</span><select id="scn-select"><option value="papper">Pappersfaktura</option><option value="pdf">PDF</option><option value="edi">EDI</option><option value="edi-last">EDI (kan inte ändras)</option></select></label>
 
-  <!-- ══ SITE FOOTER (global partial) ═════════════════════════════════
-       Innehåll: mypages/partials/footer.html — enda källan (single
-       source of truth). Redigera ENDAST där; ändringen slår igenom
-       automatiskt i alla sidor som inkluderar partialen.
-  ════════════════════════════════════════════════════ -->
+  <!-- ══ DRAWERS (one shared overlay) ═════════════════════════ -->
+  <div id="drawer-overlay" class="drawer-overlay"></div>
+
+  <!-- Fakturametod: info (Figma 4360:16756) -->
+  <aside id="bill-info-drawer" class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="bill-info-title">
+    <div class="drawer-header">
+      <div class="drawer-header__content"><h2 class="drawer-title" id="bill-info-title">Fakturametod</h2></div>
+      <button type="button" class="drawer-close-btn" data-close-drawer aria-label="Stäng"><span class="ms">close</span></button>
+    </div>
+    <div class="drawer-content drawer-info">
+      <p class="drawer-intro">Här kan du välja på vilket sätt du vill erhålla dina fakturor. Vi rekommenderar faktura via PDF eller EDI av hänsyn till miljön.</p>
+      <section><h3>PDF</h3><p class="drawer-intro">E-postadress måste fyllas i om alternativet PDF-faktura valts.</p></section>
+      <section><h3>EDI</h3><p class="drawer-intro">Fakturan skickas och tas emot automatiskt utan manuell administration. För att uppdatera till denna fakturametod vänligen kontakta <a href="mailto:kund@swedol.se">kund@swedol.se</a>.</p></section>
+      <section><h3>Pappersfaktura</h3><p class="drawer-intro">Väljer du alternativet pappersfaktura tillkommer en kostnad på<br><strong>39kr</strong> + <strong>moms</strong> per faktura.</p></section>
+    </div>
+  </aside>
+
+  <!-- Uppdatera fakturametod (Figma 4355:32114, 4355:32372, 4355:32466, 4360:14352) -->
+  <aside id="bill-method-drawer" class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="bill-method-title">
+    <div class="drawer-header">
+      <div class="drawer-header__content"><h2 class="drawer-title" id="bill-method-title">Uppdatera fakturametod</h2></div>
+      <button type="button" class="drawer-close-btn" data-close-drawer aria-label="Stäng"><span class="ms">close</span></button>
+    </div>
+    <div class="drawer-content">
+      <p class="drawer-intro">Uppdatera fakturametod kräver mobilt BankID.</p>
+      <div class="form-field" id="bm-method-field">
+        <label class="form-label" for="bm-method">Fakturametoder</label>
+        <div class="input-wrap">
+          <select class="form-select" id="bm-method">
+            <option value="papper">Pappersfaktura</option>
+            <option value="pdf">PDF</option>
+            <option value="edi">EDI</option>
+          </select>
+          <span class="form-select-arrow" aria-hidden="true">arrow_drop_down</span>
+        </div>
+        <p class="form-helper" id="bm-hint" hidden><span class="input-icon" aria-hidden="true">info</span><span id="bm-hint-text"></span></p>
+      </div>
+      <div class="form-field" id="bm-email-field" hidden>
+        <label class="form-label" for="bm-email">E-post</label>
+        <div class="input-wrap"><div class="input-box"><input class="form-input" id="bm-email" type="email" placeholder="Ange e-post" autocomplete="email" /></div></div>
+        <p class="form-helper" id="bm-email-help">Krävs om du väljer att få faktura (PDF) via e-post.</p>
+      </div>
+      <div class="form-field" id="bm-operator-field" hidden>
+        <label class="form-label" for="bm-operator">Välj din operatör</label>
+        <div class="input-wrap">
+          <select class="form-select" id="bm-operator">
+            <option>Apix</option><option>Pagero</option><option>Tieto</option>
+          </select>
+          <span class="form-select-arrow" aria-hidden="true">arrow_drop_down</span>
+        </div>
+      </div>
+      <div class="form-field" id="bm-peppol-field" hidden>
+        <label class="form-label" for="bm-peppol">Peppol-ID</label>
+        <div class="input-wrap">
+          <select class="form-select" id="bm-peppol">
+            <option>23456789</option><option>34567890</option>
+          </select>
+          <span class="form-select-arrow" aria-hidden="true">arrow_drop_down</span>
+        </div>
+      </div>
+    </div>
+    <div class="drawer-footer">
+      <button type="button" class="btn btn--primary btn--sm drawer-save-btn has-bankid" id="bm-save"><img class="drawer-save-btn__bankid-icon" src="/images/BankId.svg" alt="" aria-hidden="true" /><span class="btn__label">Spara</span></button>
+    </div>
+  </aside>
+
+  <!-- Uppdatera fakturaadress (Figma 4355:27592) -->
+  <aside id="bill-addr-drawer" class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="bill-addr-title">
+    <div class="drawer-header">
+      <div class="drawer-header__content"><h2 class="drawer-title" id="bill-addr-title">Uppdatera fakturaadress</h2></div>
+      <button type="button" class="drawer-close-btn" data-close-drawer aria-label="Stäng"><span class="ms">close</span></button>
+    </div>
+    <div class="drawer-content">
+      <p class="drawer-intro">Uppdatera fakturaadress kräver mobilt BankID.</p>
+      <div class="form-field"><label class="form-label" for="ba-name">Företagsnamn</label><div class="input-wrap"><div class="input-box"><input class="form-input" id="ba-name" type="text" autocomplete="organization" /></div></div></div>
+      <div class="form-field"><label class="form-label" for="ba-street">Gatuadress</label><div class="input-wrap"><div class="input-box"><input class="form-input" id="ba-street" type="text" autocomplete="street-address" /></div></div></div>
+      <div class="form-field"><label class="form-label" for="ba-city">Ort</label><div class="input-wrap"><div class="input-box"><input class="form-input" id="ba-city" type="text" autocomplete="address-level2" /></div></div></div>
+      <div class="form-field"><label class="form-label" for="ba-zip">Postnummer</label><div class="input-wrap"><div class="input-box"><input class="form-input" id="ba-zip" type="text" inputmode="numeric" autocomplete="postal-code" /></div></div></div>
+      <div class="form-field is-disabled"><label class="form-label" for="ba-country">Land</label>
+        <div class="input-wrap"><select class="form-select" id="ba-country" disabled><option>Sweden</option></select><span class="form-select-arrow" aria-hidden="true">arrow_drop_down</span></div>
+      </div>
+      <div class="form-field">
+        <label class="form-label" for="ba-email">E-post <span class="form-label__optional">(Valfritt)</span></label>
+        <div class="input-wrap"><div class="input-box"><input class="form-input" id="ba-email" type="email" placeholder="Ange e-post" autocomplete="email" /></div></div>
+        <p class="form-helper">Krävs om du väljer att få faktura (PDF) via e-post.</p>
+      </div>
+    </div>
+    <div class="drawer-footer">
+      <button type="button" class="btn btn--primary btn--sm drawer-save-btn has-bankid" id="ba-save"><img class="drawer-save-btn__bankid-icon" src="/images/BankId.svg" alt="" aria-hidden="true" /><span class="btn__label">Spara</span></button>
+    </div>
+  </aside>
+
+  <!-- Leveransadress: lägg till / redigera (Figma 4120:167907) -->
+  <aside id="addr-drawer" class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="addr-drawer-title">
+    <div class="drawer-header">
+      <div class="drawer-header__content"><h2 class="drawer-title" id="addr-drawer-title">Lägg till ny leveransadress</h2></div>
+      <button type="button" class="drawer-close-btn" data-close-drawer aria-label="Stäng"><span class="ms">close</span></button>
+    </div>
+    <div class="drawer-content">
+      <div class="form-field"><label class="form-label" for="ad-name">Mottagare</label><div class="input-wrap"><div class="input-box"><input class="form-input" id="ad-name" type="text" placeholder="Ange mottagares namn" autocomplete="shipping organization" required /></div></div></div>
+      <div class="form-field is-disabled"><label class="form-label" for="ad-extra">Extra märke</label><div class="input-wrap"><div class="input-box"><input class="form-input" id="ad-extra" type="text" placeholder="Samma som mottagare" disabled /></div></div></div>
+      <div class="form-field"><label class="form-label" for="ad-street">Gatuadress</label><div class="input-wrap"><div class="input-box"><input class="form-input" id="ad-street" type="text" placeholder="Ex: Stadsgatan 1A" autocomplete="shipping street-address" required /></div></div></div>
+      <div class="form-field"><label class="form-label" for="ad-co">C/O</label><div class="input-wrap"><div class="input-box"><input class="form-input" id="ad-co" type="text" placeholder="Ex: Trazan Apanson" autocomplete="shipping address-line2" /></div></div></div>
+      <div class="form-field"><label class="form-label" for="ad-city">Stad</label><div class="input-wrap"><div class="input-box"><input class="form-input" id="ad-city" type="text" placeholder="Ex: Göteborg" autocomplete="shipping address-level2" required /></div></div></div>
+      <div class="form-field"><label class="form-label" for="ad-zip">Postnummer</label><div class="input-wrap"><div class="input-box"><input class="form-input" id="ad-zip" type="text" inputmode="numeric" placeholder="Ex: 171 71" autocomplete="shipping postal-code" required /></div></div></div>
+      <div class="form-field is-disabled"><label class="form-label" for="ad-country">Land</label>
+        <div class="input-wrap"><select class="form-select" id="ad-country" disabled><option>Sweden</option></select><span class="form-select-arrow" aria-hidden="true">arrow_drop_down</span></div>
+      </div>
+    </div>
+    <div class="drawer-footer">
+      <button type="button" class="btn btn--primary btn--sm drawer-save-btn" id="ad-save" disabled><span class="btn__label">Spara</span></button>
+    </div>
+  </aside>
+
+
+  <!-- ══ PAGE END (global partial) ═══════════════════════════════
+       Innehåll: partials/page-end.html — enda källan för "Besök din hembutik"
+       + "Hur man kontaktar oss" (en section, .page-end). Redigera ENDAST där;
+       ändringen slår igenom i alla My Pages-sidor som inkluderar partialen.
+  ════════════════════════════════════════════════════════════ -->
+  <script>
+    document.write((function () {
+      var xhr = new XMLHttpRequest();
+      xhr.open('GET', '/mypages/partials/page-end.html?v=' + Date.now(), false);
+      xhr.send(null);
+      return xhr.responseText;
+    })());
+  </script>
+
+  <!-- ══ SITE FOOTER (global partial) ═══════════════════════════
+       Innehåll: partials/footer.html — enda källan (single source
+       of truth). Redigera ENDAST där; ändringen slår igenom
+       automatiskt i alla sidor som inkluderar partialen (för
+       närvarande template.html och mypages/mypages-template.html).
+  ════════════════════════════════════════════════════════════ -->
   <script>
     document.write((function () {
       var xhr = new XMLHttpRequest();
@@ -4095,12 +2581,13 @@
 
   <div class="nav-more__menu" id="nav-more-menu" hidden></div>
 
-  <!-- ══ MAIN MENU DRAWER (global partial) ════════════════════════════════
-       Innehåll: mypages/partials/main-menu.html — enda källan
-       (single source of truth). Redigera ENDAST där; ändringen
-       slår igenom automatiskt i alla sidor som inkluderar
-       partialen.
-  ════════════════════════════════════════════ -->
+  <!-- ══ MAIN MENU DRAWER (global partial) ═══════════════════════
+       Innehåll: partials/main-menu.html — enda källan (single
+       source of truth). Redigera ENDAST där; ändringen slår
+       igenom automatiskt i alla sidor som inkluderar partialen
+       (template.html, reviews.html och
+       mypages/mypages-template.html).
+  ════════════════════════════════════════════════════════════ -->
   <script>
     document.write((function () {
       var xhr = new XMLHttpRequest();
@@ -4109,194 +2596,6 @@
       return xhr.responseText;
     })());
   </script>
-
-
-
-  <!-- ── Billing BankID modal ──────────────────────────────── -->
-  <div id="billing-bankid-modal-overlay" class="bankid-modal-overlay" onclick="closeBillingBankIdModal()"></div>
-  <div id="billing-bankid-modal" class="bankid-modal" role="dialog" aria-modal="true" aria-labelledby="billing-bankid-modal-title">
-    <div class="modal__header">
-      <div class="modal__header-text">
-        <h2 class="modal__title" id="billing-bankid-modal-title">Signera adressändring</h2>
-      </div>
-      <button class="icon-btn icon-btn--close bankid-modal__close" onclick="closeBillingBankIdModal()" aria-label="Stäng">
-        <span class="ms">close</span>
-      </button>
-    </div>
-    <div id="billing-bankid-init">
-      <p class="modal__body">För att redigera faktureringsadressen behöver du signera med Mobile BankID. Öppna din BankID-app och följ anvisningarna.</p>
-      <div class="modal__footer">
-        <button class="btn btn--blank bankid-modal__cancel" onclick="closeBillingBankIdModal()"><span class="btn__label">Avbryt</span></button>
-        <button class="btn btn--primary bankid-modal__open-btn" onclick="startBillingBankIdSigning()"><span class="btn__label">Öppna BankID</span></button>
-      </div>
-    </div>
-    <div id="billing-bankid-waiting" style="display:none;">
-      <div class="bankid-waiting">
-        <div class="billing-spinner"></div>
-        <p class="modal__body">Väntar på BankID...</p>
-      </div>
-    </div>
-  </div>
-
-  <!-- ── Billing edit drawer ───────────────────────────────── -->
-  <div id="billing-drawer-overlay" class="drawer-overlay" onclick="closeBillingEditDrawer()"></div>
-  <div id="billing-drawer-panel" class="drawer-panel" role="dialog" aria-modal="true" aria-label="Redigera faktureringsadress">
-    <div class="drawer-header" id="billing-drawer-header">
-      <div class="drawer-header__content">
-        <h2 class="drawer-title">Redigera faktureringsadress</h2>
-      </div>
-      <button class="drawer-close-btn" onclick="closeBillingEditDrawer()" aria-label="Stäng">
-        <span class="ms">close</span>
-      </button>
-    </div>
-    <div class="drawer-content" id="billing-drawer-content">
-      <div class="form-field">
-        <label class="form-label" for="billing-foretag">Företag</label>
-        <div class="input-wrap">
-          <input class="form-input" id="billing-foretag" type="text" placeholder="Företagsnamn" oninput="updateBillingSaveBtn()" />
-        </div>
-      </div>
-      <div class="form-field">
-        <label class="form-label" for="billing-orgnr">Org.nr</label>
-        <div class="input-wrap">
-          <input class="form-input" id="billing-orgnr" type="text" placeholder="XXXXXX-XXXX" oninput="updateBillingSaveBtn()" />
-        </div>
-      </div>
-      <div class="form-field">
-        <label class="form-label" for="billing-adress">Adress</label>
-        <div class="input-wrap">
-          <input class="form-input" id="billing-adress" type="text" placeholder="Gatuadress" oninput="updateBillingSaveBtn()" />
-        </div>
-      </div>
-      <div class="form-row">
-        <div class="form-field" style="flex:0 0 120px;">
-          <label class="form-label" for="billing-postnr">Postnummer</label>
-          <div class="input-wrap">
-            <input class="form-input" id="billing-postnr" type="text" placeholder="XXX XX" oninput="updateBillingSaveBtn()" />
-          </div>
-        </div>
-        <div class="form-field" style="flex:1;">
-          <label class="form-label" for="billing-ort">Ort</label>
-          <div class="input-wrap">
-            <input class="form-input" id="billing-ort" type="text" placeholder="Ort" oninput="updateBillingSaveBtn()" />
-          </div>
-        </div>
-      </div>
-      <div class="form-field">
-        <label class="form-label" for="billing-land">Land</label>
-        <div class="input-wrap form-select-wrap" id="billing-land-wrap">
-          <select class="form-select" id="billing-land" onchange="updateBillingSaveBtn(); this.closest('.form-select-wrap').classList.toggle('is-active', this.selectedIndex !== 0)">
-            <option value="">Välj land</option>
-            <option value="Sverige">Sverige</option>
-            <option value="Norge">Norge</option>
-            <option value="Danmark">Danmark</option>
-            <option value="Finland">Finland</option>
-          </select>
-          <span class="material-symbols-outlined form-select-arrow">arrow_drop_down</span>
-        </div>
-      </div>
-    </div>
-    <div class="drawer-footer">
-      <button class="btn btn--secondary btn--sm drawer-footer__cancel" onclick="closeBillingEditDrawer()"><span class="btn__label">Avbryt</span></button>
-      <button class="btn btn--primary btn--sm drawer-save-btn drawer-footer__save" id="billing-save-btn" disabled onclick="saveBillingDrawer()"><span class="btn__label">Spara</span></button>
-    </div>
-  </div>
-
-  <!-- ── Store picker drawer ───────────────────────────────── -->
-  <div id="store-picker-overlay" class="drawer-overlay" onclick="closeStorePicker()"></div>
-  <div id="store-picker-panel" class="drawer-panel" role="dialog" aria-modal="true" aria-label="Välj butik">
-    <div class="drawer-header" id="store-picker-header">
-      <div class="drawer-header__content">
-        <h2 class="drawer-title">Välj din butik</h2>
-      </div>
-      <button class="drawer-close-btn" onclick="closeStorePicker()" aria-label="Stäng">
-        <span class="ms">close</span>
-      </button>
-    </div>
-    <div class="drawer-content" id="store-picker-content" style="padding:0 32px;">
-      <div id="store-list" class="store-picker-list"></div>
-    </div>
-  </div>
-
-  <!-- ── Address drawer ────────────────────────────────────── -->
-  <div id="addr-drawer-overlay" class="drawer-overlay" onclick="closeAddressDrawer()"></div>
-  <div id="addr-drawer-panel" class="drawer-panel" role="dialog" aria-modal="true" aria-label="Leveransadress">
-    <div class="drawer-header" id="addr-drawer-header">
-      <div class="drawer-header__content">
-        <h2 class="drawer-title" id="addr-drawer-title">Lägg till leveransadress</h2>
-      </div>
-      <button class="drawer-close-btn" onclick="closeAddressDrawer()" aria-label="Stäng">
-        <span class="ms">close</span>
-      </button>
-    </div>
-    <div class="drawer-content" id="addr-drawer-content">
-      <div class="form-field">
-        <label class="form-label" for="addr-namn">Adressnamn / Referens</label>
-        <div class="input-wrap">
-          <input class="form-input" id="addr-namn" type="text" placeholder="T.ex. Lager Stockholm" oninput="updateAddrSaveBtn()" />
-        </div>
-      </div>
-      <div class="form-field">
-        <label class="form-label" for="addr-adress">Adress</label>
-        <div class="input-wrap">
-          <input class="form-input" id="addr-adress" type="text" placeholder="Gatuadress" oninput="updateAddrSaveBtn()" />
-        </div>
-      </div>
-      <div class="form-row">
-        <div class="form-field" style="flex:0 0 120px;">
-          <label class="form-label" for="addr-postnr">Postnummer</label>
-          <div class="input-wrap">
-            <input class="form-input" id="addr-postnr" type="text" placeholder="XXX XX" oninput="updateAddrSaveBtn()" />
-          </div>
-        </div>
-        <div class="form-field" style="flex:1;">
-          <label class="form-label" for="addr-ort">Ort</label>
-          <div class="input-wrap">
-            <input class="form-input" id="addr-ort" type="text" placeholder="Ort" oninput="updateAddrSaveBtn()" />
-          </div>
-        </div>
-      </div>
-      <div class="form-field">
-        <label class="form-label" for="addr-land">Land</label>
-        <div class="input-wrap form-select-wrap" id="addr-land-wrap">
-          <select class="form-select" id="addr-land" onchange="updateAddrSaveBtn(); this.closest('.form-select-wrap').classList.toggle('is-active', this.selectedIndex !== 0)">
-            <option value="">Välj land</option>
-            <option value="Sverige">Sverige</option>
-            <option value="Norge">Norge</option>
-            <option value="Danmark">Danmark</option>
-            <option value="Finland">Finland</option>
-          </select>
-          <span class="material-symbols-outlined form-select-arrow">arrow_drop_down</span>
-        </div>
-      </div>
-    </div>
-    <div class="drawer-footer">
-      <button class="btn btn--secondary btn--sm drawer-footer__cancel" onclick="closeAddressDrawer()"><span class="btn__label">Avbryt</span></button>
-      <button class="btn btn--primary btn--sm drawer-save-btn drawer-footer__save" id="addr-save-btn" disabled onclick="saveAddressDrawer()"><span class="btn__label">Spara</span></button>
-    </div>
-  </div>
-
-  <!-- ── Delete address modal ──────────────────────────────── -->
-  <div id="delete-addr-modal-overlay" class="delete-modal-overlay" onclick="closeDeleteAddrModal()"></div>
-  <div id="delete-addr-modal" class="delete-modal" role="dialog" aria-modal="true" aria-labelledby="delete-addr-modal-title">
-    <div class="delete-modal__container">
-      <div class="delete-modal__header-body">
-        <div class="delete-modal__header">
-          <div class="delete-modal__header-text">
-            <h2 class="delete-modal__title" id="delete-addr-modal-title">Ta bort adress</h2>
-          </div>
-          <button class="icon-btn icon-btn--close delete-modal__close" id="delete-addr-modal-close" aria-label="Stäng">
-            <span class="ms">close</span>
-          </button>
-        </div>
-        <p class="delete-modal__body">Är du säker på att du vill ta bort <strong id="delete-addr-modal-name"></strong>? Åtgärden kan inte ångras.</p>
-      </div>
-      <div class="delete-modal__footer">
-        <button class="btn btn--blank delete-modal__btn-cancel" id="delete-addr-modal-cancel"><span class="btn__label">Avbryt</span></button>
-        <button class="btn btn--destructive delete-modal__btn-confirm" id="delete-addr-modal-confirm"><span class="btn__label">Ta bort adress</span></button>
-      </div>
-    </div>
-  </div>
 
   <!-- ══ ACCOUNT NAV DRAWER (global partial) ═══════════════════
        Innehåll: partials/account-nav-drawer.html — enda källan
@@ -4313,17 +2612,6 @@
   </script>
 
   <script>
-    /* ── Select active state ─────────────────────────────────── */
-    document.querySelectorAll('.form-select-wrap .form-select').forEach(select => {
-      const wrap = select.closest('.form-select-wrap');
-      select.addEventListener('change', () => {
-        wrap.classList.toggle('is-active', select.selectedIndex !== 0);
-      });
-    });
-
-    /* ── sm header: haka fast det gröna strecket på bar1 ────────
-       Observerar bar3. När bar3 scrollar förbi bar1 (dynamisk höjd)
-       läggs klassen sh-sm__bar1--accented till så border-bottom visas. */
     (function() {
       const bar1 = document.querySelector('.sh-sm__bar1');
       const bar3 = document.querySelector('.sh-sm__bar3');
@@ -4345,7 +2633,11 @@
       window.addEventListener('resize', createObserver);
     })();
 
-    /* ── sm header: sh-sm__bar2 scroll-reveal ─────────────────── */
+    /* ── sm header: sh-sm__bar2 scroll-reveal ───────────────────
+       Samma beteende som site-header__nav: scrollar upp 100px → visas,
+       scrollar ned → döljs, nära toppen → naturligt läge.
+       Det gröna strecket följer bar2: visas på bar2 när den är synlig
+       och tas bort från bar1 (och vice versa). */
     (function() {
       const bar2 = document.querySelector('.sh-sm__bar2');
       const bar1 = document.querySelector('.sh-sm__bar1');
@@ -4366,11 +2658,13 @@
 
       function showBar2() {
         bar2.classList.add('sh-sm__bar2--visible');
+        // Grönt streck på bar2 — ta bort från bar1
         if (bar1) bar1.classList.remove('sh-sm__bar1--accented');
       }
 
       function hideBar2() {
         bar2.classList.remove('sh-sm__bar2--visible');
+        // Grönt streck tillbaka på bar1 om bar3 har scrollat förbi
         if (bar1 && bar3 && bar3.getBoundingClientRect().bottom <= bar1.offsetHeight) {
           bar1.classList.add('sh-sm__bar1--accented');
         }
@@ -4394,19 +2688,24 @@
 
       window.addEventListener('scroll', function() {
         if (window.innerWidth > 768) { setNatural(); return; }
+
         const y     = window.scrollY;
-        const delta = lastY - y;
+        const delta = lastY - y; // positiv = scrollar uppåt
+
         if (y < bar2H) {
           setNatural();
         } else if (delta < 0) {
+          // Scrollar nedåt — dölj
           scrollUpAccum = 0;
           if (!isFixed) setFixed();
           hideBar2();
         } else {
+          // Scrollar uppåt — ackumulera
           if (!isFixed) setFixed();
           scrollUpAccum += delta;
           if (scrollUpAccum >= THRESHOLD) showBar2();
         }
+
         lastY = y;
       }, { passive: true });
 
@@ -4423,9 +2722,9 @@
     document.addEventListener('mousedown', () => document.body.classList.remove('keyboard-nav'));
     document.addEventListener('touchstart', () => document.body.classList.remove('keyboard-nav'), { passive: true });
 
-    /* ── Tab overflow menu ──────────────────────────────────── */
+    // ── Tab overflow menu ──────────────────────────────────────
     (function() {
-      const tabBar   = document.querySelector('.tab-bar');
+      const tabBar   = document.querySelector('.account-nav .tab-bar');   /* not the search panel's tab bar, which comes first in the DOM */
       const tabMore  = document.getElementById('tab-more');
       const moreBtn  = document.getElementById('tab-more-btn');
       const moreMenu = document.getElementById('tab-more-menu');
@@ -4439,9 +2738,11 @@
       }
 
       function updateOverflow() {
+        // Reset: show all items, hide more button
         allItems.forEach(i => i.style.display = '');
         tabMore.classList.remove('tab-more--visible');
         closeMenu();
+
         const hiddenSet = new Set();
 
         function checkAndHide() {
@@ -4463,8 +2764,10 @@
 
         if (hiddenSet.size > 0) {
           tabMore.classList.add('tab-more--visible');
+          // Andra passet: tab-more tar nu plats, kolla om fler måste döljas
           let guard2 = allItems.length;
           while (checkAndHide() && guard2-- > 0) {}
+
           const hiddenItems = allItems.filter(i => hiddenSet.has(i));
           moreMenu.innerHTML = hiddenItems.map(item => {
             const label    = item.querySelector('.tab__label').textContent;
@@ -4492,12 +2795,13 @@
 
       document.addEventListener('click', e => { if (!tabMore.contains(e.target)) closeMenu(); });
       document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+
       requestAnimationFrame(updateOverflow);
       document.fonts.ready.then(updateOverflow);
       window.addEventListener('resize', updateOverflow);
     })();
 
-    /* ── Nav overflow ───────────────────────────────────────── */
+    /* ── Nav overflow ────────────────────────────────────────── */
     (function() {
       const navLinks = document.querySelector('.nav-links');
       const navMore  = document.getElementById('nav-more');
@@ -4514,12 +2818,14 @@
       }
 
       function updateNavOverflow() {
+        // Mobile: restore all, no overflow menu
         if (window.innerWidth < 769) {
           allItems.forEach(i => i.style.display = '');
           navMore.classList.remove('nav-more--visible');
           closeNavMenu();
           return;
         }
+
         allItems.forEach(i => i.style.display = '');
         navMore.classList.remove('nav-more--visible');
         closeNavMenu();
@@ -4544,8 +2850,10 @@
 
         if (hiddenSet.size > 0) {
           navMore.classList.add('nav-more--visible');
+          // Second pass: nav-more now takes space, re-check for new overflow
           let guard2 = allItems.length;
           while (checkAndHide() && guard2-- > 0) {}
+
           // Klona hela noden (inte bara href/textContent) så eventuella
           // onclick-handlers (t.ex. Produktsortiment-länken) följer med.
           const hiddenItems = allItems.filter(i => hiddenSet.has(i));
@@ -4575,12 +2883,118 @@
 
       document.addEventListener('click', e => { if (!navMore.contains(e.target)) closeNavMenu(); });
       document.addEventListener('keydown', e => { if (e.key === 'Escape') closeNavMenu(); });
+
       requestAnimationFrame(updateNavOverflow);
       document.fonts.ready.then(updateNavOverflow);
       window.addEventListener('resize', updateNavOverflow);
     })();
 
-    /* ── Huvudmeny-drawer ──────────────────────────────── */
+    function handleNewsletterInput(value) {
+      document.getElementById('newsletter-clear-btn').style.display = value ? 'block' : 'none';
+    }
+
+    function handleHeaderSearch(query) {
+      const scanBtn = document.getElementById('header-scan-btn');
+      const clearBtn = document.getElementById('header-clear-btn');
+      const searchWrap = document.querySelector('.site-header__search');
+      if (query) {
+        scanBtn.style.display = 'none';
+        clearBtn.style.display = 'flex';
+        searchWrap.classList.add('is-active');
+      } else {
+        scanBtn.style.display = 'flex';
+        clearBtn.style.display = 'none';
+        searchWrap.classList.remove('is-active');
+      }
+    }
+
+    function filterUsers(query) {
+      document.getElementById('search-clear-btn').style.display = query ? 'block' : 'none';
+      document.querySelector('.search-input').classList.toggle('is-active', !!query);
+      const q = query.trim().toLowerCase();
+      const rows = document.querySelectorAll('.users-table tbody tr');
+      rows.forEach(row => {
+        const name = row.querySelector('.user-name')?.textContent.toLowerCase() || '';
+        const email = row.querySelector('.user-email')?.textContent.toLowerCase() || '';
+        row.style.display = (!q || name.includes(q) || email.includes(q)) ? '' : 'none';
+      });
+    }
+
+    function toggleFooterCol(col) {
+      const links = col.querySelector('.footer-col__links');
+      const isOpen = col.classList.contains('is-open');
+      col.classList.toggle('is-open');
+      links.style.maxHeight = isOpen ? null : links.scrollHeight + 'px';
+    }
+
+    const siteHeaderTop = document.querySelector('.site-header__top');
+    const siteHeader    = document.querySelector('.site-header');
+
+    // Placeholder keeps layout height when nav goes fixed
+    const navPlaceholder = document.createElement('div');
+    siteHeader.after(navPlaceholder);
+
+    let lastY        = window.scrollY;
+    let scrollUpAccum = 0;
+    const THRESHOLD  = 100;
+    let isFixed      = false;
+
+    function setFixed(topBarH, navH) {
+      if (isFixed) return;
+      navPlaceholder.style.height = navH + 'px';
+      siteHeader.style.top = topBarH + 'px';
+      siteHeader.classList.add('site-header--fixed');
+      isFixed = true;
+    }
+
+    function setNatural() {
+      if (!isFixed) return;
+      siteHeader.classList.remove('site-header--fixed', 'site-header--visible');
+      siteHeader.style.top = '';
+      navPlaceholder.style.height = '0';
+      isFixed = false;
+    }
+
+    function updateBorder() {
+      const navVisible = !isFixed || siteHeader.classList.contains('site-header--visible');
+      siteHeaderTop.style.borderBottomColor = navVisible ? '#232500' : '#c7d300';
+    }
+
+    // Init --header-top-h for sticky banner
+    document.documentElement.style.setProperty('--header-top-h', siteHeaderTop.offsetHeight + 'px');
+    window.addEventListener('resize', function() {
+      document.documentElement.style.setProperty('--header-top-h', siteHeaderTop.offsetHeight + 'px');
+    });
+
+    window.addEventListener('scroll', () => {
+      const y       = window.scrollY;
+      const topBarH = siteHeaderTop.offsetHeight;
+      const navH    = isFixed ? 48 : siteHeader.offsetHeight;
+      const delta   = lastY - y; // positive = scrolling up
+
+      if (y <= topBarH + navH) {
+        // Back near top — restore natural flow
+        setNatural();
+        scrollUpAccum = 0;
+      } else if (delta < 0) {
+        // Scrolling down — hide nav
+        scrollUpAccum = 0;
+        siteHeader.classList.remove('site-header--visible');
+      } else {
+        // Scrolling up — accumulate distance
+        scrollUpAccum += delta;
+        setFixed(topBarH, navH);
+        if (scrollUpAccum >= THRESHOLD) {
+          siteHeader.classList.add('site-header--visible');
+        }
+      }
+
+      updateBorder();
+      lastY = y;
+    }, { passive: true });
+
+
+    /* ── Huvudmeny-drawer ─────────────────────────────────────── */
     function openMainMenuDrawer() {
       document.getElementById('main-menu-overlay').classList.add('is-open');
       document.getElementById('main-menu-panel').classList.add('is-open');
@@ -4657,537 +3071,259 @@
       });
     });
 
-    function handleNewsletterInput(value) {
-      document.getElementById('newsletter-clear-btn').style.display = value ? 'block' : 'none';
-    }
-
-    function handleHeaderSearch(query) {
-      const scanBtn   = document.getElementById('header-scan-btn');
-      const clearBtn  = document.getElementById('header-clear-btn');
-      const searchWrap = document.querySelector('.site-header__search');
-      if (query) {
-        scanBtn.style.display  = 'none';
-        clearBtn.style.display = 'flex';
-        searchWrap.classList.add('is-active');
-      } else {
-        scanBtn.style.display  = 'flex';
-        clearBtn.style.display = 'none';
-        searchWrap.classList.remove('is-active');
-      }
-    }
-
-    function toggleFooterCol(col) {
-      const links  = col.querySelector('.footer-col__links');
-      const isOpen = col.classList.contains('is-open');
-      col.classList.toggle('is-open');
-      links.style.maxHeight = isOpen ? null : links.scrollHeight + 'px';
-    }
-
-    function toggleCollapsible(header) {
-      const wrap    = header.parentElement;
-      const content = header.nextElementSibling;
-      const isOpen  = wrap.classList.contains('collapsible-wrap--open');
-      wrap.classList.toggle('collapsible-wrap--open', !isOpen);
-      content.style.maxHeight = isOpen ? null : content.scrollHeight + 'px';
-    }
-
-    /* ── Site-header scroll-reveal ──────────────────────────── */
-    const siteHeaderTop = document.querySelector('.site-header__top');
-    const siteHeader    = document.querySelector('.site-header');
-    const navPlaceholder = document.createElement('div');
-    siteHeader.after(navPlaceholder);
-
-    let lastY        = window.scrollY;
-    let scrollUpAccum = 0;
-    const THRESHOLD  = 100;
-    let isFixed      = false;
-
-    function setFixed(topBarH, navH) {
-      if (isFixed) return;
-      navPlaceholder.style.height = navH + 'px';
-      siteHeader.style.top = topBarH + 'px';
-      siteHeader.classList.add('site-header--fixed');
-      isFixed = true;
-    }
-    function setNatural() {
-      if (!isFixed) return;
-      siteHeader.classList.remove('site-header--fixed', 'site-header--visible');
-      siteHeader.style.top = '';
-      navPlaceholder.style.height = '0';
-      isFixed = false;
-    }
-    function updateBorder() {
-      const navVisible = !isFixed || siteHeader.classList.contains('site-header--visible');
-      siteHeaderTop.style.borderBottomColor = navVisible ? '#232500' : '#c7d300';
-    }
-
-    document.documentElement.style.setProperty('--header-top-h', siteHeaderTop.offsetHeight + 'px');
-    window.addEventListener('resize', function() {
-      document.documentElement.style.setProperty('--header-top-h', siteHeaderTop.offsetHeight + 'px');
-    });
-
-    window.addEventListener('scroll', () => {
-      const y       = window.scrollY;
-      const topBarH = siteHeaderTop.offsetHeight;
-      const navH    = isFixed ? 48 : siteHeader.offsetHeight;
-      const delta   = lastY - y;
-      if (y <= topBarH + navH) {
-        setNatural();
-        scrollUpAccum = 0;
-      } else if (delta < 0) {
-        scrollUpAccum = 0;
-        siteHeader.classList.remove('site-header--visible');
-      } else {
-        scrollUpAccum += delta;
-        setFixed(topBarH, navH);
-        if (scrollUpAccum >= THRESHOLD) siteHeader.classList.add('site-header--visible');
-      }
-      updateBorder();
-      lastY = y;
-    }, { passive: true });
-
-    /* ── Drawer header elevation on content scroll ──────────── */
-    (function() {
-      document.querySelectorAll('.drawer-panel').forEach(function(panel) {
-        const header  = panel.querySelector('.drawer-header');
-        const content = panel.querySelector('.drawer-content');
-        if (!header || !content) return;
-        function updateElevation() {
-          header.classList.toggle('drawer-header--elevated', content.scrollTop > 0);
-        }
-        content.addEventListener('scroll', updateElevation, { passive: true });
-        new MutationObserver(function() {
-          if (panel.classList.contains('is-open')) requestAnimationFrame(updateElevation);
-        }).observe(panel, { attributeFilter: ['class'] });
-      });
-    })();
-
-    /* ── Account nav drawer ─────────────────────────────────── */
     /* openAccountNavDrawer / closeAccountNavDrawer / syncAccountNavDrawerActive samt footer-skuggans scroll-logik ligger nu i partials/account-nav-drawer.html */
+  </script>
+  <script>
+    /* ══ ADRESSBOK (prototype, mock data) ═══════════════════════════════
+       Scenario switch (bottom left) for the invoice method: papper (default) | pdf | edi | edi-last (also ?faktura=…)
+       Billing address / method changes ask for BankID on save (the drawers say so). */
+    (function () {
+      var $ = function (id) { return document.getElementById(id); };
+      var esc = function (s) { return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); };
+      var PAGE = 12;
 
-    /* ── Impersonation banner & logout toast ────────────────── */
-    (function() {
-      var impersonationBannerWrap = document.getElementById('impersonation-banner-wrap');
-      var impersonationName       = document.getElementById('impersonation-banner-name');
-
-      function escHtml(s) {
-        return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+      /* ── Data ── */
+      var ADDRESSES = [
+        { id: 1, name: 'GRANITOR ELECTRO AB (LUDVIKA)', street: 'Kranvägen 1', co: '', city: 'LUDVIKA', zip: '771 41' },
+        { id: 2, name: 'GRANITOR ELECTRO AB', street: 'Torslandaverken', co: 'Tb2 Entreprenadsplan', city: 'GÖTEBORG', zip: '418 78' },
+        { id: 3, name: 'GRANITOR Electro AB', street: 'Industrigatan 8', co: '', city: 'Bollnäs', zip: '821 41' },
+        { id: 4, name: 'Granitor Electro AB', street: 'Moje, Rg23B-1, Port 904', co: 'Ringhals Ab', city: 'VÄRÖBACKA', zip: '432 85' },
+        { id: 5, name: 'Granitor Electro AB', street: 'Havgatan 3', co: '', city: 'Kristinehamn', zip: '681 42' },
+        { id: 6, name: 'Granitor Electro AB', street: 'Kasernhöjden 7', co: '', city: 'Karlstad', zip: '653 39' },
+        { id: 7, name: 'Granitor Electro AB', street: 'Västberga Allé 36B', co: '', city: 'Stockholm', zip: '126 16' },
+        { id: 8, name: 'Granitor Electro AB', street: 'Uppsalavägen 31', co: '', city: 'Gimo', zip: '747 42' },
+        { id: 9, name: 'Granitor Electro AB', street: 'Ulvsundavägen 178 B', co: '', city: 'Stockholm', zip: '168 67' },
+        { id: 10, name: 'Granitor Electro AB', street: 'Stålgatan 5', co: 'Avd 063', city: 'Varberg', zip: '432 32' },
+        { id: 11, name: 'Granitor Electro AB', street: 'Stålgatan 5', co: 'Avd 067', city: 'Varberg', zip: '432 32' },
+        { id: 12, name: 'GRANITOR ELECTRO AB', street: 'Godsmottagningen', co: 'Södra Cell Värö', city: 'VÄRÖBACKA', zip: '432 86' },
+        { id: 13, name: 'Granitor Electro AB', street: 'Prästgatan 50', co: '', city: 'Avesta', zip: '774 35' },
+        { id: 14, name: 'Granitor Electro AB', street: 'Zettergrens Väg 2', co: '', city: 'Falun', zip: '79177' },
+        { id: 15, name: 'GRANITOR ELECTRO AB', street: 'Ovädersgatan 10 B', co: '', city: 'GÖTEBORG', zip: '418 34' },
+        { id: 16, name: 'GRANITOR ELECTRO AB', street: 'Landsvägsgatan 42', co: '', city: 'LYSEKIL', zip: '453 37' },
+        { id: 17, name: 'Granitor Electro AB', street: 'Smidesvägen 7', co: '', city: 'Sunne', zip: '686 33' },
+        { id: 18, name: 'Granitor Electro AB', street: 'Köpmangatan 6', co: '', city: 'Hagfors', zip: '683 30' },
+        { id: 19, name: 'Granitor Electro AB', street: 'Säterivägen 11', co: '', city: 'Säffle', zip: '661 30' },
+        { id: 20, name: 'GRANITOR ELECTRO AB', street: 'Ängsvägen 8', co: '', city: 'STENUNGSUND', zip: '444 31' },
+        { id: 21, name: 'Granitor Electro AB', street: 'Kärrlyckegatan 8', co: '', city: 'Göteborg', zip: '418 78' },
+        { id: 22, name: 'Granitor', street: 'Telegrafgatan 6A', co: '', city: 'Solna', zip: '169 72' },
+        { id: 23, name: 'Granitor Electro AB', street: 'Glasfibergatan 6', co: '', city: 'Älvsjö', zip: '125 45' },
+        { id: 24, name: 'Granitor AB', street: 'Vuoskojärvivägen 15', co: '', city: 'Gällivare', zip: '982 39' },
+        { id: 25, name: 'Granitor Electro AB', street: 'Tuvängsvägen 2', co: '', city: 'Södertälje', zip: '152 42' },
+        { id: 26, name: 'Granitor Electro AB', street: 'Klockarvägen 92 B', co: '', city: 'Södertälje', zip: '151 62' },
+        { id: 27, name: 'Granitor Electro AB', street: 'Energigatan 17C', co: '', city: 'Kungsbacka', zip: '434 37' }
+      ];
+      var nextId = 28, visible = PAGE, query = '', editId = null, snapshot = '';
+      var BILLING = { name: 'Granitor Electro AB', street: 'Box 501', city: 'Sandviken', zip: '811 25', email: '' };
+      var scenario = new URLSearchParams(location.search).get('faktura') || 'papper', METHOD;
+      function setScenario(s) {
+        scenario = s;
+        METHOD = { value: s === 'edi' || s === 'edi-last' ? 'edi' : s === 'pdf' ? 'pdf' : 'papper', email: s === 'pdf' ? 'invoice@zakra.se' : '' };
       }
+      setScenario(scenario);
+      $('scn-select').value = scenario;
+      $('scn-select').addEventListener('change', function () { setScenario(this.value); paintMethod(); });
 
-      function closeImpersonation() {
-        impersonationBannerWrap.classList.remove('is-visible');
-        document.body.classList.remove('has-impersonation-banner');
-      }
-
-      /* ── Logout confirmation: ECO Toast, Warning, Weak, actionable (eco-design-system/notifications.js) ── */
-      function showLogoutConfirmToast(name) {
-        window.ECO_N.showToast({
-          status: 'warning',
-          title: 'Logga ut som ' + name + '?',
-          text: 'Du är fortfarande inloggad som Administratör.',
-          actions: {
-            secondary: { label: 'Avbryt' },
-            primary: { label: 'Logga ut', onClick: function () { closeImpersonation(); } }
+      /* ── Toast / modal / BankID (ECO notifications.js) ── */
+      function toast(status, title, text) { window.ECO_N.showToast({ status: status, title: title, text: text }); }
+      function withBankId(done) {
+        window.ECO_N.openModal({
+          title: 'Signera med Mobilt BankID',
+          body: 'Öppna BankID-appen på din telefon och följ anvisningarna för att signera ändringen.',
+          cancel: 'Avbryt', confirm: 'Öppna BankID',
+          onConfirm: function () {
+            toast('info', 'Väntar på BankID', 'Signera ändringen i BankID-appen.');
+            setTimeout(done, 1600);   /* mock: signing succeeds */
           }
         });
       }
 
-      document.getElementById('impersonation-banner-logout').addEventListener('click', function() {
-        var name = impersonationName.textContent.trim();
-        showLogoutConfirmToast(name);
+      /* ── Drawers ── */
+      var overlay = $('drawer-overlay'), openDrawerEl = null, opener = null;
+      function openDrawer(id, from) {
+        if (openDrawerEl) closeDrawer(true);
+        openDrawerEl = $(id); opener = from || document.activeElement;
+        overlay.classList.add('is-open'); openDrawerEl.classList.add('is-open'); document.body.style.overflow = 'hidden';
+        var first = openDrawerEl.querySelector('input:not([disabled]), select:not([disabled]), .drawer-footer .btn:not([disabled])');
+        setTimeout(function () { if (first && document.body.classList.contains('keyboard-nav')) first.focus(); }, 50);
+      }
+      function closeDrawer(keepScroll) {
+        if (!openDrawerEl) return;
+        overlay.classList.remove('is-open'); openDrawerEl.classList.remove('is-open');
+        if (!keepScroll) document.body.style.overflow = '';
+        if (opener && opener.focus && document.body.contains(opener)) opener.focus();
+        openDrawerEl = null;
+      }
+      overlay.addEventListener('click', function () { closeDrawer(); });
+      document.addEventListener('click', function (e) {
+        var o = e.target.closest('[data-open-drawer]'); if (o) { prepare(o.getAttribute('data-open-drawer')); openDrawer(o.getAttribute('data-open-drawer'), o); return; }
+        if (e.target.closest('[data-close-drawer]')) closeDrawer();
       });
-    })();
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && openDrawerEl && !document.body.classList.contains('has-modal')) closeDrawer();
+      });
+      document.querySelectorAll('.drawer-content').forEach(function (c) {   /* header shadow while the content scrolls */
+        c.addEventListener('scroll', function () { c.parentNode.querySelector('.drawer-header').classList.toggle('drawer-header--elevated', c.scrollTop > 0); });
+      });
 
-    /* ═══════════════════════════════════════════════════════════
-       ADDRESS-BOOK SPECIFIC JS
-    ════════════════════════════════════════════════════════════ */
-
-    /* ── Data ───────────────────────────────────────────────── */
-    var BILLING = {
-      foretag: 'Samhall AB',
-      orgnr:   '556027-7385',
-      adress:  'Storgatan 1',
-      postnr:  '111 22',
-      ort:     'Stockholm',
-      land:    'Sverige'
-    };
-
-    var ADDRESSES = [
-      { id: 1, namn: 'Huvudlager',          adress: 'Storgatan 1',       postnr: '111 22', ort: 'Stockholm', land: 'Sverige' },
-      { id: 2, namn: 'Lager Göteborg',      adress: 'Hamnvägen 22',      postnr: '411 04', ort: 'Göteborg',  land: 'Sverige' },
-      { id: 3, namn: 'Kontor Malmö',        adress: 'Industrigatan 8',   postnr: '211 19', ort: 'Malmö',     land: 'Sverige' },
-      { id: 4, namn: 'Lager Uppsala',       adress: 'Lagergatan 5',      postnr: '753 23', ort: 'Uppsala',   land: 'Sverige' },
-      { id: 5, namn: 'Site Sundsvall',      adress: 'Norrlandsvägen 14', postnr: '852 29', ort: 'Sundsvall', land: 'Sverige' },
-    ];
-    var _nextAddrId = 6;
-
-    var STORES = [
-      { id: 1, namn: 'Swedol Borås',       adress: 'Industrivägen 12',   ort: 'Borås'       },
-      { id: 2, namn: 'Swedol Göteborg',    adress: 'Gamlestadsvägen 2',  ort: 'Göteborg'    },
-      { id: 3, namn: 'Swedol Stockholm',   adress: 'Mikrofongatan 28',   ort: 'Stockholm'   },
-      { id: 4, namn: 'Swedol Malmö',       adress: 'Inre Ringvägen 2',   ort: 'Malmö'       },
-      { id: 5, namn: 'Swedol Uppsala',     adress: 'Stålgatan 11',       ort: 'Uppsala'     },
-      { id: 6, namn: 'Swedol Örebro',      adress: 'Hagmarksgatan 29',   ort: 'Örebro'      },
-      { id: 7, namn: 'Swedol Linköping',   adress: 'Vretavägen 13',      ort: 'Linköping'   },
-      { id: 8, namn: 'Swedol Sundsvall',   adress: 'Åsvägen 11',         ort: 'Sundsvall'   },
-    ];
-    var _selectedStoreId = 1;
-
-    /* ── Render address table ────────────────────────────────── */
-    function renderAddressTable() {
-      var tbody = document.getElementById('addr-tbody');
-      if (!tbody) return;
-      tbody.innerHTML = ADDRESSES.map(function(a) {
-        return '<tr>' +
-          '<td>' + escAddrHtml(a.namn) + '</td>' +
-          '<td>' + escAddrHtml(a.adress) + '</td>' +
-          '<td>' + escAddrHtml(a.postnr) + '</td>' +
-          '<td>' + escAddrHtml(a.ort) + '</td>' +
-          '<td>' + escAddrHtml(a.land) + '</td>' +
-          '<td style="text-align:right;white-space:nowrap;">' +
-            '<div class="tooltip-wrap" style="display:inline-flex;">' +
-              '<button class="btn-row-action" aria-label="Redigera" data-tooltip="Redigera" onclick="openAddressDrawer(' + a.id + ')"><span class="ms">edit</span></button>' +
-              '<span class="tooltip tooltip--top">Redigera</span>' +
-            '</div>' +
-            '<div class="tooltip-wrap" style="display:inline-flex;">' +
-              '<button class="btn-row-action" aria-label="Ta bort" data-tooltip="Ta bort" onclick="openDeleteAddrModal(' + a.id + ')"><span class="ms">delete</span></button>' +
-              '<span class="tooltip tooltip--top">Ta bort</span>' +
-            '</div>' +
-          '</td>' +
-        '</tr>';
-      }).join('');
-    }
-
-    function escAddrHtml(s) {
-      if (!s) return '';
-      return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-    }
-
-    /* ── Billing BankID flow ─────────────────────────────────── */
-    var _billingBankIdTimer = null;
-
-    function openBillingBankIdModal() {
-      document.getElementById('billing-bankid-init').style.display = '';
-      document.getElementById('billing-bankid-waiting').style.display = 'none';
-      document.getElementById('billing-bankid-modal-overlay').classList.add('is-open');
-      document.getElementById('billing-bankid-modal').classList.add('is-open');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeBillingBankIdModal() {
-      if (_billingBankIdTimer) { clearTimeout(_billingBankIdTimer); _billingBankIdTimer = null; }
-      document.getElementById('billing-bankid-modal-overlay').classList.remove('is-open');
-      document.getElementById('billing-bankid-modal').classList.remove('is-open');
-      document.body.style.overflow = '';
-    }
-
-    function startBillingBankIdSigning() {
-      document.getElementById('billing-bankid-init').style.display = 'none';
-      document.getElementById('billing-bankid-waiting').style.display = '';
-      _billingBankIdTimer = setTimeout(function() {
-        closeBillingBankIdModal();
-        openBillingEditDrawer();
-      }, 2500);
-    }
-
-    /* ── Billing edit drawer ─────────────────────────────────── */
-    var _billingSnapshot = {};
-
-    function openBillingEditDrawer() {
-      var b = BILLING;
-      document.getElementById('billing-foretag').value = b.foretag;
-      document.getElementById('billing-orgnr').value   = b.orgnr;
-      document.getElementById('billing-adress').value  = b.adress;
-      document.getElementById('billing-postnr').value  = b.postnr;
-      document.getElementById('billing-ort').value     = b.ort;
-      var landSel = document.getElementById('billing-land');
-      landSel.value = b.land;
-      var landWrap = document.getElementById('billing-land-wrap');
-      landWrap.classList.toggle('is-active', landSel.selectedIndex !== 0);
-      _billingSnapshot = { foretag: b.foretag, orgnr: b.orgnr, adress: b.adress, postnr: b.postnr, ort: b.ort, land: b.land };
-      document.getElementById('billing-save-btn').disabled = true;
-      document.getElementById('billing-drawer-overlay').classList.add('is-open');
-      document.getElementById('billing-drawer-panel').classList.add('is-open');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeBillingEditDrawer() {
-      document.getElementById('billing-drawer-overlay').classList.remove('is-open');
-      document.getElementById('billing-drawer-panel').classList.remove('is-open');
-      document.body.style.overflow = '';
-    }
-
-    function updateBillingSaveBtn() {
-      var cur = {
-        foretag: document.getElementById('billing-foretag').value,
-        orgnr:   document.getElementById('billing-orgnr').value,
-        adress:  document.getElementById('billing-adress').value,
-        postnr:  document.getElementById('billing-postnr').value,
-        ort:     document.getElementById('billing-ort').value,
-        land:    document.getElementById('billing-land').value
-      };
-      var dirty = Object.keys(cur).some(function(k) { return cur[k] !== _billingSnapshot[k]; });
-      document.getElementById('billing-save-btn').disabled = !dirty;
-    }
-
-    function saveBillingDrawer() {
-      BILLING.foretag = document.getElementById('billing-foretag').value;
-      BILLING.orgnr   = document.getElementById('billing-orgnr').value;
-      BILLING.adress  = document.getElementById('billing-adress').value;
-      BILLING.postnr  = document.getElementById('billing-postnr').value;
-      BILLING.ort     = document.getElementById('billing-ort').value;
-      BILLING.land    = document.getElementById('billing-land').value;
-      closeBillingEditDrawer();
-      showAddrToast('success', 'Faktureringsadress sparad', 'Ändringarna har sparats.');
-    }
-
-    document.addEventListener('keydown', function(e) {
-      if (e.key === 'Escape') {
-        if (document.getElementById('billing-bankid-modal').classList.contains('is-open')) { closeBillingBankIdModal(); return; }
-        if (document.getElementById('billing-drawer-panel').classList.contains('is-open')) { closeBillingEditDrawer(); return; }
+      /* ── Delivery address list ── */
+      function filtered() {
+        var q = query.trim().toLowerCase();
+        return !q ? ADDRESSES : ADDRESSES.filter(function (a) { return [a.name, a.street, a.co, a.city, a.zip].join(' ').toLowerCase().indexOf(q) > -1; });
       }
-    });
-
-    /* ── Store picker ────────────────────────────────────────── */
-    function renderStoreList() {
-      var list = document.getElementById('store-list');
-      if (!list) return;
-      list.innerHTML = STORES.map(function(s) {
-        var isSelected = s.id === _selectedStoreId;
-        return '<div class="store-picker-item" onclick="selectStore(' + s.id + ')" style="' +
-          (isSelected ? 'border-left:3px solid #c7d300;padding-left:9px;' : '') + '">' +
-          '<div style="flex:1;">' +
-            '<p style="font-family:\'Breuer Condensed\',Arial,sans-serif;font-size:16px;font-weight:600;line-height:24px;color:#000;">' + escAddrHtml(s.namn) + '</p>' +
-            '<p style="font-family:\'Breuer Condensed\',Arial,sans-serif;font-size:14px;font-weight:400;line-height:20px;letter-spacing:0.36px;color:#737373;">' + escAddrHtml(s.adress) + ', ' + escAddrHtml(s.ort) + '</p>' +
-          '</div>' +
-          (isSelected ? '<span class="ms" style="color:#000;font-size:20px;">check</span>' : '') +
-        '</div>';
-      }).join('');
-    }
-
-    function openStorePicker() {
-      renderStoreList();
-      document.getElementById('store-picker-overlay').classList.add('is-open');
-      document.getElementById('store-picker-panel').classList.add('is-open');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeStorePicker() {
-      document.getElementById('store-picker-overlay').classList.remove('is-open');
-      document.getElementById('store-picker-panel').classList.remove('is-open');
-      document.body.style.overflow = '';
-    }
-
-    function selectStore(id) {
-      _selectedStoreId = id;
-      var store = STORES.find(function(s) { return s.id === id; });
-      if (store) {
-        document.getElementById('store-card-name').textContent    = store.namn;
-        document.getElementById('store-card-address').textContent = store.adress;
-        document.getElementById('store-card-city').textContent    = store.ort;
+      function lines(a) { return (a.co ? a.co.split('|').map(esc).join('<br>') + '<br>' : '') + esc(a.street) + '<br>' + esc(a.city) + ' ' + esc(a.zip) + '<br>Sverige'; }
+      function render(animate) {
+        if (animate && document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) { document.startViewTransition(function () { render(); }); return; }
+        var all = filtered(), shown = all.slice(0, visible);
+        $('addr-list').innerHTML = shown.length ? shown.map(function (a) {
+          return '<article class="addr-item" style="view-transition-name:addr-' + a.id + '" aria-label="' + esc(a.name) + '">' +
+            '<div class="addr-item__body"><h3 class="addr-card__title">' + esc(a.name) + '</h3><p class="addr-card__text addr-item__text">' + lines(a) + '</p></div>' +
+            '<div class="addr-item__more"><button type="button" class="btn btn--blank btn--xs btn--icon" aria-haspopup="menu" aria-expanded="false" style="anchor-name:--mt-' + a.id + '" id="mt-' + a.id + '" commandfor="mp-' + a.id + '" command="toggle-popover" aria-label="Åtgärder för ' + esc(a.name) + '"><span class="btn__icon" aria-hidden="true">more_horiz</span></button>' +
+              '<div id="mp-' + a.id + '" popover="auto" class="addr-item__menu" style="position-anchor:--mt-' + a.id + '"><div focusgroup="menu nomemory" aria-labelledby="mt-' + a.id + '">' +
+                '<button type="button" class="btn btn--blank btn--xs btn--icon" data-del="' + a.id + '" aria-label="Ta bort ' + esc(a.name) + '"><span class="btn__icon" aria-hidden="true">delete</span></button>' +
+                '<button type="button" class="btn btn--blank btn--xs btn--icon" data-edit="' + a.id + '" aria-label="Redigera ' + esc(a.name) + '"><span class="btn__icon" aria-hidden="true">edit</span></button>' +
+              '</div></div></div>' +
+            '<div class="addr-item__actions">' +
+              '<button type="button" class="btn btn--blank btn--xs btn--icon" data-del="' + a.id + '" aria-label="Ta bort ' + esc(a.name) + '"><span class="btn__icon" aria-hidden="true">delete</span></button>' +
+              '<button type="button" class="btn btn--blank btn--xs btn--icon" data-edit="' + a.id + '" aria-label="Redigera ' + esc(a.name) + '"><span class="btn__icon" aria-hidden="true">edit</span></button>' +
+            '</div></article>';
+        }).join('') : '<p class="addr-empty">Inga adresser matchar sökningen.</p>';
+        $('addr-pagination-total').textContent = all.length;
+        $('pagination-addr').hidden = all.length <= PAGE;
+        updatePagination('addr', shown.length, all.length);
       }
-      closeStorePicker();
-      showAddrToast('success', 'Butik vald', 'Din hembutik är nu ' + (store ? store.namn : '') + '.');
-    }
-
-    document.addEventListener('keydown', function(e) {
-      if (e.key === 'Escape') {
-        if (document.getElementById('store-picker-panel').classList.contains('is-open')) closeStorePicker();
+      /* "…" menu: popover + focusgroup (Modern Web Guidance "menu"). aria-expanded follows toggle; Up/Down/Home/End fallback where focusgroup is missing. */
+      $('addr-list').addEventListener('toggle', function (e) {
+        var t = document.getElementById(e.target.id.replace('mp-', 'mt-')); if (!t) return;
+        t.setAttribute('aria-expanded', e.newState === 'open');
+        if (e.newState === 'open' && t.dataset.kbd) e.target.querySelector('button').focus();
+        delete t.dataset.kbd;
+      }, true);
+      /* Mouse hover on the "…" button opens the card's menu (md+, hover devices); leaving button and menu closes it. Touch/keyboard use the button. */
+      var hoverT;
+      function hoverMenu(e, open) {
+        if (e.pointerType !== 'mouse' || !matchMedia('(min-width: 769px)').matches) return;
+        var zone = e.target.closest('.addr-item__more'); if (!zone || (e.relatedTarget && zone.contains(e.relatedTarget))) return;
+        var p = zone.querySelector('[popover]'), t = zone.querySelector('[aria-haspopup]'); if (!p) return;
+        clearTimeout(hoverT);
+        if (open) { if (!p.matches(':popover-open')) p.showPopover({ source: t }); }
+        else hoverT = setTimeout(function () { if (p.matches(':popover-open') && !zone.contains(document.activeElement)) p.hidePopover(); }, 120);
       }
-    });
-
-    /* ── Address drawer (add / edit) ─────────────────────────── */
-    var _currentEditAddrId = null;
-    var _addrSnapshot = {};
-
-    function openAddressDrawer(id) {
-      _currentEditAddrId = id;
-      var isEdit = id !== null;
-      document.getElementById('addr-drawer-title').textContent = isEdit ? 'Redigera leveransadress' : 'Lägg till leveransadress';
-
-      if (isEdit) {
-        var a = ADDRESSES.find(function(x) { return x.id === id; });
-        if (a) {
-          document.getElementById('addr-namn').value   = a.namn;
-          document.getElementById('addr-adress').value = a.adress;
-          document.getElementById('addr-postnr').value = a.postnr;
-          document.getElementById('addr-ort').value    = a.ort;
-          var landSel = document.getElementById('addr-land');
-          landSel.value = a.land;
-          document.getElementById('addr-land-wrap').classList.toggle('is-active', landSel.selectedIndex !== 0);
-          _addrSnapshot = { namn: a.namn, adress: a.adress, postnr: a.postnr, ort: a.ort, land: a.land };
+      $('addr-list').addEventListener('pointerover', function (e) { if (e.target.closest('.addr-item__more')) hoverMenu(e, true); });
+      $('addr-list').addEventListener('pointerout', function (e) { hoverMenu(e, false); });
+      $('addr-list').addEventListener('keydown', function (e) {
+        var t = e.target.closest('[aria-haspopup="menu"]');
+        if (t && (e.key === 'ArrowDown' || e.key === 'Enter' || e.key === ' ')) { t.dataset.kbd = '1'; if (e.key === 'ArrowDown') { e.preventDefault(); var p = document.getElementById(t.getAttribute('commandfor')); if (!p.matches(':popover-open')) p.showPopover({ source: t }); else p.querySelector('button').focus(); } }
+        var g = e.target.closest('[focusgroup]');
+        if (g && !('focusGroup' in HTMLElement.prototype) && ['ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight', 'Home', 'End'].indexOf(e.key) > -1) {
+          var items = [].slice.call(g.querySelectorAll('button')), i = items.indexOf(document.activeElement), n = e.key === 'Home' ? 0 : e.key === 'End' ? items.length - 1 : (i + (e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -1 : 1) + items.length) % items.length;
+          e.preventDefault(); items[n].focus();
         }
-      } else {
-        ['addr-namn','addr-adress','addr-postnr','addr-ort'].forEach(function(id) {
-          document.getElementById(id).value = '';
+      });
+      $('addr-show-more').addEventListener('click', function () {
+        var before = visible; visible += PAGE; render();
+        revealPaginated([].slice.call($('addr-list').children, before), 4);   /* shared stagger (pagination.js); 4 = widest column count */
+      });
+      $('addr-search').addEventListener('input', function (e) { query = e.target.value; visible = PAGE; render(); });
+      $('addr-list').addEventListener('click', function (e) {
+        var ed = e.target.closest('[data-edit]'), de = e.target.closest('[data-del]');
+        var pop = e.target.closest('[popover]'); if (pop && (ed || de)) pop.hidePopover();
+        if (ed) { editId = +ed.getAttribute('data-edit'); prepare('addr-drawer'); openDrawer('addr-drawer', ed); }
+        if (de) askDelete(+de.getAttribute('data-del'), de);
+      });
+      $('addr-add-btn').addEventListener('click', function () { editId = null; prepare('addr-drawer'); openDrawer('addr-drawer', this); });
+
+      function askDelete(id) {
+        var a = ADDRESSES.filter(function (x) { return x.id === id; })[0]; if (!a) return;
+        var m = window.ECO_N.openModal({
+          title: 'Radera leveransadress', body: '', cancel: 'Avbryt', confirm: 'Radera adress', destructive: true,
+          onConfirm: function () {
+            ADDRESSES = ADDRESSES.filter(function (x) { return x.id !== id; }); render(true);
+            toast('success', 'Adressen är borttagen', 'Leveransadressen är nu raderad.');
+          }
         });
-        var landSel = document.getElementById('addr-land');
-        landSel.selectedIndex = 0;
-        document.getElementById('addr-land-wrap').classList.remove('is-active');
-        _addrSnapshot = { namn: '', adress: '', postnr: '', ort: '', land: '' };
+        m.el.querySelector('.modal__body').innerHTML = 'Är du säker på att du vill ta bort adressen för <strong>' + esc(a.name) + '</strong>?';
       }
 
-      document.getElementById('addr-save-btn').disabled = isEdit;
-      document.getElementById('addr-drawer-overlay').classList.add('is-open');
-      document.getElementById('addr-drawer-panel').classList.add('is-open');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeAddressDrawer() {
-      document.getElementById('addr-drawer-overlay').classList.remove('is-open');
-      document.getElementById('addr-drawer-panel').classList.remove('is-open');
-      document.body.style.overflow = '';
-    }
-
-    function updateAddrSaveBtn() {
-      var cur = {
-        namn:   document.getElementById('addr-namn').value,
-        adress: document.getElementById('addr-adress').value,
-        postnr: document.getElementById('addr-postnr').value,
-        ort:    document.getElementById('addr-ort').value,
-        land:   document.getElementById('addr-land').value
-      };
-      var dirty = Object.keys(cur).some(function(k) { return cur[k] !== _addrSnapshot[k]; });
-      var hasRequired = cur.namn.trim() && cur.adress.trim() && cur.ort.trim();
-      document.getElementById('addr-save-btn').disabled = !(dirty && hasRequired);
-    }
-
-    function saveAddressDrawer() {
-      var vals = {
-        namn:   document.getElementById('addr-namn').value.trim(),
-        adress: document.getElementById('addr-adress').value.trim(),
-        postnr: document.getElementById('addr-postnr').value.trim(),
-        ort:    document.getElementById('addr-ort').value.trim(),
-        land:   document.getElementById('addr-land').value
-      };
-      var isEdit = _currentEditAddrId !== null;
-      if (isEdit) {
-        var idx = ADDRESSES.findIndex(function(a) { return a.id === _currentEditAddrId; });
-        if (idx >= 0) Object.assign(ADDRESSES[idx], vals);
-        showAddrToast('success', 'Adress sparad', escAddrHtml(vals.namn) + ' har uppdaterats.');
-      } else {
-        vals.id = _nextAddrId++;
-        ADDRESSES.push(vals);
-        showAddrToast('success', 'Adress tillagd', escAddrHtml(vals.namn) + ' har lagts till.');
+      /* ── Drawer: delivery address ── */
+      var AD = ['ad-name', 'ad-street', 'ad-co', 'ad-city', 'ad-zip'];
+      function adValues() { return AD.map(function (i) { return $(i).value.trim(); }); }
+      function adCheck() {
+        var v = adValues(), req = v[0] && v[1] && v[3] && v[4];
+        $('ad-save').disabled = !(req && (editId === null || v.join('|') !== snapshot));
       }
-      closeAddressDrawer();
-      renderAddressTable();
-    }
+      AD.forEach(function (i) { $(i).addEventListener('input', adCheck); });
+      $('ad-save').addEventListener('click', function () {
+        var v = adValues(), rec = { name: v[0], street: v[1], co: v[2], city: v[3], zip: v[4] }, adding = editId === null;
+        if (adding) { rec.id = nextId++; ADDRESSES.unshift(rec); } else { Object.assign(ADDRESSES.filter(function (x) { return x.id === editId; })[0], rec); }
+        closeDrawer(); render(true);
+        toast('success', adding ? 'Adressen är tillagd:' : 'Adressen är uppdaterad:', rec.name + '\n' + (rec.co ? rec.co + '\n' : '') + rec.street + '\n' + rec.city + ' ' + rec.zip + '\nSverige');
+      });
 
-    document.addEventListener('keydown', function(e) {
-      if (e.key === 'Escape') {
-        if (document.getElementById('addr-drawer-panel').classList.contains('is-open')) closeAddressDrawer();
-      }
-    });
-
-    /* ── Delete address modal ────────────────────────────────── */
-    var _pendingDeleteAddrId = null;
-
-    function openDeleteAddrModal(id) {
-      _pendingDeleteAddrId = id;
-      var a = ADDRESSES.find(function(x) { return x.id === id; });
-      document.getElementById('delete-addr-modal-name').textContent = a ? a.namn : 'adressen';
-      document.getElementById('delete-addr-modal-overlay').classList.add('is-open');
-      document.getElementById('delete-addr-modal').classList.add('is-open');
-      document.body.style.overflow = 'hidden';
-      document.getElementById('delete-addr-modal-cancel').focus();
-    }
-
-    function closeDeleteAddrModal() {
-      document.getElementById('delete-addr-modal-overlay').classList.remove('is-open');
-      document.getElementById('delete-addr-modal').classList.remove('is-open');
-      document.body.style.overflow = '';
-      _pendingDeleteAddrId = null;
-    }
-
-    function confirmDeleteAddr() {
-      if (_pendingDeleteAddrId === null) return;
-      var a = ADDRESSES.find(function(x) { return x.id === _pendingDeleteAddrId; });
-      var name = a ? a.namn : '';
-      ADDRESSES = ADDRESSES.filter(function(x) { return x.id !== _pendingDeleteAddrId; });
-      closeDeleteAddrModal();
-      renderAddressTable();
-      showAddrToast('success', 'Adress borttagen', escAddrHtml(name) + ' är nu raderad.');
-    }
-
-    document.getElementById('delete-addr-modal-close').addEventListener('click', closeDeleteAddrModal);
-    document.getElementById('delete-addr-modal-cancel').addEventListener('click', closeDeleteAddrModal);
-    document.getElementById('delete-addr-modal-confirm').addEventListener('click', confirmDeleteAddr);
-    document.getElementById('delete-addr-modal-overlay').addEventListener('click', closeDeleteAddrModal);
-
-    document.addEventListener('keydown', function(e) {
-      if (e.key === 'Escape' && document.getElementById('delete-addr-modal').classList.contains('is-open')) closeDeleteAddrModal();
-    });
-
-    /* ── Toast ───────────────────────────────────────────────── */
-    function showAddrToast(type, title, message) {
-      var w       = window.innerWidth;
-      var isXs    = w <= 639;
-      var isMobile = w <= 768;
-      var isSmMd  = !isXs && w <= 1023;
-      var topVal  = isXs ? '0' : (isSmMd ? '32px' : '40px');
-      var rightVal = isXs ? '0' : (isSmMd ? '32px' : '40px');
-      var bodyLh  = isMobile ? '22px' : '24px';
-      var dismissed = false;
-      var autoTimer = null;
-
-      var colors = {
-        success:     { border: '#248616', icon: 'check_circle',  iconColor: '#248616' },
-        error:       { border: '#d90000', icon: 'error',         iconColor: '#d90000' },
-        information: { border: '#0066ff', icon: 'info',          iconColor: '#0066ff' }
-      };
-      var c = colors[type] || colors.success;
-
-      var t = document.createElement('div');
-      t.style.cssText = [
-        'position:fixed',
-        'z-index:10000',
-        isXs ? 'top:0;left:0;right:0;width:100vw' : ('top:' + topVal + ';right:' + rightVal + ';width:375px'),
-        'box-shadow:0px 8px 16px rgba(0,0,0,.10),0px 0px 1px rgba(0,0,0,.05)',
-        'animation:' + (isXs
-          ? 'toast-slide-in-top var(--duration-medium-2) var(--ease-decelerate-emphasized) forwards'
-          : 'toast-slide-in var(--duration-medium-2) var(--ease-decelerate-emphasized) forwards')
-      ].join(';');
-
-      t.innerHTML =
-        '<div style="background:#fff;border-left:2px solid ' + c.border + ';display:flex;align-items:flex-start;padding:16px;gap:8px;">' +
-          '<span class="ms ms--24" style="color:' + c.iconColor + ';font-variation-settings:\'FILL\' 1,\'wght\' 300,\'GRAD\' 0,\'opsz\' 24;flex-shrink:0;">' + c.icon + '</span>' +
-          '<div style="flex:1;display:flex;flex-direction:column;gap:2px;padding-top:1px;">' +
-            (title ? '<p style="font-family:\'Breuer Condensed\',Arial,sans-serif;font-size:16px;font-weight:600;line-height:18px;letter-spacing:0px;color:#000;padding-top:2px;">' + escAddrHtml(title) + '</p>' : '') +
-            '<p style="font-family:\'Breuer Condensed\',Arial,sans-serif;font-size:16px;font-weight:400;line-height:' + bodyLh + ';letter-spacing:0.32px;color:#000;">' + escAddrHtml(message) + '</p>' +
-          '</div>' +
-          '<button aria-label="Stäng" style="flex-shrink:0;background:transparent;border:none;cursor:pointer;padding:2px;font-size:20px;color:#000;display:inline-flex;">' +
-            '<span class="ms">close</span>' +
-          '</button>' +
-        '</div>';
-
-      function dismiss() {
-        if (dismissed) return;
-        dismissed = true;
-        clearTimeout(autoTimer);
-        document.removeEventListener('click', outsideClick);
-        t.style.animation = isXs
-          ? 'toast-slide-out-top var(--duration-medium-2) var(--ease-accelerate-generic) forwards'
-          : 'toast-slide-out var(--duration-medium-2) var(--ease-accelerate-generic) forwards';
-        setTimeout(function(){ t.remove(); }, 300);
+      /* ── Drawer: billing address ── */
+      var BA = ['ba-name', 'ba-street', 'ba-city', 'ba-zip', 'ba-email'];
+      function baCheck() { $('ba-save').disabled = !($('ba-name').value.trim() && $('ba-street').value.trim() && $('ba-city').value.trim() && $('ba-zip').value.trim()); }
+      BA.forEach(function (i) { $(i).addEventListener('input', baCheck); });
+      $('ba-save').addEventListener('click', function () {
+        withBankId(function () {
+          BILLING = { name: $('ba-name').value.trim(), street: $('ba-street').value.trim(), city: $('ba-city').value.trim(), zip: $('ba-zip').value.trim(), email: $('ba-email').value.trim() };
+          paintBilling(); closeDrawer();
+          toast('success', 'Fakturaadressen är uppdaterad', 'Ändringen är signerad och sparad.');
+        });
+      });
+      function paintBilling() {
+        $('card-billing-name').textContent = BILLING.name;
+        $('card-billing-text').innerHTML = esc(BILLING.street) + '<br>' + esc(BILLING.city) + ' ' + esc(BILLING.zip) + '<br>Sverige';
       }
 
-      function outsideClick(e) { if (!t.contains(e.target)) dismiss(); }
+      /* ── Drawer: invoice method ── */
+      var METHOD_NAME = { papper: 'Pappersfaktura', pdf: 'PDF', edi: 'EDI' };
+      function paintMethod() {
+        $('card-method-name').textContent = METHOD_NAME[METHOD.value];
+        $('card-method-text').textContent = METHOD.value === 'papper' ? 'Valet pappersfaktura medför en kostnad på 39kr + moms per faktura.'
+          : METHOD.value === 'pdf' ? 'Fakturan skickas som PDF till ' + (METHOD.email || 'din e-postadress') + '.'
+          : 'Fakturan skickas och tas emot automatiskt utan manuell administration.';
+      }
+      function methodView() {
+        var v = $('bm-method').value, locked = scenario === 'edi-last';
+        $('bm-hint').hidden = !(v === 'pdf' || locked);
+        $('bm-hint-text').textContent = locked ? 'För att uppdatera fakturametod vänligen kontakta kund@swedol.se.' : '0kr i avgift.';
+        $('bm-email-field').hidden = v !== 'pdf';
+        $('bm-operator-field').hidden = $('bm-peppol-field').hidden = v !== 'edi' || locked;
+        $('bm-method-field').classList.toggle('is-disabled', locked);
+        $('bm-save').disabled = locked || (v === 'pdf' && !/^\S+@\S+\.\S+$/.test($('bm-email').value.trim()));
+      }
+      $('bm-method').addEventListener('change', methodView);
+      $('bm-email').addEventListener('input', methodView);
+      $('bm-save').addEventListener('click', function () {
+        var v = $('bm-method').value;
+        withBankId(function () {
+          METHOD = { value: v, email: v === 'pdf' ? $('bm-email').value.trim() : '' };
+          paintMethod(); closeDrawer();
+          toast('success', 'Fakturametoden är uppdaterad', 'Ändringen är signerad och sparad.');
+        });
+      });
 
-      var closeBtn = t.querySelector('button');
-      closeBtn.addEventListener('click', dismiss);
-      closeBtn.addEventListener('mouseenter', function() { this.style.background = 'rgba(0,0,0,0.05)'; });
-      closeBtn.addEventListener('mouseleave', function() { this.style.background = 'transparent'; });
-      document.body.appendChild(t);
-      setTimeout(function(){ document.addEventListener('click', outsideClick); }, 0);
-      autoTimer = setTimeout(dismiss, 4000);
-    }
+      /* ── Fill a drawer from the current data when it opens ── */
+      function prepare(id) {
+        if (id === 'addr-drawer') {
+          var a = editId === null ? { name: '', street: '', co: '', city: '', zip: '' } : ADDRESSES.filter(function (x) { return x.id === editId; })[0];
+          $('addr-drawer-title').textContent = editId === null ? 'Lägg till ny leveransadress' : 'Redigera leveransadress';
+          $('ad-name').value = a.name; $('ad-street').value = a.street; $('ad-co').value = a.co.replace(/\|/g, ', '); $('ad-city').value = a.city; $('ad-zip').value = a.zip;
+          snapshot = adValues().join('|'); adCheck();
+        } else if (id === 'bill-addr-drawer') {
+          $('ba-name').value = BILLING.name; $('ba-street').value = BILLING.street; $('ba-city').value = BILLING.city; $('ba-zip').value = BILLING.zip; $('ba-email').value = BILLING.email; baCheck();
+        } else if (id === 'bill-method-drawer') {
+          var s = $('bm-method'), edi = scenario === 'edi' || scenario === 'edi-last';
+          s.innerHTML = '<option value="papper">Pappersfaktura</option><option value="pdf">PDF</option>' + (edi ? '<option value="edi">EDI</option>' : '');
+          s.value = METHOD.value; s.disabled = scenario === 'edi-last';
+          $('bm-email').value = METHOD.email; methodView();
+        }
+      }
 
-    /* ── Init ────────────────────────────────────────────────── */
-    renderAddressTable();
+      paintMethod(); render();
+    })();
 
   </script>
 
-<script src="/components/js/tooltip.js"></script>
 </body>
 </html>

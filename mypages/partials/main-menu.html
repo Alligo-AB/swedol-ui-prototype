@@ -15,7 +15,7 @@
        - /mypages/users.html
        - /mypages/users-dashboard.html
        - /mypages/users_V1.html
-       - /mypages/dashboard_test.html
+       - /mypages/startsida.html
        - /mypages/addressbook.html
 ════════════════════════════════════════════════════════════ -->
 
@@ -51,17 +51,18 @@
           <a href="#" class="menu-item menu-item--sm"><span class="menu-item__label">Våra butiker</span></a>
           <a href="#" class="menu-item menu-item--sm"><span class="menu-item__label">Vårt erbjudande</span></a>
           <a href="#" class="menu-item menu-item--sm"><span class="menu-item__label">Kunskapsbanken</span></a>
-          <a href="#" class="menu-item menu-item--sm"><span class="menu-item__label">Mina sidor</span></a>
+          <a href="/mypages/startsida.html" class="menu-item menu-item--sm"><span class="menu-item__label">Mina sidor</span></a>
           <a href="#" class="menu-item menu-item--sm"><span class="menu-item__label">Kundsupport</span></a>
         </div>
       </div>
 
-      <button type="button" class="menu-store-select">
+      <button type="button" class="menu-store-select" id="menu-store-btn" aria-haspopup="dialog">
         <span class="menu-store-select__left">
           <span class="ms">location_on</span>
           <span class="menu-store-select__label">Välj butik</span>
         </span>
         <span class="menu-store-select__right">
+          <span class="menu-store-select__change" hidden>Ändra</span>
           <span class="ms">chevron_right</span>
         </span>
       </button>
@@ -84,6 +85,11 @@
       <div class="menu-drawer__content" id="menu-level-2-content">
         <div class="menu-level2-list">
           <a href="#" class="menu-item menu-item--sm">
+            <span class="menu-item__icon"><img src="/images/category-klader-skydd.png" alt=""></span>
+            <span class="menu-item__label">Kläder och Skydd</span>
+            <span class="ms menu-item__chevron">chevron_right</span>
+          </a>
+          <a href="#" class="menu-item menu-item--sm">
             <span class="menu-item__icon"><img src="/images/category-verktyg-maskiner.png" alt=""></span>
             <span class="menu-item__label">Verktyg och maskiner</span>
             <span class="ms menu-item__chevron">chevron_right</span>
@@ -94,8 +100,13 @@
             <span class="ms menu-item__chevron">chevron_right</span>
           </a>
           <a href="#" class="menu-item menu-item--sm">
-            <span class="menu-item__icon"><img src="/images/category-klader-skydd.png" alt=""></span>
-            <span class="menu-item__label">Kläder och skydd</span>
+            <span class="menu-item__icon"><img src="/images/category-svets.png" alt=""></span>
+            <span class="menu-item__label">Svets</span>
+            <span class="ms menu-item__chevron">chevron_right</span>
+          </a>
+          <a href="#" class="menu-item menu-item--sm">
+            <span class="menu-item__icon"><img src="/images/category-lyft-last.png" alt=""></span>
+            <span class="menu-item__label">Lyft och last</span>
             <span class="ms menu-item__chevron">chevron_right</span>
           </a>
           <a href="#" class="menu-item menu-item--sm">
@@ -109,28 +120,8 @@
             <span class="ms menu-item__chevron">chevron_right</span>
           </a>
           <a href="#" class="menu-item menu-item--sm">
-            <span class="menu-item__icon"><img src="/images/category-montering-skruv-las.png" alt=""></span>
-            <span class="menu-item__label">Montering, skruv och lås</span>
-            <span class="ms menu-item__chevron">chevron_right</span>
-          </a>
-          <a href="#" class="menu-item menu-item--sm">
-            <span class="menu-item__icon"><img src="/images/category-el-belysning.png" alt=""></span>
-            <span class="menu-item__label">El och belysning</span>
-            <span class="ms menu-item__chevron">chevron_right</span>
-          </a>
-          <a href="#" class="menu-item menu-item--sm">
-            <span class="menu-item__icon"><img src="/images/category-lyft-last.png" alt=""></span>
-            <span class="menu-item__label">Lyft och last</span>
-            <span class="ms menu-item__chevron">chevron_right</span>
-          </a>
-          <a href="#" class="menu-item menu-item--sm">
-            <span class="menu-item__icon"><img src="/images/category-brandskydd-kontor-rengoring.png" alt=""></span>
-            <span class="menu-item__label">Brandskydd, kontor och rengöring</span>
-            <span class="ms menu-item__chevron">chevron_right</span>
-          </a>
-          <a href="#" class="menu-item menu-item--sm">
-            <span class="menu-item__icon"><img src="/images/category-varme-ventilation-sanitet.png" alt=""></span>
-            <span class="menu-item__label">Värme, ventilation och sanitet</span>
+            <span class="menu-item__icon"><img src="/images/category-jakt-skogs-lantbruk.png" alt=""></span>
+            <span class="menu-item__label">Jakt, Skogs- och Lantbruk</span>
             <span class="ms menu-item__chevron">chevron_right</span>
           </a>
           <a href="#" class="menu-item menu-item--sm">
@@ -139,18 +130,33 @@
             <span class="ms menu-item__chevron">chevron_right</span>
           </a>
           <a href="#" class="menu-item menu-item--sm">
-            <span class="menu-item__icon"><img src="/images/category-skogsbruk.png" alt=""></span>
-            <span class="menu-item__label">Skogsbruk</span>
+            <span class="menu-item__icon"><img src="/images/category-infastning.png" alt=""></span>
+            <span class="menu-item__label">Infästning</span>
             <span class="ms menu-item__chevron">chevron_right</span>
           </a>
           <a href="#" class="menu-item menu-item--sm">
-            <span class="menu-item__icon"><img src="/images/category-lantbruk.png" alt=""></span>
-            <span class="menu-item__label">Lantbruk</span>
+            <span class="menu-item__icon"><img src="/images/category-varme-ventilation-sanitet.png" alt=""></span>
+            <span class="menu-item__label">Värme, ventilation och sanitet</span>
             <span class="ms menu-item__chevron">chevron_right</span>
           </a>
           <a href="#" class="menu-item menu-item--sm">
-            <span class="menu-item__icon"><img src="/images/category-jakt-slakt.png" alt=""></span>
-            <span class="menu-item__label">Jakt och slakt</span>
+            <span class="menu-item__icon"><img src="/images/category-el-installation.png" alt=""></span>
+            <span class="menu-item__label">El och installation</span>
+            <span class="ms menu-item__chevron">chevron_right</span>
+          </a>
+          <a href="#" class="menu-item menu-item--sm">
+            <span class="menu-item__icon"><img src="/images/category-brandskydd-kontor-rengoring.png" alt=""></span>
+            <span class="menu-item__label">Brandskydd, kontor och rengöring</span>
+            <span class="ms menu-item__chevron">chevron_right</span>
+          </a>
+          <a href="#" class="menu-item menu-item--sm">
+            <span class="menu-item__icon"><img src="/images/category-industriprodukter.png" alt=""></span>
+            <span class="menu-item__label">Industriprodukter</span>
+            <span class="ms menu-item__chevron">chevron_right</span>
+          </a>
+          <a href="#" class="menu-item menu-item--sm">
+            <span class="menu-item__icon"><img src="/images/category-el-belysning.png" alt=""></span>
+            <span class="menu-item__label">Belysning</span>
             <span class="ms menu-item__chevron">chevron_right</span>
           </a>
           <a href="#" class="menu-item menu-item--sm">
@@ -163,3 +169,195 @@
     </div>
 
   </div>
+
+  <!-- ══ NIVÅ 3+ (2026-12-09) ═══════════════════════════════════════
+       Djupare nivåer byggs av JS från trädet MENU_TREE (mock) och glider
+       in från höger ovanpå föregående nivå. Tillbaka-länken heter som
+       föregående nivå (som UAT). Esc går ett steg tillbaka. ═══════ -->
+  <style>
+    #menu-sub-host { display: contents; }   /* mobil: nivåerna ligger direkt i draweren */
+    .menu-level--sub { transform: translateX(100%); }
+    .menu-level--sub.is-active { transform: translateX(0); }
+    .menu-level--2.is-active.menu-level--pushed,
+    .menu-level--sub.is-active.menu-level--pushed { transform: translateX(-100%); }
+    .menu-level2__title-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .menu-level2__title-row .menu-level2__title { margin: 0; }
+    .menu-level2__title-row .btn { flex-shrink: 0; }
+    .menu-level--sub .action-link__label { text-transform: uppercase; }
+    /* Från 769px: nivå 2 ligger kvar till vänster, nivå 3+ ligger jämsides i högra halvan (som UAT/swedol.se) */
+    @media (min-width: 769px) {
+      #main-menu-panel { transition: transform var(--duration-medium-3) var(--ease-decelerate-emphasized), width var(--duration-medium-3) var(--ease-decelerate-emphasized); }
+      #main-menu-panel.has-sub { width: min(1000px, 100%); }
+      /* Högerkolumnen klipper nivåerna: en djupare nivå trycker undan föregående åt vänster, tillbaka drar in den igen */
+      #menu-sub-host { display: block; position: absolute; inset: 0 0 0 500px; overflow: hidden; z-index: 3; pointer-events: none; border-left: 1px solid var(--color-border-primary); }
+      #menu-sub-host .menu-level--sub { pointer-events: auto; right: auto; width: 500px; }   /* fast bredd: texten omflödar inte när draweren krymper */
+      .menu-level2-list .menu-item.is-selected { background: var(--color-surface-navigation-hover); }
+      /* som UAT: vald rad flyttar texten 8px åt höger, padding 150ms ease-in-out */
+      .menu-level2-list .menu-item .menu-item__label { transition: padding-left var(--duration-fast-3, 150ms) var(--ease-standard); }
+      /* chevron följer textens rörelse */
+      .menu-level2-list .menu-item .menu-item__chevron { transition: transform var(--duration-fast-3, 150ms) var(--ease-standard); }
+      .menu-level2-list .menu-item:hover .menu-item__chevron,
+      .menu-level2-list .menu-item.is-selected .menu-item__chevron { transform: translateX(8px); }
+      /* nivå 2 behåller 500px när draweren växer, annars hamnar chevronen bakom högerkolumnen */
+      #main-menu-panel #menu-level-2 { right: auto; width: 500px; }
+      .menu-level2-list .menu-item.is-selected .menu-item__label,
+      .menu-level2-list .menu-item:hover .menu-item__label { padding-left: 8px; }   /* hover och vald rad: text 8px åt höger, som UAT */
+    }
+    /* ── Mått från Figma Menu-level-2/3 Desktop + Mobile (1313:50096-50099, 2026-12-09) ── */
+    .menu-level2__header { gap: 12px; }                       /* nav + rubrik 12px */
+    .menu-level--sub { background: var(--color-surface-02); }  /* nivå 3+ ligger på surface-02 (Figma) */
+    .menu-level2-list .menu-item { gap: 16px; padding: 8px 12px 8px 24px; }   /* mobil: 24 vänster, 12 höger (16px rullist till höger) */
+    .menu-level2-list .menu-item__chevron { margin-left: -8px; }              /* 8px mellan text och chevron */
+    .menu-level2-list .menu-item--sm .menu-item__label { font-size: 16px; line-height: 22px; }   /* body-md mobil 16/22 */
+    .menu-level--sub .menu-drawer__content { padding-bottom: 0; }
+    .menu-level2__title-row { min-height: 32px; }
+    /* Rullist 16px (Figma Vertical Scroll Bar): spår surface-02 med border-primary i sidorna, 8px list surface-30, radie 4 */
+    .menu-level--sub .menu-drawer__content,
+    #menu-level-2-content { scrollbar-width: thin; scrollbar-color: var(--color-surface-30) var(--color-surface-02); }
+    .menu-level--sub .menu-drawer__content::-webkit-scrollbar,
+    #menu-level-2-content::-webkit-scrollbar { width: 16px; }
+    .menu-level--sub .menu-drawer__content::-webkit-scrollbar-track,
+    #menu-level-2-content::-webkit-scrollbar-track { background: var(--color-surface-02); border-left: 1px solid var(--color-border-primary); border-right: 1px solid var(--color-border-primary); }
+    .menu-level--sub .menu-drawer__content::-webkit-scrollbar-thumb,
+    #menu-level-2-content::-webkit-scrollbar-thumb { background: var(--color-surface-30); background-clip: padding-box; border: 4px solid transparent; border-top-width: 0; border-bottom-width: 0; border-radius: 8px; }
+    @media (min-width: 769px) {
+      .menu-level2-list .menu-item { padding: 8px 32px; }                       /* nivå 2 desktop: 32/32 */
+      #menu-sub-host .menu-level2-list .menu-item { padding: 8px 20px 8px 32px; } /* nivå 3+: 32 vänster, 20 höger (rullist) */
+      .menu-level2-list .menu-item--sm .menu-item__label { font-size: 17px; line-height: 24px; }   /* body-md desktop 17/24 */
+      .menu-level--sub .menu-drawer__content { padding-bottom: 40px; }
+      /* nivå 2 på desktop har ingen rullist i Figma */
+      #menu-level-2-content { scrollbar-width: none; }
+      #menu-level-2-content::-webkit-scrollbar { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) { .menu-level--sub, #main-menu-panel, .menu-level2-list .menu-item .menu-item__label, .menu-level2-list .menu-item .menu-item__chevron { transition: none; } }
+  </style>
+  <script src="/components/js/main-menu-tree.js"></script>
+  <script>
+  (function () {
+    var panel = document.getElementById('main-menu-panel');
+    if (!panel) return;
+    // Träd från swedol.se (components/js/main-menu-tree.js, genererat): [namn, barn?]. ponytail: statisk kopia, riktiga kategorier kommer från backend.
+    var ROOTS = window.ECO_MENU_TREE || [];
+    var DESK = window.matchMedia('(min-width: 769px)');
+    var zTop = 3;
+    var host = document.createElement('div'); host.id = 'menu-sub-host'; panel.appendChild(host);
+    var stack = [];            // öppna djupare paneler: { el, title }
+    var ESC = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
+
+    function findRoot(label) {
+      var l = label.toLowerCase();
+      for (var i = 0; i < ROOTS.length; i++) if (ROOTS[i][0].toLowerCase() === l) return ROOTS[i];
+      return [label];            // okänd gren: tom lista
+    }
+
+    function build(node, parentLabel) {
+      var label = node[0];
+      var el = document.createElement('div');
+      el.className = 'menu-level menu-level--sub';
+      el.style.zIndex = ++zTop;
+      var rows = (node[1] || []).map(function (c, i) {
+        var leaf = !c[1];
+        return '<a href="#" class="menu-item menu-item--sm menu-item--row"' + (leaf ? '' : ' data-menu-i="' + i + '"') + '>' +
+          '<span class="menu-item__label">' + ESC(c[0]) + '</span>' +
+          (leaf ? '' : '<span class="ms menu-item__chevron">chevron_right</span>') + '</a>';
+      }).join('');
+      el.innerHTML =
+        '<div class="menu-level2__header">' +
+          '<div class="menu-level2__nav-row">' +
+            '<button type="button" class="action-link action-link--small action-link--bold" data-menu-back>' +
+              '<span class="ms action-link__icon" aria-hidden="true">chevron_left</span><span class="action-link__label">' + ESC(parentLabel) + '</span></button>' +
+            '<button type="button" class="drawer-close-btn" onclick="closeMainMenuDrawer()" aria-label="Stäng"><span class="ms">close</span></button>' +
+          '</div>' +
+          '<div class="menu-level2__title-row"><h2 class="menu-level2__title">' + ESC(label) + '</h2>' +
+            '<a href="#" class="btn btn--system btn--xs"><span class="btn__label">Visa alla</span></a></div>' +
+        '</div>' +
+        '<div class="menu-drawer__content"><div class="menu-level2-list">' + rows + '</div></div>';
+      var head = el.querySelector('.menu-level2__header'), body = el.querySelector('.menu-drawer__content');
+      body.addEventListener('scroll', function () { head.classList.toggle('drawer-header--elevated', body.scrollTop > 0); });
+      return el;
+    }
+
+    function current() { return stack.length ? stack[stack.length - 1].el : document.getElementById('menu-level-2'); }
+    function currentTitle() { return stack.length ? stack[stack.length - 1].node[0] : 'Produktsortiment'; }
+
+    function open(node) {
+      var prev = current(), parent = currentTitle();
+      var el = build(node, parent);
+      host.appendChild(el);
+      void el.offsetWidth;                 // flush så slide-in startar
+      if (stack.length || !DESK.matches) prev.classList.add('menu-level--pushed');   // undanskjuten åt vänster; desktop: nivå 2 står kvar
+      panel.classList.add('has-sub');
+      el.classList.add('is-active');
+      stack.push({ el: el, node: node });
+      var f = el.querySelector('a, button'); if (f) f.focus({ preventScroll: true });
+    }
+    function back() {
+      var top = stack.pop();
+      if (!top) return false;
+      current().classList.remove('menu-level--pushed');
+      var sel = current().querySelector('.menu-level2-list .menu-item.is-selected'); if (sel && stack.length) sel.classList.remove('is-selected');
+      top.el.classList.remove('is-active');
+      if (!stack.length) panel.classList.remove('has-sub');   // drawer krymper samtidigt som kolumnen glider ut
+      setTimeout(function () {
+        top.el.remove();
+        if (!stack.length) clearSel();
+      }, 400);
+      return true;
+    }
+    function clearSel() { var o = document.querySelector('#menu-level-2 .menu-item.is-selected'); if (o) o.classList.remove('is-selected'); }
+    function reset() { stack.forEach(function (s) { s.el.remove(); }); stack = []; panel.classList.remove('has-sub'); clearSel(); document.getElementById('menu-level-2').classList.remove('menu-level--pushed'); }
+
+    panel.addEventListener('click', function (e) {
+      var back_ = e.target.closest('[data-menu-back]');
+      if (back_) { back(); return; }
+      var a = e.target.closest('a.menu-item');
+      if (!a) return;
+      var node = null, i = a.getAttribute('data-menu-i');
+      if (i !== null && stack.length) node = (stack[stack.length - 1].node[1] || [])[+i];
+      else if (a.closest('#menu-level-2') && a.querySelector('.menu-item__chevron')) node = findRoot(a.querySelector('.menu-item__label').textContent);
+      if (node) {
+        e.preventDefault();
+        if (a.closest('#menu-level-2')) {
+          // byte av nivå 2-rad medan nivå 3+ är öppen: ersätt högra kolumnen
+          // som UAT: gamla listan glider ut åt höger medan den nya glider in från höger, samtidigt
+          var old = stack.slice(); stack = [];
+          old.forEach(function (o) { o.el.classList.remove('is-active', 'menu-level--pushed'); });
+          clearSel(); a.classList.add('is-selected');
+          open(node);
+          setTimeout(function () { old.forEach(function (o) { o.el.remove(); }); }, 400);
+        } else {
+          // vald rad i nivå 3+ markeras medan nästa nivå är öppen
+          var sib = a.parentElement.querySelector('.menu-item.is-selected'); if (sib) sib.classList.remove('is-selected');
+          a.classList.add('is-selected');
+          open(node);
+        }
+      }
+    });
+    // MENY i nivå 2 medan nivå 3+ är öppen: stäng även högerkolumnen (sidans closeMenuLevel2 körs efter)
+    panel.addEventListener('click', function (e) {
+      if (stack.length && e.target.closest('#menu-level-2-header [onclick*="closeMenuLevel2"]')) {
+        stack.forEach(function (s) { s.el.classList.remove('is-active', 'menu-level--pushed'); });
+        var old = stack; stack = []; panel.classList.remove('has-sub'); clearSel();
+        setTimeout(function () { old.forEach(function (o) { o.el.remove(); }); }, 400);
+      }
+    }, true);
+    // Esc: ett steg tillbaka på djupa nivåer, före sidans egen hanterare (capture)
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && stack.length && panel.classList.contains('is-open')) { e.stopImmediatePropagation(); back(); }
+    }, true);
+    // Drawer stängd → rensa djupa nivåer när slide-out är klar
+    new MutationObserver(function () {
+      if (!panel.classList.contains('is-open')) setTimeout(function () { if (!panel.classList.contains('is-open')) reset(); }, 400);
+    }).observe(panel, { attributes: true, attributeFilter: ['class'] });
+  })();
+  </script>
+
+  <!-- Välj butik: the two store levels (list, store information) and the foot button logic, one source: partials/store-picker.html. -->
+  <script>
+    document.write((function () {
+      var xhr = new XMLHttpRequest();
+      xhr.open('GET', '/mypages/partials/store-picker.html?v=' + Date.now(), false);
+      xhr.send(null);
+      return xhr.responseText;
+    })());
+  </script>

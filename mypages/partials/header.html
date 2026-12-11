@@ -18,7 +18,7 @@
        - /mypages/users.html
        - /mypages/users-dashboard.html
        - /mypages/users_V1.html
-       - /mypages/dashboard_test.html
+       - /mypages/startsida.html
        - /mypages/addressbook.html
 ════════════════════════════════════════════════════════════ -->
 
@@ -127,6 +127,14 @@
     </div>
   </div>
   <div id="impersonation-banner-placeholder" class="impersonation-banner-placeholder"></div>
+  <script>
+    // Text wraps on narrow screens: placeholder follows the banner height.
+    new ResizeObserver(function (e) {
+      var h = e[0].target.offsetHeight + 'px';
+      document.getElementById('impersonation-banner-placeholder').style.height = h;
+      document.body.style.setProperty('--imp-h', h);
+    }).observe(document.getElementById('impersonation-banner-wrap'));
+  </script>
 
   <!-- ══ SITE HEADER (desktop: md+) ══════════════════════════ -->
   <div class="site-header__top">
@@ -222,6 +230,16 @@
   document.write((function () {
     var xhr = new XMLHttpRequest();
     xhr.open('GET', '/mypages/partials/minicart.html?v=' + Date.now(), false);
+    xhr.send(null);
+    return xhr.responseText;
+  })());
+</script>
+
+<!-- Littera session bar + chooser (part of the header). -->
+<script>
+  document.write((function () {
+    var xhr = new XMLHttpRequest();
+    xhr.open('GET', '/mypages/partials/littera.html?v=' + Date.now(), false);
     xhr.send(null);
     return xhr.responseText;
   })());

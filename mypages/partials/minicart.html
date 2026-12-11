@@ -7,7 +7,7 @@
      Figma ECO Design System: Desktop 25247:113997, Mobile 1313:50093,
      Details expanded Desktop 25229:62052, Mobile 25229:62137.
      API: window.ECO_MINICART = { items, setQty, remove, clear, patch (cart page), open, close, add({ id, name, desc, img, price, old, qty, max }) -> { added, inCart, capped }, count(), qty(id) }
-     Startar tom. sessionStorage ('eco-minicart'). Priser exkl. moms, moms 25 %.
+     Startar tom. localStorage ('eco-minicart-v2'): shared by every tab and page of the prototype (a page opened in a new tab sees the same cart); open tabs follow each other through the storage event. Priser exkl. moms, moms 25 %.
 ═══════════════════════════════════════════════════════════════ -->
 <script>
   /* Link the component CSS only when the page does not have it already (a link added here would come after the page's own <style>). */
@@ -140,7 +140,7 @@
 <script>
 (function () {
   var KEY = 'eco-minicart-v2', VAT = 0.25, SHIP = 99;
-  var items; try { items = JSON.parse(sessionStorage.getItem(KEY)); } catch (e) {}
+  var items; try { items = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
   if (!Array.isArray(items)) items = [];   /* starts empty */
 
   var $ = function (id) { return document.getElementById(id); };
@@ -148,7 +148,7 @@
   function kr(n) { return n.toLocaleString('sv-SE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).replace(/\s/g, ' ') + ' kr'; }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function count() { return items.reduce(function (n, i) { return n + i.qty; }, 0); }
-  function save() { try { sessionStorage.setItem(KEY, JSON.stringify(items)); } catch (e) {} document.dispatchEvent(new CustomEvent('eco-cart-change')); }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(items)); } catch (e) {} document.dispatchEvent(new CustomEvent('eco-cart-change')); }
 
   var warned = {}, flashId = null;   /* which rows already show the limit warning; row to blink after a cut */
   function render() {
@@ -193,6 +193,13 @@
     render();
     return { added: q, inCart: have + q, capped: capped };
   }
+  /* Another tab changed the cart: take over its list and redraw (badge, drawer, cart page). render() saves the same text again, which fires no further event. */
+  window.addEventListener('storage', function (e) {
+    if (e.key !== KEY) return;
+    var next; try { next = JSON.parse(e.newValue); } catch (x) {}
+    items.length = 0; (Array.isArray(next) ? next : []).forEach(function (i) { items.push(i); });
+    render();
+  });
   function qtyOf(id) { var h = items.filter(function (i) { return i.id === id; })[0]; return h ? h.qty : 0; }
 
   document.addEventListener('click', function (e) {

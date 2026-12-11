@@ -35,6 +35,7 @@ Use only for the start page hero and campaign heroes. In code it is the class `.
 | 6 | Premium hero | One frame per breakpoint (xs 375, sm 700, md 1024, xl 1440): moving column grid, black-80 scrim, top/bottom vignette, edge blur bands (`space-120` high, md+ only), grain, centred content, scroll cue and pause button. | [ ] |
 | 7 | Hero scroll-out | Prototype note: content opacity 1 to 0 and moves up `space-48` while the hero scrolls away (md+). | [ ] |
 | 8 | Pointer parallax | Prototype note: background moves at most `space-16` against the cursor (md+, mouse only), smoothed with `duration-slow-4` / `ease-decelerate-emphasized`. | [ ] |
+| 9 | Stagger on "show more" | Prototype note on the Pagination component: the items a click adds rise in one after another. Step between items `duration-fast-1` (50ms), item animation `duration-medium-3` + `ease-decelerate-emphasized`, 16px up while fading in; in a grid per column, then per row. No new variable (the step is an existing duration). | [x] Figma note added 2026-12-10 (Pagination page, node `25546:2`, to the right of the Pagination frame; a text note plus a 5-item timeline, not a prototype) |
 
 ## 4. Decided against (do not add)
 
