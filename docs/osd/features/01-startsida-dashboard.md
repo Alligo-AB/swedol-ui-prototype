@@ -40,13 +40,13 @@ Kontrollera xs, sm, md och lg separat (sm ser ut som mobil).
 
 ## Finns redan i repot
 
-- `mypages/dashboard_test.html` (scenarioväljare `?scenario=foretag|littera`).
+- `mypages/startsida.html` (ersatte `dashboard_test.html` 2026-12-10; scenarioväljare `?scenario=foretag|littera|tom`).
 - `mypages/partials/littera.html`: dialog, bar under headern, tillstånd i `sessionStorage` (`eco-login`, `eco-littera`).
 - `mypages/mypages-template.html` är mallen för inloggade sidor.
 
 ## Öppet
 
-Q11 (startsidans innehåll). Ska startsidan ersätta `dashboard_test.html` eller byggas som ny sida?
+Beslutat 2026-12-10: startsidan ersätter `dashboard_test.html` (nu `startsida.html`). Byggt: A1, B1–B4. Ej byggt: A2 (sök i dialogen), B5 (steg 2). Orderhistorik (feature 04) finns inte än: "Visa alla order", orderrader och genvägen Orderhistorik har `href="#"`.
 
 ## Klart när
 

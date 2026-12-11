@@ -65,7 +65,7 @@ Status: `Ej påbörjad`, `Påbörjad`, `Klar (mock)`. Uppdateras av sessionen so
 
 | Feature | Fil | Krav | Status |
 |---|---|---|---|
-| 01 Startsida och dashboard med val av littera | `features/01-startsida-dashboard.md` | OSD-01-01 till 06 | Påbörjad (dialog finns, startsidan ej polerad) |
+| 01 Startsida och dashboard med val av littera | `features/01-startsida-dashboard.md` | OSD-01-01 till 06 | Klar (mock): A1, B1–B4 byggda i `mypages/startsida.html`; A2 och B5 medvetet utanför |
 | 02 Aktivt littera och kontextbyte | `features/02-aktivt-littera-kontextbyte.md` | OSD-02-01 till 05 | Påbörjad (bar finns, modal saknas) |
 | 03 Användaradministration | `features/03-anvandaradmin.md` | OSD-03-01 till 06 | Påbörjad (`users.html`) |
 | 04 Orderhistorik | `features/04-orderhistorik.md` | OSD-04-01 till 04 | Ej påbörjad |
@@ -88,4 +88,4 @@ Status: `Ej påbörjad`, `Påbörjad`, `Klar (mock)`. Uppdateras av sessionen so
 | Q8 | nShift-regelverket i detalj (vilka artiklar blockerar vilket leveranssätt) | 06, 07 |
 | Q9 | Orderradslogik och önskat leveransdatum: med i första mockupen eller senare? | 06, 07, 08 |
 | Q10 | Hur identifieras kund och kontext i EDI (kund, webbplats eller littera)? | 08 |
-| Q11 | Vilket innehåll ska startsidan/dashboarden ha i steg 1? (förslag finns i feature 01) | 01 |
+| Q11 | ~~Startsidans innehåll steg 1~~ Beslutat 2026-12-10: hälsning + aktiv kontext, genvägar, senaste order. Se feature 01. | 01 |

@@ -15,7 +15,7 @@
        - /mypages/users.html
        - /mypages/users-dashboard.html
        - /mypages/users_V1.html
-       - /mypages/dashboard_test.html
+       - /mypages/startsida.html
        - /mypages/addressbook.html
 ════════════════════════════════════════════════════════════ -->
 
@@ -51,17 +51,18 @@
           <a href="#" class="menu-item menu-item--sm"><span class="menu-item__label">Våra butiker</span></a>
           <a href="#" class="menu-item menu-item--sm"><span class="menu-item__label">Vårt erbjudande</span></a>
           <a href="#" class="menu-item menu-item--sm"><span class="menu-item__label">Kunskapsbanken</span></a>
-          <a href="#" class="menu-item menu-item--sm"><span class="menu-item__label">Mina sidor</span></a>
+          <a href="/mypages/startsida.html" class="menu-item menu-item--sm"><span class="menu-item__label">Mina sidor</span></a>
           <a href="#" class="menu-item menu-item--sm"><span class="menu-item__label">Kundsupport</span></a>
         </div>
       </div>
 
-      <button type="button" class="menu-store-select">
+      <button type="button" class="menu-store-select" id="menu-store-btn" aria-haspopup="dialog">
         <span class="menu-store-select__left">
           <span class="ms">location_on</span>
           <span class="menu-store-select__label">Välj butik</span>
         </span>
         <span class="menu-store-select__right">
+          <span class="menu-store-select__change" hidden>Ändra</span>
           <span class="ms">chevron_right</span>
         </span>
       </button>
@@ -349,4 +350,14 @@
       if (!panel.classList.contains('is-open')) setTimeout(function () { if (!panel.classList.contains('is-open')) reset(); }, 400);
     }).observe(panel, { attributes: true, attributeFilter: ['class'] });
   })();
+  </script>
+
+  <!-- Välj butik: the two store levels (list, store information) and the foot button logic, one source: partials/store-picker.html. -->
+  <script>
+    document.write((function () {
+      var xhr = new XMLHttpRequest();
+      xhr.open('GET', '/mypages/partials/store-picker.html?v=' + Date.now(), false);
+      xhr.send(null);
+      return xhr.responseText;
+    })());
   </script>

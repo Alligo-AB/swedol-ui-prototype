@@ -203,6 +203,10 @@ Reference studied 2026-10-17: unitedcarriers.com (campaign site: scroll-driven h
 
 ---
 
+### Stagger between items (2026-12-10)
+
+When several items appear together (a "show more" click, a list that fills in), they start one after another. The step between two items is **`duration-fast-1` (50ms)**, never a hand-written value; the item's own animation uses `duration-medium-3` with `ease-decelerate-emphasized` and moves 16px up while fading in. In a grid the delay runs per column, then per row. Off under `prefers-reduced-motion`. Built once: `.pagination-new` + `revealPaginated(items, cols)` (`components/css/pagination.css`, `components/js/pagination.js`, skill `eco-pagination`); reuse it, do not write a second one. Only for the items a user action just added, not for the first load of a page.
+
 ### Swipe physics (tab bars, 2026-11-05)
 
 A scrollable bar that is swiped (`components/js/tabs.js`) follows the pointer 1:1, glides on after release and, at either end, stretches and eases back (rubber band), as in the Figma prototype (Tab Bar - States 2991:100351). It is physics, not a curve plus duration, so **no `eco-motion` token covers it**: friction time constant 260 ms, release speed ×0.5, stretch at most 72px with soft resistance, spring `K = 0.00018`, critically damped (`C = 2·sqrt(K)`, one soft return of about 0.6 s, no wobble), top speed into an end 1.1 px/ms. Off under `prefers-reduced-motion` (follows the pointer only). Reuse the same constants for any other swipeable strip (chips, a carousel of tiles) instead of inventing new ones; if physics tokens are wanted, they are added here first.

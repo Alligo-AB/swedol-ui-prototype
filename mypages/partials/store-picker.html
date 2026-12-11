@@ -1,0 +1,296 @@
+<!-- ════════════════════════════════════════════════════════════
+     GLOBAL PARTIAL — Välj butik (two drawer levels inside the main menu drawer)
+     Figma UI---1.1 section 5805:54351 (list: Drawer Desktop - Unselected/Selected Stores 5818:43585 / 5818:142982,
+     Mobile 5818:150228 / 5818:188209; info: 5841:31246 / 5841:40937, Mobile 5841:32018 / 5841:40939; menu foot 5805:55527).
+     Loaded by the end of main-menu.html, so every page with the main menu has it; nothing is added per page.
+     Level 1 foot button -> list (back = MENY) -> store information (back = Välj en annan butik / Tillbaka).
+     State: localStorage 'eco-store' (store name; absent = none chosen), shared by all tabs and pages.
+     API: window.ECO_STORE = { get(), set(name), open() }; event 'eco-store-change' on document.
+     Needs: stores-data.js, button, input, action-link, collapsible, badge CSS (linked below), the page's own drawer/menu CSS.
+════════════════════════════════════════════════════════════ -->
+<link rel="stylesheet" href="/components/css/button.css">
+<link rel="stylesheet" href="/components/css/input.css">
+<link rel="stylesheet" href="/components/css/action-link.css">
+<link rel="stylesheet" href="/components/css/collapsible.css">
+<link rel="stylesheet" href="/components/css/badge.css">
+<script src="/mypages/partials/stores-data.js"></script>
+<script src="/components/js/collapsible.js"></script>
+<style>
+  /* ── Menu foot (level 1): chosen store + "Ändra" ── */
+  .menu-store-select__change { font-family: 'Breuer Condensed', Arial, sans-serif; font-size: 16px; line-height: 22px; letter-spacing: 0.32px; color: var(--color-text-primary); font-feature-settings: 'ss02' 1, 'ss03' 1, 'ss06' 1; }
+  .menu-store-select__change[hidden] { display: none; }
+  .menu-store-select.has-store .menu-store-select__left .ms { font-variation-settings: 'FILL' 1, 'wght' 300, 'GRAD' 0, 'opsz' 24; }
+  @media (min-width: 769px) { .menu-store-select__change { line-height: 24px; } }
+
+  /* ── The two levels: slide in from the right over the menu, like level 2 ── */
+  .menu-level--store { transform: translateX(100%); visibility: hidden; z-index: 6;
+    transition: transform var(--duration-medium-3) var(--ease-decelerate-emphasized), visibility 0s linear var(--duration-medium-3); }
+  .menu-level--store.is-active { transform: translateX(0); visibility: visible; transition-delay: 0s; }
+  .menu-level--store.menu-level--pushed { transform: translateX(-100%); }
+  #sp-info { z-index: 7; }
+  @media (prefers-reduced-motion: reduce) { .menu-level--store { transition-duration: 0s; transition-delay: 0s; } }
+
+  /* header: nav row + title (list: label-lg like the menu levels; info: headline with store icon) */
+  .sp-head { display: flex; flex-direction: column; gap: 12px; padding: 16px 24px; flex-shrink: 0; position: relative; z-index: 1; transition: box-shadow var(--duration-fast-3) var(--ease-standard); }
+  .sp-head__nav { display: flex; align-items: center; justify-content: space-between; }
+  .sp-head .action-link__label { text-transform: uppercase; }
+  .sp-head h2 { margin: 0; }
+  .sp-title { display: flex; align-items: center; gap: var(--dimension-spacing-space-8); font: 600 22px/24px 'Breuer Condensed', Arial, sans-serif; letter-spacing: 0; color: var(--color-text-primary); font-feature-settings: 'ss02' 1, 'ss03' 1; }
+  .sp-title .ms, .sp-card__name .ms { font-size: 24px; font-variation-settings: 'FILL' 1, 'wght' 300, 'GRAD' 0, 'opsz' 24; }
+
+  /* body: scrolls, 16px bar like the other levels (Figma Vertical Scroll Bar) */
+  .sp-body { flex: 1; min-height: 0; overflow-y: auto; padding: 0 24px 24px; scrollbar-width: thin; scrollbar-color: var(--color-surface-30) var(--color-surface-02); }
+  .sp-body::-webkit-scrollbar { width: 16px; }
+  .sp-body::-webkit-scrollbar-track { background: var(--color-surface-02); border-left: 1px solid var(--color-border-primary); border-right: 1px solid var(--color-border-primary); }
+  .sp-body::-webkit-scrollbar-thumb { background: var(--color-surface-30); background-clip: padding-box; border: 4px solid transparent; border-top-width: 0; border-bottom-width: 0; border-radius: 8px; }
+  .sp-text { margin: 0; font: 400 16px/22px 'Breuer Condensed', Arial, sans-serif; letter-spacing: 0.32px; color: var(--color-text-primary); font-feature-settings: 'ss02' 1, 'ss03' 1, 'ss06' 1; }
+  .sp-text strong { font-weight: 600; }
+  .sp-search { margin-bottom: var(--dimension-spacing-space-16); }
+  .sp-sort { margin-bottom: var(--dimension-spacing-space-24); }
+
+  /* list + cards */
+  .sp-list { display: flex; flex-direction: column; gap: var(--dimension-spacing-space-8); margin: 0; padding: 0; list-style: none; }
+  .sp-empty { padding: var(--dimension-spacing-space-16) 0; }
+  .sp-sep { height: 1px; margin: var(--dimension-spacing-space-4) 0; background: var(--color-border-primary); }
+  .sp-card { position: relative; display: flex; flex-direction: column; gap: var(--dimension-spacing-space-4); padding: var(--dimension-spacing-space-16); background: var(--color-surface-raised-primary); border: 1px solid var(--color-border-primary); cursor: pointer;
+    transition: border-color var(--duration-fast-2) var(--ease-standard); }
+  .sp-card:hover { border-color: var(--color-border-hover); }
+  .sp-card.is-selected, .sp-card.is-selected:hover { border-color: var(--color-border-selected); box-shadow: inset 0 0 0 1px var(--color-border-selected); }   /* chosen store: 2px frame (Figma 5818:142982) */
+  .sp-card:has(.sp-card__pick:focus-visible) { outline: 2px solid var(--color-border-focus); outline-offset: 2px; }
+  .sp-card__head { display: flex; align-items: center; gap: var(--dimension-spacing-space-8); }
+  .sp-card__pick { flex: 1; min-width: 0; margin: 0; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; font: inherit; color: inherit; }
+  .sp-card__pick::after { content: ''; position: absolute; inset: 0; }   /* the whole card is the button; the info link sits above it */
+  .sp-card__pick:focus-visible { outline: 0; }
+  .sp-card__head .action-link { position: relative; z-index: 1; flex-shrink: 0; }
+  .sp-card__name { display: flex; align-items: center; gap: var(--dimension-spacing-space-8); margin: 0; font: 600 16px/22px 'Breuer Condensed', Arial, sans-serif; color: var(--color-text-primary); font-feature-settings: 'ss02' 1, 'ss03' 1; }
+  .sp-card__km { font: 400 14px/20px 'Breuer Condensed', Arial, sans-serif; letter-spacing: 0.36px; color: var(--color-text-tertiary); }
+  .sp-card__addr { margin: 0; font: 400 16px/24px 'Breuer Condensed', Arial, sans-serif; letter-spacing: 0.32px; color: var(--color-text-tertiary); }
+
+  /* info view */
+  .sp-info__body { display: flex; flex-direction: column; gap: var(--dimension-spacing-space-24); }
+  .sp-info__sec { display: flex; flex-direction: column; gap: var(--dimension-spacing-space-8); }
+  .sp-info__sec--top { gap: var(--dimension-spacing-space-16); }
+  .sp-info h3 { margin: 0; font: 600 18px/22px 'Breuer Condensed', Arial, sans-serif; color: var(--color-text-primary); font-feature-settings: 'ss02' 1, 'ss03' 1; }
+  .sp-info h3.sp-info__h-sm { font-size: 16px; line-height: 18px; }
+  .sp-info__open { display: flex; gap: var(--dimension-spacing-space-8); align-items: center; }
+  .sp-info__open .is-closed { color: var(--color-text-danger-default); }
+  .sp-info__links { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }   /* 12px: no spacing token at this size; 8px from 769px */
+  .sp-info__row { display: flex; gap: var(--dimension-spacing-space-16); }
+  .sp-info__row > span:first-child { min-width: 80px; }
+  .sp-info__row--wide > span:first-child { min-width: 0; }
+  .sp-info__welcome { font-style: italic; }
+  .sp-svc-ico { display: block; width: 24px; height: 24px; flex-shrink: 0; }
+  .sp-foot { display: flex; gap: var(--dimension-spacing-space-8); padding: 16px 24px; flex-shrink: 0; position: relative; z-index: 1; background: var(--color-surface-raised-primary); box-shadow: var(--shadow-elevation-t-60); }
+  .sp-foot .btn { flex: 1 1 0; min-width: 0; }
+
+  @media (min-width: 769px) {
+    .sp-head { gap: 16px; padding: 24px 32px; }
+    .sp-body { padding: 0 32px 32px; }
+    .sp-foot { padding: 24px 32px; }
+    .sp-text, .sp-card__addr { font-size: 17px; line-height: 24px; }
+    .sp-title { font-size: 28px; line-height: 32px; }
+    .sp-info h3 { font-size: 20px; line-height: 24px; }
+    .sp-info h3.sp-info__h-sm { font-size: 16px; line-height: 18px; }
+    .sp-info__links { gap: var(--dimension-spacing-space-8); }
+    .sp-info .collapsible-item__label { line-height: 24px; }
+  }
+</style>
+
+<!-- The two levels are moved into #main-menu-panel by the script below. -->
+<div class="menu-level menu-level--store" id="sp-list" role="region" aria-label="Välj butik">
+  <div class="sp-head" id="sp-list-head">
+    <div class="sp-head__nav">
+      <button type="button" class="action-link action-link--small action-link--bold" id="sp-list-back"><span class="ms action-link__icon" aria-hidden="true">chevron_left</span><span class="action-link__label">Meny</span></button>
+      <button type="button" class="drawer-close-btn" onclick="closeMainMenuDrawer()" aria-label="Stäng"><span class="ms">close</span></button>
+    </div>
+    <h2 class="menu-level2__title">Välj butik</h2>
+  </div>
+  <div class="sp-body" id="sp-list-body">
+    <div class="input-wrap sp-search">
+      <div class="input-box input-box--search">
+        <span class="input-icon input-icon--lg" aria-hidden="true">search</span>
+        <input class="form-input" type="text" id="sp-q" autocomplete="off" placeholder="Sök på postnummer, stad eller butiksnamn" aria-label="Sök på postnummer, stad eller butiksnamn">
+        <div class="input-actions">
+          <button type="button" class="input-actions__btn input-actions__clear" id="sp-clear" aria-label="Rensa sökning"><span class="input-icon input-icon--fill">cancel</span></button>
+          <span class="input-actions__divider"></span>
+          <button type="button" class="input-actions__btn" id="sp-geo" aria-label="Använd min position"><span class="input-icon">location_on</span></button>
+        </div>
+      </div>
+    </div>
+    <p class="sp-text sp-sort" id="sp-sort" aria-live="polite"></p>
+    <ul class="sp-list" id="sp-cards"></ul>
+  </div>
+</div>
+
+<div class="menu-level menu-level--store sp-info" id="sp-info" role="region" aria-label="Butiksinformation">
+  <div class="sp-head" id="sp-info-head">
+    <div class="sp-head__nav">
+      <button type="button" class="action-link action-link--small action-link--bold" id="sp-info-back"><span class="ms action-link__icon" aria-hidden="true">chevron_left</span><span class="action-link__label" id="sp-info-back-t">Tillbaka</span></button>
+      <button type="button" class="drawer-close-btn" onclick="closeMainMenuDrawer()" aria-label="Stäng"><span class="ms">close</span></button>
+    </div>
+    <h2 class="sp-title" id="sp-i-name"></h2>
+  </div>
+  <div class="sp-body" id="sp-info-body">
+    <div class="sp-info__body">
+      <div class="sp-info__sec sp-info__sec--top">
+        <div class="sp-info__open" id="sp-i-open"></div>
+        <div class="sp-info__links">
+          <a class="action-link action-link--medium" id="sp-i-addr" href="#" target="_blank" rel="noopener"><span class="action-link__icon" aria-hidden="true">location_on</span><span class="action-link__label"></span><span class="action-link__icon" aria-hidden="true">chevron_right</span></a>
+          <a class="action-link action-link--medium" id="sp-i-tel" href="#"><span class="action-link__icon" aria-hidden="true">smartphone</span><span class="action-link__label"></span><span class="action-link__icon" aria-hidden="true">chevron_right</span></a>
+          <a class="action-link action-link--medium" id="sp-i-mail" href="#"><span class="action-link__icon" aria-hidden="true">mail</span><span class="action-link__label"></span><span class="action-link__icon" aria-hidden="true">chevron_right</span></a>
+        </div>
+      </div>
+      <div><a href="#" class="btn btn--system btn--xs"><span class="btn__icon" aria-hidden="true">flag</span><span class="btn__label">Till butikssidan</span></a></div>
+      <div class="sp-info__sec"><h3>Öppettider</h3><div class="sp-text" id="sp-i-hours"></div></div>
+      <div class="sp-info__sec"><h3>Avvikande öppettider</h3>
+        <div class="sp-text"><div class="sp-info__row sp-info__row--wide"><span>Påskafton 19/4</span><span>08:30 - 15:00</span></div></div></div>
+      <div class="sp-info__sec"><h3 class="sp-info__h-sm">Butikens GLN-nummer</h3>
+        <div><button type="button" class="badge-basic badge-basic--neutral-dark badge-basic--strong badge-basic--uppercase" id="sp-i-gln" style="border:0;cursor:pointer" aria-label="Kopiera GLN-nummer"><span id="sp-i-gln-t"></span><span class="ms" style="font-size:14px" aria-hidden="true">content_copy</span></button></div></div>
+      <div class="sp-info__sec" id="sp-i-svc-sec"><h3>Tjänster i butik</h3><div id="sp-i-svc"></div></div>
+      <p class="sp-text sp-info__welcome">Välkommen till butiken, vi bjuder på kaffe och utmärkt service!</p>
+    </div>
+  </div>
+  <div class="sp-foot" id="sp-info-foot">
+    <a class="btn btn--secondary btn--md" id="sp-i-dir" href="#" target="_blank" rel="noopener"><span class="btn__icon" aria-hidden="true">directions</span><span class="btn__label">Få vägbeskrivning</span></a>
+    <button type="button" class="btn btn--primary btn--md" id="sp-i-pick"><span class="btn__icon" aria-hidden="true">store</span><span class="btn__label">Välj som favorit</span></button>
+  </div>
+</div>
+
+<script>
+(function () {
+  var panel = document.getElementById('main-menu-panel'), D = window.ECO_STORES;
+  var listEl = document.getElementById('sp-list'), infoEl = document.getElementById('sp-info');
+  if (!panel || !D) return;
+  panel.appendChild(listEl); panel.appendChild(infoEl);
+  var KEY = 'eco-store', lvl1 = document.getElementById('menu-level-1'), btn = document.getElementById('menu-store-btn');
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var fmt = function (n) { return n < 10 ? String(Math.round(n * 10) / 10).replace('.', ',') : Math.round(n); };
+  var geo = false, cur = null, q = $('sp-q');
+  function chosen() { try { return D.byName(localStorage.getItem(KEY)); } catch (e) { return null; } }
+
+  /* menu foot + header store button follow the chosen store */
+  function renderFoot() {
+    var s = chosen();
+    if (btn) {
+      btn.classList.toggle('has-store', !!s);
+      btn.querySelector('.menu-store-select__label').textContent = s ? s.name : 'Välj butik';
+      btn.querySelector('.menu-store-select__left .ms').textContent = s ? 'store' : 'location_on';
+      btn.querySelector('.menu-store-select__change').hidden = !s;
+    }
+    if (s) {
+      document.querySelectorAll('.store-btn > span:not(.ms):not(.store-btn__text-regular), .sh-sm__store-btn__bold').forEach(function (n) { n.innerHTML = esc(s.name) + ',&nbsp;'; });
+      var t = D.hoursToday(s), txt = t === 'Stängt' ? 'Stängt idag' : 'Öppet idag: Kl. ' + t;
+      document.querySelectorAll('.store-btn__text-regular, .sh-sm__store-btn__regular').forEach(function (n) { n.textContent = n.classList.contains('sh-sm__store-btn__regular') ? txt.toUpperCase() : txt; });
+    }
+  }
+  function setStore(s) { try { localStorage.setItem(KEY, s.name); } catch (e) {} renderFoot(); document.dispatchEvent(new CustomEvent('eco-store-change', { detail: { store: s } })); }
+
+  function renderList() {
+    var sel = chosen(), term = q.value.trim(), t = term.toLowerCase(), anchor = null, label = '';
+    if (geo) { anchor = D.me; label = 'Din nuvarande plats'; }
+    else if (t) { anchor = D.list.filter(function (x) { return (x.name + ' ' + x.addr).toLowerCase().indexOf(t) > -1; })[0] || null; label = term; }
+    else if (sel) { anchor = sel; label = sel.name; }
+    var list = D.list.slice(), d = function (x) { return anchor ? (x === anchor ? 0 : D.km(anchor, x)) : 0; };
+    if (anchor) list.sort(function (x, y) { return (!t && !geo && sel) ? (x === sel ? -1 : y === sel ? 1 : d(x) - d(y)) : d(x) - d(y); });
+    else list.sort(function (x, y) { return x.name.localeCompare(y.name, 'sv'); });
+    $('sp-sort').innerHTML = anchor ? 'Butiker sorteras efter avstånd till <strong>"' + esc(label) + '"</strong>' : t ? 'Inga butiker matchade "' + esc(term) + '". Butiker sorteras i alfabetisk ordning.' : 'Ingen butik är vald. Butiker sorteras i alfabetisk ordning.';
+    $('sp-cards').innerHTML = list.map(function (x, i) {
+      var on = sel && x.id === sel.id, dist = anchor && anchor !== x && d(x) ? ' <span class="sp-card__km">· ' + fmt(d(x)) + ' km bort</span>' : '';
+      return '<li class="sp-card' + (on ? ' is-selected' : '') + '" data-id="' + x.id + '"><div class="sp-card__head">' +
+        '<button type="button" class="sp-card__pick" aria-pressed="' + on + '"><h3 class="sp-card__name">' + (on ? '<span class="ms" aria-hidden="true">store</span>' : '') + esc(x.name) + dist + '</h3></button>' +
+        '<a href="#" class="action-link action-link--medium" data-info="' + x.id + '" aria-label="Butiksinformation ' + esc(x.name) + '"><span class="action-link__label">Butiksinformation</span><span class="action-link__icon" aria-hidden="true">chevron_right</span></a></div>' +
+        '<p class="sp-card__addr">' + esc(x.addr) + '</p></li>' + (on && i === 0 && list.length > 1 ? '<li class="sp-sep" role="presentation"></li>' : '');
+    }).join('');
+  }
+
+  function fillInfo(s) {
+    var sel = chosen(), isSel = sel && sel.id === s.id, slug = s.name.toLowerCase().replace(/\s+/g, '');
+    $('sp-i-name').innerHTML = (isSel ? '<span class="ms" aria-hidden="true">store</span>' : '') + esc(s.name);
+    $('sp-info-back-t').textContent = isSel ? 'Välj en annan butik' : 'Tillbaka';
+    var ad = $('sp-i-addr'); ad.querySelector('.action-link__label').textContent = s.addr; ad.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(s.addr);
+    $('sp-i-tel').href = 'tel:033442680'; $('sp-i-tel').querySelector('.action-link__label').textContent = '033-44 26 80';
+    var mail = 'info.' + slug.replace(/[åä]/g, 'a').replace(/ö/g, 'o') + '@swedol.se'; $('sp-i-mail').href = 'mailto:' + mail; $('sp-i-mail').querySelector('.action-link__label').textContent = mail;
+    $('sp-i-gln-t').textContent = 'GLN: 275072599-' + (144 + s.id); $('sp-i-dir').href = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(s.addr);
+    var today = D.hoursToday(s);
+    $('sp-i-open').innerHTML = today === 'Stängt' ? '<h3 class="is-closed">Idag stängt</h3>' : '<h3>Öppet idag</h3><h3>' + today + '</h3>';
+    $('sp-i-hours').innerHTML = [['Mån - Fre', s.hrs.wk], ['Lör', s.hrs.sat], ['Sön', s.hrs.sun]].map(function (r) { return '<div class="sp-info__row"><span>' + r[0] + '</span><span>' + r[1] + '</span></div>'; }).join('');
+    $('sp-i-svc-sec').hidden = !s.svc;
+    $('sp-i-svc').innerHTML = 'sftk'.split('').filter(function (k) { return s.svc.indexOf(k) > -1; }).map(function (k, n) {
+      var v = D.services[k], id = 'sp-svc-' + n;
+      return '<div class="collapsible-wrap"><button type="button" class="collapsible-item" onclick="toggleCollapsible(this)" aria-expanded="false" aria-controls="' + id + '"><span class="collapsible-item__left"><img class="sp-svc-ico" src="/images/svc-' + v[0] + '.svg" alt="" width="24" height="24"><span class="collapsible-item__label">' + v[1] + '</span></span><span class="collapsible-item__end"><span class="ms collapsible-item__chevron" aria-hidden="true">expand_more</span></span></button>' +
+        '<div class="collapsible-item__content" id="' + id + '">' + v[2].map(function (t) { return '<p class="sp-text">' + t + '</p>'; }).join('') + '<a href="#" class="action-link action-link--medium"><span class="action-link__label">Läs mer om ' + v[3] + '</span><span class="action-link__icon" aria-hidden="true">chevron_right</span></a></div></div>';
+    }).join('');
+    var pick = $('sp-i-pick'); pick.disabled = !!isSel;
+    pick.querySelector('.btn__label').textContent = isSel ? 'Vald som favorit' : 'Välj som favorit';
+  }
+
+  /* levels: foot button -> list -> info. Covered levels are inert, so Tab stays on the visible one. */
+  function focusIn(el, sel) { setTimeout(function () { var f = el.querySelector(sel); if (f) f.focus({ preventScroll: true }); }, 0); }
+  function openList() {
+    geo = false; q.value = ''; renderList(); $('sp-list-body').scrollTop = 0;
+    listEl.classList.add('is-active'); lvl1.classList.add('menu-level--pushed'); lvl1.inert = true;
+    focusIn(listEl, '#sp-list-back');
+  }
+  function closeList() {
+    listEl.classList.remove('is-active'); lvl1.classList.remove('menu-level--pushed'); lvl1.inert = false;
+    if (btn) btn.focus({ preventScroll: true });
+  }
+  function openInfo(s) {
+    cur = s; fillInfo(s); $('sp-info-body').scrollTop = 0;
+    infoEl.classList.add('is-active'); listEl.classList.add('menu-level--pushed'); listEl.inert = true;
+    focusIn(infoEl, '#sp-info-back');
+  }
+  function closeInfo() {
+    infoEl.classList.remove('is-active'); listEl.classList.remove('menu-level--pushed'); listEl.inert = false;
+    focusIn(listEl, '.sp-card__pick');
+  }
+  function reset() { [listEl, infoEl].forEach(function (e) { e.classList.remove('is-active', 'menu-level--pushed'); e.inert = false; }); lvl1.classList.remove('menu-level--pushed'); lvl1.inert = false; }
+
+  if (btn) btn.addEventListener('click', function () { openList(); });
+  $('sp-list-back').addEventListener('click', closeList);
+  $('sp-info-back').addEventListener('click', closeInfo);
+  listEl.addEventListener('click', function (e) {
+    var inf = e.target.closest('[data-info]');
+    if (inf) { e.preventDefault(); openInfo(D.list[inf.dataset.info]); return; }
+    var pick = e.target.closest('.sp-card__pick');
+    if (pick) { setStore(D.list[pick.closest('.sp-card').dataset.id]); closeList(); }
+  });
+  $('sp-i-pick').addEventListener('click', function () {
+    if (!cur) return;
+    setStore(cur); renderList(); fillInfo(cur);
+    if (window.ECO_N && ECO_N.showEcomToast) ECO_N.showEcomToast({ variant: 'info', name: cur.name, text: 'är nu din butik.' });
+    closeInfo();
+  });
+  $('sp-i-gln').addEventListener('click', function () {
+    var t = $('sp-i-gln-t').textContent.replace('GLN: ', ''); if (navigator.clipboard) navigator.clipboard.writeText(t);
+    if (window.ECO_N && ECO_N.showEcomToast) ECO_N.showEcomToast({ variant: 'info', name: 'GLN-numret', text: 'kopierades till urklipp.' });
+  });
+  q.addEventListener('input', function () { geo = false; renderList(); });
+  $('sp-geo').addEventListener('click', function () { geo = true; q.value = 'Din nuvarande plats'; renderList(); });
+  $('sp-clear').addEventListener('click', function () { q.value = ''; geo = false; renderList(); q.focus(); });
+  [['sp-list-body', 'sp-list-head'], ['sp-info-body', 'sp-info-head']].forEach(function (p) {
+    var c = $(p[0]), h = $(p[1]); c.addEventListener('scroll', function () { h.classList.toggle('drawer-header--elevated', c.scrollTop > 0); });
+  });
+  /* Esc: one step back inside the store levels, before the page's and the menu's own handlers (capture) */
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape' || !panel.classList.contains('is-open')) return;
+    if (infoEl.classList.contains('is-active')) { e.stopImmediatePropagation(); closeInfo(); }
+    else if (listEl.classList.contains('is-active')) { e.stopImmediatePropagation(); closeList(); }
+  }, true);
+  /* drawer closed -> back to level 1 once the slide-out is done */
+  new MutationObserver(function () {
+    if (!panel.classList.contains('is-open')) setTimeout(function () { if (!panel.classList.contains('is-open')) reset(); }, 400);
+  }).observe(panel, { attributes: true, attributeFilter: ['class'] });
+  window.addEventListener('storage', function (e) { if (e.key === KEY) { renderFoot(); if (listEl.classList.contains('is-active')) renderList(); } });
+
+  window.ECO_STORE = {
+    get: function () { return chosen(); },
+    set: function (name) { var s = D.byName(name); if (s) setStore(s); },
+    open: function (info) { if (window.openMainMenuDrawer) openMainMenuDrawer(); openList(); var c = chosen(); if (info && c) openInfo(c); }
+  };
+  renderFoot();
+  /* the store button in the header opens the chosen store's info (list is behind it; no store chosen: list) */
+  document.addEventListener('click', function (e) { if (e.target.closest('.store-btn, .sh-sm__store-btn')) window.ECO_STORE.open(true); });
+})();
+</script>

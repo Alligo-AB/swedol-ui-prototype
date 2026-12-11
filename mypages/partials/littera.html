@@ -1,7 +1,8 @@
 <!-- Littera session (prototype, mock data). Loaded by header.html. Does nothing until a "login" with littera access
-     is simulated (sessionStorage eco-login = 'littera', set by the scenario select on dashboard_test.html).
+     is simulated (sessionStorage eco-login = 'littera', set by the scenario select on startsida.html).
      eco-littera: absent = not chosen yet (dialog opens), '' = shop as usual, otherwise the littera name. -->
 <link rel="stylesheet" href="/components/css/radio.css">
+<script src="/mypages/partials/littera-data.js"></script>
 <style>
   .lit-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--dimension-spacing-space-4) var(--dimension-spacing-space-12); padding: var(--dimension-spacing-space-8) var(--dimension-spacing-space-16); background: var(--color-surface-raised-primary); border-bottom: 1px solid var(--color-border-primary); font-size: 14px; line-height: 20px; color: var(--color-text-primary); }
   .lit-bar[hidden] { display: none; }
@@ -15,6 +16,7 @@
   .lit-dialog h2 { margin: 0 0 var(--dimension-spacing-space-8); font-size: 18px; line-height: 22px; font-weight: 600; }
   .lit-dialog form > p { margin: 0 0 var(--dimension-spacing-space-16); font-size: 16px; line-height: 22px; color: var(--color-text-secondary); }
   .lit-dialog .form-radio-group { gap: var(--dimension-spacing-space-12); }
+  .lit-dialog [role="group"] .form-radio-group { margin-top: var(--dimension-spacing-space-12); }
   .lit-dialog__project { margin-top: var(--dimension-spacing-space-8); padding-top: var(--dimension-spacing-space-12); border-top: 1px solid var(--color-border-secondary); font-size: 14px; line-height: 20px; color: var(--color-text-secondary); }
   /* some pages carry a page-local .btn that resets the primary colours */
   .lit-dialog .btn { --btn-h: 40px; --btn-bg: var(--color-surface-action-1); --btn-fg: var(--color-text-action-primary-inverted); width: 100%; margin-top: var(--dimension-spacing-space-24); }
@@ -41,10 +43,14 @@
 
 <script>
 (function () {
-  var PROJECTS = {
-    'Brobygge Södertälje': { 'Södertälje syd 33': 'Skor, Varselkläder', 'Södertälje norr 32': 'Skyddsutrustning, Handskar' },
-    'Tunnel Syd': { 'Schakt 2': 'Verktyg, Belysning' }
-  };
+  /* Same mock data as users.html. The dialog offers only the littera the logged-in user may use (OSD-01-02). */
+  var PROJECTS = {};
+  Object.keys(window.ECO_PROJEKT).forEach(function (p) {
+    Object.keys(window.ECO_PROJEKT[p]).forEach(function (l) {
+      if (window.ECO_INLOGGAD.littera.indexOf(l) < 0) return;
+      (PROJECTS[p] = PROJECTS[p] || {})[l] = window.ECO_PROJEKT[p][l];
+    });
+  });
   var dialog = document.getElementById('lit-dialog'), bar = document.getElementById('lit-bar');
   var projectOf = {};
 
@@ -55,10 +61,11 @@
   document.getElementById('lit-options').innerHTML = '<legend class="sr-only" style="position:absolute;clip-path:inset(50%)">Hur vill du handla?</legend>' +
     radio('', 'Handla som vanligt', 'Företagets vanliga inställningar') +
     Object.keys(PROJECTS).map(function (p) {
-      return '<div class="lit-dialog__project">Projekt: ' + p + '</div>' + Object.keys(PROJECTS[p]).map(function (l) {
+      var gid = 'lit-g-' + p.replace(/\W+/g, '-');
+      return '<div role="group" aria-labelledby="' + gid + '"><div class="lit-dialog__project" id="' + gid + '">Projekt: ' + p + '</div><div class="form-radio-group">' + Object.keys(PROJECTS[p]).map(function (l) {
         projectOf[l] = p;
-        return radio(l, l, 'Webbsortiment: ' + PROJECTS[p][l]);
-      }).join('');
+        return radio(l, l, PROJECTS[p][l].length ? 'Webbsortiment: ' + PROJECTS[p][l].join(', ') : 'Inget eget webbsortiment');
+      }).join('') + '</div></div>';
     }).join('');
 
   function render() {
@@ -68,6 +75,7 @@
     document.getElementById('lit-bar-text').innerHTML = projectOf[chosen]
       ? 'Littera: <strong>' + chosen + '</strong> <span class="lit-bar__project">· ' + projectOf[chosen] + '</span>'
       : 'Du handlar som vanligt';
+    document.dispatchEvent(new CustomEvent('eco-littera-change', { detail: { access: access, littera: projectOf[chosen] ? chosen : '', project: projectOf[chosen] || '' } }));
   }
   function open() {
     var chosen = sessionStorage.getItem('eco-littera') || '';
@@ -84,6 +92,8 @@
   document.getElementById('lit-bar-change').addEventListener('click', open);
 
   window.ECO_LITTERA = {
+    open: open,
+    state: function () { var c = sessionStorage.getItem('eco-littera') || ''; return { access: sessionStorage.getItem('eco-login') === 'littera', littera: projectOf[c] ? c : '', project: projectOf[c] || '' }; },
     login: function (type) { sessionStorage.setItem('eco-login', type); sessionStorage.removeItem('eco-littera'); render(); if (type === 'littera') open(); }
   };
   render();

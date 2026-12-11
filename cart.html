@@ -2558,7 +2558,8 @@
     return out;
   }
   /* Köp & Hämta: stock per store comes with the item (item.pick, from the PDP); the store is one for the whole cart (user 2026-11-27) */
-  var STORE = ''; try { STORE = sessionStorage.getItem('eco-pickup-store') || ''; } catch (e) {}
+  var STORE = ''; try { STORE = (window.ECO_STORE && ECO_STORE.get() ? ECO_STORE.get().name : '') || sessionStorage.getItem('eco-pickup-store') || ''; } catch (e) {}   /* the store chosen in the menu / on the PDP (eco-store) wins */
+  document.addEventListener('eco-store-change', function (e) { if (e.detail.store.name !== STORE) { STORE = e.detail.store.name; render(); } });   /* chosen in the menu */
   function storeName() { if (STORE) return STORE; var h = C().items().filter(function (i) { return i.store; })[0]; return h ? h.store : 'Borås'; }
   function pickInfo(i) {
     var p = i.pick; if (!p || !p.map) return null;
@@ -2755,7 +2756,7 @@
     var bx = $('cart-block'); bx.scrollIntoView({ block: 'center', behavior: calm });   /* sticky bar and the disabled button: show the reason */
   });
   document.addEventListener('change', function (e) {
-    if (e.target.id === 'cart-store') { STORE = e.target.value; try { sessionStorage.setItem('eco-pickup-store', STORE); } catch (x) {} render(); return; }
+    if (e.target.id === 'cart-store') { STORE = e.target.value; try { sessionStorage.setItem('eco-pickup-store', STORE); } catch (x) {} if (window.ECO_STORE) ECO_STORE.set(STORE); render(); return; }
     if (e.target.name === 'cart-mode') { setMode(e.target.value); return; }
     var r = e.target.closest('.cart-row'); if (!r) return;
     if (e.target.matches('.picker-stepper__input')) { C().setQty(r.dataset.id, parseInt(e.target.value, 10) || 1); return; }
@@ -2779,7 +2780,7 @@
     b = e.target.closest('.cart-row [data-del]'); if (b) { C().remove(b.closest('.cart-row').dataset.id); return; }
     b = e.target.closest('[data-mark]'); if (b) { var row = b.closest('.cart-row'); setMark(row, !row.querySelector('.cart-row__form').classList.contains('is-open')); if (b.getAttribute('aria-expanded') === 'true') row.querySelector('[data-comment]').focus({ preventScroll: true }); return; }
     b = e.target.closest('.cart-sort'); if (b) { sortDir = sortKey === b.dataset.sort ? -sortDir : 1; sortKey = b.dataset.sort; render(); return; }
-    if (e.target.closest('#cart-showmore-btn')) { shown += PAGE; render(); }
+    if (e.target.closest('#cart-showmore-btn')) { var before = shown; shown += PAGE; render(); revealPaginated([].slice.call(document.querySelectorAll('.cart-row'), before)); }   /* shared stagger (pagination.js) */
   });
   /* more_horiz drawer */
   var cd = $('cd'), cdOpener = null;

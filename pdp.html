@@ -4336,24 +4336,11 @@
   <script>
     /* Store status + store info drawer. Mock data: 12 stores, km from Borås (the store in the header = pre-selected). */
     (function () {
-      /* opening hours: a few profiles, several stores share one (mock) */
-      var HRS = { A: { wk: '06:30 - 17:00', sat: '09:00 - 13:00', sun: 'Stängt' }, B: { wk: '07:00 - 18:00', sat: 'Stängt', sun: 'Stängt' }, C: { wk: '06:30 - 17:00', sat: 'Stängt', sun: 'Stängt' }, D: { wk: '07:00 - 17:00', sat: '09:00 - 14:00', sun: '10:00 - 14:00' } };
-      var HRS_OF = { 'Arlandastad': 'D', 'Arninge': 'D', 'Bromma': 'D', 'Solna': 'D', 'Uppsala': 'A', 'Borås': 'A', 'Göteborg Backa': 'A', 'Jönköping': 'B', 'Linköping': 'B', 'Örebro': 'B', 'Malmö Fosie': 'C', 'Eskilstuna': 'C', 'Borlänge': 'C' };
-      var S = [['Arlandastad','Voltgatan 9, Arlandastad, 195 60, Stockholms län',59.65,17.93,2],['Arninge','Leverantörsvägen 17, Täby, 187 66, Stockholms län',59.46,18.13,2],
-        ['Borås','Göteborgsvägen 185, Borås, 504 63, Västra Götalands län',57.72,12.94,100],['Borlänge','Mästargatan 7, Borlänge, 781 71, Dalarna',60.48,15.43,2],
-        ['Bromma','Ranhammarsvägen 12, Bromma, 168 67, Stockholms län',59.34,17.94,2],['Eskilstuna','Kungsgatan 42, Eskilstuna, 632 20, Södermanlands län',59.37,16.51,0],
-        ['Göteborg Backa','Exportgatan 22, Göteborg, 422 46, Västra Götalands län',57.75,11.95,14],['Jönköping','Elmiavägen 3, Jönköping, 553 10, Jönköpings län',57.78,14.16,5],
-        ['Linköping','Västra Svedengatan 2, Linköping, 582 73, Östergötlands län',58.41,15.62,0],['Malmö Fosie','Jägershillsgatan 18, Malmö, 213 75, Skåne län',55.56,13.04,7],
-        ['Solna','Hemvärnsgatan 18, Solna, 171 54, Stockholms län',59.37,18.0,3],['Uppsala','Boländerna 14, Uppsala, 754 50, Uppsala län',59.86,17.64,3],['Örebro','Bergsmansvägen 4, Örebro, 703 61, Örebro län',59.27,15.21,0]]
-        .map(function (a, i) { return { id: i, name: a[0], addr: a[1], lat: a[2], lon: a[3], stock: a[4], hrs: HRS[HRS_OF[a[0]] || 'A'], svc: ['sfkt', 'sf', 'skt', 'sfkt', 'st', 'sfkt', 'sk', 'sfkt', 'sf', 'sfkt', 'st', 'sfkt', 'skt'][i] }; });
-      /* services in store (mock): icon = Material Symbol, no custom drawing in the icon library yet */
-      var SVC = { s: ['hose-crimping', 'Slangpressning i butik', ['Swedol hjälper dig med slangpressning i butik. Vi åtgärdar slitna eller trasiga slangar för att minska säkerhetsrisker. Med en avancerad maskinpark pressar vi slangar i olika material och mått.', 'Du hittar även kopplingar, ventiler och tillbehör hos oss – snabbt, säkert och professionellt!'], 'slangpressning'],   /* texts from Figma 4580:20285; the other three are placeholders */
-        f: ['foot-scan', 'Fotskanning i butik', ['Vi mäter dina fötter i butiken så att du hittar skyddsskor som passar just dig.'], 'fotskanning'],
-        t: ['clothing-print', 'Klädtryck i butik', ['Vi trycker företagets logotyp på arbetskläder direkt i butiken.'], 'klädtryck'],
-        k: ['chain-workshop', 'Kättingverkstad i butik', ['Vi tillverkar och reparerar kättingar och lyftslingor i butiken.'], 'kättingverkstad'] };   /* icons: images/svc-*.svg, ECO Custom/Service/*_brand Medium (24px) */
-      var ME = { lat: 58.0, lon: 13.5 };   /* mock position for the geolocator */
-      var km = function (a, b) { var r = Math.PI / 180, d = Math.sin((b.lat - a.lat) * r / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin((b.lon - a.lon) * r / 2) ** 2; return 2 * 6371 * Math.asin(Math.sqrt(d)) * 1.2; };
-      var sel = S[2], geo = false, el = function (id) { return document.getElementById(id); }, sd = el('sd'), opener = null;
+      /* stores, hours and services come from mypages/partials/stores-data.js (one source with the main menu's Välj butik); only the stock seed is PDP's own */
+      var ED = window.ECO_STORES, STOCK0 = [2, 2, 100, 2, 2, 0, 14, 5, 0, 7, 3, 3, 0];
+      var S = ED.list.map(function (x, i) { x.stock = STOCK0[i]; return x; });
+      var SVC = ED.services, ME = ED.me, km = ED.km;
+      var sel = (window.ECO_STORE && ECO_STORE.get() ? S[ECO_STORE.get().id] : null) || S[2], geo = false, el = function (id) { return document.getElementById(id); }, sd = el('sd'), opener = null;
       var q = el('sd-search'), tog = el('sd-instock'), box = el('sd-cards');
       var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
       var dot = function (ok) { return '<span class="badge-dot badge-dot--md badge-dot--' + (ok ? 'success' : 'danger') + '" aria-hidden="true"></span>'; };
@@ -4361,7 +4348,7 @@
       /* One stock source for drawer, table, sticky and page top: stockAt(store, variant row). Borås = the row's seed, other stores = fixed mock per store and variant (some are 0). */
       var row = function () { return (window.PDP_VARIANTS || []).filter(function (r) { return r.current; })[0]; };
       function stockAt(x, r) { if (!r || (window.PDP_NOSTORES && PDP_NOSTORES(r))) return 0; if (x.name === 'Borås') { var sb = window.PDP_BORAS_SCN ? PDP_BORAS_SCN(r) : null; return sb == null ? r.b0 : sb; }   /* Borås follows the variant's scenario figure (Figma matrix), so drawer, page and cart agree */ var n = parseInt(r.size.slice(1), 10); return (x.id * 5 + n) % 7 < 2 ? 0 : 1 + (x.id * 7 + n * 3) % 14; }
-      function hoursToday(x) { var d = (new Date().getDay() + 6) % 7; return d < 5 ? x.hrs.wk : d === 5 ? x.hrs.sat : x.hrs.sun; }
+      var hoursToday = ED.hoursToday;
       window.PDP_HOURS_TEXT = function (x) { var t = hoursToday(x); return t === 'Stängt' ? 'Stängt idag' : 'Öppet idag: Kl. ' + t; };
       window.PDP_STORE = sel; window.PDP_STOCK_AT = stockAt;
       window.PDP_NOSTOCK = function (r) { r = r || row(); var n = S.filter(function (x) { return x !== window.PDP_STORE && stockAt(x, r) > 0; }).length; return n ? 'Ej i lager, finns i ' + n + (n === 1 ? ' annan butik' : ' andra butiker') : 'Ej i lager'; };
@@ -4397,14 +4384,15 @@
             '<p class="sd-card__addr">' + esc(x.addr) + '</p></li>' + (on && i === 0 && list.length > 1 ? '<li class="sd-sep" role="presentation"></li>' : '');
         }).join('') : '<li class="sd-sub sd-empty">Inga butiker hittades.</li>';
       }
-      function setStore(s) {
-        sel = s;
+      function setStore(s, fromMenu) {
+        sel = s; if (!fromMenu && window.ECO_STORE) ECO_STORE.set(s.name);   /* shared with the main menu */
         document.querySelectorAll('.store-btn > span:not(.ms):not(.store-btn__text-regular), .sh-sm__store-btn__bold').forEach(function (n) { n.innerHTML = esc(s.name) + ',&nbsp;'; });
         var h = document.querySelector('.pdp-stock__store .pdp-stock__name'); if (h && h.lastChild) h.lastChild.textContent = s.name; var ht = document.querySelector('.pdp-stock__store .pdp-stock__text'); if (ht && !document.body.classList.contains('pdp-storeonly')) ht.textContent = PDP_HOURS_TEXT(s);
         window.PDP_STORE = s; try { sessionStorage.setItem('eco-pickup-store', s.name); } catch (e) {}
         var cr = row(); if (cr && window.PDP_SELECT) PDP_SELECT(cr.art);   /* table, sticky and page top re-read the stock of the new store */
         render();
       }
+      document.addEventListener('eco-store-change', function (e) { var x = S[e.detail.store.id]; if (x && x !== sel) setStore(x, true); });   /* chosen in the main menu */
       function lock(on) { var de = document.documentElement; if (on) { var sw = innerWidth - de.clientWidth; de.style.overflow = 'hidden'; document.body.style.paddingRight = sw ? sw + 'px' : ''; } else { de.style.overflow = ''; document.body.style.paddingRight = ''; } }   /* page does not scroll behind the drawer; padding keeps the layout from jumping */
       function open() { lock(true); opener = document.activeElement; sd.classList.remove('is-info'); render(); el('sd-overlay').classList.add('is-open'); sd.classList.add('is-open'); sd.setAttribute('aria-hidden', 'false'); setTimeout(function () { sd.querySelector('.sd-view--list .drawer-close-btn').focus(); }, 0); }
       function close() { lock(false); el('sd-overlay').classList.remove('is-open'); sd.classList.remove('is-open'); sd.setAttribute('aria-hidden', 'true'); if (opener && opener.focus) opener.focus(); }

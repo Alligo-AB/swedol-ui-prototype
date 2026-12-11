@@ -65,3 +65,7 @@ Moved out of CLAUDE.md 2026-12-10 unchanged (history notes, newest last). Update
 **Företagsleverans (2026-12-07):** on `cart.html` the delivery method "Hemleverans" is now named "Företagsleverans" (value stays `home`); related copy says "till företaget". Read "Hemleverans" in the cart paragraphs above as "Företagsleverans".
 
 **Cart default delivery (2026-12-07):** `mode()` on `cart.html` defaults to Företagsleverans; pickup only when some row cannot be shipped and every row can be picked up. A choice made by the user is kept for the session (`eco-delivery-v2`, key bumped so old saved choices are dropped). Replaces "default pickup when every row is in stock".
+
+**Stagger on "Visa fler" (2026-12-10):** the click handler calls the shared `revealPaginated()` (pagination.js) on the new `.cart-row`s, `--duration-fast-1` (50 ms) per row (was 40 ms until the same day). Measured with 13 test items at 40 ms: 5 rows animated, delays 0 / 0.04 / 0.08 s, class removed after. Test items were removed again.
+
+**Cart starts empty from the index (2026-12-10):** the sitemap card for Cart linked to `cart.html?demo=1`, which filled the cart (and mini cart) with five demo rows in `sessionStorage` (`eco-minicart-v2`, per tab). The link is now plain `cart.html`. `?demo=1` still works if typed by hand, only when the cart is empty. Items already stored stay until the tab is closed or the cart is cleared.

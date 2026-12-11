@@ -7,16 +7,51 @@
   <script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
   <link rel="stylesheet" href="https://unpkg.com/alligo-design-tokens@latest/dist/css/fonts.css">
   <link rel="stylesheet" href="https://unpkg.com/alligo-design-tokens@latest/dist/css/index.css">
-  <link rel="stylesheet" href="/components/css/tabs.css">
-  <link rel="stylesheet" href="/components/css/badge.css">
-  <link rel="stylesheet" href="/components/css/tag.css">
-  <script src="/components/js/tabs.js"></script>
-  <link rel="stylesheet" href="/components/css/inline-link.css">
-  <link rel="stylesheet" href="/components/css/tooltip.css">
+  <!-- ECO component CSS, shared with the docs pages (see skills eco-button, eco-input, …). Link it, do not copy it. -->
+  <!-- Notifications (toast, modal, banner, inline): linked BEFORE the component CSS. Its global .btn (32px) must lose to button.css;
+       buttons inside a notification keep their size through the scoped rules in that file. -->
+  <link rel="stylesheet" href="/eco-design-system/notifications.css">
+  <script src="/eco-design-system/notifications.js" defer></script>
+  <link rel="stylesheet" href="/components/css/button.css">
   <link rel="stylesheet" href="/components/css/input.css">
   <link rel="stylesheet" href="/components/css/select.css">
-  <link rel="stylesheet" href="/components/css/menu.css">
+  <link rel="stylesheet" href="/components/css/textarea.css">
   <link rel="stylesheet" href="/components/css/checkbox.css">
+  <link rel="stylesheet" href="/components/css/radio.css">
+  <link rel="stylesheet" href="/components/css/switch.css">
+  <link rel="stylesheet" href="/components/css/list-item.css">
+  <link rel="stylesheet" href="/components/css/chip.css">
+  <link rel="stylesheet" href="/components/css/icon-button-compact.css">
+  <link rel="stylesheet" href="/components/css/icon.css">
+  <link rel="stylesheet" href="/components/css/divider.css">
+  <link rel="stylesheet" href="/components/css/menu.css">
+  <link rel="stylesheet" href="/components/css/collapsible.css">
+  <link rel="stylesheet" href="/components/css/tooltip.css">
+  <link rel="stylesheet" href="/components/css/pagination.css">
+  <link rel="stylesheet" href="/components/css/rating-stars.css">
+  <link rel="stylesheet" href="/components/css/picker-stepper.css">
+  <link rel="stylesheet" href="/components/css/price.css">
+  <link rel="stylesheet" href="/components/css/drawer-link.css">
+  <link rel="stylesheet" href="/components/css/inline-link.css">
+  <link rel="stylesheet" href="/components/css/badge.css">
+  <link rel="stylesheet" href="/components/css/tag.css">
+  <link rel="stylesheet" href="/components/css/action-link.css">
+  <link rel="stylesheet" href="/components/css/tile-link.css">
+  <link rel="stylesheet" href="/components/css/breadcrumb.css">
+  <link rel="stylesheet" href="/components/css/pill-segment-control.css">
+  <link rel="stylesheet" href="/components/css/role-tier.css">
+  <link rel="stylesheet" href="/components/css/table.css">
+  <link rel="stylesheet" href="/components/css/section.css">
+  <link rel="stylesheet" href="/components/css/spacing.css">
+  <link rel="stylesheet" href="/components/css/tabs.css">
+  <link rel="stylesheet" href="/components/css/fav-store.css">
+  <script src="/components/js/collapsible.js"></script>
+  <script src="/components/js/tooltip.js"></script>
+  <script src="/components/js/chip.js" defer></script>
+  <script src="/components/js/pagination.js"></script>
+  <script src="/components/js/pill-segment-control.js"></script>
+  <script src="/components/js/tabs.js"></script>
+  <script src="/components/js/picker-stepper.js" defer></script>
   <link rel="stylesheet" href="../styles.css">
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap');
@@ -454,11 +489,14 @@
     }
     /* Account-nav tabs: the shared tabs component (/components/css/tabs.css, skill eco-tabs, Primary / Large). Page-local layout only. */
     .account-nav .tab-bar {
-      flex: 1; min-width: 0; justify-content: center;
+      flex: 1; min-width: 0; justify-content: flex-start;   /* centred by the auto margins below: justify-content:center would clip both ends of an overflowing bar where scrolling cannot reach them */
       border-bottom: 0;                          /* the account nav has its own divider */
       --tab-line-active: var(--brand);           /* My Pages: brand coloured active line (Swedol / Tools set --brand) */
       align-self: flex-start; margin-top: 11px;  /* the label (not label + line) is centred in the 48px row, level with the more button */
     }
+
+    .account-nav .tab-bar > .tab:first-child { margin-left: auto; }
+    .account-nav .tab-bar > .tab:last-child { margin-right: auto; }
 
     .account-nav__right {
       display: flex;
@@ -556,6 +594,11 @@
       padding: 24px var(--px-page) 0; /* xs + sm: 24px top */
       background: var(--color-background-secondary);
     }
+    /* Pagination is the last element of the section: the section's bottom padding (eco-section: 40 / 48 / 64 / 80 px) is the space below it */
+    .main-content { padding-bottom: var(--dimension-spacing-space-40); }
+    @media (min-width: 640px)  { .main-content { padding-bottom: var(--dimension-spacing-space-48); } }
+    @media (min-width: 769px)  { .main-content { padding-bottom: var(--dimension-spacing-space-64); } }
+    @media (min-width: 1024px) { .main-content { padding-bottom: var(--dimension-spacing-space-80); } }
 
     /* Mobile: headline-lg (28px/32px) */
     .page-title {
@@ -943,6 +986,7 @@
       font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20;
     }
 
+    .is-more-hidden { display: none !important; } /* rows and cards not yet loaded by "Visa fler" */
     .users-table tbody tr { background: var(--color-background-primary); }
     .users-table tbody tr:nth-child(even) { background: var(--surface-secondary); }
 
@@ -1230,25 +1274,7 @@
     /* ── Logout confirm toast – knappar ─────────────────────── */
     /* Stäng × — Blank på ljus bakgrund */
     /* ── ECO notification buttons (eco-button): Secondary/Primary at xs (769px+) / sm, 32px high, and the Close icon button ── */
-    .btn {
-      --btn-h: 32px; --btn-pad: var(--dimension-spacing-space-4); --btn-tx: 6px; /* 6px: no spacing token */
-      --btn-fs: 14px; --btn-lh: 14px; --btn-ls: 0.42px; --btn-ff: normal;          /* label-md (Small, mobile) */
-      --btn-bg: transparent; --btn-fg: var(--color-text-action-primary); --btn-line: transparent; --btn-hover: var(--color-surface-opacity-black-05);
-      box-sizing: border-box; position: relative; display: inline-flex; align-items: center; justify-content: center;
-      height: var(--btn-h); margin: 0; padding: 0 var(--btn-pad); border: 0; border-radius: 0; cursor: pointer;
-      background-color: var(--btn-bg); color: var(--btn-fg); box-shadow: inset 0 0 0 1px var(--btn-line);
-      font-family: 'Breuer Condensed', Arial, sans-serif; font-weight: 600; font-size: var(--btn-fs); line-height: var(--btn-lh); letter-spacing: var(--btn-ls);
-      font-feature-settings: var(--btn-ff); text-transform: uppercase; white-space: nowrap; text-decoration: none;
-      outline: 2px solid transparent; outline-offset: 2px; isolation: isolate; transition: outline-color var(--duration-fast-2) var(--ease-standard), box-shadow var(--duration-fast-2) var(--ease-standard);
-    }
-    .btn__label { padding: 0 var(--btn-tx); }
-    @media (min-width: 769px) { .btn { --btn-pad: 6px; --btn-tx: var(--dimension-spacing-space-4); --btn-ls: 0.56px; --btn-ff: 'ss02' 1, 'ss03' 1; } } /* XSmall, label-sm */
-    .btn--primary   { --btn-bg: var(--color-surface-action-1); --btn-fg: var(--color-text-action-primary-inverted); --btn-hover: var(--color-surface-opacity-white-20); }
-    .btn--secondary { --btn-bg: var(--color-surface-opacity-white-0); --btn-fg: var(--color-text-action-primary); --btn-line: var(--color-border-action-1); --btn-hover: var(--color-surface-opacity-black-05); }
-    .btn--blank     { --btn-bg: var(--color-surface-opacity-white-0); --btn-fg: var(--color-text-action-primary); --btn-hover: var(--color-surface-opacity-black-05); }
-    .btn::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--btn-hover); opacity: 0; transition: opacity var(--duration-fast-2) var(--ease-standard); } /* hover dissolve, as in Figma: bezier .35, 0, .35, 1, 100ms */
-    .btn:hover:not(:disabled)::before { opacity: 1; }
-    body.keyboard-nav .btn:focus, body.keyboard-nav .icon-btn.icon-btn--close:focus { outline-color: var(--color-border-focus); }
+    /* Buttons: .btn comes from /components/css/button.css (eco-button); only the Close icon button below is page-local. */
     /* Close: Blank icon button. This page already has a header .icon-btn, so the rules are doubled up (.icon-btn.icon-btn--close) to win over it. */
     .icon-btn.icon-btn--close {
       width: 24px; height: 24px; padding: var(--dimension-spacing-space-2); background: transparent; display: inline-flex; align-items: center; justify-content: center;
@@ -1451,312 +1477,10 @@
       margin: 4px;
     }
 
-    /* Pagination */
-    .pagination-area {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      margin-top: 40px;
-      padding-bottom: 80px;
-    }
-    .pagination-inner {
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-      align-items: center;
-      width: 190px;
-    }
-    .pagination-top {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      align-items: center;
-      width: 100%;
-    }
-    .pagination-count {
-      font-size: 16px;
-      font-weight: 400;
-      line-height: 22px;
-      letter-spacing: 0.32px;
-      color: var(--color-surface-60);
-      text-align: center;
-      width: 100%;
-    }
-    .pagination-bar {
-      position: relative;
-      width: 100%;
-      height: 2px;
-    }
-    .pagination-bar__track {
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 2px;
-      background: var(--color-surface-10);
-    }
-    .pagination-bar__fill {
-      position: absolute;
-      top: 0; left: 0;
-      height: 2px;
-      width: 0.5%;
-      background: var(--black);
-    }
-    .show-more-btn {
-      border: 1px solid var(--black);
-      background: none;
-      width: 100%;
-      padding: 12px 8px;
-      font-size: 18px;
-      font-weight: 600;
-      font-family: 'Breuer Condensed', Arial, sans-serif;
-      text-transform: uppercase;
-      letter-spacing: 0.18px;
-      line-height: 18px;
-      color: var(--black);
-      cursor: pointer;
-      text-align: center;
-    }
-    .show-more-btn:hover { background: var(--color-surface-opacity-black-05); color: var(--black); }
 
-    /* ══════════════════════════════════════════════════════════
-       FAVOURITE STORE SECTION
-    ══════════════════════════════════════════════════════════ */
-    .fav-store-section {
-      padding: 0 var(--px-page);
-    }
     .page-divider { padding: 48px var(--px-full); }
     .page-divider__line { height: 1px; background: var(--color-border-primary); }
-    .fav-store { display: flex; flex-direction: column; gap: 24px; }
-    .fav-store__header { display: flex; flex-direction: column; gap: 8px; }
-    .fav-store__title {
-      font-size: 24px;
-      font-weight: 600;
-      line-height: 28px;
-      color: var(--color-text-primary);
-    }
-    .fav-store__desc {
-      font-size: 16px;
-      font-weight: 400;
-      line-height: 22px;
-      letter-spacing: 0.32px;
-      color: var(--color-text-primary);
-      max-width: calc(100% - 380px - 24px);
-    }
-    @media (min-width: 769px) { .fav-store__desc { font-size: 17px; line-height: 24px; } }
-    .fav-store__body {
-      display: flex;
-      align-items: stretch;
-    }
-    .fav-store__image {
-      flex: 1;
-      min-width: 0;
-      overflow: hidden;
-      background: var(--color-surface-90);
-      position: relative;
-    }
-    .fav-store__image img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .fav-store__card {
-      width: 380px;
-      flex-shrink: 0;
-      background: #fff;
-      padding: 32px;
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-      box-shadow: var(--elevation-b-20);
-    }
-    .fav-store__card-info { display: flex; flex-direction: column; }
-    .fav-store__card-title {
-      font-size: 20px;
-      font-weight: 600;
-      line-height: 24px;
-      text-align: center;
-      color: var(--color-text-primary);
-      padding-bottom: 8px;
-    }
-    .fav-store__info-group {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      width: fit-content;
-      margin: 0 auto;
-    }
-    .fav-store__status {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
-    .fav-store__status-dot { width: 8px; height: 8px; flex-shrink: 0; display: block; border-radius: 50%; background: #248616; }
-    .fav-store__status-row {
-      display: flex;
-      justify-content: space-between;
-      width: 167px;
-      font-size: 16px;
-      font-weight: 600;
-      line-height: 24px;
-      letter-spacing: 0.32px;
-      color: var(--color-text-primary);
-    }
-    .fav-store__hours {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      font-size: 16px;
-      line-height: 22px;
-      letter-spacing: 0.32px;
-      padding-left: 16px;
-    }
-    @media (min-width: 769px) { .fav-store__hours { font-size: 17px; line-height: 24px; } }
-    .fav-store__hours-row { display: flex; gap: 16px; }
-    .fav-store__hours-day { width: 80px; color: var(--color-text-secondary); font-weight: 400; flex-shrink: 0; }
-    .fav-store__hours-time { color: var(--color-text-primary); font-weight: 400; white-space: nowrap; }
-    .fav-store__card-actions { display: flex; flex-direction: column; gap: 8px; }
-    .fav-store__btn-primary {
-      background: var(--color-surface-100);
-      color: var(--color-text-primary-inverted);
-      border: none;
-      height: 40px;
-      padding: 0 8px;
-      width: 100%;
-      font-family: 'Breuer Condensed', Arial, sans-serif;
-      font-size: 16px;
-      font-weight: 600;
-      line-height: 40px;
-      text-transform: uppercase;
-      letter-spacing: 0.48px;
-      cursor: pointer;
-    }
-    .fav-store__btn-primary:hover {
-      background-image: linear-gradient(90deg, rgba(255,255,255,0.2), rgba(255,255,255,0.2)), linear-gradient(90deg, #000, #000);
-    }
-    .fav-store__btn-outline {
-      background: none;
-      border: 1px solid var(--color-border-selected);
-      color: var(--color-text-primary);
-      padding: 8px;
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      font-family: 'Breuer Condensed', Arial, sans-serif;
-      font-size: 16px;
-      font-weight: 600;
-      line-height: 16px;
-      text-transform: uppercase;
-      letter-spacing: 0.48px;
-      cursor: pointer;
-      box-sizing: border-box;
-    }
-    .fav-store__btn-outline:hover { background: var(--color-surface-opacity-black-05); }
-    .fav-store__btn-outline .ms { font-size: 20px; font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20; }
 
-    /* ══════════════════════════════════════════════════════════
-       CONTACT SECTION
-    ══════════════════════════════════════════════════════════ */
-    .contact-section {
-      padding: 0 var(--px-page) 40px; /* xs: section bottom 40px */
-      background: var(--surface-secondary);
-    }
-
-    .contact-card {
-      background: var(--white);
-      display: flex;
-      box-shadow: var(--elevation-b-20);
-    }
-
-    .contact-info {
-      flex: 1;
-      padding: 32px 24px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      gap: 16px;
-    }
-    .contact-info__header {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-      padding: 0 8px 16px;
-      width: 100%;
-    }
-    .contact-info__title {
-      font-size: 24px;
-      font-weight: 600;
-      line-height: 28px;
-      color: var(--black);
-    }
-    .contact-info__desc {
-      font-size: 16px;
-      line-height: 22px;
-      letter-spacing: 0.32px;
-      color: var(--text-secondary);
-      max-width: 360px;
-    }
-    @media (min-width: 769px) { .contact-info__desc { font-size: 17px; line-height: 24px; } }
-    .contact-links {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 16px;
-      padding-right: 8px;
-    }
-    .contact-link {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 16px;
-      color: var(--black);
-      cursor: pointer;
-    }
-    .contact-link .ms { color: var(--black); font-size: 20px; font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20; }
-    .contact-divider-v {
-      width: 1px;
-      height: 20px;
-      background: var(--grey-15);
-    }
-
-    .avatars-group {
-      display: flex;
-      padding-top: 16px;
-    }
-    .avatars-group .avatar--lg {
-      width: 48px;
-      height: 48px;
-      border-radius: 100px;
-      border: 2px solid var(--white);
-      overflow: hidden;
-      margin-right: -8px;
-      box-shadow: var(--elevation-b-40);
-      flex-shrink: 0;
-    }
-    .avatars-group .avatar--lg:last-child { margin-right: 0; }
-    .avatars-group .avatar--lg img { width: 100%; height: 100%; object-fit: cover; display: block; }
-
-    .contact-divider {
-      width: 1px;
-      background: var(--grey-10);
-      align-self: stretch;
-      margin: 32px 0;
-    }
-
-    .collapsibles {
-      flex: 1;
-      padding: 32px;
-      display: flex;
-      flex-direction: column;
-      gap: 0;
-    }
     .collapsible-wrap {
       border-bottom: 1px solid var(--color-border-primary);
       transition: padding-bottom var(--duration-fast-4) var(--ease-standard);
@@ -2398,15 +2122,7 @@
 
     .users-table { display: block; overflow-x: auto; }
 
-    .fav-store__body { flex-direction: column; }
-    .fav-store__image { min-height: 240px; }
-    .fav-store__card { width: 100%; padding: 24px; }
-    .fav-store__desc { max-width: 100%; }
 
-    .contact-card { flex-direction: column; }
-    .contact-info { padding-top: 24px; padding-bottom: 24px; }
-    .contact-divider { display: none; }
-    .collapsibles { padding-top: 0; padding-left: 24px; padding-right: 24px; padding-bottom: 24px; }
 
     /* Footer xs/mobile overrides */
     .footer-top { flex-direction: column; }
@@ -2485,7 +2201,6 @@
 
     /* sm (min-width: 640px) – tablet */
     @media (min-width: 640px) {
-      .contact-section { padding-bottom: 48px; } /* sm: section bottom 48px */
       .page-preamble { margin-bottom: 32px; }
 
       /* CTA banner — centered, 32px horizontal padding */
@@ -2513,7 +2228,6 @@
 
     /* md (min-width: 769px) – desktop small: restore desktop layout */
     @media (min-width: 769px) {
-      .contact-section { padding-bottom: 64px; } /* md: section bottom 64px */
       .main-content { padding-top: 40px; } /* md+: restore original top padding */
       .page-preamble { margin-bottom: 40px; }
 
@@ -2539,15 +2253,7 @@
 
       .users-table { display: table; overflow-x: visible; }
 
-      .fav-store__body { flex-direction: row; }
-      .fav-store__image { min-height: 0; }
-      .fav-store__card { width: 380px; padding: 32px; }
-      .fav-store__desc { max-width: calc(100% - 380px - 24px); }
 
-      .contact-card { flex-direction: row; }
-      .contact-info { padding: 32px 24px; }
-      .contact-divider { display: block; }
-      .collapsibles { padding: 32px; }
 
       /* Restore desktop CTA banner */
       .cta-banner { padding: 56px var(--px-full) 64px; align-items: center; text-align: center; }
@@ -2589,7 +2295,6 @@
     }
 
     @media (min-width: 1024px) { /* lg + xl: section padding 72px/80px */
-      .contact-section { padding-bottom: 80px; }
       .cta-banner { padding: 72px var(--px-full) 80px; }
     }
 
@@ -3199,8 +2904,6 @@
     .action-link--bold { font-weight: 600; }
 
   </style>
-  <link rel="stylesheet" href="/eco-design-system/notifications.css">
-  <script src="/eco-design-system/notifications.js" defer></script>
 </head>
 <body>
 
@@ -3236,7 +2939,7 @@
     <!-- Tabs + overflow menu -->
     <div class="tab-bar-wrap">
       <nav class="tab-bar tab-bar--primary" aria-label="Kontomeny">
-        <a class="tab" href="#"><span class="tab__label">Översikt</span></a>
+        <a class="tab" href="/mypages/startsida.html"><span class="tab__label">Översikt</span></a>
         <a class="tab" href="#"><span class="tab__label">Mina Favoriter</span></a>
         <a class="tab" href="/mypages/addressbook.html"><span class="tab__label">Adressbok</span></a>
         <a class="tab" href="/mypages/users.html" aria-current="page"><span class="tab__label">Användare</span></a>
@@ -3401,6 +3104,20 @@
       <tbody>
         <tr>
           <td>
+            <div class="user-name">Stina Carlström</div>
+            <div class="user-email">stina.carlstrom@bolagsnamn.se</div>
+          </td>
+          <td><span>Administratör</span></td>
+          <td>Value</td>
+          <td>Value</td>
+          <td>Värde</td>
+          <td class="check-icon"><input type="checkbox" checked disabled /></td>
+          <td class="check-icon"><input type="checkbox" checked disabled /></td>
+          <td class="col-action"><div class="row-action-wrap"><div class="row-action-overlay"><button class="btn-row-action" aria-label="Ta bort" data-tooltip="Ta bort"><span class="ms" style="font-size:20px;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20">delete</span></button><button class="btn-row-action" aria-label="Logga in som" data-tooltip="Logga in som"><span class="ms" style="font-size:20px;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20">switch_account</span></button><button class="btn-row-action" aria-label="Redigera" data-tooltip="Redigera"><span class="ms" style="font-size:20px;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20">edit</span></button></div><button class="btn-row-action" aria-label="Fler alternativ" data-tooltip="Fler alternativ"><span class="ms" style="font-size:20px;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20">more_horiz</span></button></div></td>
+        <td class="col-right-spacer"></td>
+        </tr>
+        <tr>
+          <td>
             <div class="user-name">Alhan Selufi</div>
             <div class="user-email">alhan.selufi@firmane.bolags.se</div>
           </td>
@@ -3539,6 +3256,286 @@
           <td class="col-action"><div class="row-action-wrap"><div class="row-action-overlay"><button class="btn-row-action" aria-label="Ta bort" data-tooltip="Ta bort"><span class="ms" style="font-size:20px;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20">delete</span></button><button class="btn-row-action" aria-label="Logga in som" data-tooltip="Logga in som"><span class="ms" style="font-size:20px;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20">switch_account</span></button><button class="btn-row-action" aria-label="Redigera" data-tooltip="Redigera"><span class="ms" style="font-size:20px;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20">edit</span></button></div><button class="btn-row-action" aria-label="Fler alternativ" data-tooltip="Fler alternativ"><span class="ms" style="font-size:20px;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20">more_horiz</span></button></div></td>
         <td class="col-right-spacer"></td>
         </tr>
+        <tr class="is-more-hidden">
+          <td>
+            <div class="user-name">Bengt Almqvist</div>
+            <div class="user-email">bengt.almqvist@bolagsnamn.se</div>
+          </td>
+          <td><span>Standard</span></td>
+          <td>Value</td>
+          <td>Value</td>
+          <td>Värde</td>
+          <td class="check-icon"><input type="checkbox" checked disabled /></td>
+          <td class="check-icon"><input type="checkbox" checked disabled /></td>
+          <td class="col-action"><div class="row-action-wrap"><div class="row-action-overlay"><button class="btn-row-action" aria-label="Ta bort" data-tooltip="Ta bort"><span class="ms" style="font-size:20px;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20">delete</span></button><button class="btn-row-action" aria-label="Logga in som" data-tooltip="Logga in som"><span class="ms" style="font-size:20px;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20">switch_account</span></button><button class="btn-row-action" aria-label="Redigera" data-tooltip="Redigera"><span class="ms" style="font-size:20px;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20">edit</span></button></div><button class="btn-row-action" aria-label="Fler alternativ" data-tooltip="Fler alternativ"><span class="ms" style="font-size:20px;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20">more_horiz</span></button></div></td>
+        <td class="col-right-spacer"></td>
+        </tr>
+        <tr class="is-more-hidden">
+          <td>
+            <div class="user-name">Cecilia Berglund</div>
+            <div class="user-email">cecilia.berglund@bolagsnamn.se</div>
+          </td>
+          <td><span>Administratör</span></td>
+          <td>Value</td>
+          <td>Value</td>
+          <td>Värde</td>
+          <td class="check-icon"><input type="checkbox" checked disabled /></td>
+          <td class="check-icon"><input type="checkbox" checked disabled /></td>
+          <td class="col-action"><div class="row-action-wrap"><div class="row-action-overlay"><button class="btn-row-action" aria-label="Ta bort" data-tooltip="Ta bort"><span class="ms" style="font-size:20px;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20">delete</span></button><button class="btn-row-action" aria-label="Logga in som" data-tooltip="Logga in som"><span class="ms" style="font-size:20px;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20">switch_account</span></button><button class="btn-row-action" aria-label="Redigera" data-tooltip="Redigera"><span class="ms" style="font-size:20px;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20">edit</span></button></div><button class="btn-row-action" aria-label="Fler alternativ" data-tooltip="Fler alternativ"><span class="ms" style="font-size:20px;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20">more_horiz</span></button></div></td>
+        <td class="col-right-spacer"></td>
+        </tr>
+        <tr class="is-more-hidden">
+          <td>
+            <div class="user-name">David Carlsson</div>
+            <div class="user-email">david.carlsson@bolagsnamn.se</div>
+          </td>
+          <td><span>Firmatecknare</span></td>
+          <td>Value</td>
+          <td>Value</td>
+          <td>Värde</td>
+          <td class="check-icon"><input type="checkbox" checked disabled /></td>
+          <td class="check-icon"><input type="checkbox" checked disabled /></td>
+          <td class="col-action"><div class="row-action-wrap"><div class="row-action-overlay"><button class="btn-row-action" aria-label="Ta bort" data-tooltip="Ta bort"><span class="ms" style="font-size:20px;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20">delete</span></button><button class="btn-row-action" aria-label="Logga in som" data-tooltip="Logga in som"><span class="ms" style="font-size:20px;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20">switch_account</span></button><button class="btn-row-action" aria-label="Redigera" data-tooltip="Redigera"><span class="ms" style="font-size:20px;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20">edit</span></button></div><button class="btn-row-action" aria-label="Fler alternativ" data-tooltip="Fler alternativ"><span class="ms" style="font-size:20px;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20">more_horiz</span></button></div></td>
+        <td class="col-right-spacer"></td>
+        </tr>
+        <tr class="is-more-hidden">
+          <td>
+            <div class="user-name">Elin Dahl</div>
+            <div class="user-email">elin.dahl@bolagsnamn.se</div>
+          </td>
+          <td><span>Standard</span></td>
+          <td>Value</td>
+          <td>Value</td>
+          <td>Värde</td>
+          <td class="check-icon"><input type="checkbox" checked disabled /></td>
+          <td class="check-icon"><input type="checkbox" checked disabled /></td>
+          <td class="col-action"><div class="row-action-wrap"><div class="row-action-overlay"><button class="btn-row-action" aria-label="Ta bort" data-tooltip="Ta bort"><span class="ms" style="font-size:20px;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20">delete</span></button><button class="btn-row-action" aria-label="Logga in som" data-tooltip="Logga in som"><span class="ms" style="font-size:20px;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20">switch_account</span></button><button class="btn-row-action" aria-label="Redigera" data-tooltip="Redigera"><span class="ms" style="font-size:20px;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20">edit</span></button></div><button class="btn-row-action" aria-label="Fler alternativ" data-tooltip="Fler alternativ"><span class="ms" style="font-size:20px;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20">more_horiz</span></button></div></td>
+        <td class="col-right-spacer"></td>
+        </tr>
+        <tr class="is-more-hidden">
+          <td>
+            <div class="user-name">Filip Ekström</div>
+            <div class="user-email">filip.ekstrom@bolagsnamn.se</div>
+          </td>
+          <td><span>Standard</span></td>
+          <td>Value</td>
+          <td>Value</td>
+          <td>Värde</td>
+          <td class="check-icon"><input type="checkbox" checked disabled /></td>
+          <td class="check-icon"><input type="checkbox" checked disabled /></td>
+          <td class="col-action"><div class="row-action-wrap"><div class="row-action-overlay"><button class="btn-row-action" aria-label="Ta bort" data-tooltip="Ta bort"><span class="ms" style="font-size:20px;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20">delete</span></button><button class="btn-row-action" aria-label="Logga in som" data-tooltip="Logga in som"><span class="ms" style="font-size:20px;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20">switch_account</span></button><button class="btn-row-action" aria-label="Redigera" data-tooltip="Redigera"><span class="ms" style="font-size:20px;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20">edit</span></button></div><button class="btn-row-action" aria-label="Fler alternativ" data-tooltip="Fler alternativ"><span class="ms" style="font-size:20px;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20">more_horiz</span></button></div></td>
+        <td class="col-right-spacer"></td>
+        </tr>
+        <tr class="is-more-hidden">
+          <td>
+            <div class="user-name">Gunilla Forsberg</div>
+            <div class="user-email">gunilla.forsberg@bolagsnamn.se</div>
+          </td>
+          <td><span>Administratör</span></td>
+          <td>Value</td>
+          <td>Value</td>
+          <td>Värde</td>
+          <td class="check-icon"><input type="checkbox" checked disabled /></td>
+          <td class="check-icon"><input type="checkbox" checked disabled /></td>
+          <td class="col-action"><div class="row-action-wrap"><div class="row-action-overlay"><button class="btn-row-action" aria-label="Ta bort" data-tooltip="Ta bort"><span class="ms" style="font-size:20px;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20">delete</span></button><button class="btn-row-action" aria-label="Logga in som" data-tooltip="Logga in som"><span class="ms" style="font-size:20px;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20">switch_account</span></button><button class="btn-row-action" aria-label="Redigera" data-tooltip="Redigera"><span class="ms" style="font-size:20px;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20">edit</span></button></div><button class="btn-row-action" aria-label="Fler alternativ" data-tooltip="Fler alternativ"><span class="ms" style="font-size:20px;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20">more_horiz</span></button></div></td>
+        <td class="col-right-spacer"></td>
+        </tr>
+        <tr class="is-more-hidden">
+          <td>
+            <div class="user-name">Henrik Granath</div>
+            <div class="user-email">henrik.granath@bolagsnamn.se</div>
+          </td>
+          <td><span>Standard</span></td>
+          <td>Value</td>
+          <td>Value</td>
+          <td>Värde</td>
+          <td class="check-icon"><input type="checkbox" checked disabled /></td>
+          <td class="check-icon"><input type="checkbox" checked disabled /></td>
+          <td class="col-action"><div class="row-action-wrap"><div class="row-action-overlay"><button class="btn-row-action" aria-label="Ta bort" data-tooltip="Ta bort"><span class="ms" style="font-size:20px;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20">delete</span></button><button class="btn-row-action" aria-label="Logga in som" data-tooltip="Logga in som"><span class="ms" style="font-size:20px;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20">switch_account</span></button><button class="btn-row-action" aria-label="Redigera" data-tooltip="Redigera"><span class="ms" style="font-size:20px;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20">edit</span></button></div><button class="btn-row-action" aria-label="Fler alternativ" data-tooltip="Fler alternativ"><span class="ms" style="font-size:20px;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20">more_horiz</span></button></div></td>
+        <td class="col-right-spacer"></td>
+        </tr>
+        <tr class="is-more-hidden">
+          <td>
+            <div class="user-name">Ingrid Hedlund</div>
+            <div class="user-email">ingrid.hedlund@bolagsnamn.se</div>
+          </td>
+          <td><span>Standard</span></td>
+          <td>Value</td>
+          <td>Value</td>
+          <td>Värde</td>
+          <td class="check-icon"><input type="checkbox" checked disabled /></td>
+          <td class="check-icon"><input type="checkbox" checked disabled /></td>
+          <td class="col-action"><div class="row-action-wrap"><div class="row-action-overlay"><button class="btn-row-action" aria-label="Ta bort" data-tooltip="Ta bort"><span class="ms" style="font-size:20px;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20">delete</span></button><button class="btn-row-action" aria-label="Logga in som" data-tooltip="Logga in som"><span class="ms" style="font-size:20px;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20">switch_account</span></button><button class="btn-row-action" aria-label="Redigera" data-tooltip="Redigera"><span class="ms" style="font-size:20px;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20">edit</span></button></div><button class="btn-row-action" aria-label="Fler alternativ" data-tooltip="Fler alternativ"><span class="ms" style="font-size:20px;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20">more_horiz</span></button></div></td>
+        <td class="col-right-spacer"></td>
+        </tr>
+        <tr class="is-more-hidden">
+          <td>
+            <div class="user-name">Johan Isaksson</div>
+            <div class="user-email">johan.isaksson@bolagsnamn.se</div>
+          </td>
+          <td><span>Standard</span></td>
+          <td>Value</td>
+          <td>Value</td>
+          <td>Värde</td>
+          <td class="check-icon"><input type="checkbox" checked disabled /></td>
+          <td class="check-icon"><input type="checkbox" checked disabled /></td>
+          <td class="col-action"><div class="row-action-wrap"><div class="row-action-overlay"><button class="btn-row-action" aria-label="Ta bort" data-tooltip="Ta bort"><span class="ms" style="font-size:20px;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20">delete</span></button><button class="btn-row-action" aria-label="Logga in som" data-tooltip="Logga in som"><span class="ms" style="font-size:20px;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20">switch_account</span></button><button class="btn-row-action" aria-label="Redigera" data-tooltip="Redigera"><span class="ms" style="font-size:20px;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20">edit</span></button></div><button class="btn-row-action" aria-label="Fler alternativ" data-tooltip="Fler alternativ"><span class="ms" style="font-size:20px;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20">more_horiz</span></button></div></td>
+        <td class="col-right-spacer"></td>
+        </tr>
+        <tr class="is-more-hidden">
+          <td>
+            <div class="user-name">Karin Jönsson</div>
+            <div class="user-email">karin.jonsson@bolagsnamn.se</div>
+          </td>
+          <td><span>Standard</span></td>
+          <td>Value</td>
+          <td>Value</td>
+          <td>Värde</td>
+          <td class="check-icon"><input type="checkbox" checked disabled /></td>
+          <td class="check-icon"><input type="checkbox" checked disabled /></td>
+          <td class="col-action"><div class="row-action-wrap"><div class="row-action-overlay"><button class="btn-row-action" aria-label="Ta bort" data-tooltip="Ta bort"><span class="ms" style="font-size:20px;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20">delete</span></button><button class="btn-row-action" aria-label="Logga in som" data-tooltip="Logga in som"><span class="ms" style="font-size:20px;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20">switch_account</span></button><button class="btn-row-action" aria-label="Redigera" data-tooltip="Redigera"><span class="ms" style="font-size:20px;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20">edit</span></button></div><button class="btn-row-action" aria-label="Fler alternativ" data-tooltip="Fler alternativ"><span class="ms" style="font-size:20px;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20">more_horiz</span></button></div></td>
+        <td class="col-right-spacer"></td>
+        </tr>
+        <tr class="is-more-hidden">
+          <td>
+            <div class="user-name">Lars Karlsson</div>
+            <div class="user-email">lars.karlsson@bolagsnamn.se</div>
+          </td>
+          <td><span>Standard</span></td>
+          <td>Value</td>
+          <td>Value</td>
+          <td>Värde</td>
+          <td class="check-icon"><input type="checkbox" checked disabled /></td>
+          <td class="check-icon"><input type="checkbox" checked disabled /></td>
+          <td class="col-action"><div class="row-action-wrap"><div class="row-action-overlay"><button class="btn-row-action" aria-label="Ta bort" data-tooltip="Ta bort"><span class="ms" style="font-size:20px;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20">delete</span></button><button class="btn-row-action" aria-label="Logga in som" data-tooltip="Logga in som"><span class="ms" style="font-size:20px;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20">switch_account</span></button><button class="btn-row-action" aria-label="Redigera" data-tooltip="Redigera"><span class="ms" style="font-size:20px;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20">edit</span></button></div><button class="btn-row-action" aria-label="Fler alternativ" data-tooltip="Fler alternativ"><span class="ms" style="font-size:20px;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20">more_horiz</span></button></div></td>
+        <td class="col-right-spacer"></td>
+        </tr>
+        <tr class="is-more-hidden">
+          <td>
+            <div class="user-name">Maria Lindgren</div>
+            <div class="user-email">maria.lindgren@bolagsnamn.se</div>
+          </td>
+          <td><span>Administratör</span></td>
+          <td>Value</td>
+          <td>Value</td>
+          <td>Värde</td>
+          <td class="check-icon"><input type="checkbox" checked disabled /></td>
+          <td class="check-icon"><input type="checkbox" checked disabled /></td>
+          <td class="col-action"><div class="row-action-wrap"><div class="row-action-overlay"><button class="btn-row-action" aria-label="Ta bort" data-tooltip="Ta bort"><span class="ms" style="font-size:20px;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20">delete</span></button><button class="btn-row-action" aria-label="Logga in som" data-tooltip="Logga in som"><span class="ms" style="font-size:20px;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20">switch_account</span></button><button class="btn-row-action" aria-label="Redigera" data-tooltip="Redigera"><span class="ms" style="font-size:20px;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20">edit</span></button></div><button class="btn-row-action" aria-label="Fler alternativ" data-tooltip="Fler alternativ"><span class="ms" style="font-size:20px;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20">more_horiz</span></button></div></td>
+        <td class="col-right-spacer"></td>
+        </tr>
+        <tr class="is-more-hidden">
+          <td>
+            <div class="user-name">Nils Magnusson</div>
+            <div class="user-email">nils.magnusson@bolagsnamn.se</div>
+          </td>
+          <td><span>Firmatecknare</span></td>
+          <td>Value</td>
+          <td>Value</td>
+          <td>Värde</td>
+          <td class="check-icon"><input type="checkbox" checked disabled /></td>
+          <td class="check-icon"><input type="checkbox" checked disabled /></td>
+          <td class="col-action"><div class="row-action-wrap"><div class="row-action-overlay"><button class="btn-row-action" aria-label="Ta bort" data-tooltip="Ta bort"><span class="ms" style="font-size:20px;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20">delete</span></button><button class="btn-row-action" aria-label="Logga in som" data-tooltip="Logga in som"><span class="ms" style="font-size:20px;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20">switch_account</span></button><button class="btn-row-action" aria-label="Redigera" data-tooltip="Redigera"><span class="ms" style="font-size:20px;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20">edit</span></button></div><button class="btn-row-action" aria-label="Fler alternativ" data-tooltip="Fler alternativ"><span class="ms" style="font-size:20px;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20">more_horiz</span></button></div></td>
+        <td class="col-right-spacer"></td>
+        </tr>
+        <tr class="is-more-hidden">
+          <td>
+            <div class="user-name">Olivia Nyberg</div>
+            <div class="user-email">olivia.nyberg@bolagsnamn.se</div>
+          </td>
+          <td><span>Standard</span></td>
+          <td>Value</td>
+          <td>Value</td>
+          <td>Värde</td>
+          <td class="check-icon"><input type="checkbox" checked disabled /></td>
+          <td class="check-icon"><input type="checkbox" checked disabled /></td>
+          <td class="col-action"><div class="row-action-wrap"><div class="row-action-overlay"><button class="btn-row-action" aria-label="Ta bort" data-tooltip="Ta bort"><span class="ms" style="font-size:20px;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20">delete</span></button><button class="btn-row-action" aria-label="Logga in som" data-tooltip="Logga in som"><span class="ms" style="font-size:20px;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20">switch_account</span></button><button class="btn-row-action" aria-label="Redigera" data-tooltip="Redigera"><span class="ms" style="font-size:20px;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20">edit</span></button></div><button class="btn-row-action" aria-label="Fler alternativ" data-tooltip="Fler alternativ"><span class="ms" style="font-size:20px;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20">more_horiz</span></button></div></td>
+        <td class="col-right-spacer"></td>
+        </tr>
+        <tr class="is-more-hidden">
+          <td>
+            <div class="user-name">Per Olofsson</div>
+            <div class="user-email">per.olofsson@bolagsnamn.se</div>
+          </td>
+          <td><span>Standard</span></td>
+          <td>Value</td>
+          <td>Value</td>
+          <td>Värde</td>
+          <td class="check-icon"><input type="checkbox" checked disabled /></td>
+          <td class="check-icon"><input type="checkbox" checked disabled /></td>
+          <td class="col-action"><div class="row-action-wrap"><div class="row-action-overlay"><button class="btn-row-action" aria-label="Ta bort" data-tooltip="Ta bort"><span class="ms" style="font-size:20px;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20">delete</span></button><button class="btn-row-action" aria-label="Logga in som" data-tooltip="Logga in som"><span class="ms" style="font-size:20px;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20">switch_account</span></button><button class="btn-row-action" aria-label="Redigera" data-tooltip="Redigera"><span class="ms" style="font-size:20px;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20">edit</span></button></div><button class="btn-row-action" aria-label="Fler alternativ" data-tooltip="Fler alternativ"><span class="ms" style="font-size:20px;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20">more_horiz</span></button></div></td>
+        <td class="col-right-spacer"></td>
+        </tr>
+        <tr class="is-more-hidden">
+          <td>
+            <div class="user-name">Rebecka Persson</div>
+            <div class="user-email">rebecka.persson@bolagsnamn.se</div>
+          </td>
+          <td><span>Administratör</span></td>
+          <td>Value</td>
+          <td>Value</td>
+          <td>Värde</td>
+          <td class="check-icon"><input type="checkbox" checked disabled /></td>
+          <td class="check-icon"><input type="checkbox" checked disabled /></td>
+          <td class="col-action"><div class="row-action-wrap"><div class="row-action-overlay"><button class="btn-row-action" aria-label="Ta bort" data-tooltip="Ta bort"><span class="ms" style="font-size:20px;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20">delete</span></button><button class="btn-row-action" aria-label="Logga in som" data-tooltip="Logga in som"><span class="ms" style="font-size:20px;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20">switch_account</span></button><button class="btn-row-action" aria-label="Redigera" data-tooltip="Redigera"><span class="ms" style="font-size:20px;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20">edit</span></button></div><button class="btn-row-action" aria-label="Fler alternativ" data-tooltip="Fler alternativ"><span class="ms" style="font-size:20px;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20">more_horiz</span></button></div></td>
+        <td class="col-right-spacer"></td>
+        </tr>
+        <tr class="is-more-hidden">
+          <td>
+            <div class="user-name">Stefan Qvist</div>
+            <div class="user-email">stefan.qvist@bolagsnamn.se</div>
+          </td>
+          <td><span>Standard</span></td>
+          <td>Value</td>
+          <td>Value</td>
+          <td>Värde</td>
+          <td class="check-icon"><input type="checkbox" checked disabled /></td>
+          <td class="check-icon"><input type="checkbox" checked disabled /></td>
+          <td class="col-action"><div class="row-action-wrap"><div class="row-action-overlay"><button class="btn-row-action" aria-label="Ta bort" data-tooltip="Ta bort"><span class="ms" style="font-size:20px;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20">delete</span></button><button class="btn-row-action" aria-label="Logga in som" data-tooltip="Logga in som"><span class="ms" style="font-size:20px;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20">switch_account</span></button><button class="btn-row-action" aria-label="Redigera" data-tooltip="Redigera"><span class="ms" style="font-size:20px;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20">edit</span></button></div><button class="btn-row-action" aria-label="Fler alternativ" data-tooltip="Fler alternativ"><span class="ms" style="font-size:20px;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20">more_horiz</span></button></div></td>
+        <td class="col-right-spacer"></td>
+        </tr>
+        <tr class="is-more-hidden">
+          <td>
+            <div class="user-name">Tove Rosén</div>
+            <div class="user-email">tove.rosen@bolagsnamn.se</div>
+          </td>
+          <td><span>Standard</span></td>
+          <td>Value</td>
+          <td>Value</td>
+          <td>Värde</td>
+          <td class="check-icon"><input type="checkbox" checked disabled /></td>
+          <td class="check-icon"><input type="checkbox" checked disabled /></td>
+          <td class="col-action"><div class="row-action-wrap"><div class="row-action-overlay"><button class="btn-row-action" aria-label="Ta bort" data-tooltip="Ta bort"><span class="ms" style="font-size:20px;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20">delete</span></button><button class="btn-row-action" aria-label="Logga in som" data-tooltip="Logga in som"><span class="ms" style="font-size:20px;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20">switch_account</span></button><button class="btn-row-action" aria-label="Redigera" data-tooltip="Redigera"><span class="ms" style="font-size:20px;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20">edit</span></button></div><button class="btn-row-action" aria-label="Fler alternativ" data-tooltip="Fler alternativ"><span class="ms" style="font-size:20px;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20">more_horiz</span></button></div></td>
+        <td class="col-right-spacer"></td>
+        </tr>
+        <tr class="is-more-hidden">
+          <td>
+            <div class="user-name">Ulf Sandberg</div>
+            <div class="user-email">ulf.sandberg@bolagsnamn.se</div>
+          </td>
+          <td><span>Standard</span></td>
+          <td>Value</td>
+          <td>Value</td>
+          <td>Värde</td>
+          <td class="check-icon"><input type="checkbox" checked disabled /></td>
+          <td class="check-icon"><input type="checkbox" checked disabled /></td>
+          <td class="col-action"><div class="row-action-wrap"><div class="row-action-overlay"><button class="btn-row-action" aria-label="Ta bort" data-tooltip="Ta bort"><span class="ms" style="font-size:20px;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20">delete</span></button><button class="btn-row-action" aria-label="Logga in som" data-tooltip="Logga in som"><span class="ms" style="font-size:20px;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20">switch_account</span></button><button class="btn-row-action" aria-label="Redigera" data-tooltip="Redigera"><span class="ms" style="font-size:20px;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20">edit</span></button></div><button class="btn-row-action" aria-label="Fler alternativ" data-tooltip="Fler alternativ"><span class="ms" style="font-size:20px;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20">more_horiz</span></button></div></td>
+        <td class="col-right-spacer"></td>
+        </tr>
+        <tr class="is-more-hidden">
+          <td>
+            <div class="user-name">Viktor Thulin</div>
+            <div class="user-email">viktor.thulin@bolagsnamn.se</div>
+          </td>
+          <td><span>Standard</span></td>
+          <td>Value</td>
+          <td>Value</td>
+          <td>Värde</td>
+          <td class="check-icon"><input type="checkbox" checked disabled /></td>
+          <td class="check-icon"><input type="checkbox" checked disabled /></td>
+          <td class="col-action"><div class="row-action-wrap"><div class="row-action-overlay"><button class="btn-row-action" aria-label="Ta bort" data-tooltip="Ta bort"><span class="ms" style="font-size:20px;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20">delete</span></button><button class="btn-row-action" aria-label="Logga in som" data-tooltip="Logga in som"><span class="ms" style="font-size:20px;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20">switch_account</span></button><button class="btn-row-action" aria-label="Redigera" data-tooltip="Redigera"><span class="ms" style="font-size:20px;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20">edit</span></button></div><button class="btn-row-action" aria-label="Fler alternativ" data-tooltip="Fler alternativ"><span class="ms" style="font-size:20px;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20">more_horiz</span></button></div></td>
+        <td class="col-right-spacer"></td>
+        </tr>
       </tbody>
     </table>
     </div>
@@ -3549,185 +3546,32 @@
     </div>
 
     <!-- Pagination -->
-    <div class="pagination-area">
-      <div class="pagination-inner">
-        <div class="pagination-top">
-          <p class="pagination-count">Visar 10 av 2010 Användare</p>
-          <div class="pagination-bar">
-            <div class="pagination-bar__track"></div>
-            <div class="pagination-bar__fill"></div>
-          </div>
+    <div class="pagination" id="pagination-users">
+      <div class="pagination__info">
+        <p class="pagination__count" aria-live="polite">Visar <span id="users-pagination-count">10</span> av <span id="users-pagination-total">30</span> användare</p>
+        <div class="pagination__progress" aria-hidden="true">
+          <div class="pagination__progress-bar" id="users-pagination-bar" style="width:0.5%"></div>
         </div>
-        <button class="show-more-btn">Visa fler användare</button>
       </div>
+      <button type="button" class="btn btn--secondary btn--md" id="users-show-more"><span class="btn__label">Visa fler användare</span></button>
     </div>
   </main>
 
-  <!-- ══ FAVOURITE STORE SECTION ═════════════════════════════ -->
-  <section class="fav-store-section">
-    <div class="fav-store">
-      <!-- Header -->
-      <div class="fav-store__header">
-        <h2 class="fav-store__title">Besök din hembutik i Borås</h2>
-        <p class="fav-store__desc">Besök din hembutik. Vi bjuder på kaffet! Det skulle vara ett stort nöje att välkomna dig till vår 5 200 m² butik i Borås! Där kan du kolla in verktygen vi saluför och vår kunniga personal är såklart redo att hjälpa dig.</p>
-      </div>
-      <!-- Image + Card -->
-      <div class="fav-store__body">
-        <div class="fav-store__image">
-          <img src="/images/butik-boras.jpg" alt="Butik Borås" />
-        </div>
-        <div class="fav-store__card">
-          <div class="fav-store__card-info">
-            <p class="fav-store__card-title">Öppettider Borås</p>
-            <div class="fav-store__info-group">
-              <div class="fav-store__status">
-                <span class="fav-store__status-dot"></span>
-                <div class="fav-store__status-row">
-                  <span>Öppet idag</span>
-                  <span>06:30 - 17:00</span>
-                </div>
-              </div>
-              <div class="fav-store__hours">
-                <div class="fav-store__hours-row">
-                  <span class="fav-store__hours-day">Mån - Fre</span>
-                  <span class="fav-store__hours-time">06:30 - 17:00</span>
-                </div>
-                <div class="fav-store__hours-row">
-                  <span class="fav-store__hours-day">Lör - Sön</span>
-                  <span class="fav-store__hours-time">Stängt</span>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="fav-store__card-actions">
-            <button class="fav-store__btn-primary">Besök butikssidan</button>
-            <button class="fav-store__btn-outline">
-              <span class="ms">directions</span>
-              Få vägbeskrivning
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <div class="page-divider"><div class="page-divider__line"></div></div>
-
-  <!-- ══ CONTACT SECTION ══════════════════════════════════════ -->
-  <section class="contact-section">
-    <div class="contact-card">
-      <!-- Left: Info -->
-      <div class="contact-info">
-        <div class="contact-info__header">
-          <h2 class="contact-info__title">Hur man kontaktar oss</h2>
-          <p class="contact-info__desc">Du är varmt välkommen att kontakta vår kundtjänst om du behöver hjälp med returer, reklamationer eller har övriga frågor kring ditt kundunika avtal.</p>
-        </div>
-
-        <div class="contact-links">
-          <span class="contact-link">
-            <span class="ms">chat</span>
-            Chatta
-          </span>
-          <div class="contact-divider-v"></div>
-          <span class="contact-link">
-            <span class="ms">mail</span>
-            kontakt@alligo.se
-          </span>
-          <div class="contact-divider-v"></div>
-          <span class="contact-link">
-            <span class="ms">phone_iphone</span>
-            020-71 20 10
-          </span>
-        </div>
-
-        <div class="avatars-group">
-          <div class="avatar--lg"><img src="/images/kundtjanst-1.png" alt="Kundtjänst" /></div>
-          <div class="avatar--lg"><img src="/images/kundtjanst-2.png" alt="Kundtjänst" /></div>
-          <div class="avatar--lg"><img src="/images/kundtjanst-3.png" alt="Kundtjänst" /></div>
-        </div>
-      </div>
-
-      <div class="contact-divider"></div>
-
-      <!-- Right: Collapsibles -->
-      <div class="collapsibles">
-        <div class="collapsible-wrap">
-          <div class="collapsible-item" onclick="toggleCollapsible(this)">
-            <div class="collapsible-item__left">
-              <span class="ms">schedule</span>
-              <span class="collapsible-item__label">Öppettider kundtjänst</span>
-            </div>
-            <div class="collapsible-item__chevron"><span class="ms">expand_more</span></div>
-          </div>
-          <div class="collapsible-item__content">
-            Måndag–fredag: 07:00–18:00<br>Lördag: 09:00–14:00<br>Söndag: Stängt
-          </div>
-        </div>
-        <div class="collapsible-wrap">
-          <div class="collapsible-item" onclick="toggleCollapsible(this)">
-            <div class="collapsible-item__left">
-              <span class="ms">perm_contact_calendar</span>
-              <span class="collapsible-item__label">Fler kontaktalternativ</span>
-            </div>
-            <div class="collapsible-item__chevron"><span class="ms">expand_more</span></div>
-          </div>
-          <div class="collapsible-item__content">
-            Chatt, e-post eller besök ett av våra varuhus. Vi finns här för att hjälpa dig.
-          </div>
-        </div>
-        <div class="collapsible-wrap">
-          <div class="collapsible-item" onclick="toggleCollapsible(this)">
-            <div class="collapsible-item__left">
-              <span class="ms">quiz</span>
-              <span class="collapsible-item__label">FAQ</span>
-            </div>
-            <div class="collapsible-item__chevron"><span class="ms">expand_more</span></div>
-          </div>
-          <div class="collapsible-item__content">
-            Hitta svar på de vanligaste frågorna om beställningar, leveranser och returer i vår FAQ.
-          </div>
-        </div>
-        <div class="collapsible-wrap">
-          <div class="collapsible-item" onclick="toggleCollapsible(this)">
-            <div class="collapsible-item__left">
-              <span class="ms">phone_callback</span>
-              <span class="collapsible-item__label">Ordna återuppringning</span>
-            </div>
-            <div class="collapsible-item__chevron"><span class="ms">expand_more</span></div>
-          </div>
-          <div class="collapsible-item__content">
-            Lämna ditt nummer så ringer vi upp dig inom 24 timmar under vardagar.
-          </div>
-        </div>
-        <div class="collapsible-wrap" style="border-bottom: none;">
-          <div class="collapsible-item" onclick="toggleCollapsible(this)">
-            <div class="collapsible-item__left">
-              <span class="ms">forum</span>
-              <span class="collapsible-item__label">Ge feedback</span>
-            </div>
-            <div class="collapsible-item__chevron"><span class="ms">expand_more</span></div>
-          </div>
-          <div class="collapsible-item__content">
-            Vi uppskattar din feedback! Berätta hur vi kan förbättra din upplevelse.
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
 </div><!-- /.page -->
 
-  <!-- ══ CTA BANNER ═══════════════════════════════════════════ -->
-  <section class="cta-banner">
-    <div class="cta-banner__text">
-      <h2 class="cta-banner__title">Ta steget – skapa företagskonto nu!</h2>
-      <p class="cta-banner__sub">Förenkla beställningar och följ upp alla inköp. Integrera e-handeln med ert system och handla var ni än är.</p>
-    </div>
-    <div class="cta-buttons">
-      <button class="btn-blank">Hitta närmaste butik</button>
-      <button class="btn-primary">Skapa företagskonto</button>
-    </div>
-  </section>
+  <!-- ══ PAGE END (global partial) ═══════════════════════════════
+       Innehåll: partials/page-end.html — enda källan för "Besök din hembutik"
+       + "Hur man kontaktar oss" (en section, .page-end). Redigera ENDAST där;
+       ändringen slår igenom i alla My Pages-sidor som inkluderar partialen.
+  ════════════════════════════════════════════════════════════ -->
+  <script>
+    document.write((function () {
+      var xhr = new XMLHttpRequest();
+      xhr.open('GET', '/mypages/partials/page-end.html?v=' + Date.now(), false);
+      xhr.send(null);
+      return xhr.responseText;
+    })());
+  </script>
 
   <!-- ══ SITE FOOTER (global partial) ═════════════════════════════════
        Innehåll: mypages/partials/footer.html — enda källan (single
@@ -4006,7 +3850,6 @@
     </div>
   </div>
 
-  <div class="tab-more__menu" id="tab-more-menu" hidden></div>
   <div class="nav-more__menu" id="nav-more-menu" hidden></div>
   <!-- ══ MAIN MENU DRAWER (global partial) ═══════════════════════
        Innehåll: partials/main-menu.html — enda källan (single
@@ -4048,11 +3891,7 @@
       'Roll 2': { begransad: false, sortiment: GRUND },
       'Roll 3': { begransad: true,  sortiment: ['Svarta kläder', 'Sotare', 'Skor', 'Handskar', 'Skyddsutrustning', 'Varselkläder', 'Regnkläder', 'Vinterkläder', 'Avdelning Syd', 'Avdelning Nord', 'Avdelning Väst', 'Verktyg', 'Belysning', 'Förbrukning'] }
     };
-    var PROJEKT = {
-      'Bygga bro':      { 'Brofäste A': ['Skor', 'Varselkläder'], 'Brofäste D': ['Skyddsutrustning', 'Handskar', 'Varselkläder'] },
-      'Tunnel Syd':     { 'Schakt 1': [], 'Schakt 2': ['Verktyg', 'Belysning'] },
-      'Kvarteret Eken': { 'Port 3': [], 'Lastkaj B': ['Förbrukning'] }
-    };
+    var PROJEKT = window.ECO_PROJEKT; /* shared mock data: partials/littera-data.js (loaded by the header partial) */
     var LITTERA = {};
     Object.keys(PROJEKT).forEach(function(p) {
       Object.keys(PROJEKT[p]).forEach(function(l) { LITTERA[l] = { projekt: p, sortiment: PROJEKT[p][l] }; });
@@ -4390,7 +4229,7 @@
 
     // ── Tab overflow menu ──────────────────────────────────────
     (function() {
-      const tabBar   = document.querySelector('.tab-bar');
+      const tabBar   = document.querySelector('.account-nav .tab-bar');   /* not the search panel's tab bar, which comes first in the DOM */
       const tabMore  = document.getElementById('tab-more');
       const moreBtn  = document.getElementById('tab-more-btn');
       const moreMenu = document.getElementById('tab-more-menu');
@@ -5344,8 +5183,26 @@
       { firstName:'Anders',    lastName:'Spång', sortimentsroll:'Roll 1',       email:'',                                     phone:'073-222 33 44', roll:'Standard',      anstallningsnr:'ANS-11002', saldo:'7 900.00 kr',  kostnadsstalle:'KST-3105', adress:'89012', butik:false, webb:false, budget:'Aktiv',   arsbudget:'24 000.00 kr', kategori:'El',            avdelning:'Produktion',    butikssaldo:'0.00 kr',      skapnummer:'D-14', skapsection:'D', personnummer:'19930618-8823' }
     ];
 
+    /* Demo: 20 extra generated users so "Visa fler användare" has something to load (10 at a time) */
+    (function() {
+      var fn = ['Bengt', 'Cecilia', 'David', 'Elin', 'Filip', 'Gunilla', 'Henrik', 'Ingrid', 'Johan', 'Karin', 'Lars', 'Maria', 'Nils', 'Olivia', 'Per', 'Rebecka', 'Stefan', 'Tove', 'Ulf', 'Viktor'], ln = ['Almqvist', 'Berglund', 'Carlsson', 'Dahl', 'Ekström', 'Forsberg', 'Granath', 'Hedlund', 'Isaksson', 'Jönsson', 'Karlsson', 'Lindgren', 'Magnusson', 'Nyberg', 'Olofsson', 'Persson', 'Qvist', 'Rosén', 'Sandberg', 'Thulin'];
+      for (var i = 0; i < 20; i++) {
+        var u = Object.assign({}, USERS[i % 10]);
+        u.firstName = fn[i]; u.lastName = ln[i];
+        u.email = fn[i].toLowerCase() + '.' + ln[i].toLowerCase().replace(/ö/g,'o').replace(/ä/g,'a').replace(/å/g,'a').replace(/é/g,'e') + '@bolagsnamn.se';
+        u.anstallningsnr = 'ANS-' + (10500 + i);
+        USERS.push(u);
+      }
+    })();
+
     var SEED_LITTERA = [['Brofäste A', 'Brofäste D'], ['Schakt 2'], [], ['Brofäste D', 'Port 3', 'Schakt 1'], ['Lastkaj B']];
     USERS.forEach(function(u, i) { u.littera = SEED_LITTERA[i % SEED_LITTERA.length]; });
+
+    /* The logged-in administrator (Stina) is the first user; her littera come from the shared mock data (partials/littera-data.js) */
+    USERS.unshift(Object.assign({}, USERS[1], {
+      firstName: 'Stina', lastName: 'Carlström', email: window.ECO_INLOGGAD.email, roll: 'Administratör',
+      anstallningsnr: 'ANS-10001', littera: window.ECO_INLOGGAD.littera.slice()
+    }));
 
     window._USERS = USERS;
 
@@ -6599,6 +6456,29 @@
     })();
   </script>
 
+<script>
+  /* "Visa fler användare": demo data, 10 users per step (table rows and mobile cards by index) */
+  (function() {
+    var STEP = 10, total = (window._USERS || []).length, visible = Math.min(STEP, total);
+    function apply() {
+      var rows = document.querySelectorAll('.users-table tbody tr');
+      var cards = document.querySelectorAll('#users-mobile-cards .user-card');
+      rows.forEach(function(r, i) { r.classList.toggle('is-more-hidden', i >= visible); });
+      cards.forEach(function(c, i) { c.classList.toggle('is-more-hidden', i >= visible); });
+      document.getElementById('users-pagination-total').textContent = total;
+      updatePagination('users', visible, total);
+    }
+    document.getElementById('users-show-more').addEventListener('click', function() {
+      var before = visible;
+      visible = Math.min(visible + STEP, total); apply();
+      var shown = function(list) { return [].slice.call(list, before, visible); };
+      revealPaginated(shown(document.querySelectorAll('.users-table tbody tr')));
+      revealPaginated(shown(document.querySelectorAll('#users-mobile-cards .user-card')));
+    });
+    apply();
+    window.addEventListener('load', apply); /* cards may be built after this script */
+  })();
+</script>
 <script src="/components/js/tooltip.js"></script>
 <script src="/components/js/select-menu.js"></script>
   <label class="scn-switch"><span>Scenario</span><select id="scn-select"></select></label>
