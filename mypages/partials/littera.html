@@ -1,7 +1,11 @@
 <!-- Littera session (prototype, mock data). Loaded by header.html. Does nothing until a "login" with littera access
-     is simulated (sessionStorage eco-login = 'littera', set by the scenario select on startsida.html).
-     eco-littera: absent = not chosen yet (dialog opens), '' = shop as usual, otherwise the littera name. -->
+     is simulated (localStorage eco-login = 'littera', set by the scenario select on startsida.html).
+     eco-littera: absent = not chosen yet (dialog opens), '' = shop as usual, otherwise the littera name.
+     First choice after login = centred dialog. Every later change ("Byt") = drawer from the right (same drawer rule as users.html). -->
 <link rel="stylesheet" href="/components/css/radio.css">
+<link rel="stylesheet" href="/components/css/button.css">
+<link rel="stylesheet" href="/components/css/list-item.css">
+<link rel="stylesheet" href="/eco-design-system/notifications.css">
 <script src="/mypages/partials/littera-data.js"></script>
 <style>
   .lit-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--dimension-spacing-space-4) var(--dimension-spacing-space-12); padding: var(--dimension-spacing-space-8) var(--dimension-spacing-space-16); background: var(--color-surface-raised-primary); border-bottom: 1px solid var(--color-border-primary); font-size: 14px; line-height: 20px; color: var(--color-text-primary); }
@@ -17,7 +21,8 @@
   .lit-dialog form > p { margin: 0 0 var(--dimension-spacing-space-16); font-size: 16px; line-height: 22px; color: var(--color-text-secondary); }
   .lit-dialog .form-radio-group { gap: var(--dimension-spacing-space-12); }
   .lit-dialog [role="group"] .form-radio-group { margin-top: var(--dimension-spacing-space-12); }
-  .lit-dialog__project { margin-top: var(--dimension-spacing-space-8); padding-top: var(--dimension-spacing-space-12); border-top: 1px solid var(--color-border-secondary); font-size: 14px; line-height: 20px; color: var(--color-text-secondary); }
+  .lit-dialog__project { margin-top: var(--dimension-spacing-space-8); padding-top: var(--dimension-spacing-space-12); border-top: 1px solid var(--color-border-secondary); font-size: 12px; line-height: 12px; letter-spacing: 0.48px; font-weight: 500; text-transform: uppercase; color: var(--color-text-secondary); } /* alt-label-sm */
+  @media (min-width: 769px) { .lit-dialog__project { font-size: 14px; line-height: 14px; letter-spacing: 0.56px; } }
   /* some pages carry a page-local .btn that resets the primary colours */
   .lit-dialog .btn { --btn-h: 40px; --btn-bg: var(--color-surface-action-1); --btn-fg: var(--color-text-action-primary-inverted); width: 100%; margin-top: var(--dimension-spacing-space-24); }
   @media (min-width: 769px) {
@@ -25,6 +30,67 @@
     .lit-dialog h2 { font-size: 20px; line-height: 24px; }
     .lit-dialog form > p { font-size: 17px; line-height: 24px; }
   }
+
+  /* Change drawer (after the first choice). Values: CLAUDE.md "Drawers" rule. */
+  .lit-drawer { position: fixed; inset: 0 0 0 auto; margin: 0; width: min(500px, 100%); max-width: 100%; height: 100dvh; max-height: none; padding: 0; border: 0; background: var(--color-surface-raised-primary); color: var(--color-text-primary); overflow: hidden; flex-direction: column; transform: translateX(100%); }
+  .lit-drawer[open] { display: flex; }
+  .lit-drawer.is-open { transform: translateX(0); box-shadow: var(--shadow-elevation-drawer-right); }
+  .lit-drawer::backdrop { background: var(--color-surface-opacity-black-20); opacity: 0; }
+  .lit-drawer.is-open::backdrop { opacity: 1; }
+  .lit-drawer__head { display: flex; align-items: center; justify-content: space-between; gap: var(--dimension-spacing-space-16); padding: var(--dimension-spacing-space-16) var(--dimension-spacing-space-24); flex-shrink: 0; position: relative; z-index: 1; }
+  .lit-drawer__head.is-elevated { box-shadow: var(--shadow-elevation-b-60); }
+  .lit-drawer__head .btn { --btn-h: 40px; }   /* below 769px the close button is btn--md (40px), from 769px btn--sm (also 40px) */
+  .lit-drawer__title { margin: 0; font-size: 22px; line-height: 22px; font-weight: 600; text-transform: uppercase; letter-spacing: 0; font-feature-settings: 'ss02' 1, 'ss03' 1; }
+  .lit-drawer__body { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: var(--dimension-spacing-space-16); padding: 0 var(--dimension-spacing-space-24) var(--dimension-spacing-space-24); }
+  .lit-drawer__body > p { margin: 0; font-size: 16px; line-height: 22px; color: var(--color-text-secondary); }
+  .lit-drawer__body .form-radio-group { gap: var(--dimension-spacing-space-12); }
+  .lit-drawer__foot { padding: var(--dimension-spacing-space-16) var(--dimension-spacing-space-24); flex-shrink: 0; position: relative; z-index: 1; background: var(--color-surface-raised-primary); box-shadow: var(--shadow-elevation-t-60); }
+  .lit-drawer__foot { display: flex; gap: var(--dimension-spacing-space-8); }
+  .lit-drawer__foot .btn { --btn-h: 48px; }
+  .lit-drawer__foot .btn:not(.btn--secondary, .btn--destructive, :disabled) { --btn-bg: var(--color-surface-action-1); --btn-fg: var(--color-text-action-primary-inverted); }
+  .lit-drawer__foot #lit-drawer-save { flex: 1; }
+  @media (min-width: 769px) {
+    .lit-drawer__head { padding: var(--dimension-spacing-space-24) var(--dimension-spacing-space-32); }
+    .lit-drawer__title { font-size: 26px; line-height: 26px; }
+    .lit-drawer__body { gap: var(--dimension-spacing-space-24); padding: 0 var(--dimension-spacing-space-32) var(--dimension-spacing-space-32); }
+    .lit-drawer__body > p { font-size: 17px; line-height: 24px; }
+    .lit-drawer__foot { padding: var(--dimension-spacing-space-24) var(--dimension-spacing-space-32); }
+    .lit-drawer__foot .btn { --btn-h: 40px; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .lit-drawer { transition: transform var(--duration-medium-3) var(--ease-decelerate-emphasized); }
+    .lit-drawer::backdrop { transition: opacity var(--duration-medium-2) var(--ease-standard); }
+    .lit-drawer__head { transition: box-shadow var(--duration-fast-3) var(--ease-standard); }
+  }
+
+  /* Radio part removed 2026-12-11: the card frame alone shows the chosen row (role=radio + aria-checked kept for assistive tech). */
+  /* Drawer list = same method as the store picker (store-picker.html .sp-card, Figma 5818:142982): framed cards, hover border-hover, chosen = 2px border-selected frame,
+     focus ring outside. Content is a List Item with its radio kept for now. Choosing only selects; "Byt" confirms. */
+  .lit-drawer__list { display: flex; flex-direction: column; gap: var(--dimension-spacing-space-8); }
+  .lit-drawer__list [role=group] { display: flex; flex-direction: column; gap: var(--dimension-spacing-space-8); }
+  .lit-drawer__project { margin-top: var(--dimension-spacing-space-8); font-size: 12px; line-height: 12px; letter-spacing: 0.48px; font-weight: 500; text-transform: uppercase; color: var(--color-text-secondary); } /* alt-label-sm */
+  @media (min-width: 769px) { .lit-drawer__project { font-size: 14px; line-height: 14px; letter-spacing: 0.56px; } }
+  .lit-row { position: relative; padding: var(--dimension-spacing-space-16); background: var(--color-surface-raised-primary); border: 1px solid var(--color-border-primary); cursor: pointer; }
+  .lit-row:hover { border-color: var(--color-border-hover); }
+  .lit-row.is-selected, .lit-row.is-selected:hover { border-color: var(--color-border-selected); box-shadow: inset 0 0 0 1px var(--color-border-selected); }
+  .lit-row:has(.list-item:focus-visible) { outline: 2px solid var(--color-border-focus); outline-offset: 2px; }
+  .lit-row .list-item { outline: 0; }
+  .lit-row .list-item::after { content: ''; position: absolute; inset: 0; } /* the whole card is the radio */
+  .lit-row .list-item__label { font-weight: 600; }
+  /* micro-animations (eco-motion tokens; off under reduced motion, see below) */
+  .lit-row { transition: border-color var(--duration-fast-1) var(--ease-standard), box-shadow var(--duration-fast-1) var(--ease-standard); }
+  .lit-row .list-item .list-item__radio { position: relative; background-image: none; transition: border-color var(--duration-fast-1) var(--ease-standard); } /* dot drawn below so it can scale in */
+  .lit-row .list-item__radio::after { content: ''; position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: var(--color-surface-100); transform: scale(0); transition: transform var(--duration-fast-2) var(--ease-decelerate-emphasized); }
+  .lit-row .list-item[aria-checked="true"] .list-item__radio::after { transform: scale(1); }
+  /* change warning: sits under the chosen card, grows open */
+  .lit-warn { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows var(--duration-fast-3) var(--ease-decelerate-emphasized), opacity var(--duration-fast-3) var(--ease-decelerate-emphasized); }
+  .lit-warn.is-in { grid-template-rows: 1fr; opacity: 1; }
+  .lit-warn > div { overflow: hidden; min-height: 0; }
+  .lit-warn[hidden] { display: none; }
+  /* text swap on a changed context (bar, start page card) */
+  @keyframes eco-swap-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  .eco-swap-in { animation: eco-swap-in var(--duration-fast-3) var(--ease-decelerate-emphasized); }
+  @media (prefers-reduced-motion: reduce) { .lit-row, .lit-row .list-item__radio, .lit-row .list-item__radio::after, .lit-warn { transition: none; } .eco-swap-in { animation: none; } }
 </style>
 
 <div class="lit-bar" id="lit-bar" role="status" hidden>
@@ -41,6 +107,18 @@
   </form>
 </dialog>
 
+<dialog class="lit-drawer" id="lit-drawer" aria-labelledby="lit-drawer-title">
+  <div class="lit-drawer__head" id="lit-drawer-head">
+    <h2 class="lit-drawer__title" id="lit-drawer-title">Byt littera</h2>
+    <button type="button" class="btn btn--blank btn--sm btn--icon" id="lit-drawer-close" aria-label="Stäng"><span class="btn__icon" aria-hidden="true">close</span></button>
+  </div>
+  <div class="lit-drawer__body" id="lit-drawer-body">
+    <p>Handlar du mot ett littera gäller inställningarna för det littera.</p>
+    <div class="lit-drawer__list" id="lit-drawer-options" role="radiogroup" aria-label="Hur vill du handla?"></div>
+  </div>
+  <div class="lit-drawer__foot"><button type="button" class="btn btn--secondary btn--sm" id="lit-drawer-cancel"><span class="btn__label">Avbryt</span></button><button type="button" class="btn btn--primary btn--sm" id="lit-drawer-save" disabled><span class="btn__label">Byt</span></button></div>
+</dialog>
+
 <script>
 (function () {
   /* Same mock data as users.html. The dialog offers only the littera the logged-in user may use (OSD-01-02). */
@@ -51,53 +129,152 @@
       (PROJECTS[p] = PROJECTS[p] || {})[l] = window.ECO_PROJEKT[p][l];
     });
   });
-  var dialog = document.getElementById('lit-dialog'), bar = document.getElementById('lit-bar');
-  var projectOf = {};
+  var dialog = document.getElementById('lit-dialog'), bar = document.getElementById('lit-bar'), drawer = document.getElementById('lit-drawer');
 
-  function radio(value, label, hint) {
-    return '<div class="form-radio-field"><label class="form-radio-item"><input type="radio" name="lit" value="' + value + '"><span>' + label + '</span></label>' +
+  var projectOf = {};
+  Object.keys(PROJECTS).forEach(function (p) { Object.keys(PROJECTS[p]).forEach(function (l) { projectOf[l] = p; }); });
+
+  /* One list of options for both surfaces; prefix keeps ids and radio names apart. */
+  function radio(name, value, label, hint) {
+    return '<div class="form-radio-field"><label class="form-radio-item"><input type="radio" name="' + name + '" value="' + value + '"><span>' + label + '</span></label>' +
       '<p class="form-radio-message">' + hint + '</p></div>';
   }
-  document.getElementById('lit-options').innerHTML = '<legend class="sr-only" style="position:absolute;clip-path:inset(50%)">Hur vill du handla?</legend>' +
-    radio('', 'Handla som vanligt', 'Företagets vanliga inställningar') +
+  function options(prefix) {
+    return '<legend class="sr-only" style="position:absolute;clip-path:inset(50%)">Hur vill du handla?</legend>' +
+      radio(prefix, '', 'Handla som vanligt', 'Företagets vanliga inställningar') +
+      Object.keys(PROJECTS).map(function (p) {
+        var gid = prefix + '-g-' + p.replace(/\W+/g, '-');
+        return '<div role="group" aria-labelledby="' + gid + '"><div class="lit-dialog__project" id="' + gid + '">Projekt: ' + p + '</div><div class="form-radio-group">' + Object.keys(PROJECTS[p]).map(function (l) {
+          return radio(prefix, l, l, PROJECTS[p][l].length ? 'Webbsortiment: ' + PROJECTS[p][l].join(', ') : 'Inget eget webbsortiment');
+        }).join('') + '</div></div>';
+      }).join('');
+  }
+  document.getElementById('lit-options').innerHTML = options('lit');
+  /* Drawer: List Item rows, radio part kept (state by aria-checked) */
+  function row(value, label, hint) {
+    return '<div class="lit-row"><div class="list-item" role="radio" aria-checked="false" tabindex="-1" data-value="' + value + '"><span class="list-item__fill">' +
+      '<span class="list-item__text"><span class="list-item__label">' + label + '</span><span class="list-item__support">' + hint + '</span></span></span></div></div>';
+  }
+  document.getElementById('lit-drawer-options').innerHTML =
+    row('', 'Handla som vanligt', 'Företagets vanliga inställningar') +
     Object.keys(PROJECTS).map(function (p) {
-      var gid = 'lit-g-' + p.replace(/\W+/g, '-');
-      return '<div role="group" aria-labelledby="' + gid + '"><div class="lit-dialog__project" id="' + gid + '">Projekt: ' + p + '</div><div class="form-radio-group">' + Object.keys(PROJECTS[p]).map(function (l) {
-        projectOf[l] = p;
-        return radio(l, l, PROJECTS[p][l].length ? 'Webbsortiment: ' + PROJECTS[p][l].join(', ') : 'Inget eget webbsortiment');
-      }).join('') + '</div></div>';
+      var gid = 'litd-g-' + p.replace(/\W+/g, '-');
+      return '<div role="group" aria-labelledby="' + gid + '"><div class="lit-drawer__project" id="' + gid + '">Projekt: ' + p + '</div>' + Object.keys(PROJECTS[p]).map(function (l) {
+        return row(l, l, PROJECTS[p][l].length ? 'Webbsortiment: ' + PROJECTS[p][l].join(', ') : 'Inget eget webbsortiment');
+      }).join('') + '</div>';
     }).join('');
+  var items = [].slice.call(document.querySelectorAll('#lit-drawer-options [role=radio]'));
+  var warn = document.createElement('div'); warn.className = 'lit-warn'; warn.hidden = true;
+  warn.innerHTML = '<div><div class="inline-notification inline-notification--warning inline-notification--strong" role="alert"><div class="inline-notification__base"><div class="inline-notification__left-border"></div><div class="inline-notification__container"><div class="inline-notification__inner"><div class="inline-notification__header"><span class="material-symbols-outlined inline-notification__icon" aria-hidden="true">warning</span><p class="inline-notification__text"><span class="inline-notification__title">Varukorgen töms:</span> <span id="lit-warn-text"></span></p></div></div></div></div></div></div>';
+  var saveBtn = document.getElementById('lit-drawer-save'), cartCount = function () { return window.ECO_MINICART ? window.ECO_MINICART.items().length : 0; };
+  /* Byt needs a new choice; with articles in the cart the warning shows by the new choice and the button turns Destructive (OSD-02-03) */
+  function sync() {
+    var changed = picked() !== current(), n = cartCount(), on = changed && n > 0, chosenRow = items.filter(function (i) { return i.getAttribute('aria-checked') === 'true'; })[0];
+    saveBtn.disabled = !changed;
+    saveBtn.classList.toggle('btn--destructive', on); saveBtn.classList.toggle('btn--primary', !on);
+    saveBtn.querySelector('.btn__label').textContent = on ? 'Töm och byt' : 'Byt';
+    if (on) {
+      warn.querySelector('#lit-warn-text').textContent = n + (n === 1 ? ' artikel' : ' artiklar') + ' i varukorgen tas bort när du byter, eftersom priser, sortiment och leveransalternativ följer den nya kontexten. Det går inte att ångra.';
+      var host = chosenRow.closest('.lit-row');
+      if (warn.previousElementSibling !== host) { warn.classList.remove('is-in'); host.after(warn); }
+      warn.hidden = false; void warn.offsetHeight; warn.classList.add('is-in');
+    } else if (!warn.hidden) {
+      warn.classList.remove('is-in');
+      setTimeout(function () { if (!warn.classList.contains('is-in')) warn.hidden = true; }, 220);
+    }
+  }
+  function pick(el, focus) {
+    items.forEach(function (i) { var on = i === el; i.setAttribute('aria-checked', on); i.tabIndex = on ? 0 : -1; i.closest('.lit-row').classList.toggle('is-selected', on); });
+    sync();
+    if (focus) el.focus();
+  }
+  function picked() { var h = items.filter(function (i) { return i.getAttribute('aria-checked') === 'true'; })[0]; return h ? h.dataset.value : ''; }
+  items.forEach(function (i) { i.closest('.lit-row').addEventListener('click', function () { pick(i, true); }); });
+  document.getElementById('lit-drawer-options').addEventListener('keydown', function (e) {
+    var i = items.indexOf(document.activeElement); if (i < 0) return;
+    var d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+    if (d) { e.preventDefault(); pick(items[(i + d + items.length) % items.length], true); }
+    else if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); pick(items[i], true); }
+  });
 
   function render() {
-    var access = sessionStorage.getItem('eco-login') === 'littera';
-    var chosen = sessionStorage.getItem('eco-littera') || '';
+    var access = localStorage.getItem('eco-login') === 'littera';
+    var chosen = localStorage.getItem('eco-littera') || '';
     bar.hidden = !access;
-    document.getElementById('lit-bar-text').innerHTML = projectOf[chosen]
+    var barEl = document.getElementById('lit-bar-text'), prevBar = barEl.innerHTML;
+    barEl.innerHTML = projectOf[chosen]
       ? 'Littera: <strong>' + chosen + '</strong> <span class="lit-bar__project">· ' + projectOf[chosen] + '</span>'
       : 'Du handlar som vanligt';
+    if (prevBar && prevBar !== barEl.innerHTML) { barEl.classList.remove('eco-swap-in'); void barEl.offsetWidth; barEl.classList.add('eco-swap-in'); }
     document.dispatchEvent(new CustomEvent('eco-littera-change', { detail: { access: access, littera: projectOf[chosen] ? chosen : '', project: projectOf[chosen] || '' } }));
   }
+  function current() { var c = localStorage.getItem('eco-littera') || ''; return projectOf[c] ? c : ''; }
+  function setChoice(v) { localStorage.setItem('eco-littera', v); render(); }
+  /* Changing context with articles in the cart needs a confirmation: the cart is emptied (OSD-02-03). Empty cart: switch at once (OSD-02-05). */
+  function applyChoice(v, fromDrawer) {
+    if (v === current() && localStorage.getItem('eco-littera') !== null) return;
+    var n = window.ECO_MINICART ? window.ECO_MINICART.items().length : 0;
+    if (fromDrawer || !n || v === current()) { if (fromDrawer && n) window.ECO_MINICART.clear(); setChoice(v); if (fromDrawer && window.ECO_N) window.ECO_N.showEcomToast({ variant: 'info', name: v ? 'Littera ' + v : 'Handla som vanligt', text: 'gäller nu.' + (n ? ' Varukorgen är tömd.' : '') }); return; }
+    var what = v ? 'byta till ' + v : 'handla som vanligt';
+    var title = 'Töm varukorgen och ' + what + '?';
+    var body = 'Din varukorg har ' + n + (n === 1 ? ' artikel' : ' artiklar') + '. Priser, sortiment och leveransalternativ följer den nya kontexten, så varukorgen töms när du byter. Det går inte att ångra.';
+    function go() { window.ECO_MINICART.clear(); setChoice(v); }
+    if (window.ECO_N) window.ECO_N.openModal({ title: title, body: body, cancel: 'Avbryt', confirm: 'Töm och byt', destructive: true, onConfirm: go });
+    else if (window.confirm(title + '\n\n' + body)) go();   /* pages without notifications.js */
+  }
+  /* First choice after login: the centred dialog. Any later change: the drawer. */
   function open() {
-    var chosen = sessionStorage.getItem('eco-littera') || '';
-    dialog.querySelectorAll('input').forEach(function (i) { i.checked = i.value === (projectOf[chosen] ? chosen : ''); });
+    if (localStorage.getItem('eco-littera') === null) { openDialog(); } else { openDrawer(); }
+  }
+  function openDialog() {
+    dialog.querySelectorAll('input').forEach(function (i) { i.checked = i.value === current(); });
     dialog.returnValue = '';
     dialog.showModal();
   }
+  function openDrawer() {
+    pick(items.filter(function (i) { return i.dataset.value === current(); })[0] || items[0], false);
+    drawer.showModal();
+    document.getElementById('lit-drawer-body').scrollTop = 0;
+    requestAnimationFrame(function () { requestAnimationFrame(function () { drawer.classList.add('is-open'); }); });
+  }
+  function closeDrawer(after) {
+    if (!drawer.open) return;
+    drawer.classList.remove('is-open');
+    var done = false;
+    function end() { if (done) return; done = true; drawer.removeEventListener('transitionend', onEnd); drawer.close(); if (typeof after === 'function') after(); }
+    function onEnd(e) { if (e.target === drawer && e.propertyName === 'transform') end(); }
+    drawer.addEventListener('transitionend', onEnd);
+    setTimeout(end, 500);   /* reduced motion: no transition runs */
+  }
+  drawer.addEventListener('cancel', function (e) { e.preventDefault(); closeDrawer(); });   /* Esc */
+  drawer.addEventListener('click', function (e) { if (e.target === drawer) closeDrawer(); });   /* backdrop */
+  document.getElementById('lit-drawer-close').addEventListener('click', function () { closeDrawer(); });
+  document.getElementById('lit-drawer-cancel').addEventListener('click', function () { closeDrawer(); });
+  saveBtn.addEventListener('click', function () {
+    var v = picked();
+    if (v === current()) return;
+    closeDrawer(function () { applyChoice(v, true); });   /* the warning was shown inline in the drawer */
+  });
+
+  document.getElementById('lit-drawer-body').addEventListener('scroll', function () {
+    document.getElementById('lit-drawer-head').classList.toggle('is-elevated', this.scrollTop > 0);
+  });
   /* Esc keeps the current choice; on first login that is "as usual". */
   dialog.addEventListener('close', function () {
-    var picked = dialog.returnValue === 'ok' && dialog.querySelector('input:checked');
-    sessionStorage.setItem('eco-littera', picked ? picked.value : (sessionStorage.getItem('eco-littera') || ''));
-    render();
+    var chosen = dialog.returnValue === 'ok' && dialog.querySelector('input:checked');
+    applyChoice(chosen ? chosen.value : (localStorage.getItem('eco-littera') || ''));
   });
   document.getElementById('lit-bar-change').addEventListener('click', open);
 
   window.ECO_LITTERA = {
     open: open,
-    state: function () { var c = sessionStorage.getItem('eco-littera') || ''; return { access: sessionStorage.getItem('eco-login') === 'littera', littera: projectOf[c] ? c : '', project: projectOf[c] || '' }; },
-    login: function (type) { sessionStorage.setItem('eco-login', type); sessionStorage.removeItem('eco-littera'); render(); if (type === 'littera') open(); }
+    state: function () { var c = localStorage.getItem('eco-littera') || ''; return { access: localStorage.getItem('eco-login') === 'littera', littera: projectOf[c] ? c : '', project: projectOf[c] || '' }; },
+    login: function (type) { localStorage.setItem('eco-login', type); localStorage.removeItem('eco-littera'); render(); if (type === 'littera') open(); }
   };
   render();
-  if (sessionStorage.getItem('eco-login') === 'littera' && sessionStorage.getItem('eco-littera') === null) {
+  /* Another tab changed login or littera: follow it live (the event fires only in the other tabs) */
+  window.addEventListener('storage', function (e) { if (e.key === 'eco-login' || e.key === 'eco-littera' || e.key === null) render(); });
+  if (localStorage.getItem('eco-login') === 'littera' &&localStorage.getItem('eco-littera') === null) {
     document.addEventListener('DOMContentLoaded', open);
   }
 })();

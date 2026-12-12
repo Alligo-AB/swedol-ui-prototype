@@ -339,7 +339,8 @@
     .roll-cell { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
     fieldset.littera { border: 0; margin: 0; padding: 0; min-width: 0; }
     .littera__group { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; margin-top: 16px; }
-    .littera__projekt { font-size: 14px; line-height: 20px; color: var(--color-text-secondary); }
+    .littera__projekt { font-size: 12px; line-height: 12px; letter-spacing: 0.48px; font-weight: 500; text-transform: uppercase; color: var(--color-text-secondary); } /* alt-label-sm */
+    @media (min-width: 769px) { .littera__projekt { font-size: 14px; line-height: 14px; letter-spacing: 0.56px; } }
     .littera__sortiment { margin: 8px 0 0 32px; }
     .littera__fold { display: grid; grid-template-rows: 0fr; visibility: hidden; }
     .littera__fold > div { overflow: hidden; min-height: 0; }
@@ -5201,7 +5202,11 @@
     /* The logged-in administrator (Stina) is the first user; her littera come from the shared mock data (partials/littera-data.js) */
     USERS.unshift(Object.assign({}, USERS[1], {
       firstName: 'Stina', lastName: 'Carlström', email: window.ECO_INLOGGAD.email, roll: 'Administratör',
-      anstallningsnr: 'ANS-10001', littera: window.ECO_INLOGGAD.littera.slice()
+      anstallningsnr: 'ANS-10001', littera: window.ECO_INLOGGAD.littera.slice(),
+      /* own mock values, not copied from Alexander */
+      sortimentsroll: 'Roll 3', phone: '070-512 34 90', saldo: '18 400.00 kr', kostnadsstalle: 'KST-1010', adress: '12345',
+      budget: 'Aktiv', arsbudget: '42 000.00 kr', kategori: 'Bygg', avdelning: 'Administration', butikssaldo: '14 250.00 kr',
+      skapnummer: 'A-01', skapsection: 'A', personnummer: '19820309-4127'
     }));
 
     window._USERS = USERS;

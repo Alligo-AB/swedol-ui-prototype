@@ -1,16 +1,16 @@
-# Graph Report - swedol-ui-prototype  (2026-12-10)
+# Graph Report - swedol-ui-prototype  (2026-12-11)
 
 ## Corpus Check
-- 447 files · ~2,726,715 words
+- 447 files · ~2,725,586 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 4284 nodes · 4985 edges · 395 communities (351 shown, 28 thin omitted)
+- 4285 nodes · 4986 edges · 394 communities (351 shown, 28 thin omitted)
 - Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 126 edges (avg confidence: 0.83)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `3e47ee81`
+- Built from commit: `025d8ed7`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -64,7 +64,7 @@
 - Pagination component
 - switch.js
 - Feature comparison with role tiers page
-- segment-control.html
+- menu.css
 - link_large
 - hero_button_iso.py
 - gen_links_guide.py
@@ -165,7 +165,7 @@
 - Fallback strategies
 - Build a toolbar
 - Custom text decorations
-- tooltip.js
+- tooltip.html
 - Summarizer
 - Translator
 - Running parallel computations on the GPU
@@ -392,7 +392,7 @@
 - mypages.md
 - pdp.md
 - pdp-sticky.md
-- pdp-stock-replacement.md
+- PDP stock scenarios, store stock, Köp & Hämta, replacement product
 - search-header.md
 
 ## God Nodes (most connected - your core abstractions)
@@ -474,7 +474,7 @@
 - **Användare page versions** — mypages_users, mypages_users_v1, mypages_users_dashboard [INFERRED 0.85]
 - **Användare page versions** — mypages_users, mypages_users_v1, mypages_users_dashboard [INFERRED 0.85]
 
-## Communities (395 total, 28 thin omitted)
+## Communities (394 total, 28 thin omitted)
 
 ### Community 0 - "on-site-delivery-sammanfattning.md"
 Cohesion: 0.05
@@ -485,8 +485,8 @@ Cohesion: 0.10
 Nodes (21): anat(), cap(), dont(), half(), img(), layout(), lobj(), mitem() (+13 more)
 
 ### Community 2 - "pageNav"
-Cohesion: 0.15
-Nodes (15): pageNav(), offset(), onScroll(), pick(), pos(), spy(), vH(), vTop() (+7 more)
+Cohesion: 0.13
+Nodes (16): pageNav(), offset(), onScroll(), pick(), pos(), setCurrent(), spy(), vH() (+8 more)
 
 ### Community 3 - "Persona 2 – Lars, senior snickare och arbetsledare (kundtyp *Effektivitet och säkerhet*)"
 Cohesion: 0.04
@@ -664,9 +664,9 @@ Nodes (3): ARROW, mount(), SW
 Cohesion: 0.50
 Nodes (5): Role tier comparison (Standard vs Administrator), Feature comparison page (permission levels), Feature comparison with role tiers page, Feature comparison roles (backup), Erbjudandedagar campaign page
 
-### Community 49 - "segment-control.html"
-Cohesion: 0.42
-Nodes (7): pill-segment-control.css, init(), move(), ECO Pill segment control component, Pill segment control: Code, Pill segment control: Specifications, Pill segment control (old docs page)
+### Community 49 - "menu.css"
+Cohesion: 0.26
+Nodes (10): menu.css, range.css, Banner: Code (docs page), modal-code.html docs page, Modal component, modal-specifications.html docs page, Input (old docs page), Menu (old docs page) (+2 more)
 
 ### Community 50 - "link_large"
 Cohesion: 0.33
@@ -773,8 +773,8 @@ Cohesion: 0.27
 Nodes (9): ARROW, CARET, flat(), G, GW(), lay(), LINES, mount() (+1 more)
 
 ### Community 91 - "docs.css"
-Cohesion: 0.11
-Nodes (28): action-link.css, inline-link.css, list-item.css, notifications.css, pagination.css, role-tier.css, docs.css, Divider (old docs page) (+20 more)
+Cohesion: 0.12
+Nodes (24): action-link.css, inline-link.css, list-item.css, notifications.css, pagination.css, role-tier.css, docs.css, Divider (old docs page) (+16 more)
 
 ### Community 92 - "build-docs.mjs"
 Cohesion: 0.29
@@ -905,7 +905,7 @@ Cohesion: 0.83
 Nodes (3): init(), limits(), sync()
 
 ### Community 133 - "js/tabs.js"
-Cohesion: 0.11
+Cohesion: 0.12
 Nodes (34): switch.css, textarea.css, tile-link.css, choose(), close(), holder(), leave(), openMenu() (+26 more)
 
 ### Community 134 - "Dark mode"
@@ -921,8 +921,8 @@ Cohesion: 0.08
 Nodes (23): Agentic JavaScript Tools, API Notes, Cancelling in-flight executions, Controlling cross-origin tool exposure with `exposedTo`, Declaring Return Values with `outputSchema`, Defining Parameters, Discovering available tools with `getTools()`, Execution Patterns (+15 more)
 
 ### Community 137 - "input.css"
-Cohesion: 0.29
-Nodes (20): badge.css, button.css, divider.css, input.css, radio.css, select.css, tabs.css, Badge (docs page) (+12 more)
+Cohesion: 0.33
+Nodes (17): badge.css, button.css, divider.css, input.css, radio.css, select.css, tabs.css, Badge (docs page) (+9 more)
 
 ### Community 138 - "CSS: Modern Architecture"
 Cohesion: 0.09
@@ -973,8 +973,8 @@ Cohesion: 0.11
 Nodes (17): Basic markup, Fades, or shadows on any background: `IntersectionObserver`, Fading the edges, Fallback strategies, Fallbacks & browser support for focusgroup, Fallbacks & browser support for `hidden=until-found`, Fallbacks & browser support for `interpolate-size`, Fallbacks & browser support for scroll-driven animations (+9 more)
 
 ### Community 150 - "collapsible-specifications.html"
-Cohesion: 0.42
-Nodes (5): components/css/collapsible.css, components/js/collapsible.js, Storyblok collapsible widget, section.css, Collapsible: Code (docs page)
+Cohesion: 0.26
+Nodes (6): components/css/collapsible.css, components/js/collapsible.js, Storyblok collapsible widget, section.css, Collapsible: Code (docs page), Collapsible
 
 ### Community 151 - "Design review: Modal (AE-3543)"
 Cohesion: 0.11
@@ -1008,9 +1008,9 @@ Nodes (15): Action buttons and feedback, Build a toolbar, Fallback strategies, F
 Cohesion: 0.12
 Nodes (15): Border area, Border shape, Choose a technique, Control where the line is skipped, Custom text decorations, Draw a custom line with a pseudo-element, Fallback Strategies, Ink skipping (+7 more)
 
-### Community 159 - "tooltip.js"
-Cohesion: 0.46
-Nodes (6): alignSide(), globalTip(), needsFlip(), placeWrap(), safeTop(), show()
+### Community 159 - "tooltip.html"
+Cohesion: 0.30
+Nodes (10): alignSide(), globalTip(), needsFlip(), placeWrap(), safeTop(), show(), Tooltip: Code, Tooltip: Specifications (+2 more)
 
 ### Community 160 - "Summarizer"
 Cohesion: 0.13
@@ -1394,7 +1394,7 @@ Nodes (8): Adjacent Element SVG Masking, Direct Element SVG Masking, Fallback st
 
 ### Community 255 - "toast.html"
 Cohesion: 0.15
-Nodes (18): menu.css, range.css, init(), ECO Toast component, ECO E-Com Toast component, Banner: Code (docs page), modal-code.html docs page, Modal component (+10 more)
+Nodes (16): pill-segment-control.css, init(), move(), init(), ECO Pill segment control component, ECO Toast component, ECO E-Com Toast component, Pill segment control: Code (+8 more)
 
 ### Community 256 - "Animate to Intrinsic Sizes"
 Cohesion: 0.25
@@ -1818,7 +1818,7 @@ Nodes (3): Accessibility considerations, Fallback strategies, Platform Controls 
 
 ### Community 365 - "Doc page generator (gen/)"
 Cohesion: 0.17
-Nodes (11): Doc page generator (gen/), Colors, Shadows &amp; Elevation, Motion, Foundations, Typography, Button, Checkbox (+3 more)
+Nodes (11): Doc page generator (gen/), Colors, Shadows &amp; Elevation, Motion, Foundations, Typography, Banner, Checkbox (+3 more)
 
 ### Community 366 - "Design review round 2: ECO Notifications: Toast (AE-3542)"
 Cohesion: 0.14
@@ -1901,4 +1901,4 @@ _Questions this graph is uniquely positioned to answer:_
 - **Should `gen_ah_group_card_widget.py` be split into smaller, more focused modules?**
   _Cohesion score 0.10256410256410256 - nodes in this community are weakly interconnected._
 - **Should `pageNav` be split into smaller, more focused modules?**
-  _Cohesion score 0.14761904761904762 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.13438735177865613 - nodes in this community are weakly interconnected._

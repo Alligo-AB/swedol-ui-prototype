@@ -49,3 +49,8 @@ Moved out of CLAUDE.md 2026-12-10 unchanged (history notes, newest last). Update
 **Utgående, slut everywhere (2026-12-07):** `utgaende-centrallager` on `pdp.html` is now sold out centrally AND in every store (`noStores`), with a disabled "Utgått" button. It replaces the earlier "knapp på (Figma)" variant of that scenario.
 
 **Utgående motion (2026-12-07):** on `pdp.html` "se ersättare" gives the replacement card a 2px `border-selected` ring for 1.6s (off under reduced motion). A sticky line fade and button label cross-fade on variant change were built and removed the same day: the sticky bar is hidden while a variant is chosen, so nobody saw them.
+
+## Scenario comments (2026-12-11)
+- Button **disabled** (label "Lägg i varukorgen", was "Utgått"): `utgaende-ingen`, `utgaende-ksl-lager`, `utgaende-ksl`, `utgaende-ksl-slut` (was btnOn), and all three `butiksartikel*` (label "Butiksartikel"). Disabled closing items show no "Slut på centrallagret" line.
+- Button **"Beställ"** (`order`): `butik-lev`, `ksl-extern`. `ksl-extern` also drops the "Kundunikt lager: 10 320 st" sticky line (`noWebLine`).
+- Store-only: button no longer opens the store list; the "Välj butik / Tillgänglig i N butiker" link in the sticky bar is the way (checked: opens the drawer with a real click).

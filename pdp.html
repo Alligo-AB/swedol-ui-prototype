@@ -4351,6 +4351,7 @@
       var hoursToday = ED.hoursToday;
       window.PDP_HOURS_TEXT = function (x) { var t = hoursToday(x); return t === 'Stängt' ? 'Stängt idag' : 'Öppet idag: Kl. ' + t; };
       window.PDP_STORE = sel; window.PDP_STOCK_AT = stockAt;
+      if (window.ECO_STORE && ECO_STORE.get()) window.PDP_PICKED = 1;   /* a store already chosen in the header counts as picked: store-only items show it too */
       window.PDP_NOSTOCK = function (r) { r = r || row(); var n = S.filter(function (x) { return x !== window.PDP_STORE && stockAt(x, r) > 0; }).length; return n ? 'Ej i lager, finns i ' + n + (n === 1 ? ' annan butik' : ' andra butiker') : 'Ej i lager'; };
       function refreshStock() {
         var r = row(); S.forEach(function (x) { x.stock = stockAt(x, r); });
@@ -4358,6 +4359,7 @@
         var a = el('pdp-stores-link'); if (a && r) a.querySelector('.action-link__label').textContent = 'Tillgänglig i ' + S.filter(function (x) { return x.stock > 0; }).length + ' butiker';
       }
       window.PDP_STORES_REFRESH = refreshStock;
+      window.PDP_NSTORES = function () { var l = document.querySelector('#pdp-stores-link .action-link__label'), m = l && l.textContent.match(/\d+/); return m ? m[0] : '12'; };   /* one store count for the link and the "finns i N butiker" lines */
       window.PDP_STOCK_MAP = function (r) { var m = {}; S.forEach(function (x) { m[x.name] = stockAt(x, r); }); return m; };   /* stock per store for one variant: the cart page picks up from it */
       refreshStock();
       function render() {
@@ -4385,7 +4387,7 @@
         }).join('') : '<li class="sd-sub sd-empty">Inga butiker hittades.</li>';
       }
       function setStore(s, fromMenu) {
-        sel = s; if (!fromMenu && window.ECO_STORE) ECO_STORE.set(s.name);   /* shared with the main menu */
+        sel = s; window.PDP_PICKED = 1; if (!fromMenu && window.ECO_STORE) ECO_STORE.set(s.name);   /* shared with the main menu */
         document.querySelectorAll('.store-btn > span:not(.ms):not(.store-btn__text-regular), .sh-sm__store-btn__bold').forEach(function (n) { n.innerHTML = esc(s.name) + ',&nbsp;'; });
         var h = document.querySelector('.pdp-stock__store .pdp-stock__name'); if (h && h.lastChild) h.lastChild.textContent = s.name; var ht = document.querySelector('.pdp-stock__store .pdp-stock__text'); if (ht && !document.body.classList.contains('pdp-storeonly')) ht.textContent = PDP_HOURS_TEXT(s);
         window.PDP_STORE = s; try { sessionStorage.setItem('eco-pickup-store', s.name); } catch (e) {}
@@ -4764,13 +4766,13 @@
         'farligt':       { label: 'Farligt gods', web: { n: 100, text: '100 i lager (Normal leverans 1-2 arbetsdagar)', short: '100 st i lager' }, hazard: 'Artikel klassad som farligt gods.' },
         'utgaende-butik':{ label: 'Utgående (Slut utgå), slut, finns i butik', web: { n: 0, text: '', short: 'Utgått', hide: 1 }, closing: 1, boras: 12 },
         'utgaende-centrallager': { label: 'Utgående (Slut utgå), slut centrallager och alla butiker', web: { n: 0, text: '', short: 'Utgått', hide: 1 }, closing: 1, noStores: 1, boras: 0 },
-        'utgaende-ingen':{ label: 'Utgående (Slut utgå), slut, ingen butik', web: { n: 0, text: '', short: 'Utgått', hide: 1 }, closing: 1, boras: 0 },
+        'utgaende-ingen':{ label: 'Utgående (Slut utgå), slut, ingen butik', web: { n: 0, text: '', short: 'Utgått', hide: 1 }, closing: 1, btnOff: 1, boras: 0 },
         'utgaende-lager':{ label: 'Utgående (Slut utgå), 4 i lager', web: { n: 4, text: '4 i lager (Normal leverans 1-2 arbetsdagar)', short: '4 st i lager' }, closing: 1, boras: 12, pre: { text: 'Produkten är utgående och säljs så länge den finns i lager.', icon: 'production_quantity_limits' } },
-        'utgaende-ksl-lager': { label: 'Utgående (Slut utgå), kundunikt lager i lager', web: { n: 10320, text: '10 320 st (Normal leverans 1-2 arbetsdagar) - <a href="#" class="inline-link inline-link--medium">Mer information</a>', short: '10 320 st', ksl: 1 }, closing: 1, pre: { text: 'Produkten är utgående och säljs så länge den finns i lager.', icon: 'production_quantity_limits' } },
+        'utgaende-ksl-lager': { label: 'Utgående (Slut utgå), kundunikt lager i lager', web: { n: 10320, text: '10 320 st (Normal leverans 1-2 arbetsdagar) - <a href="#" class="inline-link inline-link--medium">Mer information</a>', short: '10 320 st', ksl: 1 }, closing: 1, btnOff: 1, pre: { text: 'Produkten är utgående och säljs så länge den finns i lager.', icon: 'production_quantity_limits' } },
         'utgaende-ksl':  { label: 'Utgående (Slut utgå), kundunikt lager, knapp av', web: { n: 10320, text: '10 320 st (Normal leverans 1-2 arbetsdagar) - <a href="#" class="inline-link inline-link--medium">Mer information</a>', short: '10 320 st', ksl: 1 }, closing: 1, btnOff: 1, pre: { text: 'Denna produkt har utgått ur vårt sortiment och är slut. Den kan finnas i butik.' } },
-        'utgaende-ksl-slut': { label: 'Utgående (Slut utgå), kundunikt lager slut, knapp på (Figma)', web: { n: 0, text: 'Ej i lager (Inleverans 800 st, 24-10-02) - <a href="#" class="inline-link inline-link--medium">Mer information</a>', short: 'Ej i lager (inleverans 800 st)', ksl: 1 }, closing: 1, btnOn: 1 },
-        'butik-lev':     { label: 'Butiksartikel, 0 i lager, leverantörslager', web: { n: 0, ok: 1, text: 'Leverantörslager (Normal leverans 6-7 arbetsdagar)', short: 'Leverantörslager (6-7 arbetsdagar)' } },
-        'ksl-extern':    { label: 'Kundunikt lager, beställs från extern leverantör', web: { n: 10320, text: '10 320 st (Normal leverans 1-2 arbetsdagar)', short: '10 320 st', ksl: 1 }, pre: 'Finns ej i lager men går att beställa, skickas direkt från extern leverantör: 2026-12-04' },
+        'utgaende-ksl-slut': { label: 'Utgående (Slut utgå), kundunikt lager slut, knapp på (Figma)', web: { n: 0, text: 'Ej i lager (Inleverans 800 st, 24-10-02) - <a href="#" class="inline-link inline-link--medium">Mer information</a>', short: 'Ej i lager (inleverans 800 st)', ksl: 1 }, closing: 1, btnOff: 1 },   /* comments 2026-12-11: button disabled, no "Slut på centrallagret" line */
+        'butik-lev':     { label: 'Butiksartikel, 0 i lager, leverantörslager', web: { n: 0, ok: 1, text: 'Leverantörslager (Normal leverans 6-7 arbetsdagar)', short: 'Leverantörslager (6-7 arbetsdagar)' }, order: 'Beställ' },
+        'ksl-extern':    { label: 'Kundunikt lager, beställs från extern leverantör', web: { n: 10320, text: '10 320 st (Normal leverans 1-2 arbetsdagar)', short: '10 320 st', ksl: 1 }, order: 'Beställ', noWebLine: 1, pre: 'Finns ej i lager men går att beställa, skickas direkt från extern leverantör: 2026-12-04' },
         'butiksartikel': { label: 'Visa inte köp: Butiksartikel (endast butik)', web: { n: 0, text: '', short: '', hide: 1 }, storeOnly: 1, pre: 'Butiksartikel, kan endast levereras till våra butiker.' },
         'butiksartikel-ksl': { label: 'Butiksartikel + kundunikt lager', web: { n: 10320, text: '10 320 st - <a href="#" class="inline-link inline-link--medium">Mer information</a>', short: '10 320 st', ksl: 1 }, storeOnly: 1, pre: 'Butiksartikel, kan endast levereras till våra butiker.' },
         'butiksartikel-ksl-slut': { label: 'Butiksartikel + kundunikt lager slut', web: { n: 0, text: 'Ej i lager (Inleverans 800 st, 24-10-02) - <a href="#" class="inline-link inline-link--medium">Mer information</a>', short: 'Ej i lager (inleverans 800 st)', ksl: 1 }, storeOnly: 1, pre: 'Butiksartikel, kan endast levereras till våra butiker.' },
@@ -4800,7 +4802,7 @@
         return 999;   /* Normalartikel with no stock may still be ordered (Figma: the button stays on) */
       }
       /* button state: only a closing item that is gone from the web stock cannot be bought online */
-      function btn(r) { if (scn && scn.order) return { disabled: false, label: scn.order }; if (smode === 'hide' && scn && scn.storeOnly) return { disabled: true, label: 'Butiksartikel' }; return scn && scn.btnOn ? null : scn && scn.storeOnly ? { disabled: false, label: 'Butiksartikel', store: 1 } : scn && (scn.btnOff || (scn.closing && scn.web.n === 0 && !(storeStock(r) > 0 && !compact())))   /* gone from the web but in the chosen store: can be bought for pickup there (user 2026-11-27, differs from Figma) */ ? { disabled: true, label: scn.btnLabel || 'Utgått' } : null; }
+      function btn(r) { if (scn && scn.order) return { disabled: false, label: scn.order }; if (scn && scn.storeOnly) return { disabled: true, label: 'Butiksartikel' }; return scn && scn.btnOn ? null : scn && (scn.btnOff || (scn.closing && scn.web.n === 0 && !(storeStock(r) > 0 && !compact())))   /* gone from the web but in the chosen store: can be bought for pickup there (user 2026-11-27, differs from Figma) */ ? { disabled: true, label: scn.btnLabel || 'Lägg i varukorgen' } : null; }
       /* quantity message: { kind, text } or null */
       function qnote(n) {
         if (!scn || scn.storeOnly) return null; var w = scn.web;
@@ -4824,10 +4826,10 @@
         var webNow = cur.stock > 0 ? cur.stock + ' st i lager (Normal leverans 1-2 arbetsdagar)' : when('Ej i lager', cur.web);
         var base = function () { return '<li>' + dt(cur.stock > 0 ? 'success' : 'danger') + '<span>Webb: ' + webNow + '</span></li><li>' + dt(cur.boras ? 'success' : 'danger') + '<span>' + sn.trim() + ': ' + (cur.boras ? cur.boras + ' st i lager' : 'Ej i lager') + '</span></li>'; };
         if (!scn && !smode) return base();
-        if (!scn) { var cb = compact() ? '<li>' + dt('success') + '<span>Butik: finns i 12 butiker</span></li>' : '<li>' + dt(storeStock() ? 'success' : 'danger') + '<span>' + sn.trim() + ': ' + (storeStock() ? storeStock() + ' st i lager' : 'Ej i lager') + '</span></li>'; return '<li>' + dt(cur.stock > 0 ? 'success' : 'danger') + '<span>Webb: ' + webNow + '</span></li>' + (smode === 'hide' ? '' : cb); }
-        if (scn.storeOnly && compact()) { var wk = scn.web; return (wk.ksl ? '<li>' + dt(wk.n > 0 ? 'success' : 'danger') + '<span>Kundunikt lager: ' + when(wk.short, wk.text) + '</span></li>' : '') + '<li class="sa-note">' + dt('info') + '<span>Butiksartikel, endast till butik</span></li>' + (smode === 'hide' ? '' : '<li>' + dt('success') + '<span>Butik: finns i 12 butiker</span></li>'); }
-        var w = scn.web, b = storeStock(), out = w.hide ? '' : '<li>' + dt(w.n > 0 || w.drop || w.ok ? 'success' : 'danger') + '<span>' + (w.ksl ? 'Kundunikt lager: ' : 'Webb: ') + when(w.short, w.text) + '</span></li>';
-        if (smode !== 'hide') out += compact() ? '<li>' + dt('success') + '<span>Butik: finns i 12 butiker</span></li>' : '<li>' + dt(b ? 'success' : 'danger') + '<span>' + sn.trim() + ': ' + (b ? b + ' st i lager' : 'Ej i lager') + '</span></li>';
+        if (!scn) { var cb = compact() ? '<li>' + dt('success') + '<span>' + 'Butik: finns i ' + PDP_NSTORES() + ' butiker' + '</span></li>' : '<li>' + dt(storeStock() ? 'success' : 'danger') + '<span>' + sn.trim() + ': ' + (storeStock() ? storeStock() + ' st i lager' : 'Ej i lager') + '</span></li>'; return '<li>' + dt(cur.stock > 0 ? 'success' : 'danger') + '<span>Webb: ' + webNow + '</span></li>' + (smode === 'hide' ? '' : cb); }
+        if (scn.storeOnly && compact()) { var wk = scn.web; return (wk.ksl ? '<li>' + dt(wk.n > 0 ? 'success' : 'danger') + '<span>Kundunikt lager: ' + when(wk.short, wk.text) + '</span></li>' : '') + '<li class="sa-note">' + dt('info') + '<span>Butiksartikel, endast till butik</span></li>' + (smode === 'hide' ? '' : '<li>' + dt('success') + '<span>' + 'Butik: finns i ' + PDP_NSTORES() + ' butiker' + '</span></li>'); }
+        var w = scn.web, b = storeStock(), out = w.hide || scn.noWebLine ? '' : '<li>' + dt(w.n > 0 || w.drop || w.ok ? 'success' : 'danger') + '<span>' + (w.ksl ? 'Kundunikt lager: ' : 'Webb: ') + when(w.short, w.text) + '</span></li>';
+        if (smode !== 'hide') out += compact() ? '<li>' + dt('success') + '<span>' + 'Butik: finns i ' + PDP_NSTORES() + ' butiker' + '</span></li>' : '<li>' + dt(b ? 'success' : 'danger') + '<span>' + sn.trim() + ': ' + (b ? b + ' st i lager' : 'Ej i lager') + '</span></li>';
         var first = function (h) { return String(h).replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').split(/(?<=\.)\s/)[0]; };
         if (scn.hazard) out += '<li class="sa-note">' + dt('warning') + '<span>' + scn.hazard.replace(/\.$/, '') + '</span></li>';
         else if (scn.closing && rmode !== 'none') out += '<li class="sa-note">' + dt('info') + '<span>Utgående, <a href="#pdp-repl" class="inline-link inline-link--small" data-sa-repl>se ersättare</a></span></li>';   /* AE-3742: buyable or gone, the same line */
@@ -4850,7 +4852,7 @@
         if (!scn && !smode) return null;
         var w = scn ? scn.web : { n: r.stock, ok: 1, short: r.stock ? r.stock + ' st i lager' : 'Ej i lager' }, sb = scn || smode ? storeStock(r) : r.boras;
         return { web: { ok: w.n > 0 || w.drop || w.ok, label: w.ksl ? 'Kundunikt lager' : 'Webb', text: w.short, hide: !!w.hide },
-                 store: { ok: compact() || sb > 0, label: 'Butik', text: compact() ? 'finns i 12 butiker' : sb ? sb + ' st i lager' : (window.PDP_NOSTOCK ? PDP_NOSTOCK(r) : 'Ej i lager'), hide: smode === 'hide' } };
+                 store: { ok: compact() || sb > 0, label: 'Butik', text: compact() ? 'finns i ' + PDP_NSTORES() + ' butiker' : sb ? sb + ' st i lager' : (window.PDP_NOSTOCK ? PDP_NOSTOCK(r) : 'Ej i lager'), hide: smode === 'hide' } };
       }
       /* sticky sm/md: the note stays in the stock list (line 1) and its text wraps onto more lines when the bar is narrow (user decision 2026-11-25; the tried version with the note on its own line is gone). Kept as a function so the sync code needs no change. */
       window.PDP_SPLIT = function (html) { return { main: html, note: '' }; };
@@ -4920,7 +4922,7 @@
       /* ?store=hide: the company cannot shop in stores at all, so nothing store related is shown (page, product cards, sticky bar) */
       document.body.classList.toggle('pdp-nostore', smode === 'hide');
       function storeStock(r) { if (smode === 's0' || smode === 'hide') return 0; if (smode === 's100') return 100; if (scn && scn.boras != null && (!window.PDP_STORE || PDP_STORE.name === 'Borås')) return scn.boras;   /* the scenario's store figure is for the default store (Borås); another chosen store uses its own stock */ var c = r || curRow(); return c ? c.boras : 0; }
-      function compact() { return smode === 'none' || smode === 'b2b' || !!(scn && scn.storeOnly && smode !== 's100'); }
+      function compact() { return smode === 'none' || smode === 'b2b' || !!(scn && scn.storeOnly && smode !== 's100' && !window.PDP_PICKED); }   /* store-only item: once a store is picked the normal store block (name, hours, stock, Köp & Hämta) and the sticky store line show, like other items (comment 2026-12-11) */
       function khParts(sb, row) {
         var w = scn ? scn.web : null, base = 'Via tjänsten Köp &amp; Hämta kan du lägga en order direkt mot önskad butik.';
         if (w && w.drop) return { ok: 0, line: 'Köp &amp; Hämta - Ej tillgänglig', banner: 'Köp och hämta ej tillgänglig. Produkten skickas direkt från leverantörslager.' };
@@ -4936,7 +4938,7 @@
         document.body.classList.toggle('pdp-storeonly', cp);
         if (!sub && storeBlock) { sub = document.createElement('p'); sub.id = 'pdp-store-sub'; sub.className = 'pdp-stock__checked pdp-stock__sub'; sub.hidden = true; q('#pdp-store-status').after(sub); }
         if (nm && tx && lk) {
-          if (cp) { nm.innerHTML = '<span class="icon icon--fill" aria-hidden="true">store</span>Butik'; tx.textContent = 'Produkten finns tillgänglig i 12 butiker.'; lk.textContent = 'Välj butik'; }
+          if (cp) { nm.innerHTML = '<span class="icon icon--fill" aria-hidden="true">store</span>Butik'; lk.textContent = 'Välj butik'; if (window.PDP_STORES_REFRESH) PDP_STORES_REFRESH(); tx.textContent = 'Produkten finns tillgänglig i ' + PDP_NSTORES() + ' butiker.'; }   /* store-only: same link text as before and after picking a store ("Tillgänglig i N butiker"), no jump between two statuses */
           else if (nm.dataset.o) { nm.innerHTML = nm.dataset.o; tx.textContent = window.PDP_STORE && window.PDP_HOURS_TEXT ? PDP_HOURS_TEXT(PDP_STORE) : tx.dataset.o; lk.textContent = lk.dataset.o; if (window.PDP_STORE && nm.lastChild) nm.lastChild.textContent = PDP_STORE.name; if (window.PDP_STORES_REFRESH) PDP_STORES_REFRESH(); }   /* the saved original is Borås: put the chosen store and the store count back */
         }
         var ic = li && li.querySelector('[data-so]');
@@ -5056,6 +5058,13 @@
       var sw3 = document.createElement('select'); sw3.setAttribute('aria-label', 'Ersättningsprodukt'); sw3.innerHTML = Object.keys(RM).map(function (k) { return '<option value="' + k + '"' + (k === rmode ? ' selected' : '') + '>' + RM[k] + '</option>'; }).join('');
       sw3.addEventListener('change', function (e) { rmode = e.target.value; var u = new URL(location.href); u.searchParams.set('repl', rmode); history.replaceState(null, '', u.href); renderNotes(); });
       sw.appendChild(sw3);
+      /* Login: the Littera bar under the header only shows for a Littera login (same switch as on startsida.html) */
+      var sw4 = document.createElement('select'); sw4.setAttribute('aria-label', 'Inloggning');
+      sw4.innerHTML = '<option value="foretag">Inloggning: företag</option><option value="littera">Inloggning: användare med littera</option>';
+      sw4.value = localStorage.getItem('eco-login') === 'littera' ? 'littera' : 'foretag';
+      sw4.addEventListener('change', function (e) { if (window.ECO_LITTERA) ECO_LITTERA.login(e.target.value); });
+      sw.appendChild(sw4);
+      document.addEventListener('eco-littera-change', function (e) { sw4.value = e.detail.access ? 'littera' : 'foretag'; });   /* login changed in another tab */
       document.body.appendChild(sw);
       apply();
       if (!key) { var r0 = curRow(); if (r0) sw.querySelector('select').value = VS[r0.size] || ''; }   /* variant from ?variant= on load */

@@ -2836,6 +2836,7 @@
       <option value="foretag">Företag utan littera-behörighet</option>
       <option value="littera">Användare med littera</option>
       <option value="tom">Företag, inga order än</option>
+      <option value="full">Littera, varukorg med artiklar</option>
     </select>
   </div>
   <script>
@@ -2876,9 +2877,11 @@
       function render(st) {
         st = st || ECO_LITTERA.state();
         var inLit = st.access && st.littera;
+        var ctxEl = $('ctx-name').parentNode, prevName = $('ctx-name').textContent;
         $('ctx-label').textContent = inLit ? 'Du handlar mot littera' : 'Du handlar';
         $('ctx-name').textContent = inLit ? st.littera : 'som vanligt';
         $('ctx-sub').textContent = inLit ? 'Projekt: ' + st.project : 'Företagets vanliga inställningar';
+        if (prevName !== $('ctx-name').textContent && !firstRender) { ctxEl.classList.remove('eco-swap-in'); void ctxEl.offsetWidth; ctxEl.classList.add('eco-swap-in'); }
         $('ctx-change').hidden = !st.access;
         setTile(document.querySelector('[data-sc="address"]'), !inLit); /* littera styr leveransadressen */
 
@@ -2896,23 +2899,34 @@
         $('ord-empty-text').textContent = inLit ? 'Inga order har lagts mot ' + st.littera + ' än.' : 'Order som läggs visas här.';
       }
 
-      document.addEventListener('eco-littera-change', function (e) { render(e.detail); });
+      document.addEventListener('eco-littera-change', function (e) { render(e.detail); var sc = $('scn-select'), want = e.detail.access ? 'littera' : 'foretag'; if (sc && ((sc.value === 'littera' || sc.value === 'full') ? 'littera' : 'foretag') !== want) { sc.value = want; localStorage.setItem('eco-scenario', want); } });
       $('ctx-change').addEventListener('click', function () { ECO_LITTERA.open(); });
       document.addEventListener('click', function (e) { if (e.target.closest('a[href="#"]')) e.preventDefault(); });
 
-      function apply(v) {
+      function apply(v, byUser) {
         noOrders = v === 'tom';
-        var login = v === 'littera' ? 'littera' : 'foretag';
-        if (login !== (sessionStorage.getItem('eco-login') || 'foretag')) ECO_LITTERA.login(login);
-        sessionStorage.setItem('eco-scenario', v);
+        var login = (v === 'littera' || v === 'full') ? 'littera' : 'foretag';
+        /* Picking a scenario sets the cart (only "full" has articles, to see the change warning). Page load never touches the cart: a reload must not refill or wipe it. */
+        if (byUser && window.ECO_MINICART) {
+          window.ECO_MINICART.clear();
+          if (v === 'full') {
+            window.ECO_MINICART.add({ id: 'demo-1', name: 'Arbetsbyxa Flexwork', desc: 'Svart, storlek 50', price: 799, qty: 2, max: 99 });
+            window.ECO_MINICART.add({ id: 'demo-2', name: 'Skyddshandske Pro', desc: 'Storlek 9', price: 89, qty: 5, max: 99 });
+          }
+        }
+        if (login !== (localStorage.getItem('eco-login') || 'foretag')) ECO_LITTERA.login(login);
+        localStorage.setItem('eco-scenario', v);
         render();
         firstRender = false;
       }
       var q = new URLSearchParams(location.search).get('scenario');
-      sel.value = q || sessionStorage.getItem('eco-scenario') || (sessionStorage.getItem('eco-login') === 'littera' ? 'littera' : 'foretag');
+      /* The login (also set on pdp.html) wins over a stored scenario that belongs to the other login */
+      var lg = localStorage.getItem('eco-login') === 'littera' ? 'littera' : 'foretag', ss = localStorage.getItem('eco-scenario');
+      if (ss && ((ss === 'littera' || ss === 'full') ? 'littera' : 'foretag') !== lg) ss = '';
+      sel.value = q || ss || lg;
       if (!sel.value) sel.value = 'foretag';
       apply(sel.value);
-      sel.addEventListener('change', function () { history.replaceState(null, '', location.pathname + '?scenario=' + sel.value); apply(sel.value); });
+      sel.addEventListener('change', function () { history.replaceState(null, '', location.pathname + '?scenario=' + sel.value); apply(sel.value, true); });
     })();
   </script>
 </body>

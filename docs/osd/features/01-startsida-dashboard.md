@@ -41,7 +41,7 @@ Kontrollera xs, sm, md och lg separat (sm ser ut som mobil).
 ## Finns redan i repot
 
 - `mypages/startsida.html` (ersatte `dashboard_test.html` 2026-12-10; scenarioväljare `?scenario=foretag|littera|tom`).
-- `mypages/partials/littera.html`: dialog, bar under headern, tillstånd i `sessionStorage` (`eco-login`, `eco-littera`).
+- `mypages/partials/littera.html`: dialog, bar under headern, tillstånd i `localStorage` (`eco-login`, `eco-littera`, `eco-scenario`; delas mellan flikar, `storage`-event uppdaterar öppna flikar).
 - `mypages/mypages-template.html` är mallen för inloggade sidor.
 
 ## Öppet
