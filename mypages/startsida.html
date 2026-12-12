@@ -2835,6 +2835,7 @@
     <select id="scn-select" aria-label="Scenario">
       <option value="foretag">Företag utan littera-behörighet</option>
       <option value="littera">Användare med littera</option>
+      <option value="bestallare">Littera, vanlig beställare</option>
       <option value="tom">Företag, inga order än</option>
       <option value="full">Littera, varukorg med artiklar</option>
     </select>
@@ -2860,6 +2861,8 @@
       };
       var $ = function (id) { return document.getElementById(id); };
       var sel = $('scn-select'), noOrders = false;
+      function isLit(v) { return v === 'littera' || v === 'full' || v === 'bestallare'; }
+      function roleOf(v) { return v === 'bestallare' ? 'anvandare' : 'admin'; }
       function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
       var firstRender = true;
@@ -2884,6 +2887,8 @@
         if (prevName !== $('ctx-name').textContent && !firstRender) { ctxEl.classList.remove('eco-swap-in'); void ctxEl.offsetWidth; ctxEl.classList.add('eco-swap-in'); }
         $('ctx-change').hidden = !st.access;
         setTile(document.querySelector('[data-sc="address"]'), !inLit); /* littera styr leveransadressen */
+        /* Only administrators manage users */
+        setTile(document.querySelector('[data-sc="users"]'), ECO_ROLL() !== 'anvandare');
 
         var rows = noOrders ? [] : (ORDERS[inLit ? st.littera : ''] || []);
         $('ord-list').innerHTML = rows.map(function (o) {
@@ -2899,13 +2904,13 @@
         $('ord-empty-text').textContent = inLit ? 'Inga order har lagts mot ' + st.littera + ' än.' : 'Order som läggs visas här.';
       }
 
-      document.addEventListener('eco-littera-change', function (e) { render(e.detail); var sc = $('scn-select'), want = e.detail.access ? 'littera' : 'foretag'; if (sc && ((sc.value === 'littera' || sc.value === 'full') ? 'littera' : 'foretag') !== want) { sc.value = want; localStorage.setItem('eco-scenario', want); } });
+      document.addEventListener('eco-littera-change', function (e) { render(e.detail); var sc = $('scn-select'), want = e.detail.access ? 'littera' : 'foretag'; if (sc && (isLit(sc.value) ? 'littera' : 'foretag') !== want) { sc.value = want; localStorage.setItem('eco-scenario', want); } });
       $('ctx-change').addEventListener('click', function () { ECO_LITTERA.open(); });
       document.addEventListener('click', function (e) { if (e.target.closest('a[href="#"]')) e.preventDefault(); });
 
       function apply(v, byUser) {
         noOrders = v === 'tom';
-        var login = (v === 'littera' || v === 'full') ? 'littera' : 'foretag';
+        var login = isLit(v) ? 'littera' : 'foretag', roll = roleOf(v);
         /* Picking a scenario sets the cart (only "full" has articles, to see the change warning). Page load never touches the cart: a reload must not refill or wipe it. */
         if (byUser && window.ECO_MINICART) {
           window.ECO_MINICART.clear();
@@ -2914,7 +2919,7 @@
             window.ECO_MINICART.add({ id: 'demo-2', name: 'Skyddshandske Pro', desc: 'Storlek 9', price: 89, qty: 5, max: 99 });
           }
         }
-        if (login !== (localStorage.getItem('eco-login') || 'foretag')) ECO_LITTERA.login(login);
+        if (login !== (localStorage.getItem('eco-login') || 'foretag') || (byUser && roll !== ECO_ROLL())) ECO_LITTERA.login(login, roll);
         localStorage.setItem('eco-scenario', v);
         render();
         firstRender = false;
@@ -2922,7 +2927,7 @@
       var q = new URLSearchParams(location.search).get('scenario');
       /* The login (also set on pdp.html) wins over a stored scenario that belongs to the other login */
       var lg = localStorage.getItem('eco-login') === 'littera' ? 'littera' : 'foretag', ss = localStorage.getItem('eco-scenario');
-      if (ss && ((ss === 'littera' || ss === 'full') ? 'littera' : 'foretag') !== lg) ss = '';
+      if (ss && ((isLit(ss) ? 'littera' : 'foretag') !== lg || roleOf(ss) !== ECO_ROLL())) ss = '';
       sel.value = q || ss || lg;
       if (!sel.value) sel.value = 'foretag';
       apply(sel.value);

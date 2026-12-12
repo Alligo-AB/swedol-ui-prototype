@@ -8,3 +8,8 @@ window.ECO_PROJEKT = {
 };
 /* The logged-in mock user (Stina, administrator). Same person as the first row of users.html; her littera are the ones the start page dialog offers. */
 window.ECO_INLOGGAD = { namn: 'Stina Carlström', roll: 'Administratör', email: 'stina.carlstrom@bolagsnamn.se', littera: ['Brofäste A', 'Brofäste D', 'Schakt 2'] };
+/* Role of the logged-in mock user (prototype scenario): 'admin' (default) | 'anvandare'. */
+window.ECO_ROLL = function () { var r = localStorage.getItem('eco-role'); return r === 'anvandare' ? r : 'admin'; };
+window.ECO_ROLL_NAMN = { admin: 'Administratör', anvandare: 'Användare' };
+/* Users per littera, matching the seed in users.html (Stina included). */
+window.ECO_ANTAL = { 'Brofäste A': 7, 'Brofäste D': 13, 'Schakt 2': 7 };

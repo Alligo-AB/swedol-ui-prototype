@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="/eco-design-system/notifications.css">
 <script src="/mypages/partials/littera-data.js"></script>
 <style>
+  body.scn-buyer :is(.account-nav, .account-nav-drawer) a[href$="users.html"] { display: none !important; }
   .lit-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--dimension-spacing-space-4) var(--dimension-spacing-space-12); padding: var(--dimension-spacing-space-8) var(--dimension-spacing-space-16); background: var(--color-surface-raised-primary); border-bottom: 1px solid var(--color-border-primary); font-size: 14px; line-height: 20px; color: var(--color-text-primary); }
   .lit-bar[hidden] { display: none; }
   .lit-bar__project { color: var(--color-text-secondary); }
@@ -19,12 +20,34 @@
   .lit-dialog::backdrop { background: var(--color-surface-opacity-black-20); }
   .lit-dialog h2 { margin: 0 0 var(--dimension-spacing-space-8); font-size: 18px; line-height: 22px; font-weight: 600; }
   .lit-dialog form > p { margin: 0 0 var(--dimension-spacing-space-16); font-size: 16px; line-height: 22px; color: var(--color-text-secondary); }
-  .lit-dialog .form-radio-group { gap: var(--dimension-spacing-space-12); }
-  .lit-dialog [role="group"] .form-radio-group { margin-top: var(--dimension-spacing-space-12); }
   .lit-dialog__project { margin-top: var(--dimension-spacing-space-8); padding-top: var(--dimension-spacing-space-12); border-top: 1px solid var(--color-border-secondary); font-size: 12px; line-height: 12px; letter-spacing: 0.48px; font-weight: 500; text-transform: uppercase; color: var(--color-text-secondary); } /* alt-label-sm */
   @media (min-width: 769px) { .lit-dialog__project { font-size: 14px; line-height: 14px; letter-spacing: 0.56px; } }
-  /* some pages carry a page-local .btn that resets the primary colours */
-  .lit-dialog .btn { --btn-h: 40px; --btn-bg: var(--color-surface-action-1); --btn-fg: var(--color-text-action-primary-inverted); width: 100%; margin-top: var(--dimension-spacing-space-24); }
+  .lit-dialog form > .lit-dialog__role { margin: calc(-1 * var(--dimension-spacing-space-8)) 0 var(--dimension-spacing-space-16); font-size: 14px; line-height: 20px; letter-spacing: 0.36px; font-weight: 400; text-transform: none; color: var(--color-text-secondary); }
+  .lit-choices { display: flex; flex-direction: column; gap: var(--dimension-spacing-space-8); }
+  .lit-choices [role="group"] { display: flex; flex-direction: column; gap: var(--dimension-spacing-space-8); }
+  /* A click chooses at once, so no frame or radio: a filled row with a chevron. */
+  .lit-choice { padding: var(--dimension-spacing-space-12) var(--dimension-spacing-space-16); border: 0; background: var(--color-surface-raised-secondary); text-align: left; cursor: pointer; }
+  .lit-choice:hover { background: var(--color-surface-10); }
+  .lit-choice:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: 2px; }
+  .lit-choice .list-item__label { font-weight: 600; }
+  .lit-choice .list-item__support { color: var(--color-text-secondary); }
+  .lit-choice:is(:hover, :focus-visible) .list-item__trail-icon { transform: translateX(var(--dimension-spacing-space-4)); }
+  @media (prefers-reduced-motion: no-preference) {
+    .lit-choice .list-item__trail-icon { transition: transform var(--duration-fast-3) var(--ease-decelerate-emphasized); }
+  }
+  /* Motion: the standard modal animation (keyframes in notifications.css), options rise in one by one (same values as .pagination-new),
+     the clicked row is pressed down before the dialog leaves. */
+  .lit-choice:active, .lit-choice.is-chosen { background: var(--color-surface-15); }
+  @media (prefers-reduced-motion: no-preference) {
+    .lit-dialog[open] { animation: modal-panel-in var(--duration-fast-4) var(--ease-decelerate-emphasized) both; }
+    .lit-dialog[open]::backdrop { animation: modal-in var(--duration-fast-4) var(--ease-decelerate-emphasized) both; }
+    .lit-dialog.is-leaving { animation: modal-panel-out var(--duration-fast-3) var(--ease-accelerate-generic) var(--duration-fast-2) forwards; pointer-events: none; }
+    .lit-dialog.is-leaving::backdrop { animation: modal-out var(--duration-fast-3) var(--ease-accelerate-generic) var(--duration-fast-2) forwards; }
+    .lit-choices [style*="--i"] { animation: lit-rise var(--duration-medium-3) var(--ease-decelerate-emphasized) backwards; animation-delay: calc(var(--i) * var(--duration-fast-1)); }
+    .lit-choice { transition: background-color var(--duration-fast-2) var(--ease-standard), translate var(--duration-fast-2) var(--ease-standard); }
+    .lit-choice:active, .lit-choice.is-chosen { translate: 0 var(--dimension-spacing-space-2); }
+    @keyframes lit-rise { from { opacity: 0; translate: 0 var(--dimension-spacing-space-16); } }
+  }
   @media (min-width: 769px) {
     .lit-dialog { padding: var(--dimension-spacing-space-24); }
     .lit-dialog h2 { font-size: 20px; line-height: 24px; }
@@ -102,8 +125,8 @@
   <form method="dialog">
     <h2 id="lit-title">Hur vill du handla?</h2>
     <p>Handlar du mot ett littera gäller inställningarna för det littera.</p>
-    <fieldset class="form-radio-group" id="lit-options"></fieldset>
-    <button class="btn btn--primary btn--sm" value="ok"><span class="btn__label">Fortsätt</span></button>
+    <p class="lit-dialog__role" id="lit-role" hidden>Du är administratör</p>
+    <div class="lit-choices" id="lit-options"></div>
   </form>
 </dialog>
 
@@ -134,22 +157,39 @@
   var projectOf = {};
   Object.keys(PROJECTS).forEach(function (p) { Object.keys(PROJECTS[p]).forEach(function (l) { projectOf[l] = p; }); });
 
-  /* One list of options for both surfaces; prefix keeps ids and radio names apart. */
-  function radio(name, value, label, hint) {
-    return '<div class="form-radio-field"><label class="form-radio-item"><input type="radio" name="' + name + '" value="' + value + '"><span>' + label + '</span></label>' +
-      '<p class="form-radio-message">' + hint + '</p></div>';
+  /* First choice: one button per option, the click closes the dialog with that value. */
+  function choice(value, label, hint) {
+    return '<button class="list-item lit-choice" value="' + value + '"><span class="list-item__fill"><span class="list-item__text"><span class="list-item__label">' + label +
+      '</span><span class="list-item__support">' + hint + '</span></span></span><span class="list-item__trail-icon" aria-hidden="true">chevron_right</span></button>';
   }
-  function options(prefix) {
-    return '<legend class="sr-only" style="position:absolute;clip-path:inset(50%)">Hur vill du handla?</legend>' +
-      radio(prefix, '', 'Handla som vanligt', 'Företagets vanliga inställningar') +
+  function assortment(p, l) { return PROJECTS[p][l].length ? 'Webbsortiment: ' + PROJECTS[p][l].join(', ') : 'Inget eget webbsortiment'; }
+  var form = dialog.querySelector('form');
+  /* Built at each opening, the role can change between scenarios. */
+  function buildChoices() {
+    /* Administrator: one line on top and user counts. User: neither. */
+    var roll = window.ECO_ROLL();
+    document.getElementById('lit-role').hidden = roll !== 'admin';
+    document.getElementById('lit-options').innerHTML =
+      choice('', 'Handla som vanligt', 'Företagets vanliga inställningar') +
       Object.keys(PROJECTS).map(function (p) {
-        var gid = prefix + '-g-' + p.replace(/\W+/g, '-');
-        return '<div role="group" aria-labelledby="' + gid + '"><div class="lit-dialog__project" id="' + gid + '">Projekt: ' + p + '</div><div class="form-radio-group">' + Object.keys(PROJECTS[p]).map(function (l) {
-          return radio(prefix, l, l, PROJECTS[p][l].length ? 'Webbsortiment: ' + PROJECTS[p][l].join(', ') : 'Inget eget webbsortiment');
-        }).join('') + '</div></div>';
+        var gid = 'lit-g-' + p.replace(/\W+/g, '-');
+        return '<div role="group" aria-labelledby="' + gid + '"><div class="lit-dialog__project" id="' + gid + '">Projekt: ' + p + '</div>' +
+          Object.keys(PROJECTS[p]).map(function (l) { return choice(l, l, (roll === 'admin' ? window.ECO_ANTAL[l] + ' användare · ' : '') + assortment(p, l)); }).join('') + '</div>';
       }).join('');
+    form.querySelectorAll('.lit-choice, .lit-dialog__project').forEach(function (el, i) { el.style.setProperty('--i', i); });
   }
-  document.getElementById('lit-options').innerHTML = options('lit');
+  /* Press, then leave, then close with the value. Reduced motion: close at once. */
+  function leave(v) {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { dialog.close(v); return; }
+    dialog.classList.add('is-leaving');
+    dialog.addEventListener('animationend', function end(e) { if (e.animationName !== 'modal-panel-out') return; dialog.removeEventListener('animationend', end); dialog.close(v); });
+  }
+  form.addEventListener('click', function (e) {
+    var b = e.target.closest('.lit-choice'); if (!b) return;
+    e.preventDefault();
+    b.classList.add('is-chosen'); leave(b.value);
+  });
+  dialog.addEventListener('cancel', function (e) { e.preventDefault(); leave(''); });   /* Esc */
   /* Drawer: List Item rows, radio part kept (state by aria-checked) */
   function row(value, label, hint) {
     return '<div class="lit-row"><div class="list-item" role="radio" aria-checked="false" tabindex="-1" data-value="' + value + '"><span class="list-item__fill">' +
@@ -197,7 +237,15 @@
     else if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); pick(items[i], true); }
   });
 
+  /* The role shows by the name on every My Pages page; a plain user gets no links to user management. */
+  function applyRole() {
+    var roll = window.ECO_ROLL();
+    document.querySelectorAll('.account-nav__name-role').forEach(function (el) { el.textContent = '– ' + window.ECO_ROLL_NAMN[roll]; });
+    if (document.body) document.body.classList.toggle('scn-buyer', roll === 'anvandare');
+  }
+  document.addEventListener('DOMContentLoaded', applyRole);
   function render() {
+    applyRole();
     var access = localStorage.getItem('eco-login') === 'littera';
     var chosen = localStorage.getItem('eco-littera') || '';
     bar.hidden = !access;
@@ -227,8 +275,9 @@
     if (localStorage.getItem('eco-littera') === null) { openDialog(); } else { openDrawer(); }
   }
   function openDialog() {
-    dialog.querySelectorAll('input').forEach(function (i) { i.checked = i.value === current(); });
+    buildChoices();
     dialog.returnValue = '';
+    dialog.classList.remove('is-leaving');
     dialog.showModal();
   }
   function openDrawer() {
@@ -261,19 +310,18 @@
   });
   /* Esc keeps the current choice; on first login that is "as usual". */
   dialog.addEventListener('close', function () {
-    var chosen = dialog.returnValue === 'ok' && dialog.querySelector('input:checked');
-    applyChoice(chosen ? chosen.value : (localStorage.getItem('eco-littera') || ''));
+    applyChoice(dialog.returnValue || current());
   });
   document.getElementById('lit-bar-change').addEventListener('click', open);
 
   window.ECO_LITTERA = {
     open: open,
     state: function () { var c = localStorage.getItem('eco-littera') || ''; return { access: localStorage.getItem('eco-login') === 'littera', littera: projectOf[c] ? c : '', project: projectOf[c] || '' }; },
-    login: function (type) { localStorage.setItem('eco-login', type); localStorage.removeItem('eco-littera'); render(); if (type === 'littera') open(); }
+    login: function (type, roll) { localStorage.setItem('eco-role', roll || 'admin'); localStorage.setItem('eco-login', type); localStorage.removeItem('eco-littera'); render(); if (type === 'littera') open(); }
   };
   render();
   /* Another tab changed login or littera: follow it live (the event fires only in the other tabs) */
-  window.addEventListener('storage', function (e) { if (e.key === 'eco-login' || e.key === 'eco-littera' || e.key === null) render(); });
+  window.addEventListener('storage', function (e) { if (e.key === 'eco-login' || e.key === 'eco-littera' || e.key === 'eco-role' || e.key === null) render(); });
   if (localStorage.getItem('eco-login') === 'littera' &&localStorage.getItem('eco-littera') === null) {
     document.addEventListener('DOMContentLoaded', open);
   }
