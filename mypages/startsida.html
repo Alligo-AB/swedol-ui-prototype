@@ -2838,6 +2838,7 @@
       <option value="bestallare">Littera, vanlig beställare</option>
       <option value="tom">Företag, inga order än</option>
       <option value="full">Littera, varukorg med artiklar</option>
+      <option value="manga">Många littera, loggar in igen</option>
     </select>
   </div>
   <script>
@@ -2861,7 +2862,7 @@
       };
       var $ = function (id) { return document.getElementById(id); };
       var sel = $('scn-select'), noOrders = false;
-      function isLit(v) { return v === 'littera' || v === 'full' || v === 'bestallare'; }
+      function isLit(v) { return v === 'littera' || v === 'full' || v === 'bestallare' || v === 'manga'; }
       function roleOf(v) { return v === 'bestallare' ? 'anvandare' : 'admin'; }
       function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
@@ -2914,12 +2915,15 @@
         /* Picking a scenario sets the cart (only "full" has articles, to see the change warning). Page load never touches the cart: a reload must not refill or wipe it. */
         if (byUser && window.ECO_MINICART) {
           window.ECO_MINICART.clear();
-          if (v === 'full') {
+          localStorage.setItem('eco-littera-many', v === 'manga' ? '1' : '');
+          localStorage.removeItem('eco-littera-last');
+          if (v === 'manga') localStorage.setItem('eco-littera-last', 'Brofäste D'); /* the cart was started there */
+          if (v === 'full' || v === 'manga') {
             window.ECO_MINICART.add({ id: 'demo-1', name: 'Arbetsbyxa Flexwork', desc: 'Svart, storlek 50', price: 799, qty: 2, max: 99 });
             window.ECO_MINICART.add({ id: 'demo-2', name: 'Skyddshandske Pro', desc: 'Storlek 9', price: 89, qty: 5, max: 99 });
           }
         }
-        if (login !== (localStorage.getItem('eco-login') || 'foretag') || (byUser && roll !== ECO_ROLL())) ECO_LITTERA.login(login, roll);
+        if (login !== (localStorage.getItem('eco-login') || 'foretag') || (byUser && (roll !== ECO_ROLL() || v === 'manga'))) ECO_LITTERA.login(login, roll); /* manga = a new login every time */
         localStorage.setItem('eco-scenario', v);
         render();
         firstRender = false;

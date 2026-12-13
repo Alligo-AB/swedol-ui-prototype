@@ -79,3 +79,9 @@ Moved out of CLAUDE.md 2026-12-10 unchanged (history notes, newest last). Update
 **Project heading = label-sm (2026-12-12, user decision, replaces the label-md and alt-label-sm notes above):** "Projekt: {namn}" is `label-sm` (12px below 769px, 14px from 769px, weight 600) in the entry dialog, the change drawer and the `users.html` littera lists.
 
 **"Du är administratör" = alt-label-sm (2026-12-12, user decision, replaces alt-label-md).**
+
+## Littera bar (2026-12-13)
+
+The session bar under the header (`#lit-bar`, `mypages/partials/littera.html`) is the Banner notification component, Accent Weak (Figma `25584:125575`), not own CSS. Only the page alignment (`--px-full` from 769px, 32px at sm) is added. The accent left border for non-promotion banners is in `notifications.css`. Measured 1200px (48px high) and 375px (40px high). Icon: `foundation` with a littera, `person` when shopping as usual.
+Littera drawer footer (2026-12-13, Figma `528:14591`): button sizes only: 40px at every width. Widths are as before (Secondary by content, Primary fills). `btn--md` below 769px, `btn--sm` from 769px, class swapped by `matchMedia` in `littera.html`.
+Littera options (dialog and drawer): leading List Item icon, `person` for "Handla som vanligt", `foundation` for a littera.
