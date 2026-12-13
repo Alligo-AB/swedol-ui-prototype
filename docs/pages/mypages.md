@@ -73,3 +73,9 @@ Moved out of CLAUDE.md 2026-12-10 unchanged (history notes, newest last). Update
 **Stina = company administrator, buyer scenario (2026-12-12, user decision "B", replaces the per-project admin mock above and its open point):** the role is company wide (PRD), so the dialog says "Du är administratör" once under the intro and shows "N användare" on every littera. New start page scenario `bestallare` ("Littera, vanlig beställare"): no role line, no counts, no "Användare" shortcut or tab, "– Användare" by the name. State `eco-admin` ('0' = buyer), set by `ECO_LITTERA.login(type, buyer)`; `ECO_INLOGGAD.adminProjekt` is gone. Only the start page follows the buyer scenario; `users.html` and other pages still show Stina as administrator. `tabs.js` now observes each tab too, so the line moves when a tab is hidden.
 
 **Roles in the prototype (2026-12-12):** two, as in the source (`on-site-delivery-sammanfattning.md`): Administratör and Användare. Logged-in role = `eco-role` (`admin` default | `anvandare`, replaces `eco-admin` in the note above), read with `ECO_ROLL()` (`littera-data.js`), set by `ECO_LITTERA.login(type, role)`; `littera.html` writes it by the name on every page with the header and hides the "Användare" links for a plain user. A third role "Projektadministratör" was built and removed the same day (not in the source, user decision).
+
+**Entry dialog type (2026-12-12, user decision):** "Du är administratör" is `alt-label-md`, "Projekt: {namn}" is `label-md` in the entry dialog. The change drawer and `users.html` littera lists keep `alt-label-sm` unless changed.
+
+**Project heading = label-sm (2026-12-12, user decision, replaces the label-md and alt-label-sm notes above):** "Projekt: {namn}" is `label-sm` (12px below 769px, 14px from 769px, weight 600) in the entry dialog, the change drawer and the `users.html` littera lists.
+
+**"Du är administratör" = alt-label-sm (2026-12-12, user decision, replaces alt-label-md).**

@@ -20,9 +20,10 @@
   .lit-dialog::backdrop { background: var(--color-surface-opacity-black-20); }
   .lit-dialog h2 { margin: 0 0 var(--dimension-spacing-space-8); font-size: 18px; line-height: 22px; font-weight: 600; }
   .lit-dialog form > p { margin: 0 0 var(--dimension-spacing-space-16); font-size: 16px; line-height: 22px; color: var(--color-text-secondary); }
-  .lit-dialog__project { margin-top: var(--dimension-spacing-space-8); padding-top: var(--dimension-spacing-space-12); border-top: 1px solid var(--color-border-secondary); font-size: 12px; line-height: 12px; letter-spacing: 0.48px; font-weight: 500; text-transform: uppercase; color: var(--color-text-secondary); } /* alt-label-sm */
+  .lit-dialog__project { margin-top: var(--dimension-spacing-space-8); padding-top: var(--dimension-spacing-space-12); border-top: 1px solid var(--color-border-secondary); font-size: 12px; line-height: 12px; letter-spacing: 0.48px; font-weight: 600; text-transform: uppercase; color: var(--color-text-secondary); } /* label-sm */
   @media (min-width: 769px) { .lit-dialog__project { font-size: 14px; line-height: 14px; letter-spacing: 0.56px; } }
-  .lit-dialog form > .lit-dialog__role { margin: calc(-1 * var(--dimension-spacing-space-8)) 0 var(--dimension-spacing-space-16); font-size: 14px; line-height: 20px; letter-spacing: 0.36px; font-weight: 400; text-transform: none; color: var(--color-text-secondary); }
+  .lit-dialog form > .lit-dialog__role { margin: calc(-1 * var(--dimension-spacing-space-8)) 0 var(--dimension-spacing-space-16); font-size: 12px; line-height: 12px; letter-spacing: 0.48px; font-weight: 500; text-transform: uppercase; color: var(--color-text-secondary); } /* alt-label-sm */
+  @media (min-width: 769px) { .lit-dialog form > .lit-dialog__role { font-size: 14px; line-height: 14px; letter-spacing: 0.56px; } }
   .lit-choices { display: flex; flex-direction: column; gap: var(--dimension-spacing-space-8); }
   .lit-choices [role="group"] { display: flex; flex-direction: column; gap: var(--dimension-spacing-space-8); }
   /* A click chooses at once, so no frame or radio: a filled row with a chevron. */
@@ -91,7 +92,7 @@
      focus ring outside. Content is a List Item with its radio kept for now. Choosing only selects; "Byt" confirms. */
   .lit-drawer__list { display: flex; flex-direction: column; gap: var(--dimension-spacing-space-8); }
   .lit-drawer__list [role=group] { display: flex; flex-direction: column; gap: var(--dimension-spacing-space-8); }
-  .lit-drawer__project { margin-top: var(--dimension-spacing-space-8); font-size: 12px; line-height: 12px; letter-spacing: 0.48px; font-weight: 500; text-transform: uppercase; color: var(--color-text-secondary); } /* alt-label-sm */
+  .lit-drawer__project { margin-top: var(--dimension-spacing-space-8); font-size: 12px; line-height: 12px; letter-spacing: 0.48px; font-weight: 600; text-transform: uppercase; color: var(--color-text-secondary); } /* label-sm */
   @media (min-width: 769px) { .lit-drawer__project { font-size: 14px; line-height: 14px; letter-spacing: 0.56px; } }
   .lit-row { position: relative; padding: var(--dimension-spacing-space-16); background: var(--color-surface-raised-primary); border: 1px solid var(--color-border-primary); cursor: pointer; }
   .lit-row:hover { border-color: var(--color-border-hover); }
