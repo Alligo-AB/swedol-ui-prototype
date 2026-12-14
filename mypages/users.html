@@ -3914,7 +3914,7 @@
     function rollInfo(roll) { return SORTIMENT_ROLLER[roll] || { begransad: false, sortiment: [] }; }
     function begrText(roll) { return rollInfo(roll).begransad ? 'Begränsad' : 'Ej begränsad'; }
     function begrBadge(roll) {
-      return '<span class="badge-basic badge-basic--' + (rollInfo(roll).begransad ? 'warning' : 'neutral-grey') + ' badge-basic--weak">' + begrText(roll) + '</span>';
+      return '<span class="badge-basic badge-basic--' + (rollInfo(roll).begransad ? 'warning' : 'neutral-grey') + ' badge-basic--weaker">' + begrText(roll) + '</span>';
     }
     function sortList(names) {
       return '<ul>' + names.map(function(n) { return '<li class="tag">' + n + '</li>'; }).join('') + '</ul>';

@@ -5057,7 +5057,7 @@
       sw.appendChild(sw3);
       /* Login: the Littera bar under the header only shows for a Littera login (same switch as on startsida.html) */
       var sw4 = document.createElement('select'); sw4.setAttribute('aria-label', 'Inloggning');
-      sw4.innerHTML = '<option value="foretag">Inloggning: företag</option><option value="littera">Inloggning: användare med littera</option>';
+      sw4.innerHTML = '<option value="foretag">Inloggning: företag</option><option value="littera">Inloggning: Littera admin</option>';
       sw4.value = localStorage.getItem('eco-login') === 'littera' ? 'littera' : 'foretag';
       sw4.addEventListener('change', function (e) { if (window.ECO_LITTERA) ECO_LITTERA.login(e.target.value); });
       sw.appendChild(sw4);

@@ -22,6 +22,7 @@ A table shows rows of comparable data. It sits in a **wrap** that gives it the e
 | Header row height | 56px | `height` on `th` (a minimum: taller if the text wraps) |
 | Body row height | 48px | `height` on `td` / `th` (a minimum) |
 | Cell padding | 11px top and bottom, 24px left and right | The 1px row line brings the vertical padding to 12px; keeps a one-line row at exactly 48px |
+| Outer edge, page tables | 24px from 769px (md-xl) | First and last cell of every `<table class>` in prototype pages; inner cells keep their own padding. Rule at the end of `table.css`; pages with their own table link that file |
 | Wrap | no border, `overflow-x: auto` | Mobile: the table keeps its width and the wrap scrolls |
 
 ### Surfaces and lines

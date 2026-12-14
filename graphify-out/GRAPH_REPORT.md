@@ -1,7 +1,7 @@
-# Graph Report - swedol-ui-prototype  (2026-12-13)
+# Graph Report - swedol-ui-prototype  (2026-12-14)
 
 ## Corpus Check
-- 447 files · ~2,728,641 words
+- 447 files · ~2,729,153 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
@@ -10,7 +10,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `20a9c81c`
+- Built from commit: `e07a08ae`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
