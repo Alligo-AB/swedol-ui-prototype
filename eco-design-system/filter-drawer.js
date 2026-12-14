@@ -19,7 +19,6 @@
       '<div class="tk-drawer__body">' + (o.lead ? '<p class="tk-drawer__lead">' + esc(o.lead) + '</p>' : '') + o.body + '</div>' +
       '<div class="tk-drawer__foot"><button type="button" class="btn btn--primary btn--' + (mob ? 'lg' : 'sm') + '" data-x><span class="btn__label">Close</span></button></div>';
     var hd = d.querySelector('.tk-drawer__head'), bd = d.querySelector('.tk-drawer__body');
-    bd.addEventListener('scroll', function () { hd.classList.toggle('is-elevated', bd.scrollTop > 0); });
     function close() {
       if (closed) return; closed = true; document.removeEventListener('keydown', key);
       ov.classList.add('is-leaving'); d.classList.add('is-leaving');

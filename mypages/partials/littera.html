@@ -14,27 +14,32 @@
   body.scn-buyer :is(.account-nav, .account-nav-drawer) a[href$="users.html"] { display: none !important; }
   /* Littera bar = Banner notification (Weak, Accent; Figma 25584:125575). Only the page alignment is added here. */
   .lit-bar[hidden] { display: none; }
+  #lit-bar-change { --btn-h: 24px; --btn-pad: 6px; --btn-tx: 0px; } /* snowflake #4 (6px: no spacing token); id beats the 32px notification button rule */
+  .lit-bar .banner-notification__content { align-items: center; } /* icon, text and button on one centre line */
+  .lit-bar .banner-notification__content > .banner-notification__links, .lit-bar .banner-notification__text { padding-top: 0; }
   .lit-bar .banner-notification__icon { font-variation-settings: 'wght' 300; }
-  .lit-bar .inline-link { text-transform: uppercase; }
   @media (min-width: 640px) { .lit-bar .banner-notification__inner { padding-inline: var(--dimension-spacing-space-32); } }
   @media (min-width: 769px) { .lit-bar .banner-notification__inner { padding-inline: var(--px-full); } }
 
   .lit-dialog { width: min(440px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); margin: auto; padding: var(--dimension-spacing-space-16); border: 0; background: var(--color-surface-raised-primary); color: var(--color-text-primary); box-shadow: var(--shadow-elevation-b-100); }
-  .lit-dialog::backdrop { background: var(--color-surface-opacity-black-20); }
+  .lit-dialog:focus { outline: 0; } /* the dialog takes focus at opening, so no row has a ring until Tab */
+  .lit-dialog::backdrop { background: var(--color-surface-opacity-black-50); } /* darker than other overlays: the choice comes first after login */
   .lit-dialog h2 { margin: 0 0 var(--dimension-spacing-space-8); font-size: 18px; line-height: 22px; font-weight: 600; }
   .lit-dialog form > p { margin: 0 0 var(--dimension-spacing-space-16); font-size: 16px; line-height: 22px; color: var(--color-text-secondary); }
   .lit-dialog__project { margin-top: var(--dimension-spacing-space-8); padding-top: var(--dimension-spacing-space-12); border-top: 1px solid var(--color-border-secondary); font-size: 12px; line-height: 12px; letter-spacing: 0.48px; font-weight: 600; text-transform: uppercase; color: var(--color-text-secondary); } /* label-sm */
+  .lit-sep { margin-top: var(--dimension-spacing-space-8); padding-bottom: var(--dimension-spacing-space-4); border-top: 1px solid var(--color-border-secondary); } /* between "Senast använd" and "Handla som vanligt", same line as above a project */
+  .lit-choices [role="group"][hidden] + .lit-sep, .lit-choices .lit-sep:has(+ .lit-choice[hidden]), .lit-drawer__list [role="group"][hidden] + .lit-sep, .lit-drawer__list .lit-sep:has(+ .lit-row[hidden]) { display: none; }
   @media (min-width: 769px) { .lit-dialog__project { font-size: 14px; line-height: 14px; letter-spacing: 0.56px; } }
   .lit-dialog form > .lit-dialog__role { margin: calc(-1 * var(--dimension-spacing-space-8)) 0 var(--dimension-spacing-space-16); font-size: 12px; line-height: 12px; letter-spacing: 0.48px; font-weight: 500; text-transform: uppercase; color: var(--color-text-secondary); } /* alt-label-sm */
   @media (min-width: 769px) { .lit-dialog form > .lit-dialog__role { font-size: 14px; line-height: 14px; letter-spacing: 0.56px; } }
   .lit-choices { display: flex; flex-direction: column; gap: var(--dimension-spacing-space-8); }
   .lit-choices [role="group"] { display: flex; flex-direction: column; gap: var(--dimension-spacing-space-8); }
   /* A click chooses at once, so no frame or radio: a filled row with a chevron. */
-  .lit-choice { padding: var(--dimension-spacing-space-12) var(--dimension-spacing-space-16); border: 0; background: var(--color-surface-raised-secondary); text-align: left; cursor: pointer; }
-  .lit-choice:hover { background: var(--color-surface-10); }
+  .lit-choice { padding: var(--dimension-spacing-space-12) var(--dimension-spacing-space-16); border: 0; background: var(--color-surface-02); text-align: left; cursor: pointer; }
+  .lit-choice:hover { background-image: linear-gradient(var(--color-surface-navigation-hover), var(--color-surface-navigation-hover)); } /* 2 % black layered on surface-02; alone it would look like the resting row */
   .lit-choice:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: 2px; }
   .lit-choice .list-item__label { font-weight: 600; }
-  .lit-choice .list-item__support { color: var(--color-text-secondary); }
+  .lit-choice .list-item__support { color: var(--color-text-secondary); display: block; } /* no 2-line clamp: "Senast använd" carries project + assortment */
   .lit-choice:is(:hover, :focus-visible) .list-item__trail-icon { transform: translateX(var(--dimension-spacing-space-4)); }
   @media (prefers-reduced-motion: no-preference) {
     .lit-choice .list-item__trail-icon { transition: transform var(--duration-fast-3) var(--ease-decelerate-emphasized); }
@@ -50,10 +55,12 @@
     .lit-choices [style*="--i"] { animation: lit-rise var(--duration-medium-3) var(--ease-decelerate-emphasized) backwards; animation-delay: calc(var(--i) * var(--duration-fast-1)); }
     .lit-choice { transition: background-color var(--duration-fast-2) var(--ease-standard), translate var(--duration-fast-2) var(--ease-standard); }
     .lit-choice:active, .lit-choice.is-chosen { translate: 0 var(--dimension-spacing-space-2); }
+    .lit-badges { animation: modal-in var(--duration-fast-4) var(--ease-standard) var(--duration-medium-3) backwards; } /* opacity only, after the rows */
+    .lit-choices.is-filtering .lit-badges { animation: none; }
     @keyframes lit-rise { from { opacity: 0; translate: 0 var(--dimension-spacing-space-16); } }
   }
   @media (min-width: 769px) {
-    .lit-dialog { padding: var(--dimension-spacing-space-24); }
+    .lit-dialog { width: 640px; padding: var(--dimension-spacing-space-32); }
     .lit-dialog h2 { font-size: 20px; line-height: 24px; }
     .lit-dialog form > p { font-size: 17px; line-height: 24px; }
   }
@@ -63,9 +70,10 @@
   .lit-dialog form > * { flex-shrink: 0; }
   .lit-dialog form > .lit-choices { flex-shrink: 1; min-height: 0; overflow-y: auto; padding: var(--dimension-spacing-space-4); margin: calc(-1 * var(--dimension-spacing-space-4)); } /* padding keeps the focus ring visible */
   .lit-choices > *, .lit-choices [role="group"] > * { flex-shrink: 0; }
-  .lit-search[hidden], .lit-empty[hidden], .lit-choices [hidden], .lit-drawer__list [hidden] { display: none; }
+  .lit-search[hidden], .lit-empty[hidden], .lit-choices [hidden], .lit-drawer__list [hidden], .lit-drawer__list [role=group][hidden] { display: none; }
   .lit-dialog .lit-search { margin-bottom: var(--dimension-spacing-space-16); }
-  .lit-drawer__body > .lit-search { flex-shrink: 0; }
+  .lit-drawer__head { flex-wrap: wrap; }
+  .lit-drawer__head > .lit-search { flex-basis: 100%; } /* search belongs to the header: stays put, the list scrolls under it */
   .lit-badges { display: flex; flex-wrap: wrap; gap: var(--dimension-spacing-space-4); margin-top: var(--dimension-spacing-space-4); }
 
   /* Change drawer (after the first choice). Values: CLAUDE.md "Drawers" rule. */
@@ -75,7 +83,6 @@
   .lit-drawer::backdrop { background: var(--color-surface-opacity-black-20); opacity: 0; }
   .lit-drawer.is-open::backdrop { opacity: 1; }
   .lit-drawer__head { display: flex; align-items: center; justify-content: space-between; gap: var(--dimension-spacing-space-16); padding: var(--dimension-spacing-space-16) var(--dimension-spacing-space-24); flex-shrink: 0; position: relative; z-index: 1; }
-  .lit-drawer__head.is-elevated { box-shadow: var(--shadow-elevation-b-60); }
   .lit-drawer__head .btn { --btn-h: 40px; }   /* below 769px the close button is btn--md (40px), from 769px btn--sm (also 40px) */
   .lit-drawer__title { margin: 0; font-size: 22px; line-height: 22px; font-weight: 600; text-transform: uppercase; letter-spacing: 0; font-feature-settings: 'ss02' 1, 'ss03' 1; }
   .lit-drawer__body { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: var(--dimension-spacing-space-16); padding: 0 var(--dimension-spacing-space-24) var(--dimension-spacing-space-24); }
@@ -95,7 +102,6 @@
   @media (prefers-reduced-motion: no-preference) {
     .lit-drawer { transition: transform var(--duration-medium-3) var(--ease-decelerate-emphasized); }
     .lit-drawer::backdrop { transition: opacity var(--duration-medium-2) var(--ease-standard); }
-    .lit-drawer__head { transition: box-shadow var(--duration-fast-3) var(--ease-standard); }
   }
 
   /* Radio part removed 2026-12-11: the card frame alone shows the chosen row (role=radio + aria-checked kept for assistive tech). */
@@ -139,7 +145,7 @@
           <span class="material-symbols-outlined banner-notification__icon" id="lit-bar-icon" aria-hidden="true">foundation</span>
           <span class="banner-notification__text" id="lit-bar-text"></span>
           <div class="banner-notification__links">
-            <button type="button" class="inline-link inline-link--small inline-link--bold" id="lit-bar-change">Byt</button>
+            <button type="button" class="btn btn--secondary btn--xs" id="lit-bar-change"><span class="btn__label">Byt</span></button>
           </div>
         </div>
       </div>
@@ -147,13 +153,13 @@
   </div>
 </div>
 
-<dialog class="lit-dialog" id="lit-dialog" aria-labelledby="lit-title">
+<dialog class="lit-dialog" id="lit-dialog" aria-labelledby="lit-title" tabindex="-1" autofocus>
   <form method="dialog">
     <h2 id="lit-title">Hur vill du handla?</h2>
     <p>Handlar du mot ett littera gäller inställningarna för det littera.</p>
     <p class="lit-dialog__role" id="lit-role" hidden>Du är administratör</p>
-    <div class="input-wrap lit-search" id="lit-q-wrap" hidden><div class="input-box"><span class="material-symbols-outlined input-icon input-icon--lg" aria-hidden="true">search</span><input class="form-input" id="lit-q" type="search" autocomplete="off" placeholder="Sök littera eller projekt" aria-label="Sök littera eller projekt"></div></div>
-    <p class="lit-empty" id="lit-empty" role="status" hidden></p>
+    <div class="input-wrap lit-search" id="lit-q-wrap" hidden><div class="input-box"><span class="material-symbols-outlined input-icon input-icon--lg" aria-hidden="true">search</span><input class="form-input" id="lit-q" type="text" role="searchbox" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="Sök littera eller projekt" aria-label="Sök littera eller projekt"><div class="input-actions"><button type="button" class="input-actions__btn input-actions__clear" aria-label="Rensa sökning"><span class="input-icon input-icon--fill" aria-hidden="true">cancel</span></button></div></div></div>
+    <p class="lit-empty eco-swap-in" id="lit-empty" role="status" hidden></p>
     <div class="lit-choices" id="lit-options"></div>
   </form>
 </dialog>
@@ -162,11 +168,11 @@
   <div class="lit-drawer__head" id="lit-drawer-head">
     <h2 class="lit-drawer__title" id="lit-drawer-title">Byt littera</h2>
     <button type="button" class="btn btn--blank btn--sm btn--icon" id="lit-drawer-close" aria-label="Stäng"><span class="btn__icon" aria-hidden="true">close</span></button>
+    <div class="input-wrap lit-search" id="litd-q-wrap" hidden><div class="input-box"><span class="material-symbols-outlined input-icon input-icon--lg" aria-hidden="true">search</span><input class="form-input" id="litd-q" type="text" role="searchbox" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="Sök littera eller projekt" aria-label="Sök littera eller projekt"><div class="input-actions"><button type="button" class="input-actions__btn input-actions__clear" aria-label="Rensa sökning"><span class="input-icon input-icon--fill" aria-hidden="true">cancel</span></button></div></div></div>
   </div>
   <div class="lit-drawer__body" id="lit-drawer-body">
     <p>Handlar du mot ett littera gäller inställningarna för det littera.</p>
-    <div class="input-wrap lit-search" id="litd-q-wrap" hidden><div class="input-box"><span class="material-symbols-outlined input-icon input-icon--lg" aria-hidden="true">search</span><input class="form-input" id="litd-q" type="search" autocomplete="off" placeholder="Sök littera eller projekt" aria-label="Sök littera eller projekt"></div></div>
-    <p class="lit-empty" id="litd-empty" role="status" hidden></p>
+    <p class="lit-empty eco-swap-in" id="litd-empty" role="status" hidden></p>
     <div class="lit-drawer__list" id="lit-drawer-options" role="radiogroup" aria-label="Hur vill du handla?"></div>
   </div>
   <div class="lit-drawer__foot"><button type="button" class="btn btn--secondary btn--md" id="lit-drawer-cancel"><span class="btn__label">Avbryt</span></button><button type="button" class="btn btn--primary btn--md" id="lit-drawer-save" disabled><span class="btn__label">Byt</span></button></div>
@@ -197,8 +203,9 @@
   function articles(n) { return n + (n === 1 ? ' artikel' : ' artiklar'); }
   /* Filter rows by littera, project or assortment; "Handla som vanligt" and empty groups follow the same rule. */
   function filter(input, list, empty, row) {
-    var q = input.value.trim().toLowerCase(), hits = 0;
-    list.querySelectorAll(row).forEach(function (el) { el.hidden = !!q && el.dataset.q.indexOf(q) < 0; if (!el.hidden) hits++; });
+    var q = input.value.trim().toLowerCase(), hits = 0, changed = false;
+    list.querySelectorAll(row).forEach(function (el) { var hide = !!q && el.dataset.q.indexOf(q) < 0; if (el.hidden !== hide) changed = true; el.hidden = hide; if (!hide) hits++; });
+    if (changed) { list.classList.remove('eco-swap-in'); void list.offsetWidth; list.classList.add('eco-swap-in'); }
     list.querySelectorAll('[role=group]').forEach(function (g) { g.hidden = !g.querySelector(row + ':not([hidden])'); });
     empty.hidden = !!hits;
     empty.textContent = hits ? '' : 'Inget littera matchar ”' + input.value.trim() + '”.';
@@ -232,13 +239,13 @@
     /* "Senast använd" is lifted to the top and not repeated further down */
     document.getElementById('lit-options').innerHTML =
       (l0 === null ? '' : group('lit-g-last', 'Senast använd', l0 ? choice(l0, l0, 'Projekt: ' + projectOf[l0] + ' · ' + hint(l0), cartBadge) : choice('', 'Handla som vanligt', 'Företagets vanliga inställningar', cartBadge))) +
-      (l0 === '' ? '' : choice('', 'Handla som vanligt', 'Företagets vanliga inställningar')) +
+      (l0 === '' ? '' : (l0 ? '<div class="lit-sep" role="separator"></div>' : '') + choice('', 'Handla som vanligt', 'Företagets vanliga inställningar')) +
       Object.keys(PROJECTS).map(function (p) {
         var rows = Object.keys(PROJECTS[p]).filter(function (l) { return l !== l0; }).map(function (l) { return choice(l, l, hint(l)); }).join('');
         return rows ? group('lit-g-' + p.replace(/\W+/g, '-'), 'Projekt: ' + p, rows) : '';
       }).join('');
     form.querySelectorAll('.lit-choice, .lit-dialog__project').forEach(function (el, i) { el.style.setProperty('--i', Math.min(i, 8)); });
-    var first = form.querySelector('.lit-choice'); first.autofocus = true; /* not the search field: no keyboard popping up on a phone */
+    document.getElementById('lit-options').classList.remove('eco-swap-in', 'is-filtering');
     setupSearch('lit-q'); document.getElementById('lit-empty').hidden = true;
   }
   /* Press, then leave, then close with the value. Reduced motion: close at once. */
@@ -254,13 +261,14 @@
   });
   dialog.addEventListener('cancel', function (e) { e.preventDefault(); leave(last() || ''); });   /* Esc: keep the last context, so the cart stays */
   var dq = document.getElementById('lit-q');
-  dq.addEventListener('input', function () { filter(dq, document.getElementById('lit-options'), document.getElementById('lit-empty'), '.lit-choice'); });
+  dq.addEventListener('input', function () { form.querySelectorAll('[style*="--i"]').forEach(function (el) { el.style.removeProperty('--i'); }); /* no replay of the rise on unhide */ document.getElementById('lit-options').classList.add('is-filtering'); filter(dq, document.getElementById('lit-options'), document.getElementById('lit-empty'), '.lit-choice'); });
   /* Enter must not submit the first choice; Esc clears the text before it closes anything */
   function searchKeys(input, run) {
     input.addEventListener('keydown', function (e) {
       if (e.key === 'Enter') e.preventDefault();
       if (e.key === 'Escape' && input.value) { e.preventDefault(); e.stopPropagation(); input.value = ''; run(); }
     });
+    input.parentNode.querySelector('.input-actions__clear').addEventListener('click', function () { input.value = ''; run(); input.focus(); });
   }
   searchKeys(dq, function () { dq.dispatchEvent(new Event('input')); });
   /* Drawer: List Item rows, radio part kept (state by aria-checked) */
@@ -271,15 +279,17 @@
   var list = document.getElementById('lit-drawer-options'), items = [], qd = document.getElementById('litd-q');
   function buildRows() {
     load();
-    list.innerHTML = row('', 'Handla som vanligt', 'Företagets vanliga inställningar') +
+    var active = current(); /* the active littera is lifted to the top and not repeated further down */
+    function group(gid, title, rows) { return '<div role="group" aria-labelledby="' + gid + '"><div class="lit-drawer__project" id="' + gid + '">' + title + '</div>' + rows + '</div>'; }
+    list.innerHTML = (projectOf[active] ? group('litd-g-active', 'Aktivt littera', row(active, active, 'Projekt: ' + projectOf[active] + ' · ' + assortment(projectOf[active], active))) + '<div class="lit-sep" role="separator"></div>' : '') +
+      row('', 'Handla som vanligt', 'Företagets vanliga inställningar') +
       Object.keys(PROJECTS).map(function (p) {
-        var gid = 'litd-g-' + p.replace(/\W+/g, '-');
-        return '<div role="group" aria-labelledby="' + gid + '"><div class="lit-drawer__project" id="' + gid + '">Projekt: ' + p + '</div>' + Object.keys(PROJECTS[p]).map(function (l) {
-          return row(l, l, assortment(p, l));
-        }).join('') + '</div>';
+        var rows = Object.keys(PROJECTS[p]).filter(function (l) { return l !== active; }).map(function (l) { return row(l, l, assortment(p, l)); }).join('');
+        return rows ? group('litd-g-' + p.replace(/\W+/g, '-'), 'Projekt: ' + p, rows) : '';
       }).join('');
     items = [].slice.call(list.querySelectorAll('[role=radio]'));
     warn.hidden = true; warn.classList.remove('is-in');
+    list.classList.remove('eco-swap-in');
     setupSearch('litd-q'); document.getElementById('litd-empty').hidden = true;
   }
   function filterRows() {
@@ -345,16 +355,35 @@
   }
   function current() { var c = localStorage.getItem('eco-littera') || ''; return projectOf[c] ? c : ''; }
   function setChoice(v) { localStorage.setItem('eco-littera', v); localStorage.setItem('eco-littera-last', v); render(); }
+  /* Empty the cart; the header counter runs down to 0 instead of just vanishing */
+  function emptyCart() {
+    var from = window.ECO_MINICART.count();
+    window.ECO_MINICART.clear();
+    if (!from || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var css = getComputedStyle(document.documentElement);
+    function ms(t) { var v = css.getPropertyValue(t).trim(); return parseFloat(v) * (/ms$/.test(v) ? 1 : 1000) || 0; }
+    var badges = document.querySelectorAll('[aria-label="Kundvagn"] .badge'), dur = ms('--duration-medium-4'), t0;
+    function show(n) { badges.forEach(function (b) { b.textContent = n; b.style.display = ''; }); }
+    function step(t) {
+      t0 = t0 || t;
+      var left = window.ECO_MINICART.count(), k = dur ? Math.min(1, (t - t0) / dur) : 1;
+      if (left) return; /* something was added meanwhile: the cart owns the badge again */
+      if (k < 1) { show(Math.ceil(from * (1 - k))); requestAnimationFrame(step); }
+      else badges.forEach(function (b) { b.textContent = 0; b.style.display = 'none'; });
+    }
+    show(from);
+    setTimeout(function () { requestAnimationFrame(step); }, ms('--duration-fast-4')); /* let the modal or drawer leave first */
+  }
   /* Changing context with articles in the cart needs a confirmation: the cart is emptied (OSD-02-03). Empty cart: switch at once (OSD-02-05). */
   function applyChoice(v, fromDrawer) {
     var fresh = localStorage.getItem('eco-littera') === null, base = fresh ? last() || '' : current(); /* base: where the cart was started */
     if (v === base && !fresh) return;
     var n = cartCount();
-    if (fromDrawer || !n || v === base) { if (fromDrawer && n) window.ECO_MINICART.clear(); setChoice(v); if (fromDrawer && window.ECO_N) window.ECO_N.showEcomToast({ variant: 'info', name: v ? 'Littera ' + v : 'Handla som vanligt', text: 'gäller nu.' + (n ? ' Varukorgen är tömd.' : '') }); return; }
+    if (fromDrawer || !n || v === base) { if (fromDrawer && n) emptyCart(); setChoice(v); if (fromDrawer && window.ECO_N) window.ECO_N.showEcomToast({ variant: 'info', name: v ? 'Littera ' + v : 'Handla som vanligt', text: 'gäller nu.' + (n ? ' Varukorgen är tömd.' : '') }); return; }
     var what = v ? 'byta till ' + v : 'handla som vanligt';
     var title = 'Töm varukorgen och ' + what + '?';
     var body = 'Din varukorg har ' + articles(n) + ' och påbörjades ' + (base ? 'mot ' + base : 'när du handlade som vanligt') + '. Priser, sortiment och leveransalternativ följer den nya kontexten, så varukorgen töms när du byter. Det går inte att ångra.';
-    function go() { window.ECO_MINICART.clear(); setChoice(v); }
+    function go() { emptyCart(); setChoice(v); }
     if (window.ECO_N) window.ECO_N.openModal({ title: title, body: body, cancel: 'Avbryt', confirm: 'Töm och byt', destructive: true, onConfirm: go,
       /* cancelled at login: back to the choice, the cart is untouched */
       onClose: function () { setTimeout(function () { if (localStorage.getItem('eco-littera') === null) openDialog(); }, 0); } });
@@ -369,6 +398,7 @@
     dialog.returnValue = '';
     dialog.classList.remove('is-leaving');
     dialog.showModal();
+    dialog.focus(); /* not a row (no ring) and not the search field (no keyboard popping up on a phone) */
   }
   function openDrawer() {
     buildRows();
@@ -398,10 +428,6 @@
     var v = picked();
     if (v === current()) return;
     closeDrawer(function () { applyChoice(v, true); });   /* the warning was shown inline in the drawer */
-  });
-
-  document.getElementById('lit-drawer-body').addEventListener('scroll', function () {
-    document.getElementById('lit-drawer-head').classList.toggle('is-elevated', this.scrollTop > 0);
   });
   /* Esc keeps the current choice; on first login that is "as usual". */
   dialog.addEventListener('close', function () {

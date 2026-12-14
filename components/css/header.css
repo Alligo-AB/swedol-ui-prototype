@@ -610,3 +610,7 @@ body.has-impersonation-banner .impersonation-banner-placeholder { display: block
   .impersonation-banner__text,
   .impersonation-banner__link { font-size: 14px; line-height: 20px; letter-spacing: 0.36px; }
 }
+
+/* Drawer rule (site-wide): while a drawer is open the page itself cannot scroll, so there is no second scrollbar.
+   A new drawer must use one of these classes or be added here. */
+html:has(.drawer-overlay.is-open, .drawer-panel.is-open, .lit-drawer[open], dialog.drawer[open], .mc.is-open) { overflow: hidden; }

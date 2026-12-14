@@ -1,16 +1,16 @@
-# Graph Report - swedol-ui-prototype  (2026-12-12)
+# Graph Report - swedol-ui-prototype  (2026-12-13)
 
 ## Corpus Check
-- 447 files · ~2,727,003 words
+- 447 files · ~2,728,532 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 4285 nodes · 4986 edges · 394 communities (351 shown, 28 thin omitted)
+- 4287 nodes · 4988 edges · 394 communities (352 shown, 27 thin omitted)
 - Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 126 edges (avg confidence: 0.83)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `87cbf00f`
+- Built from commit: `20a9c81c`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -389,7 +389,7 @@
 - components-misc.md
 - docs-site.md
 - menu-minicart.md
-- mypages.md
+- My Pages: BankID signing, sortimentsroller/Littera, Littera session
 - pdp.md
 - pdp-sticky.md
 - PDP stock scenarios, store stock, Köp & Hämta, replacement product
@@ -474,7 +474,7 @@
 - **Användare page versions** — mypages_users, mypages_users_v1, mypages_users_dashboard [INFERRED 0.85]
 - **Användare page versions** — mypages_users, mypages_users_v1, mypages_users_dashboard [INFERRED 0.85]
 
-## Communities (394 total, 28 thin omitted)
+## Communities (394 total, 27 thin omitted)
 
 ### Community 0 - "on-site-delivery-sammanfattning.md"
 Cohesion: 0.05
@@ -1880,10 +1880,14 @@ Nodes (8): 07 Checkout, Finns redan i repot, Klart när, Krav, Skärmar och till
 Cohesion: 0.25
 Nodes (7): 08 Kända gap, PunchOut och steg 2, Hur varje krav hanteras i mockupen (förslag), Klart när, Krav, Startprompt, Syfte, Öppet
 
+### Community 387 - "My Pages: BankID signing, sortimentsroller/Littera, Littera session"
+Cohesion: 0.50
+Nodes (3): Littera bar (2026-12-13), Littera picker: search, last used, started cart (2026-12-13), My Pages: BankID signing, sortimentsroller/Littera, Littera session
+
 ## Knowledge Gaps
-- **2283 isolated node(s):** `ARROW`, `G`, `PAGE`, `BTN`, `SNAP` (+2278 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 2766 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **28 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **2284 isolated node(s):** `ARROW`, `G`, `PAGE`, `BTN`, `SNAP` (+2279 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 2767 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **27 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
@@ -1891,11 +1895,11 @@ _Questions this graph is uniquely positioned to answer:_
 - **Why does `CLAUDE.md (project design guidelines)` connect `CLAUDE.md (project design guidelines)` to `Persona 2 – Lars, senior snickare och arbetsledare (kundtyp *Effektivitet och säkerhet*)`, `eco-button skill`, `eco-doc-page skill (docs page structure)`, `eco-card-animation/SKILL.md`, `Tabs (ECO Design System)`, `Table (ECO Design System) — first version`, `eco-pill-segment-control skill`?**
   _High betweenness centrality (0.002) - this node is a cross-community bridge._
 - **Why does `ECO Design System` connect `Persona 2 – Lars, senior snickare och arbetsledare (kundtyp *Effektivitet och säkerhet*)` to `CLAUDE.md (project design guidelines)`?**
-  _High betweenness centrality (0.001) - this node is a cross-community bridge._
+  _High betweenness centrality (0.002) - this node is a cross-community bridge._
 - **Why does `eco-doc-page skill (docs page structure)` connect `eco-doc-page skill (docs page structure)` to `Component pages: template and three-page split`, `Foundation pages`, `Building blocks, spacing and cards`, `eco-add-component skill`, `Header art`, `CLAUDE.md (project design guidelines)`, `Component families: what is specific to each`, `storyblok-widgets.md`, `eco-card-animation/SKILL.md`, `Tabs (ECO Design System)`, `Table (ECO Design System) — first version`, `Docs shell: navigation, hub, footer, frame`?**
   _High betweenness centrality (0.001) - this node is a cross-community bridge._
 - **What connects `ARROW`, `G`, `PAGE` to the rest of the system?**
-  _2283 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _2284 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `on-site-delivery-sammanfattning.md` be split into smaller, more focused modules?**
   _Cohesion score 0.046511627906976744 - nodes in this community are weakly interconnected._
 - **Should `gen_ah_group_card_widget.py` be split into smaller, more focused modules?**

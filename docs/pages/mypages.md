@@ -85,3 +85,16 @@ Moved out of CLAUDE.md 2026-12-10 unchanged (history notes, newest last). Update
 The session bar under the header (`#lit-bar`, `mypages/partials/littera.html`) is the Banner notification component, Accent Weak (Figma `25584:125575`), not own CSS. Only the page alignment (`--px-full` from 769px, 32px at sm) is added. The accent left border for non-promotion banners is in `notifications.css`. Measured 1200px (48px high) and 375px (40px high). Icon: `foundation` with a littera, `person` when shopping as usual.
 Littera drawer footer (2026-12-13, Figma `528:14591`): button sizes only: 40px at every width. Widths are as before (Secondary by content, Primary fills). `btn--md` below 769px, `btn--sm` from 769px, class swapped by `matchMedia` in `littera.html`.
 Littera options (dialog and drawer): leading List Item icon, `person` for "Handla som vanligt", `foundation` for a littera.
+
+## Littera picker: search, last used, started cart (2026-12-13)
+
+- Search field (label "Sök littera eller projekt") in the first-choice dialog and the change drawer, only with more than 7 littera (threshold follows selection-guide). It matches littera, project and assortment. Enter does not choose; Esc clears the text first. In the dialog the field stays put and the list scrolls.
+- `eco-littera-last` (localStorage) keeps the last chosen context over logout. At next login it is lifted to the top under "Senast använd", and Esc keeps it.
+- The cart belongs to the last chosen context. With articles in it, the "Senast använd" row has the badge "Påbörjad varukorg · N artiklar" (warning weak). Choosing another context opens the warning modal, which names where the cart was started. "Avbryt" returns to the choice and keeps the cart.
+- Scenario on `startsida.html`: "Många littera, loggar in igen" (`eco-littera-many`, extra mock projects `ECO_FLER` in `littera-data.js`; `users.html` is unaffected).
+
+Motion in the littera picker (2026-12-13, user picked all four): the list fades in when the set of search hits changes (`eco-swap-in`); the cart badge on "Senast använd" fades in after the rows (`duration-fast-4`, delay `duration-medium-3`, not replayed while filtering); the "no match" text uses `eco-swap-in`; after a confirmed change the header cart counter runs down to 0 (`duration-medium-4`). All off under reduced motion.
+
+The search field in the "Byt littera" drawer is part of the drawer header; the list scrolls under it (2026-12-13). No drawer header has a scroll shadow any more (all drawers, 2026-12-13); footer shadows are unchanged.
+
+**Active littera first in the drawer (2026-12-13):** in the "Byt" drawer the active littera sits on top under "Aktivt littera", with a divider before "Handla som vanligt", and is not repeated under its project. The login dialog has the same divider under "Senast använd" and a 50 % black backdrop.

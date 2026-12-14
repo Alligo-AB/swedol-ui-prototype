@@ -43683,7 +43683,7 @@
       "label": "mypages.md",
       "_origin": "ast",
       "community": 387,
-      "community_name": "mypages.md",
+      "community_name": "My Pages: BankID signing, sortimentsroller/Littera, Littera session",
       "file_type": "document",
       "node_kind": "page",
       "norm_label": "mypages.md",
@@ -43691,11 +43691,35 @@
       "source_location": "L1"
     },
     {
+      "id": "docs_pages_mypages_littera_bar_2026_12_13",
+      "label": "Littera bar (2026-12-13)",
+      "_origin": "ast",
+      "community": 387,
+      "community_name": "My Pages: BankID signing, sortimentsroller/Littera, Littera session",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "littera bar (2026-12-13)",
+      "source_file": "docs/pages/mypages.md",
+      "source_location": "L83"
+    },
+    {
+      "id": "docs_pages_mypages_littera_picker_search_last_used_started_cart_2026_12_13",
+      "label": "Littera picker: search, last used, started cart (2026-12-13)",
+      "_origin": "ast",
+      "community": 387,
+      "community_name": "My Pages: BankID signing, sortimentsroller/Littera, Littera session",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "littera picker: search, last used, started cart (2026-12-13)",
+      "source_file": "docs/pages/mypages.md",
+      "source_location": "L89"
+    },
+    {
       "id": "docs_pages_mypages_my_pages_bankid_signing_sortimentsroller_littera_littera_session",
       "label": "My Pages: BankID signing, sortimentsroller/Littera, Littera session",
       "_origin": "ast",
       "community": 387,
-      "community_name": "mypages.md",
+      "community_name": "My Pages: BankID signing, sortimentsroller/Littera, Littera session",
       "file_type": "document",
       "node_kind": "heading",
       "norm_label": "my pages: bankid signing, sortimentsroller/littera, littera session",
@@ -90078,6 +90102,28 @@
       "weight": 1.0
     },
     {
+      "source": "docs_pages_mypages_my_pages_bankid_signing_sortimentsroller_littera_littera_session",
+      "target": "docs_pages_mypages_littera_bar_2026_12_13",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/pages/mypages.md",
+      "source_location": "L83",
+      "weight": 1.0
+    },
+    {
+      "source": "docs_pages_mypages_my_pages_bankid_signing_sortimentsroller_littera_littera_session",
+      "target": "docs_pages_mypages_littera_picker_search_last_used_started_cart_2026_12_13",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/pages/mypages.md",
+      "source_location": "L89",
+      "weight": 1.0
+    },
+    {
       "source": "docs_pages_pdp",
       "target": "docs_pages_pdp_pdp_pdp_html_gallery_carousels_variant_table_drawers_price_favourites",
       "relation": "contains",
@@ -109272,5 +109318,5 @@
       "source_file": "mypages/users.html"
     }
   ],
-  "built_at_commit": "87cbf00fbee96339011b9f7e33f15eb02eea4c5a"
+  "built_at_commit": "20a9c81c52f5ea500ffb3499e6548d904901f62d"
 }

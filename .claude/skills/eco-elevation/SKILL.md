@@ -126,22 +126,8 @@ Shadows used only for specific components. Detailed in each component's own desc
 8. **Drawer overlay** – the background overlay behind an open drawer should have `background: var(--color-surface-opacity-black-20)`. Never use `surface-opacity-black-50` (50%) for drawers.
 9. **Drawer shadow** – a drawer that opens from the right should always have `box-shadow: var(--shadow-elevation-drawer-right)`. A drawer from the left should have `box-shadow: var(--shadow-elevation-drawer-left)`. The shadow is applied directly to the drawer panel, not the overlay.
 10. **Drawer width** – a standard drawer should always have `width: min(500px, 100%)`. This gives a fixed 500px width on larger screens and automatically fills the full width when the window/device is narrower than 500px. Never use separate media queries to set `width: 100%` or `width: 500px` on the drawer panel.
-11. **Drawer header scroll shadow** – when the drawer content is scrolled down, the header should get a shadow to visually separate it from the content. Use `elevation-b-60` (`var(--shadow-elevation-b-60)`). The `.drawer-header--elevated` class is toggled via JS when `content.scrollTop > 0`. Transition: `var(--duration-fast-3) var(--ease-standard)`.
+11. **No drawer header scroll shadow** (2026-12-13, user decision) – a drawer header never gets a shadow, also when the content scrolls under it. Footer shadows (`elevation-t-60`) stay.
 
-```css
-.drawer-header {
-  transition: box-shadow var(--duration-fast-3) var(--ease-standard);
-}
-.drawer-header--elevated {
-  box-shadow: var(--shadow-elevation-b-60);
-}
-```
-
-```js
-content.addEventListener('scroll', () => {
-  header.classList.toggle('drawer-header--elevated', content.scrollTop > 0);
-});
-```
 
 12. **Drawer – responsive component sizes** – at `max-width: 768px` (xs + sm breakpoints), every component inside the drawer should use Mobile Base Styling. Apply the following `@media (max-width: 768px)` block to every drawer:
 
