@@ -2211,7 +2211,10 @@
       .bento > section { padding: var(--dimension-spacing-space-24); }
       .bento .dash-orders { margin: 0 calc(-1 * var(--dimension-spacing-space-24)); }
       .bento > #todo { grid-column: 1 / span 8; grid-row: 2 / span 2; }
-      .bento > .dash-ctx { grid-column: 9 / span 4; grid-row: 2; align-content: center; }
+      .bento > .dash-ctx { grid-column: 9 / span 4; grid-row: 2; align-items: flex-start; align-content: flex-start; }
+      /* Few rows: they share the card height, no empty area below */
+      .bento > #todo .dash-orders { flex: 1; display: flex; flex-direction: column; }
+      .bento > #todo li { flex: 1; display: flex; }
       .bento > #saldo { grid-column: 9 / span 4; grid-row: 3; }
       .bento > #sc { grid-row: 4; }
       .bento > #ord { grid-column: 1 / span 8; grid-row: 5; }
@@ -2223,8 +2226,19 @@
       .bento:has(> #todo[hidden]) > #saldo { grid-column: 7 / span 6; grid-row: 2; }
       .bento:has(> #inv[hidden]) > #ord { grid-column: 1 / -1; }
     }
+    /* Koncept: Ditt saldo. No progress component in ECO: track + status fill from existing colour tokens. */
+    .dash-saldo__amount { margin: 0; color: var(--color-text-secondary); font-size: 16px; line-height: 22px; }
+    .dash-saldo__amount strong { display: block; font-size: 24px; line-height: 28px; font-weight: 600; color: var(--color-text-primary); }
+    .dash-saldo__track { height: var(--dimension-spacing-space-8); margin: var(--dimension-spacing-space-12) 0 var(--dimension-spacing-space-8); background: var(--color-surface-20); }
+    .dash-saldo__fill { display: block; height: 100%; }
+    @media (prefers-reduced-motion: no-preference) { .dash-saldo__fill { transition: width var(--duration-medium-2) var(--ease-standard), background-color var(--duration-medium-2) var(--ease-standard); } }
+    .dash-saldo__fill--success { background: var(--color-surface-success-default); }
+    .dash-saldo__fill--warning { background: var(--color-surface-warning-default); }
+    .dash-saldo__fill--danger { background: var(--color-surface-danger-default); }
+    #saldo .badge-basic { align-self: flex-start; margin-bottom: var(--dimension-spacing-space-8); }
+    @media (min-width: 769px) { .dash-saldo__amount { font-size: 17px; line-height: 24px; } }
     /* Prototype scenario switch */
-    .scn-switch { position: fixed; left: var(--dimension-spacing-space-16); bottom: var(--dimension-spacing-space-16); z-index: 90; display: flex; align-items: center; gap: var(--dimension-spacing-space-8); padding: var(--dimension-spacing-space-8) var(--dimension-spacing-space-12); background: var(--color-surface-100); color: var(--color-text-primary-inverted); font-size: 14px; line-height: 20px; max-width: calc(100vw - 32px); }
+    .scn-switch { position: fixed; left: var(--dimension-spacing-space-16); bottom: var(--dimension-spacing-space-16); z-index: 90; display: grid; grid-template-columns: auto auto; align-items: center; gap: var(--dimension-spacing-space-8); padding: var(--dimension-spacing-space-8) var(--dimension-spacing-space-12); background: var(--color-surface-100); color: var(--color-text-primary-inverted); font-size: 14px; line-height: 20px; max-width: calc(100vw - 32px); }
     .scn-switch span { text-transform: uppercase; letter-spacing: 0.42px; font-weight: 600; font-size: 12px; }
     .scn-switch select { max-width: 60vw; font: inherit; padding: var(--dimension-spacing-space-4); }
 
@@ -2336,7 +2350,10 @@
 
       <section id="saldo" aria-labelledby="saldo-h">
         <div class="dash__head"><h2 class="dash__h2" id="saldo-h">Ditt saldo</h2></div>
-        <p class="bento__soon">Kommer: din tilldelade pott, kvar av totalt.</p>
+        <p class="dash-saldo__amount"><strong id="saldo-left"></strong> <span id="saldo-total"></span></p>
+        <div class="dash-saldo__track" id="saldo-meter" role="meter" aria-label="Kvar av ditt saldo" aria-valuemin="0"><span class="dash-saldo__fill" id="saldo-fill"></span></div>
+        <span class="badge-basic badge-basic--small badge-basic--weak" id="saldo-badge"></span>
+        <p class="bento__soon" id="saldo-note"></p>
       </section>
 
       <!-- B3 senaste order / B4 tomt tillstånd -->
@@ -2909,6 +2926,13 @@
       <option value="full">Littera, varukorg med artiklar</option>
       <option value="manga">Många littera, loggar in igen</option>
     </select>
+    <span>Saldo</span>
+    <select id="saldo-select" aria-label="Saldonivå">
+      <option value="">Enligt scenario</option>
+      <option value="10000">Fullt</option>
+      <option value="5000">Hälften kvar</option>
+      <option value="800">Nästan slut</option>
+    </select>
   </div>
   <script>
     (function () {
@@ -2950,12 +2974,12 @@
       /* Koncept 1: most urgent first, max five. Empty list hides the block. Invoices and approvals: administrator only. */
       function renderTodo() {
         var admin = ECO_ROLL() !== 'anvandare', n = window.ECO_MINICART ? window.ECO_MINICART.items().length : 0;
-        var rows = noOrders ? [] : [
-          admin && ['receipt_long', 'En faktura har förfallit', 'Faktura 500231 · 4 820 kr · förföll 2026-12-10', ['Förfallen', 'danger']],
-          admin && ['task_alt', '2 order väntar på attest', 'Order 100493 och 100495 · 18 240 kr', ['Att attestera', 'warning']],
+        var rows = [
+          !noOrders && admin && ['receipt_long', 'En faktura har förfallit', 'Faktura 500231 · 4 820 kr · förföll 2026-12-10', ['Förfallen', 'danger']],
+          !noOrders && admin && ['task_alt', '2 order väntar på attest', 'Order 100493 och 100495 · 18 240 kr', ['Att attestera', 'warning']],
           n && ['shopping_cart', 'Fortsätt där du slutade', n + (n === 1 ? ' artikel' : ' artiklar') + ' ligger kvar i varukorgen', null, '/cart.html'],
-          ['swap_horiz', '2 produkter i ditt sortiment utgår', 'Se ersättningsprodukter'],
-          ['new_releases', 'Ditt sortiment har uppdaterats', '14 nya produkter att välja mellan']
+          !noOrders && ['swap_horiz', '2 produkter i ditt sortiment utgår', 'Se ersättningsprodukter'],
+          !noOrders && ['new_releases', 'Ditt sortiment har uppdaterats', '14 nya produkter att välja mellan']
         ].filter(Boolean).slice(0, 5);
         $('todo').hidden = !rows.length;
         $('todo-list').innerHTML = rows.map(function (r) {
@@ -2964,7 +2988,27 @@
             '<span class="list-item__trail-icon" aria-hidden="true">chevron_right</span></a></li>';
         }).join('');
       }
+      /* Koncept: allotted balance (mock). Colour: over 50 % green, 20–50 % yellow, under 20 % red. The badge says it in words. */
+      var SALDO_TOTAL = 10000, SALDO = { foretag: 7200, littera: 3500, full: 3500, bestallare: 800, tom: 10000, manga: 7200 };
+      function kr(n) { return n.toLocaleString('sv-SE') + ' kr'; }
+      function renderSaldo() {
+        var o = $('saldo-select').value, left = o ? +o : SALDO[sel.value], pct = Math.round(left / SALDO_TOTAL * 100);
+        var tone = pct > 50 ? 'success' : pct >= 20 ? 'warning' : 'danger';
+        $('saldo-left').textContent = kr(left);
+        $('saldo-total').textContent = 'kvar av ' + kr(SALDO_TOTAL);
+        $('saldo-fill').className = 'dash-saldo__fill dash-saldo__fill--' + tone;
+        $('saldo-fill').style.width = pct + '%';
+        var m = $('saldo-meter');
+        m.setAttribute('aria-valuemax', SALDO_TOTAL); m.setAttribute('aria-valuenow', left); m.setAttribute('aria-valuetext', kr(left) + ' kvar av ' + kr(SALDO_TOTAL));
+        var b = $('saldo-badge');
+        b.hidden = tone === 'success';
+        b.className = 'badge-basic badge-basic--small badge-basic--weak badge-basic--' + tone;
+        b.textContent = tone === 'danger' ? 'Nästan slut' : pct === 50 ? 'Hälften kvar' : 'Under hälften';
+        $('saldo-note').textContent = kr(SALDO_TOTAL - left) + ' använt · förnyas 2027-01-01';
+      }
+      document.addEventListener('eco-cart-change', renderTodo); /* the cart row follows the mini cart */
       function render(st) {
+        renderSaldo();
         renderTodo();
         $('inv').hidden = ECO_ROLL() === 'anvandare'; /* invoices: administrator only */
         st = st || ECO_LITTERA.state();
@@ -3024,6 +3068,7 @@
       sel.value = q || ss || lg;
       if (!sel.value) sel.value = 'foretag';
       apply(sel.value);
+      $('saldo-select').addEventListener('change', renderSaldo);
       sel.addEventListener('change', function () { history.replaceState(null, '', location.pathname + '?scenario=' + sel.value); apply(sel.value, true); });
     })();
   </script>
