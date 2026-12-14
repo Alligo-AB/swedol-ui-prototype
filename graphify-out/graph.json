@@ -42557,6 +42557,18 @@
       "source_location": "L51"
     },
     {
+      "id": "docs_osd_features_01_startsida_dashboard_konceptsida_2026_12_14",
+      "label": "Konceptsida (2026-12-14)",
+      "_origin": "ast",
+      "community": 373,
+      "community_name": "01 Startsida och dashboard med val av littera",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "konceptsida (2026-12-14)",
+      "source_file": "docs/osd/features/01-startsida-dashboard.md",
+      "source_location": "L62"
+    },
+    {
       "id": "docs_osd_features_01_startsida_dashboard_krav",
       "label": "Krav",
       "_origin": "ast",
@@ -89321,6 +89333,17 @@
     },
     {
       "source": "docs_osd_features_01_startsida_dashboard_01_startsida_och_dashboard_med_val_av_littera",
+      "target": "docs_osd_features_01_startsida_dashboard_konceptsida_2026_12_14",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/osd/features/01-startsida-dashboard.md",
+      "source_location": "L62",
+      "weight": 1.0
+    },
+    {
+      "source": "docs_osd_features_01_startsida_dashboard_01_startsida_och_dashboard_med_val_av_littera",
       "target": "docs_osd_features_01_startsida_dashboard_krav",
       "relation": "contains",
       "_origin": "ast",
@@ -109306,5 +109329,5 @@
       "source_file": "mypages/users.html"
     }
   ],
-  "built_at_commit": "e07a08ae0099f6b4a962d2a85e627ac8d714ce3d"
+  "built_at_commit": "68cb4866efedf1c899488362bdbfefc2aa655ae9"
 }

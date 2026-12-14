@@ -98,3 +98,5 @@ Motion in the littera picker (2026-12-13, user picked all four): the list fades 
 The search field in the "Byt littera" drawer is part of the drawer header; the list scrolls under it (2026-12-13). No drawer header has a scroll shadow any more (all drawers, 2026-12-13); footer shadows are unchanged.
 
 **Active littera first in the drawer (2026-12-13):** in the "Byt" drawer the active littera sits on top under "Aktivt littera", with a divider before "Handla som vanligt", and is not repeated under its project. The login dialog has the same divider under "Senast använd" and a 50 % black backdrop.
+
+**Start page scenarios as built (checked 2026-12-14):** `foretag`, `littera` (label "Littera admin"), `bestallare`, `tom`, `full`, `manga`. Littera shortcut rules: Adressbok hidden in littera context, Användare hidden for a plain user. Open: the plain user sees the same order list as the administrator (PRD: a user sees own orders only).

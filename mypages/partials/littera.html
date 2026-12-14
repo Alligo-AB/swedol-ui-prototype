@@ -249,7 +249,10 @@
     setupSearch('lit-q'); document.getElementById('lit-empty').hidden = true;
   }
   /* Press, then leave, then close with the value. Reduced motion: close at once. */
+  /* chosen: Esc before any click cannot be cancelled and Chrome empties returnValue, so the value is kept here too */
+  var chosen = null;
   function leave(v) {
+    chosen = v;
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) { dialog.close(v); return; }
     dialog.classList.add('is-leaving');
     dialog.addEventListener('animationend', function end(e) { if (e.animationName !== 'modal-panel-out') return; dialog.removeEventListener('animationend', end); dialog.close(v); });
@@ -396,6 +399,7 @@
   function openDialog() {
     buildChoices();
     dialog.returnValue = '';
+    chosen = null;
     dialog.classList.remove('is-leaving');
     dialog.showModal();
     dialog.focus(); /* not a row (no ring) and not the search field (no keyboard popping up on a phone) */
@@ -431,7 +435,7 @@
   });
   /* Esc keeps the current choice; on first login that is "as usual". */
   dialog.addEventListener('close', function () {
-    applyChoice(dialog.returnValue || current());
+    applyChoice(chosen !== null ? chosen : current());
   });
   document.getElementById('lit-bar-change').addEventListener('click', open);
 

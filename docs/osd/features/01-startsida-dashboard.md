@@ -40,7 +40,7 @@ Kontrollera xs, sm, md och lg separat (sm ser ut som mobil).
 
 ## Finns redan i repot
 
-- `mypages/startsida.html` (ersatte `dashboard_test.html` 2026-12-10; scenarioväljare `?scenario=foretag|littera|tom`).
+- `mypages/startsida.html` (ersatte `dashboard_test.html` 2026-12-10; scenarioväljare `?scenario=foretag|littera|bestallare|tom|full|manga`, enligt koden 2026-12-14).
 - `mypages/partials/littera.html`: dialog, bar under headern, tillstånd i `localStorage` (`eco-login`, `eco-littera`, `eco-scenario`; delas mellan flikar, `storage`-event uppdaterar öppna flikar).
 - `mypages/mypages-template.html` är mallen för inloggade sidor.
 
@@ -58,3 +58,9 @@ Beslutat 2026-12-10: startsidan ersätter `dashboard_test.html` (nu `startsida.h
 ## Startprompt (klistra in i en ny session)
 
 > Läs docs/osd/prd.md och docs/osd/features/01-startsida-dashboard.md. Börja med att söka inspiration i Mobbin för kontextväljare och startsidor för inloggade B2B-användare, och föreslå startsidans innehåll som numrerad lista. Bygg inget förrän jag valt. Följ CLAUDE.md och ECO. Fråga innan du uppfinner värden.
+
+## Konceptsida (2026-12-14)
+
+`mypages/startsida-koncept.html` är en kopia av startsidan för disposition och framtida förslag. Innehåll utanför PRD (attest, faktura, saldo, statistik) får visas där som påhittad mockdata (användarbeslut). "Ditt saldo" = den pott företaget tilldelat användaren att handla för. PRD ändras inte. Byggt: punkt 1 "Att göra" (max fem rader, viktigast först, döljs när tom, faktura och attest bara för administratör).
+
+Layout (2026-12-14): bento-rutnät, skarpa hörn. Desktop 12 kolumner: Att göra (8, två rader) | Kontext (4) och Ditt saldo (4); "Vad vill du göra idag?" (12); Ordrar (8) | Fakturor (4, bara administratör); Sortiment (6) | Statistik (6). Under 769px en kolumn: kontext, att göra, genvägar, saldo, ordrar, fakturor, sortiment, statistik. Gula littera-baren under headern finns kvar (användarbeslut). Saldo, Fakturor, Sortiment och Statistik är platshållare.
