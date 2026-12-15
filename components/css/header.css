@@ -123,6 +123,12 @@
 }
 .site-header__right > .icon-btn:hover { background: var(--color-surface-opacity-white-20); }
 .site-header__right > .icon-btn > .badge { right: var(--dimension-spacing-space-4); }
+/* My Pages account-nav icon buttons (swap company, notifications): 32px, 20px icon. Same override problem. */
+.account-nav__right > .icon-btn {
+  width: 32px;
+  height: 32px;
+}
+.account-nav__right > .icon-btn:hover { background: var(--color-surface-opacity-black-05); }
 .account-info {
   display: flex;
   align-items: center;
