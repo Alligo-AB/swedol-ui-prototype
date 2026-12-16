@@ -172,7 +172,9 @@
     { k: 'accelerate-generic', v: [.36, .09, 1, .58], t: 'Ease In  - Accelerate Generic',
       p: ['Slow animations that speed up are called ease-in animations. Imagine a stone falling from a building, starting off slowly and then suddenly hitting the ground. This timing is great for removing objects from the screen.'] },
     { k: 'standard', v: [.35, 0, .35, 1], t: 'Ease InOut  - Standard',
-      p: ['Ease InOut animations begin slowly, then pick up speed before slowing down at the end. It\u2019s like a car going fast and then quickly decelerating. This timing is great for moving objects already on the screen from one place to another.', 'Used for mostly all hover states.', '<b>Used on Components:</b> Button, Product Card, Text Link, Action Link, Breadcrumb, Link Tile, Collapsible state, Collapsible base, Overflow menu, Form elements, Menu List states, Avatar photo, Stepper, Tab bar, Quantity picker, Drawer Link.'] }
+      p: ['Ease InOut animations begin slowly, then pick up speed before slowing down at the end. It\u2019s like a car going fast and then quickly decelerating. This timing is great for moving objects already on the screen from one place to another.', 'Used for mostly all hover states.', '<b>Used on Components:</b> Button, Product Card, Text Link, Action Link, Breadcrumb, Link Tile, Collapsible state, Collapsible base, Overflow menu, Form elements, Menu List states, Avatar photo, Stepper, Tab bar, Quantity picker, Drawer Link.'] },
+    { k: 'overshoot', v: [.34, 1.56, .64, 1], t: 'Ease Out  - Overshoot <i>(provisional)</i>',
+      p: ['Ease-Out that passes its end value and settles back, so the element grows to about 1.2x its size before it rests at 1. It draws the eye to a small new marker, like the status dot on the notification bell when something new arrives.', 'Only for small elements that pop in (dots, counters). Never for large surfaces, drawers, or content that moves. Not in Figma or the token package yet: listed in <code>figma-sync.md</code>.', '<b>Used on Components:</b> Badge Dot on the notification bell.'] }
   ];
   var DUR = [
     ['fast-1', 50, 'Duration fast 1'], ['fast-2', 100, 'Duration fast 2'], ['fast-3', 150, 'Duration fast 3'], ['fast-4', 200, 'Duration fast 4'],
@@ -215,7 +217,7 @@
     var g = el('div', 'mo-graph'); g.setAttribute('aria-hidden', 'true');
     g.appendChild(el('span', 'mo-axis mo-axis--y', 'Value'));
     var plot = el('div', 'mo-plot'), S = 'http://www.w3.org/2000/svg', v = e.v, R = 224;
-    var svg = document.createElementNS(S, 'svg'); svg.setAttribute('viewBox', '0 0 ' + R + ' ' + R);
+    var svg = document.createElementNS(S, 'svg'); svg.setAttribute('viewBox', '0 0 ' + R + ' ' + R); svg.style.overflow = 'visible'; /* overshoot curves leave the box */
     var p = document.createElementNS(S, 'path'); p.setAttribute('d', 'M0 ' + R + ' C' + v[0] * R + ' ' + (R - v[1] * R) + ' ' + v[2] * R + ' ' + (R - v[3] * R) + ' ' + R + ' 0'); svg.appendChild(p); plot.appendChild(svg);
     g.appendChild(plot); g.appendChild(el('span', 'mo-axis mo-axis--x', 'Duration **'));
     return g;

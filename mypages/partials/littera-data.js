@@ -20,3 +20,5 @@ window.ECO_FLER = {
   'Skola Björken':   { 'Gymnastiksal': ['Förbrukning'], 'Kök': [], 'Tak': ['Skyddsutrustning'] },
   'Väg 73':          { 'Etapp 1': ['Varselkläder'], 'Etapp 2': ['Varselkläder', 'Handskar'], 'Bro 7': [] }
 };
+/* Where each littera is supplied from (prototype mock): a store name (stock = that store's stock) or 'central' (logistics centre, the web stock). Used by pdp.html. */
+window.ECO_LITTERA_LAGER = { 'Brofäste A': 'Borås', 'Brofäste D': 'central', 'Schakt 1': 'Göteborg Backa', 'Schakt 2': 'Göteborg Backa', 'Port 3': 'central', 'Lastkaj B': 'Borås' };

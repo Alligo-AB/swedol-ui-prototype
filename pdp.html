@@ -2211,7 +2211,7 @@
     @media (min-width: 769px) {
       .sd-sub, .sd-card__status, .sd-card__addr { font-size: 17px; line-height: 24px; }
       .sd-info h3 { font-size: 20px; line-height: 24px; }
-      .sd-info h3.sd-info__h-sm { font-size: 16px; line-height: 18px; }
+      .sd-info h3.sd-info__h-sm { font-size: 17px; line-height: 20px; }
       .sd-info__links { gap: var(--dimension-spacing-space-8); }
       #sd-i-hours { gap: 2px; }
       .sd-title { font-size: 28px; line-height: 32px; }
@@ -2352,6 +2352,7 @@
       .pdp-alt__row { font-size: 17px; line-height: 24px; }
       .pdp-contract { font-size: 17px; line-height: 24px; letter-spacing: 0.32px; align-items: center; } /* body-md */
       .pdp-stock__title { font-size: 16px; line-height: 16px; letter-spacing: 0.48px; }
+      .pdp-stock__name { font-size: 17px; line-height: 20px; }   /* title-sm desktop, Figma 2119:350054 */
       .pdp-buy__cta { gap: var(--dimension-spacing-space-8); }
       .pdp-stock { gap: var(--dimension-spacing-space-12); }
       .pdp-stock__head { gap: var(--dimension-spacing-space-8); }
@@ -2850,7 +2851,7 @@
           <section id="pdp-repl" class="pdp-repl" aria-labelledby="pdp-repl-t" hidden></section>
         </div>
 
-        <div class="pdp-stock">
+        <div class="pdp-stock" id="pdp-old-stock" hidden>
           <div class="pdp-stock__head">
             <div class="pdp-stock__head-row">
               <h2 class="pdp-stock__title">Tillgänglighet</h2>
@@ -2890,6 +2891,34 @@
             <div class="pdp-stock__banner">
               <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.6058 19.1L20.1402 23.6443L21.6443 22.1402L17.1 17.6058L20.3845 16.5192L12 14L14.5193 22.3845L15.6058 19.1Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M6.30775 21.5C5.80258 21.5 5.375 21.325 5.025 20.975C4.675 20.625 4.5 20.1974 4.5 19.6923V8.30775C4.5 7.80258 4.675 7.375 5.025 7.025C5.375 6.675 5.80258 6.5 6.30775 6.5H8.25V6.25C8.25 5.21417 8.616 4.33017 9.348 3.598C10.0802 2.866 10.9642 2.5 12 2.5C13.0358 2.5 13.9198 2.866 14.652 3.598C15.384 4.33017 15.75 5.21417 15.75 6.25V6.5H17.6923C18.1974 6.5 18.625 6.675 18.975 7.025C19.325 7.375 19.5 7.80258 19.5 8.30775V14.6923H18V8.30775C18 8.23075 17.9679 8.16025 17.9038 8.09625C17.8398 8.03208 17.7692 8 17.6923 8H15.75V10.25C15.75 10.4628 15.6782 10.641 15.5345 10.7845C15.391 10.9282 15.2128 11 15 11C14.7872 11 14.609 10.9282 14.4655 10.7845C14.3218 10.641 14.25 10.4628 14.25 10.25V8H9.75V10.25C9.75 10.4628 9.67817 10.641 9.5345 10.7845C9.391 10.9282 9.21283 11 9 11C8.78717 11 8.609 10.9282 8.4655 10.7845C8.32183 10.641 8.25 10.4628 8.25 10.25V8H6.30775C6.23075 8 6.16025 8.03208 6.09625 8.09625C6.03208 8.16025 6 8.23075 6 8.30775V19.6923C6 19.7693 6.03208 19.8398 6.09625 19.9038C6.16025 19.9679 6.23075 20 6.30775 20H12.6923V21.5H6.30775ZM14.25 6.5H9.75V6.25C9.75 5.62317 9.96825 5.09142 10.4048 4.65475C10.8413 4.21825 11.373 4 12 4C12.627 4 13.1588 4.21825 13.5953 4.65475C14.0317 5.09142 14.25 5.62317 14.25 6.25V6.5Z"/></svg>
               <p id="pdp-banner-text">Via tjänsten Köp &amp; Hämta kan du lägga en order direkt mot önskad butik. <strong>100 i butik</strong>, kan hämtas idag innan kl 17.00</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Littera variant: the web + store blocks below are kept but hidden (page scripts still write into them and the new block reads them); the visible block shows the chosen littera and the stock of its supplying place -->
+        <div class="pdp-stock" id="pdp-lit-stock" aria-live="polite">
+          <div class="pdp-stock__head">
+            <div class="pdp-stock__head-row">
+              <h2 class="pdp-stock__title">Tillgänglighet</h2>
+              <p class="pdp-stock__checked">Senast kontrollerad: Idag kl 09:10</p>
+            </div>
+            <hr class="divider divider--tertiary">
+          </div>
+          <div class="pdp-stock__block">
+            <div class="pdp-stock__info">
+              <div class="pdp-lit-rows">
+              <div class="pdp-stock__store-row">
+                <div class="pdp-stock__store">
+                  <h3 class="pdp-stock__name"><span class="icon" aria-hidden="true">foundation</span><span id="pdp-lit-name">Littera</span></h3>
+                </div>
+              </div>
+              <div class="pdp-stock__store" id="pdp-lit-supplier" hidden>
+                <h3 class="pdp-stock__name"><span class="icon icon--fill" aria-hidden="true" id="pdp-lit-icon">store</span><span id="pdp-lit-src"></span></h3>
+                <span class="divider divider--tertiary divider--vertical pdp-stock__sep" aria-hidden="true" id="pdp-lit-sep"></span>
+                <p class="pdp-stock__text" id="pdp-lit-hours"></p>
+              </div>
+              </div>
+              <ul class="pdp-stock__statuses" id="pdp-lit-status"></ul>
             </div>
           </div>
         </div>
@@ -4170,6 +4199,7 @@
       var sortKey = null, sortDir = 1, query = '';
       /* web + store lines of a variant; with a stock scenario (see "Stock scenarios") every variant shows the scenario's stock, so the table agrees with the page top */
       function stockHtml(r, kind) {
+        var lit = window.PDP_LIT && PDP_LIT(r); if (lit) return '<span>' + lit.dot('sm') + lit.label + ': ' + lit.text + '</span>';
         var rs = window.PDP_ROWSTOCK && PDP_ROWSTOCK(r), dt = function (ok) { return '<span class="badge-dot badge-dot--sm badge-dot--' + (ok ? 'success' : 'danger') + '" aria-hidden="true"></span>'; };
         var web = rs ? rs.web : { ok: 1, label: 'Webb', text: r.web }, store = rs ? rs.store : { ok: r.boras > 0, label: 'Butik', text: r.boras ? r.boras + ' st i lager' : (window.PDP_NOSTOCK ? PDP_NOSTOCK(r) : 'Ej i lager') };
         return (web.hide ? '' : '<span>' + dt(web.ok) + web.label + ': ' + web.text + '</span>') + (store.hide ? '' : '<span>' + dt(store.ok) + store.label + ': ' + store.text + '</span>');
@@ -5055,13 +5085,33 @@
       var sw3 = document.createElement('select'); sw3.setAttribute('aria-label', 'Ersättningsprodukt'); sw3.innerHTML = Object.keys(RM).map(function (k) { return '<option value="' + k + '"' + (k === rmode ? ' selected' : '') + '>' + RM[k] + '</option>'; }).join('');
       sw3.addEventListener('change', function (e) { rmode = e.target.value; var u = new URL(location.href); u.searchParams.set('repl', rmode); history.replaceState(null, '', u.href); renderNotes(); });
       sw.appendChild(sw3);
-      /* Login: the Littera bar under the header only shows for a Littera login (same switch as on startsida.html) */
+      /* Login: same scenarios as mypages/startsida.html (same localStorage keys, so the choice follows between the pages) */
+      var LG = { foretag: 'Företag utan littera-behörighet', littera: 'Littera admin', bestallare: 'Littera, vanlig beställare', tom: 'Företag, inga order än', full: 'Littera, varukorg med artiklar', manga: 'Många littera, loggar in igen' };
+      var isLit = function (v) { return v === 'littera' || v === 'full' || v === 'bestallare' || v === 'manga'; };
+      var roleOf = function (v) { return v === 'bestallare' ? 'anvandare' : 'admin'; };
       var sw4 = document.createElement('select'); sw4.setAttribute('aria-label', 'Inloggning');
-      sw4.innerHTML = '<option value="foretag">Inloggning: företag</option><option value="littera">Inloggning: Littera admin</option>';
-      sw4.value = localStorage.getItem('eco-login') === 'littera' ? 'littera' : 'foretag';
-      sw4.addEventListener('change', function (e) { if (window.ECO_LITTERA) ECO_LITTERA.login(e.target.value); });
+      sw4.innerHTML = Object.keys(LG).map(function (k) { return '<option value="' + k + '">' + LG[k] + '</option>'; }).join('');
+      var lg = localStorage.getItem('eco-login') === 'littera' ? 'littera' : 'foretag', ss = localStorage.getItem('eco-scenario'), role = window.ECO_ROLL ? ECO_ROLL() : 'admin';
+      sw4.value = ss && LG[ss] && (isLit(ss) ? 'littera' : 'foretag') === lg && roleOf(ss) === role ? ss : (role === 'anvandare' && lg === 'littera' ? 'bestallare' : lg);
+      sw4.addEventListener('change', function (e) {
+        var v = e.target.value; localStorage.setItem('eco-scenario', v);
+        if (window.ECO_MINICART) {   /* picking a scenario sets the cart, as on the start page */
+          ECO_MINICART.clear();
+          localStorage.setItem('eco-littera-many', v === 'manga' ? '1' : '');
+          localStorage.removeItem('eco-littera-last');
+          if (v === 'manga') localStorage.setItem('eco-littera-last', 'Brofäste D');
+          if (v === 'full') localStorage.setItem('eco-littera-last', 'Brofäste A');
+          if (v === 'full' || v === 'manga') {
+            ECO_MINICART.add({ id: 'demo-1', name: 'Arbetsbyxa Flexwork', desc: 'Svart, storlek 50', img: '/images/product-hantverksbyxa.jpg', price: 799, qty: 2, max: 99 });
+            ECO_MINICART.add({ id: 'demo-2', name: 'Skyddshandske Pro', desc: 'Storlek 9', img: '/images/product-vinterhandske.jpg', price: 89, qty: 5, max: 99 });
+          }
+        }
+        if (window.ECO_LITTERA) ECO_LITTERA.login(isLit(v) ? 'littera' : 'foretag', roleOf(v));
+      });
       sw.appendChild(sw4);
-      document.addEventListener('eco-littera-change', function (e) { sw4.value = e.detail.access ? 'littera' : 'foretag'; });   /* login changed in another tab */
+      document.addEventListener('eco-littera-change', function (e) {   /* login changed elsewhere (another tab) */
+        if ((isLit(sw4.value) ? 'littera' : 'foretag') !== (e.detail.access ? 'littera' : 'foretag')) sw4.value = e.detail.access ? 'littera' : 'foretag';
+      });
       document.body.appendChild(sw);
       apply();
       if (!key) { var r0 = curRow(); if (r0) sw.querySelector('select').value = VS[r0.size] || ''; }   /* variant from ?variant= on load */
@@ -5127,6 +5177,12 @@
     .pdp-repl__links { display: flex; flex-wrap: wrap; gap: var(--dimension-spacing-space-8) var(--dimension-spacing-space-24); }
     @media (min-width: 769px) { .pdp-repl__name { font-size: 17px; line-height: 24px; } }   /* body-md 16/22 -> 17/24 */
     .pdp-repl > .pdp-stock__head + .pdp-repl__text { margin-top: calc(-1 * var(--dimension-spacing-space-4)); }   /* no replacement: head to text 8px at every width (Figma) */
+    /* Littera variant: the old availability block stays in the DOM (scripts write into it) but is not shown */
+    .pdp-stock[hidden] { display: none; }
+    .pdp-lit-rows { display: flex; flex-direction: column; gap: var(--dimension-spacing-space-4); }
+    @media (min-width: 769px) { .pdp-lit-rows { gap: var(--dimension-spacing-space-8); } }
+    #pdp-lit-supplier[hidden], #pdp-lit-supplier [hidden] { display: none; }
+    .pdp-lit-on :is(#sx-stores, #sm-stores, #md-stores) { display: none; }   /* littera decides the store: no store choice in the sticky bar */
     .pdp-nostore .pdp-stock__block:has(#pdp-store-status), .pdp-nostore :is(#sx-stores, #sm-stores, #md-stores, .pcard__storeline, .store-btn, .sh-sm__store-btn, .sh-sm__location, .menu-store-select) { display: none; }
     .pdp-nostore .pdp-stock__block:has(#pdp-web-status) .divider { display: none; }   /* no store block below, so no line */
     .scn-switch { position: fixed; left: var(--dimension-spacing-space-16); bottom: calc(var(--sa-h, 0px) + var(--dimension-spacing-space-16)); z-index: 300; display: flex; align-items: center; gap: var(--dimension-spacing-space-8); padding: var(--dimension-spacing-space-8) var(--dimension-spacing-space-12); background: var(--color-surface-100); color: var(--color-text-primary-inverted, #fff); font-size: 14px; line-height: 20px; max-width: calc(100vw - 32px); }
@@ -5216,6 +5272,42 @@
       document.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') playVideo(e); }, true);
       var want = new URLSearchParams(location.search).get('color'), w = inputs.filter(function (i) { return i.value === want; })[0];
       if (w && w !== cur) { w.checked = true; window.addEventListener('load', function () { apply(w); }); }
+    })();
+  </script>
+  <script>
+    /* Littera availability: shows the chosen littera and the stock of the place that supplies it (a store, or the central warehouse = the web stock).
+       Reads the hidden old block, so every variant/scenario change that already rewrites it also updates this. Mock mapping: ECO_LITTERA_LAGER in littera-data.js. */
+    (function () {
+      var $ = function (id) { return document.getElementById(id); }, box = $('pdp-lit-stock'), web = $('pdp-web-status'); if (!box || !web) return;
+      var dot = function (ok) { return '<span class="badge-dot badge-dot--' + (ok ? 'success' : 'danger') + '" aria-hidden="true"></span>'; };
+      /* littera -> {source, stock line} for a variant row, or null without a littera context. Shared by the block, the variant table/cards and the sticky bar. */
+      window.PDP_LIT = function (r) {
+        var st = window.ECO_LITTERA ? ECO_LITTERA.state() : null; if (!st || !st.access || !st.littera || !r) return null;
+        var src = (window.ECO_LITTERA_LAGER || {})[st.littera] || 'central', n, text, ok;
+        if (src === 'central') { var w = (window.PDP_ROWSTOCK && PDP_ROWSTOCK(r)) || null; ok = w ? w.web.ok : r.stock > 0; text = w ? w.web.text : (r.stock > 0 ? r.stock + ' st i lager' : 'Ej i lager'); }
+        else { n = window.PDP_STOCK_AT ? PDP_STOCK_AT({ name: src }, r) : 0; ok = n > 0; text = n > 0 ? n + ' st i lager' : 'Ej i lager'; }
+        return { littera: st.littera, src: src, ok: ok, text: text, label: st.littera + (src === 'central' ? ' (centrallager)' : ' (' + src + ')'),
+          dot: function (sz) { return '<span class="badge-dot badge-dot--' + (sz ? sz + ' badge-dot--' : '') + (ok ? 'success' : 'danger') + '" aria-hidden="true"></span>'; } };
+      };
+      var oldLines = window.PDP_LINES;
+      window.PDP_LINES = function (cur, sn, dt) { var l = PDP_LIT(cur); return l ? '<li>' + dt(l.ok ? 'success' : 'danger') + '<span>' + l.label + ': ' + l.text + '</span></li>' : oldLines(cur, sn, dt); };
+      function render() {
+        var st = window.ECO_LITTERA ? ECO_LITTERA.state() : { littera: '' }; if (!st.access) st.littera = '';   /* a stored littera only counts for a littera login */
+        var row = (window.PDP_VARIANTS || []).filter(function (r) { return r.current; })[0], out = $('pdp-lit-status'), sup = $('pdp-lit-supplier');
+        document.body.classList.toggle('pdp-lit-on', !!st.littera);
+        box.hidden = !st.littera; $('pdp-old-stock').hidden = !!st.littera;   /* no littera (ordinary company, or "Handla som vanligt") = the ordinary product page */
+        if (!st.littera) return;
+        var l = PDP_LIT(row || {}), src = (window.ECO_LITTERA_LAGER || {})[st.littera] || 'central', store = (window.ECO_STORES ? ECO_STORES.list : []).filter(function (x) { return x.name === src; })[0];
+        $('pdp-lit-name').textContent = 'Littera ' + st.littera;
+        sup.hidden = false; $('pdp-lit-icon').textContent = src === 'central' ? 'package_2' : 'store'; $('pdp-lit-icon').classList.toggle('icon--fill', src !== 'central');   /* central = same icon as Webb */ $('pdp-lit-src').textContent = src === 'central' ? 'Centrallager' : src;
+        $('pdp-lit-sep').hidden = $('pdp-lit-hours').hidden = !store; $('pdp-lit-hours').textContent = store && window.PDP_HOURS_TEXT ? PDP_HOURS_TEXT(store) : '';
+        if (!row) { out.innerHTML = '<li class="pdp-stock__status"><span>Välj storlek för att se lagersaldo.</span></li>'; return; }
+        out.innerHTML = '<li class="pdp-stock__status">' + l.dot() + '<span>' + l.text + '</span>' + '</li>';
+      }
+      new MutationObserver(render).observe(web, { childList: true, subtree: true, characterData: true });
+      document.addEventListener('eco-littera-change', function () { render(); if (window.PDP_RENDER) PDP_RENDER(); var qty = document.querySelector('#pdp-add') && document.querySelector('.pdp-buy input[type=number], .picker-stepper input'); if (qty) qty.dispatchEvent(new Event('change', { bubbles: true })); });
+      window.addEventListener('storage', render);
+      render();
     })();
   </script>
 </body>

@@ -212,6 +212,7 @@
       /* ── Motion – Easing ────────────────────────────────────── */
       --ease-decelerate-generic:    cubic-bezier(.16,.38,.58,1);
       --ease-decelerate-emphasized: cubic-bezier(.16,0,.16,1);
+      --ease-overshoot:             cubic-bezier(.34,1.56,.64,1); /* provisional, see eco-design-system/figma-sync.md */
       --ease-accelerate-generic:    cubic-bezier(.36,.09,1,.58);
       --ease-standard:              cubic-bezier(.35,0,.35,1);
 
@@ -2277,6 +2278,56 @@
     #saldo-h { font-size: 12px; line-height: 12px; letter-spacing: 0.48px; font-weight: 500; text-transform: uppercase; color: var(--color-text-secondary); }
     @media (min-width: 769px) { #saldo-h { font-size: 14px; line-height: 14px; letter-spacing: 0.56px; } }
     .dash-todo__row .list-item__support { padding-top: var(--dimension-spacing-space-2, 2px); } /* Koncept: between label and helper text */
+    /* Koncept: notification centre (Figma 5096:335164 desktop, 5096:335166 mobile). Drawer chrome = .drawer-* above. */
+    .notis-bell__dot { position: absolute; top: var(--dimension-spacing-space-4); right: var(--dimension-spacing-space-4); box-shadow: 0 0 0 2px var(--color-background-primary); /* white ring keeps the dot readable on the icon */ transform: scale(0); }
+    .notis-bell__dot.is-on { transform: scale(1); }
+    @media (prefers-reduced-motion: no-preference) { .notis-bell__dot { transition: transform var(--duration-slow-1) var(--ease-overshoot); } } /* peaks ~1.2x before settling at 1 */
+    .notis-bell__icon { transform-origin: 50% 15%; }
+    @media (prefers-reduced-motion: no-preference) {
+      .notis-bell__icon.is-ring { animation: notis-ring 700ms var(--ease-standard); }
+      @keyframes notis-ring { 15% { rotate: 16deg; } 30% { rotate: -14deg; } 45% { rotate: 10deg; } 60% { rotate: -6deg; } 75% { rotate: 3deg; } }
+      .tab__count.is-tick { animation: notis-tick var(--duration-medium-1) var(--ease-decelerate-emphasized); }
+      @keyframes notis-tick { from { opacity: 0; translate: 0 -6px; } }
+    }
+    .notis__content { gap: 0; }
+    .notis__content .tab-bar { flex: none; }
+    .notis__bar { display: flex; justify-content: flex-end; padding-top: var(--dimension-spacing-space-8); min-height: var(--dimension-spacing-space-32); }
+    .notis__bar[hidden] { display: none; }
+    .notis__list { margin: 0; padding: 0; list-style: none; }
+    .notis__item { display: grid; grid-template-rows: 1fr; border-bottom: 1px solid var(--color-border-primary); }
+    .notis__item > .notis__row { min-height: 0; overflow: hidden; }
+    .notis__item:last-child { border-bottom: 0; }
+    .notis__row { display: flex; align-items: center; gap: var(--dimension-spacing-space-8); margin: 0 calc(-1 * var(--dimension-spacing-space-24)); padding: var(--dimension-spacing-space-16) var(--dimension-spacing-space-24); color: inherit; text-decoration: none; font-family: 'Breuer Condensed', sans-serif; font-feature-settings: 'ss02' 1, 'ss03' 1, 'ss06' 1; }
+    .notis__row:hover { background: var(--color-surface-02); }
+    .notis__lead { flex: none; display: flex; width: 40px; justify-content: center; align-self: flex-start; }
+    .notis__lead .ms { font-size: 40px; width: 40px; height: 40px; line-height: 40px; color: var(--color-icon-primary); font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 40; }
+    .notis__lead img { width: 40px; height: auto; display: block; }
+    .notis__main { flex: 1; min-width: 0; display: flex; gap: var(--dimension-spacing-space-12); }
+    .notis__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--dimension-spacing-space-2); }
+    .notis__title { display: flex; align-items: center; font-size: 16px; line-height: 18px; font-weight: 600; padding: var(--dimension-spacing-space-2) 0; }
+    .notis__dot { flex: none; width: 8px; margin-right: var(--dimension-spacing-space-8); display: flex; overflow: hidden; }
+    .notis__item:not(.is-unread) .notis__dot, .notis__item.is-reading .notis__dot { width: 0; margin-right: 0; }
+    .notis__item.is-reading .notis__dot .badge-dot { transform: scale(0); }
+    .notis__body { font-size: 16px; line-height: 22px; letter-spacing: 0.32px; color: var(--color-text-secondary); }
+    .notis__chev { flex: none; font-size: 24px; color: var(--color-icon-primary); font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24; }
+    .notis__empty { margin: 0; padding: var(--dimension-spacing-space-24) 0; color: var(--color-text-secondary); font-size: 16px; line-height: 22px; }
+    @media (min-width: 769px) {
+      .notis__row { margin: 0 calc(-1 * var(--dimension-spacing-space-32)); padding: var(--dimension-spacing-space-16) var(--dimension-spacing-space-32); }
+      .notis__title { font-size: 17px; line-height: 20px; }
+      .notis__dot { margin-right: var(--dimension-spacing-space-4); }
+      .notis__body, .notis__empty { font-size: 17px; line-height: 24px; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .notis__row { transition: background-color var(--duration-fast-3) var(--ease-standard); }
+      .notis__dot { transition: width var(--duration-medium-1) var(--ease-standard), margin-right var(--duration-medium-1) var(--ease-standard); }
+      .notis__dot .badge-dot { transition: transform var(--duration-fast-3) var(--ease-accelerate-generic); }
+      .notis__chev { transition: translate var(--duration-fast-3) var(--ease-standard); }
+      .notis__row:hover .notis__chev { translate: 4px 0; }
+      .notis__item { transition: grid-template-rows var(--duration-medium-1) var(--ease-standard), opacity var(--duration-medium-1) var(--ease-standard); }
+      .notis__item.is-leaving { grid-template-rows: 0fr; opacity: 0; border-bottom-color: transparent; }
+      .notis__item.is-new { animation: notis-in var(--duration-medium-2) var(--ease-decelerate-generic) backwards; animation-delay: calc(var(--i, 0) * 40ms); }
+      @keyframes notis-in { from { opacity: 0; translate: 0 8px; } }
+    }
     /* Prototype scenario switch */
     .scn-switch { position: fixed; left: var(--dimension-spacing-space-16); bottom: var(--dimension-spacing-space-16); z-index: 90; display: grid; grid-template-columns: auto auto; align-items: center; gap: var(--dimension-spacing-space-8); padding: var(--dimension-spacing-space-8) var(--dimension-spacing-space-12); background: var(--color-surface-100); color: var(--color-text-primary-inverted); font-size: 14px; line-height: 20px; max-width: calc(100vw - 32px); }
     .scn-switch span { text-transform: uppercase; letter-spacing: 0.42px; font-weight: 600; font-size: 12px; }
@@ -2343,11 +2394,30 @@
         <span class="ms" style="color:#000">sync_alt</span>
       </button>
       <div class="divider-v"></div>
-      <button class="icon-btn icon-btn--sm" aria-label="Notiser">
-        <span class="ms" style="color:#000">notifications</span>
+      <button class="icon-btn icon-btn--sm" id="notis-btn" aria-label="Notiser" aria-haspopup="dialog" aria-expanded="false" aria-controls="notis-panel">
+        <span class="ms notis-bell__icon" id="notis-icon" style="color:#000">notifications</span>
+        <span class="badge-dot badge-dot--md notis-bell__dot" id="notis-dot" aria-hidden="true"></span>
       </button>
     </div>
   </nav>
+
+  <!-- Koncept: notification centre drawer. Same chrome as the other drawers; rows come from notis-render (script below). -->
+  <div id="notis-overlay" class="drawer-overlay"></div>
+  <aside id="notis-panel" class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="notis-title" inert>
+    <div class="drawer-header">
+      <div class="drawer-header__content"><h2 class="drawer-title" id="notis-title">Notiser</h2></div>
+      <button type="button" class="drawer-close-btn" id="notis-close" aria-label="Stäng"><span class="ms">close</span></button>
+    </div>
+    <div class="drawer-content notis__content">
+      <div class="tab-bar tab-bar--secondary tab-bar--sm" role="tablist" aria-label="Notiser">
+        <button type="button" class="tab tab--active" role="tab" id="nt-unread" aria-selected="true" aria-controls="np-unread"><span class="tab__label">Olästa<span class="tab__count" id="notis-count" hidden></span></span></button>
+        <button type="button" class="tab" role="tab" id="nt-all" aria-selected="false" aria-controls="np-all" tabindex="-1"><span class="tab__label">Alla</span></button>
+      </div>
+      <div class="notis__bar" id="notis-bar" hidden><button type="button" class="btn btn--blank btn--xs" id="notis-readall"><span class="btn__label">Markera alla som lästa</span></button></div>
+      <div role="tabpanel" id="np-unread" aria-labelledby="nt-unread"><ul class="notis__list" id="notis-unread"></ul><p class="notis__empty" id="notis-empty" hidden>Du har inga olästa notiser.</p></div>
+      <div role="tabpanel" id="np-all" aria-labelledby="nt-all" hidden><ul class="notis__list" id="notis-all"></ul></div>
+    </div>
+  </aside>
 
 <div class="page">
 
@@ -3017,20 +3087,25 @@
         el.addEventListener('animationend', function d() { el.classList.remove('is-leaving'); el.classList.add('is-gone'); el.removeEventListener('animationend', d); });
       }
       /* Koncept 1: most urgent first, max five. Empty list hides the block. Invoices and approvals: administrator only. */
-      function renderTodo() {
+      /* One source for "Att göra" and the notification centre: each to-do row is also a notification (index 5 = id). */
+      function todoRows() {
         var admin = ECO_ROLL() !== 'anvandare', n = window.ECO_MINICART ? window.ECO_MINICART.items().length : 0;
+        return [
+          !noOrders && admin && ['receipt_long', 'En faktura har förfallit', 'Faktura 500231 · 4 820 kr · förföll 2026-12-10', ['Förfallen', 'danger'], null, 'inv'],
+          !noOrders && admin && ['task_alt', '2 order väntar på attest', 'Order 100493 och 100495 · 18 240 kr', ['Att attestera', 'warning'], null, 'approve'],
+          n && ['shopping_cart', 'Din beställning är inte skickad', esc(window.ECO_MINICART.items()[0].name) + (n > 1 ? ' och ' + (n - 1) + (n === 2 ? ' artikel till' : ' artiklar till') : '') + ' väntar i varukorgen', null, '/cart.html', 'cart'],
+          !noOrders && ['swap_horiz', '2 produkter i ditt sortiment utgår', 'Se ersättningsprodukter', null, null, 'phase'],
+          !noOrders && ['new_releases', 'Ditt sortiment har uppdaterats', '14 nya produkter att välja mellan', null, null, 'assort']
+        ].filter(Boolean).slice(0, 5);
+      }
+      function renderTodo() {
+        var n = window.ECO_MINICART ? window.ECO_MINICART.items().length : 0;
         /* Koncept: the cart shortcut follows the cart. Empty: invite to shop. */
         var tile = document.querySelector('[data-sc="cart"]'), has = n > 0;
         tile.setAttribute('href', has ? '/cart.html' : '/');
         tile.querySelector('.tile-long').textContent = has ? 'Slutför ditt köp (' + n + (n === 1 ? ' artikel)' : ' artiklar)') : 'Börja handla';
         tile.querySelector('.tile-short').textContent = has ? 'Varukorg (' + n + ')' : 'Börja handla';
-        var rows = [
-          !noOrders && admin && ['receipt_long', 'En faktura har förfallit', 'Faktura 500231 · 4 820 kr · förföll 2026-12-10', ['Förfallen', 'danger']],
-          !noOrders && admin && ['task_alt', '2 order väntar på attest', 'Order 100493 och 100495 · 18 240 kr', ['Att attestera', 'warning']],
-          n && ['shopping_cart', 'Din beställning är inte skickad', esc(window.ECO_MINICART.items()[0].name) + (n > 1 ? ' och ' + (n - 1) + (n === 2 ? ' artikel till' : ' artiklar till') : '') + ' väntar i varukorgen', null, '/cart.html'],
-          !noOrders && ['swap_horiz', '2 produkter i ditt sortiment utgår', 'Se ersättningsprodukter'],
-          !noOrders && ['new_releases', 'Ditt sortiment har uppdaterats', '14 nya produkter att välja mellan']
-        ].filter(Boolean).slice(0, 5);
+        var rows = todoRows();
         $('todo').hidden = !rows.length;
         $('todo-list').innerHTML = rows.map(function (r) {
           return '<li><a class="list-item dash-todo__row" href="' + (r[4] || '#') + '"><span class="list-item__fill"><span class="list-item__icon" aria-hidden="true">' + r[0] + '</span><span class="list-item__text"><span class="list-item__label list-item__label--bold">' + r[1] + '</span><span class="list-item__support">' + r[2] + '</span></span></span>' +
@@ -3038,6 +3113,74 @@
             '<span class="list-item__trail-icon" aria-hidden="true">chevron_right</span></a></li>';
         }).join('');
       }
+      /* Koncept: notification centre. Notification = to-do rows + a few extras (mock). Read state is kept in localStorage; clicking a row reads it. */
+      var NOTIS_EXTRA = [
+        { id: 'ship', icon: 'local_shipping', title: 'Order 100482 är skickad', text: 'Beräknad leverans 2026-12-16 · Lager Huddinge', ord: 1 },
+        { id: 'repl', img: '/images/product-hantverksbyxa.jpg', title: 'Förslag på ersättningsprodukt', text: 'Ersättningsprodukt med samma specifikationer – ARBETSBYXA FLEXWORK, svart.', ord: 1 },
+        { id: 'fav', icon: 'heart_plus', title: 'Vårbeställningar i favoritlistan', text: 'Addera era nya vårbeställningar i den här favoritlistan.', read: 1 },
+        { id: 'deliv', icon: 'inventory_2', title: 'Order 100471 är levererad', text: 'Levererad 2026-11-28 · Verkstad', ord: 1, read: 1 },
+        { id: 'paid', icon: 'paid', title: 'Faktura 500198 är betald', text: '3 905 kr · betald 2026-11-30', ord: 1, admin: 1, read: 1 }
+      ];
+      function readSet() { try { return JSON.parse(localStorage.getItem('eco-notis-read') || '[]'); } catch (e) { return []; } }
+      function notisAll() {
+        var admin = ECO_ROLL() !== 'anvandare', done = readSet();
+        return todoRows().map(function (r) { return { id: 't-' + r[5], icon: r[0], title: r[1], text: r[2], href: r[4] || '#' }; })
+          .concat(NOTIS_EXTRA.filter(function (x) { return !(x.ord && noOrders) && !(x.admin && !admin); }).map(function (x) { return { id: x.id, icon: x.icon, img: x.img, title: x.title, text: x.text, href: '#', preread: x.read }; }))
+          .map(function (x) { x.unread = !x.preread && done.indexOf(x.id) < 0; return x; });
+      }
+      function notisRow(x, i, anim) {
+        return '<li class="notis__item' + (x.unread ? ' is-unread' : '') + (anim ? ' is-new' : '') + '" style="--i:' + i + '"><a class="notis__row" href="' + x.href + '" data-id="' + x.id + '"><span class="notis__lead" aria-hidden="true">' +
+          (x.img ? '<img src="' + x.img + '" alt="">' : '<span class="ms">' + x.icon + '</span>') + '</span><span class="notis__text"><span class="notis__title"><span class="notis__dot" aria-hidden="true"><span class="badge-dot badge-dot--md"></span></span><span>' + x.title + '</span></span><span class="notis__body">' + x.text + '</span></span><span class="ms notis__chev" aria-hidden="true">chevron_right</span></a></li>';
+      }
+      var notisFirst = true, notisPrev = null;
+      function renderNotis(anim) {
+        var all = notisAll(), un = all.filter(function (x) { return x.unread; });
+        $('notis-unread').innerHTML = un.map(function (x, i) { return notisRow(x, i, anim); }).join('');
+        $('notis-all').innerHTML = all.map(function (x, i) { return notisRow(x, i, anim); }).join('');
+        $('notis-empty').hidden = !!un.length;
+        $('notis-bar').hidden = !un.length;
+        /* Dot pops in (first load: one frame later so the pop is seen); bell rings when the count grows while the drawer is closed. */
+        var on = !!un.length, ic = $('notis-icon');
+        if (notisFirst) { notisFirst = false; setTimeout(function () { $('notis-dot').classList.toggle('is-on', on); }, 600); /* wait until the page has painted, so the pop is seen */ }
+        else $('notis-dot').classList.toggle('is-on', on);
+        if (!notisFirst && notisPrev !== null && un.length > notisPrev && !$('notis-panel').classList.contains('is-open')) { ic.classList.remove('is-ring'); void ic.offsetWidth; ic.classList.add('is-ring'); }
+        var c = $('notis-count'); c.hidden = !un.length;
+        if (c.textContent !== String(un.length)) { c.textContent = un.length; c.classList.remove('is-tick'); void c.offsetWidth; c.classList.add('is-tick'); }
+        notisPrev = un.length;
+        $('notis-btn').setAttribute('aria-label', un.length ? 'Notiser, ' + un.length + (un.length === 1 ? ' oläst' : ' olästa') : 'Notiser');
+      }
+      function markRead(ids) { var s = readSet(); ids.forEach(function (id) { if (s.indexOf(id) < 0) s.push(id); }); localStorage.setItem('eco-notis-read', JSON.stringify(s)); }
+      var notisFrom = null;
+      function openNotis() {
+        notisFrom = document.activeElement; renderNotis(true);
+        var p = $('notis-panel'); p.inert = false; $('notis-overlay').classList.add('is-open'); p.classList.add('is-open');
+        $('notis-btn').setAttribute('aria-expanded', 'true'); $('notis-close').focus({ preventScroll: true });
+      }
+      function closeNotis() {
+        var p = $('notis-panel'); $('notis-overlay').classList.remove('is-open'); p.classList.remove('is-open'); p.inert = true;
+        $('notis-btn').setAttribute('aria-expanded', 'false'); if (notisFrom) notisFrom.focus({ preventScroll: true });
+      }
+      $('notis-btn').addEventListener('click', openNotis);
+      $('notis-close').addEventListener('click', closeNotis);
+      $('notis-overlay').addEventListener('click', closeNotis);
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && $('notis-panel').classList.contains('is-open')) closeNotis(); });
+      $('notis-readall').addEventListener('click', function () { markRead(notisAll().map(function (x) { return x.id; })); renderNotis(); });
+      $('notis-panel').addEventListener('click', function (e) {
+        var a = e.target.closest('.notis__row'); if (!a) return;
+        var li = a.parentNode, id = a.dataset.id, was = li.classList.contains('is-unread');
+        markRead([id]);
+        if (!was) return;
+        if (calm.matches) { renderNotis(); return; }
+        /* Dot shrinks, text slides left; in "Olästa" the row then folds away. */
+        var al = $('notis-all').querySelector('[data-id="' + id + '"]'), un = $('notis-unread').querySelector('[data-id="' + id + '"]');
+        [al, un].forEach(function (r) { if (r) r.parentNode.classList.add('is-reading'); });
+        setTimeout(function () {
+          if (un) un.parentNode.classList.add('is-leaving');
+          setTimeout(function () { var t = $('notis-all').querySelector('[data-id="' + id + '"]'); if (t) t.parentNode.classList.remove('is-unread', 'is-reading'); renderNotisKeep(); }, 220);
+        }, 180);
+      });
+      /* Re-render without replaying the entrance animation; keeps the list stable after a read. */
+      function renderNotisKeep() { renderNotis(false); }
       /* Koncept: allotted balance (mock). Colour: over 50 % green, 20–50 % yellow, under 20 % red. The badge says it in words. */
       var SALDO_TOTAL = 10000, SALDO = { foretag: 7200, littera: 3500, full: 3500, bestallare: 800, tom: 10000, manga: 7200 };
       function kr(n) { return n.toLocaleString('sv-SE') + ' kr'; }
@@ -3063,7 +3206,7 @@
         window.ECO_MINICART.add({ id: 'demo-2', name: 'Skyddshandske Pro', desc: 'Storlek 9', img: '/images/product-vinterhandske.jpg', price: 89, qty: 5, max: 99 });
         window.ECO_MINICART.open();
       });
-      document.addEventListener('eco-cart-change', renderTodo); /* the cart row follows the mini cart */
+      document.addEventListener('eco-cart-change', function () { renderTodo(); renderNotis(); }); /* the cart row follows the mini cart */
       /* Koncept: mock delivery facts per littera (dates and cut-off come from Jeeves in reality). Assortment is the shared mock data. */
       var FAKTA = {
         'Brofäste A': ['Beställ före 11:00, leverans tis 15 dec', 'Brovägen 12, 411 04 Göteborg', 'Port 3 stängd v. 51. Leverera via port 1.'],
@@ -3082,6 +3225,7 @@
       function render(st) {
         renderSaldo();
         renderTodo();
+        renderNotis();
         $('inv').hidden = ECO_ROLL() === 'anvandare'; /* invoices: administrator only */
         st = st || ECO_LITTERA.state();
         var inLit = st.access && st.littera;
@@ -3125,6 +3269,7 @@
           window.ECO_MINICART.clear();
           localStorage.setItem('eco-littera-many', v === 'manga' ? '1' : '');
           localStorage.removeItem('eco-littera-last');
+          localStorage.removeItem('eco-notis-read'); /* a new scenario starts with everything unread */
           if (v === 'manga') localStorage.setItem('eco-littera-last', 'Brofäste D'); /* the cart was started there */
           if (v === 'full') localStorage.setItem('eco-littera-last', 'Brofäste A'); /* same: gives the "Påbörjad varukorg" badge in the picker */
           if (v === 'full' || v === 'manga') {
