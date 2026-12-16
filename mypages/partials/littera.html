@@ -439,7 +439,38 @@
   });
   document.getElementById('lit-bar-change').addEventListener('click', open);
 
+  /* Prototype: the login scenario select (same options and localStorage keys as startsida.html). Used by pdp.html and cart.html. */
+  function scenarioSelect() {
+    var LG = { foretag: 'Företag utan littera-behörighet', littera: 'Littera admin', bestallare: 'Littera, vanlig beställare', tom: 'Företag, inga order än', full: 'Littera, varukorg med artiklar', manga: 'Många littera, loggar in igen' };
+    var isLit = function (v) { return v === 'littera' || v === 'full' || v === 'bestallare' || v === 'manga'; };
+    var roleOf = function (v) { return v === 'bestallare' ? 'anvandare' : 'admin'; };
+    var sel = document.createElement('select'); sel.setAttribute('aria-label', 'Inloggning');
+    sel.innerHTML = Object.keys(LG).map(function (k) { return '<option value="' + k + '">' + LG[k] + '</option>'; }).join('');
+    var lg = localStorage.getItem('eco-login') === 'littera' ? 'littera' : 'foretag', ss = localStorage.getItem('eco-scenario'), role = window.ECO_ROLL();
+    sel.value = ss && LG[ss] && (isLit(ss) ? 'littera' : 'foretag') === lg && roleOf(ss) === role ? ss : (role === 'anvandare' && lg === 'littera' ? 'bestallare' : lg);
+    sel.addEventListener('change', function () {
+      var v = sel.value; localStorage.setItem('eco-scenario', v);
+      if (window.ECO_MINICART) {   /* picking a scenario sets the cart, as on the start page */
+        ECO_MINICART.clear();
+        localStorage.setItem('eco-littera-many', v === 'manga' ? '1' : '');
+        localStorage.removeItem('eco-littera-last');
+        if (v === 'manga') localStorage.setItem('eco-littera-last', 'Brofäste D');
+        if (v === 'full') localStorage.setItem('eco-littera-last', 'Brofäste A');
+        if (v === 'full' || v === 'manga') {
+          ECO_MINICART.add({ id: 'demo-1', name: 'Arbetsbyxa Flexwork', desc: 'Svart, storlek 50', img: '/images/product-hantverksbyxa.jpg', price: 799, qty: 2, max: 99 });
+          ECO_MINICART.add({ id: 'demo-2', name: 'Skyddshandske Pro', desc: 'Storlek 9', img: '/images/product-vinterhandske.jpg', price: 89, qty: 5, max: 99 });
+        }
+      }
+      window.ECO_LITTERA.login(isLit(v) ? 'littera' : 'foretag', roleOf(v));
+    });
+    document.addEventListener('eco-littera-change', function (e) {   /* login changed elsewhere (another tab) */
+      if ((isLit(sel.value) ? 'littera' : 'foretag') !== (e.detail.access ? 'littera' : 'foretag')) sel.value = e.detail.access ? 'littera' : 'foretag';
+    });
+    return sel;
+  }
+
   window.ECO_LITTERA = {
+    scenarioSelect: scenarioSelect,
     open: open,
     state: function () { var c = localStorage.getItem('eco-littera') || ''; return { access: localStorage.getItem('eco-login') === 'littera', littera: projectOf[c] ? c : '', project: projectOf[c] || '' }; },
     login: function (type, roll) { localStorage.setItem('eco-role', roll || 'admin'); localStorage.setItem('eco-login', type); localStorage.removeItem('eco-littera'); render(); if (type === 'littera') open(); }

@@ -70,7 +70,7 @@ Status: `Ej påbörjad`, `Påbörjad`, `Klar (mock)`. Uppdateras av sessionen so
 | 03 Användaradministration | `features/03-anvandaradmin.md` | OSD-03-01 till 06 | Påbörjad (`users.html`) |
 | 04 Orderhistorik | `features/04-orderhistorik.md` | OSD-04-01 till 04 | Ej påbörjad |
 | 05 Produktsida | `features/05-produktsida.md` | OSD-05-01 till 06 | Påbörjad (`pdp.html`) |
-| 06 Varukorg | `features/06-varukorg.md` | OSD-06-01 till 06 | Påbörjad (`cart.html`) |
+| 06 Varukorg | `features/06-varukorg.md` | OSD-06-01 till 06 | Påbörjad (`cart.html`, littera-läge 2026-12-16) |
 | 07 Checkout | `features/07-checkout.md` | OSD-07-01 till 06 | Ej påbörjad för OSD (`checkout.html` finns) |
 | 08 Gap, PunchOut, steg 2 | `features/08-gap-steg2.md` | OSD-08-01 till 08 | Ej påbörjad (senare) |
 
