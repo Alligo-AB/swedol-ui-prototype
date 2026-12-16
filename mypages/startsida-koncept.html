@@ -2189,6 +2189,15 @@
       .dash-order__sum { text-align: right; justify-self: stretch; }
     }
 
+    /* Copy confirmed: icon swap (eco-motion-scout pattern 1) */
+    .dash-copy__ic { display: grid; place-items: center; }
+    .dash-copy__ic > span { grid-area: 1 / 1; font-family: inherit; }
+    .dash-copy__ic > span:last-child, .is-done .dash-copy__ic > span:first-child { opacity: 0; scale: .5; }
+    .dash-copy__ic > span:last-child { rotate: 90deg; }
+    .is-done .dash-copy__ic > span:first-child { rotate: -90deg; }
+    .is-done .dash-copy__ic > span:last-child { opacity: 1; scale: 1; rotate: 0deg; }
+    @media (prefers-reduced-motion: no-preference) { .dash-copy__ic > span { transition: rotate var(--duration-fast-4) var(--ease-standard), scale var(--duration-fast-4) var(--ease-standard), opacity var(--duration-fast-3) var(--ease-standard); } }
+
     /* B4 empty state */
     .dash-empty { display: flex; flex-direction: column; align-items: center; gap: var(--dimension-spacing-space-8); padding: var(--dimension-spacing-space-40) var(--dimension-spacing-space-16); text-align: center; background: var(--color-surface-raised-primary); box-shadow: var(--shadow-elevation-b-20); }
     .dash-empty .ms { font-size: 40px; color: var(--color-icon-primary); }
@@ -2266,14 +2275,39 @@
     .dash-saldo__fill--danger { background: var(--color-surface-danger-default); }
     #saldo .badge-basic { align-self: flex-start; margin-bottom: var(--dimension-spacing-space-8); }
     @media (min-width: 769px) { .dash-saldo__amount { font-size: 17px; line-height: 24px; } }
-    /* Koncept: context label in alt-label-sm */
-    .dash-ctx__label { margin-bottom: var(--dimension-spacing-space-12); font-size: 12px; line-height: 12px; letter-spacing: 0.48px; font-weight: 500; text-transform: uppercase; }
-    @media (min-width: 769px) { .dash-ctx__label { font-size: 14px; line-height: 14px; letter-spacing: 0.56px; } }
-    /* Koncept: facts that matter when ordering against a littera */
-    .dash-ctx__facts { flex-basis: 100%; display: flex; flex-direction: column; gap: var(--dimension-spacing-space-12); margin: 0; padding-top: var(--dimension-spacing-space-12); border-top: 1px solid var(--color-border-secondary); }
+    /* Littera card, Figma variant 2 mobile layout (5105:148683) at every width: narrow side column: large icon, label/name/sub, button, one surface box per fact */
+    .dash-ctx { gap: var(--dimension-spacing-space-16) var(--dimension-spacing-space-24); }
+    .dash-ctx__head { display: flex; align-items: flex-start; gap: var(--dimension-spacing-space-12); flex: 1 1 100%; min-width: 0; }
+    .ms.dash-ctx__icon { flex: none; width: 40px; font-size: 40px; font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 40; color: var(--color-icon-primary); }
+    .dash-ctx__label { margin-bottom: var(--dimension-spacing-space-4); font-size: 12px; line-height: 12px; letter-spacing: 0.48px; font-weight: 600; text-transform: uppercase; }
+    #ctx-change { width: 100%; justify-content: center; }
+    .dash-ctx__facts { flex-basis: 100%; display: grid; gap: var(--dimension-spacing-space-8); margin: 0; }
+    .dash-ctx__facts > div { position: relative; display: flex; flex-direction: column; gap: var(--dimension-spacing-space-2); padding: var(--dimension-spacing-space-12) var(--dimension-spacing-space-12) var(--dimension-spacing-space-12) calc(var(--dimension-spacing-space-12) * 2 + 20px); background: var(--color-surface-02); }
+    .dash-ctx__facts .ms { position: absolute; top: var(--dimension-spacing-space-12); left: var(--dimension-spacing-space-12); font-size: 20px; font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20; color: var(--color-icon-primary); }
     .dash-ctx__facts dt { font-size: 14px; line-height: 20px; letter-spacing: 0.36px; color: var(--color-text-secondary); }
     .dash-ctx__facts dd { margin: 0; font-size: 16px; line-height: 22px; color: var(--color-text-primary); }
-    @media (min-width: 769px) { .dash-ctx__facts dd { font-size: 17px; line-height: 24px; } }
+    @media (min-width: 769px) {
+      .dash-ctx__label { font-size: 14px; line-height: 14px; letter-spacing: 0.56px; }
+      .dash-ctx__facts dd { font-size: 17px; line-height: 24px; }
+    }
+    /* Large icon 48px from md, as on startsida.html */
+    @media (min-width: 769px) {
+      .dash-ctx__head { gap: var(--dimension-spacing-space-16); }
+      .ms.dash-ctx__icon { width: 48px; font-size: 48px; font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 48; }
+    }
+    /* Narrow side column (769-1023px): icon above the text */
+    .bento > .dash-ctx { container-type: inline-size; }
+    @container (max-width: 239px) { .dash-ctx__head { flex-direction: column; align-items: flex-start; } }
+    /* Swap of littera: fact boxes one by one, icon scales in, button label fades. No delay: eco-littera-change already fires after the drawer has closed. */
+    @keyframes ctx-rise { from { opacity: 0; transform: translateY(var(--dimension-spacing-space-4)); } }
+    @keyframes ctx-pop { from { opacity: 0; transform: scale(.8); } }
+    @keyframes ctx-fade { from { opacity: 0; } }
+    @media (prefers-reduced-motion: no-preference) {
+      .dash-ctx__facts > .ctx-in { animation: ctx-rise var(--duration-slow-4) var(--ease-decelerate-emphasized) calc(var(--i) * var(--duration-fast-4)) backwards; }
+      .dash-ctx__icon.ctx-in { animation: ctx-pop var(--duration-slow-4) var(--ease-decelerate-emphasized); }
+      .dash-ctx .eco-swap-in { animation-duration: var(--duration-slow-4); }
+      #ctx-change .btn__label.ctx-in { animation: ctx-fade var(--duration-slow-4) var(--ease-decelerate-generic); }
+    }
     /* Koncept: "Ditt saldo" as alt-label-sm, like the context label */
     #saldo-h { font-size: 12px; line-height: 12px; letter-spacing: 0.48px; font-weight: 500; text-transform: uppercase; color: var(--color-text-secondary); }
     @media (min-width: 769px) { #saldo-h { font-size: 14px; line-height: 14px; letter-spacing: 0.56px; } }
@@ -2444,12 +2478,15 @@
 
       <!-- B1 aktiv kontext -->
       <section class="dash-ctx" aria-label="Aktiv handelskontext">
-        <div>
-          <p class="dash-ctx__label" id="ctx-label">Du handlar</p>
-          <p class="dash-ctx__name" id="ctx-name">som vanligt</p>
-          <p class="dash-ctx__sub" id="ctx-sub">Företagets vanliga inställningar</p>
+        <div class="dash-ctx__head">
+          <span class="ms dash-ctx__icon" id="ctx-icon" aria-hidden="true">person</span>
+          <div>
+            <p class="dash-ctx__label" id="ctx-label">Inget littera valt</p>
+            <p class="dash-ctx__name" id="ctx-name">Du handlar på företagets villkor</p>
+            <p class="dash-ctx__sub" id="ctx-sub">Välj ett littera när du handlar till ett projekt.</p>
+          </div>
         </div>
-        <button type="button" class="btn btn--secondary btn--xs" id="ctx-change" hidden><span class="btn__label">Byt</span></button>
+        <button type="button" class="btn btn--secondary btn--sm" id="ctx-change" hidden><span class="btn__label">Välj littera</span></button>
         <dl class="dash-ctx__facts" id="ctx-facts" hidden></dl>
       </section>
 
@@ -3201,10 +3238,15 @@
       }
       /* Koncept: copy an order into the cart as a starting point (mock: the same two articles for every order) */
       $('ord-list').addEventListener('click', function (e) {
-        if (!e.target.closest('.dash-order__copy') || !window.ECO_MINICART) return;
+        var btn = e.target.closest('.dash-order__copy');
+        if (!btn || !window.ECO_MINICART) return;
+        btn.focus(); /* the mini cart returns focus here when it closes (Safari does not focus on click) */
         window.ECO_MINICART.add({ id: 'demo-1', name: 'Arbetsbyxa Flexwork', desc: 'Svart, storlek 50', img: '/images/product-hantverksbyxa.jpg', price: 799, qty: 2, max: 99 });
         window.ECO_MINICART.add({ id: 'demo-2', name: 'Skyddshandske Pro', desc: 'Storlek 9', img: '/images/product-vinterhandske.jpg', price: 89, qty: 5, max: 99 });
         window.ECO_MINICART.open();
+        /* The drawer covers the button: keep the check until the drawer closes, then 1.6 s more */
+        btn.classList.add('is-done');
+        btn.addEventListener('focus', function () { setTimeout(function () { btn.classList.remove('is-done'); }, 1600); }, { once: true });
       });
       document.addEventListener('eco-cart-change', function () { renderTodo(); renderNotis(); }); /* the cart row follows the mini cart */
       /* Koncept: mock delivery facts per littera (dates and cut-off come from Jeeves in reality). Assortment is the shared mock data. */
@@ -3214,13 +3256,21 @@
         'Schakt 2': ['Beställ före 09:00, leverans tor 17 dec', 'Schaktvägen 2, 431 37 Mölndal']
       };
       function renderFacts(st) {
-        var f = st.access && st.littera && FAKTA[st.littera], el = $('ctx-facts');
-        el.hidden = !f;
-        if (!f) return;
-        var sortiment = (window.ECO_PROJEKT[st.project] || {})[st.littera] || [];
-        el.innerHTML = [['Nästa leverans', f[0]], ['Leveransadress', f[1]], ['Webbsortiment', sortiment.join(', ') || 'Inget eget webbsortiment'], ['Tillfällig instruktion', f[2]]]
-          .filter(function (r) { return r[1]; })
-          .map(function (r) { return '<div><dt>' + r[0] + '</dt><dd>' + esc(r[1]) + '</dd></div>'; }).join('');
+        var lit = st.access && st.littera, f = lit ? FAKTA[st.littera] : null, el = $('ctx-facts');
+        var sortiment = lit ? (window.ECO_PROJEKT[st.project] || {})[st.littera] || [] : [];
+        var rows = !lit
+          ? [['info', 'Priser', 'Enligt företagets avtal'], ['styler', 'Sortiment', 'Företagets webbsortiment'], ['location_on', 'Leverans', 'Företagets leveransadress']]
+          : f ? [['local_shipping', 'Nästa leverans', f[0]], ['location_on', 'Leveransadress', f[1]], ['styler', 'Webbsortiment', sortiment.join(', ') || 'Inget eget webbsortiment'], ['info', 'Tillfällig instruktion', f[2]]] : [];
+        rows = rows.filter(function (r) { return r[2]; });
+        el.hidden = !rows.length;
+        el.innerHTML = rows.map(function (r) { return '<div><dt><span class="ms" aria-hidden="true">' + r[0] + '</span>' + r[1] + '</dt><dd>' + esc(r[2]) + '</dd></div>'; }).join('');
+      }
+      /* Card height glides between with and without delivery facts, so the blocks below do not jump */
+      function glide(el, from) {
+        var to = el.offsetHeight;
+        if (calm.matches || !from || !to || from === to) return;
+        var css = getComputedStyle(el);
+        el.animate({ height: [from + 'px', to + 'px'], overflow: ['hidden', 'hidden'] }, { duration: parseFloat(css.getPropertyValue('--duration-slow-4')), easing: css.getPropertyValue('--ease-standard').trim() });
       }
       function render(st) {
         renderSaldo();
@@ -3228,15 +3278,23 @@
         renderNotis();
         $('inv').hidden = ECO_ROLL() === 'anvandare'; /* invoices: administrator only */
         st = st || ECO_LITTERA.state();
+        var card = document.querySelector('.dash-ctx'), h0 = card.offsetHeight;
         var inLit = st.access && st.littera;
         var ctxEl = $('ctx-name').parentNode, prevName = $('ctx-name').textContent;
-        $('ctx-label').textContent = inLit ? 'Du handlar mot littera' : 'Du handlar';
-        $('ctx-name').textContent = inLit ? st.littera : 'som vanligt';
-        $('ctx-sub').textContent = inLit ? 'Projekt: ' + st.project : 'Företagets vanliga inställningar';
+        $('ctx-icon').textContent = inLit ? 'foundation' : 'person';
+        $('ctx-label').textContent = inLit ? 'Du handlar mot littera' : 'Inget littera valt';
+        $('ctx-name').textContent = inLit ? st.littera : 'Du handlar på företagets villkor';
+        $('ctx-sub').textContent = inLit ? 'Projekt: ' + st.project : 'Välj ett littera när du handlar till ett projekt.';
+        $('ctx-change').querySelector('.btn__label').textContent = inLit ? 'Byt littera' : 'Välj littera';
         if (prevName !== $('ctx-name').textContent && !firstRender) { ctxEl.classList.remove('eco-swap-in'); void ctxEl.offsetWidth; ctxEl.classList.add('eco-swap-in'); }
         $('ctx-change').hidden = !st.access;
         renderFacts(st);
-        document.querySelector('.dash-ctx').hidden = !st.access; /* no littera access: nothing to choose, no card */
+        card.hidden = !st.access; /* no littera access: nothing to choose, no card */
+        if (prevName !== $('ctx-name').textContent && !firstRender) {
+          [].forEach.call($('ctx-facts').children, function (row, i) { row.style.setProperty('--i', i); row.classList.add('ctx-in'); });
+          [$('ctx-icon'), $('ctx-change').querySelector('.btn__label')].forEach(function (el) { el.classList.remove('ctx-in'); void el.offsetWidth; el.classList.add('ctx-in'); });
+          glide(card, h0);
+        }
         setTile(document.querySelector('[data-sc="address"]'), !inLit); /* littera styr leveransadressen */
         /* Only administrators manage users */
         setTile(document.querySelector('[data-sc="users"]'), ECO_ROLL() !== 'anvandare');
@@ -3247,7 +3305,7 @@
             '<span class="dash-order__info"><span>' + o.date + '</span><span>' + esc(o.ref) + '</span></span>' +
             '<span class="dash-order__status badge-basic badge-basic--' + o.st[1] + ' badge-basic--weak">' + o.st[0] + '</span>' +
             '<span class="dash-order__sum">' + o.sum + '</span></a>' +
-            '<button type="button" class="btn btn--blank btn--xs btn--icon dash-order__copy" data-tooltip="Kopiera order till varukorgen" aria-label="Kopiera order ' + o.no + ' till varukorgen"><span class="btn__icon" aria-hidden="true">content_copy</span></button></li>';
+            '<button type="button" class="btn btn--blank btn--xs btn--icon dash-order__copy" data-tooltip="Kopiera order till varukorgen" aria-label="Kopiera order ' + o.no + ' till varukorgen"><span class="btn__icon dash-copy__ic" aria-hidden="true"><span>content_copy</span><span>check</span></span></button></li>';
         }).join('');
         if (!firstRender && rows.length) revealPaginated($('ord-list').children); /* stagger, same as "show more" */
         $('ord-list').hidden = !rows.length;

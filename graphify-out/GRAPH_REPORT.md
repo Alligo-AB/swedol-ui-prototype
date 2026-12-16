@@ -1,16 +1,16 @@
 # Graph Report - swedol-ui-prototype  (2026-12-16)
 
 ## Corpus Check
-- 447 files · ~2,744,700 words
+- 447 files · ~2,748,728 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 4289 nodes · 4989 edges · 394 communities (352 shown, 27 thin omitted)
+- 4291 nodes · 4991 edges · 394 communities (352 shown, 27 thin omitted)
 - Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 126 edges (avg confidence: 0.83)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `29b97a49`
+- Built from commit: `e03747c2`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -1881,12 +1881,12 @@ Cohesion: 0.25
 Nodes (7): 08 Kända gap, PunchOut och steg 2, Hur varje krav hanteras i mockupen (förslag), Klart när, Krav, Startprompt, Syfte, Öppet
 
 ### Community 387 - "My Pages: BankID signing, sortimentsroller/Littera, Littera session"
-Cohesion: 0.40
-Nodes (4): Littera bar (2026-12-13), Littera picker: search, last used, started cart (2026-12-13), My Pages: BankID signing, sortimentsroller/Littera, Littera session, Notiscenter (2026-12-15, startsida-koncept.html)
+Cohesion: 0.29
+Nodes (6): Littera bar (2026-12-13), Littera card on startsida.html (2026-12-16), Littera picker: search, last used, started cart (2026-12-13), My Pages: BankID signing, sortimentsroller/Littera, Littera session, Notiscenter (2026-12-15, startsida-koncept.html), Startsida från koncept (2026-12-16)
 
 ## Knowledge Gaps
-- **2286 isolated node(s):** `ARROW`, `G`, `PAGE`, `BTN`, `SNAP` (+2281 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 2770 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **2288 isolated node(s):** `ARROW`, `G`, `PAGE`, `BTN`, `SNAP` (+2283 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 2772 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **27 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
@@ -1896,13 +1896,13 @@ _Questions this graph is uniquely positioned to answer:_
   _High betweenness centrality (0.002) - this node is a cross-community bridge._
 - **Why does `ECO Design System` connect `Persona 2 – Lars, senior snickare och arbetsledare (kundtyp *Effektivitet och säkerhet*)` to `CLAUDE.md (project design guidelines)`?**
   _High betweenness centrality (0.001) - this node is a cross-community bridge._
-- **Why does `Three-page component doc structure (Examples / Specifications / Code)` connect `Three-page component doc structure (Examples / Specifications / Code)` to `collapsible-specifications.html`?**
-  _High betweenness centrality (0.001) - this node is a cross-community bridge._
 - **What connects `ARROW`, `G`, `PAGE` to the rest of the system?**
-  _2286 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _2288 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `on-site-delivery-sammanfattning.md` be split into smaller, more focused modules?**
   _Cohesion score 0.046511627906976744 - nodes in this community are weakly interconnected._
 - **Should `gen_ah_group_card_widget.py` be split into smaller, more focused modules?**
   _Cohesion score 0.10256410256410256 - nodes in this community are weakly interconnected._
 - **Should `pageNav` be split into smaller, more focused modules?**
   _Cohesion score 0.13438735177865613 - nodes in this community are weakly interconnected._
+- **Should `Persona 2 – Lars, senior snickare och arbetsledare (kundtyp *Effektivitet och säkerhet*)` be split into smaller, more focused modules?**
+  _Cohesion score 0.041666666666666664 - nodes in this community are weakly interconnected._

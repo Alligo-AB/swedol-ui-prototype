@@ -43739,6 +43739,30 @@
       "source_location": "L1"
     },
     {
+      "id": "docs_pages_mypages_notiscenter_2026_12_15_startsida_koncept_html",
+      "label": "Notiscenter (2026-12-15, startsida-koncept.html)",
+      "_origin": "ast",
+      "community": 387,
+      "community_name": "My Pages: BankID signing, sortimentsroller/Littera, Littera session",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "notiscenter (2026-12-15, startsida-koncept.html)",
+      "source_file": "docs/pages/mypages.md",
+      "source_location": "L104"
+    },
+    {
+      "id": "docs_pages_mypages_startsida_fr\u00e5n_koncept_2026_12_16",
+      "label": "Startsida fr\u00e5n koncept (2026-12-16)",
+      "_origin": "ast",
+      "community": 387,
+      "community_name": "My Pages: BankID signing, sortimentsroller/Littera, Littera session",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "startsida fran koncept (2026-12-16)",
+      "source_file": "docs/pages/mypages.md",
+      "source_location": "L108"
+    },
+    {
       "id": "docs_pages_pdp",
       "label": "pdp.md",
       "_origin": "ast",
@@ -45766,7 +45790,7 @@
       "node_kind": "heading",
       "norm_label": "2. text style to add",
       "source_file": "eco-design-system/figma-sync.md",
-      "source_location": "L23"
+      "source_location": "L25"
     },
     {
       "id": "eco_design_system_figma_sync_3_patterns_to_document_in_figma_no_new_token_but_needs_a_figma_example",
@@ -45778,7 +45802,7 @@
       "node_kind": "heading",
       "norm_label": "3. patterns to document in figma (no new token, but needs a figma example)",
       "source_file": "eco-design-system/figma-sync.md",
-      "source_location": "L31"
+      "source_location": "L33"
     },
     {
       "id": "eco_design_system_figma_sync_4_decided_against_do_not_add",
@@ -45790,7 +45814,7 @@
       "node_kind": "heading",
       "norm_label": "4. decided against (do not add)",
       "source_file": "eco-design-system/figma-sync.md",
-      "source_location": "L40"
+      "source_location": "L42"
     },
     {
       "id": "eco_design_system_figma_sync_figma_sync_list_code_ahead_of_figma",
@@ -45814,7 +45838,7 @@
       "node_kind": "heading",
       "norm_label": "where the rules live in code",
       "source_file": "eco-design-system/figma-sync.md",
-      "source_location": "L45"
+      "source_location": "L47"
     },
     {
       "id": "hairline_button_group",
@@ -90114,6 +90138,28 @@
     },
     {
       "source": "docs_pages_mypages_my_pages_bankid_signing_sortimentsroller_littera_littera_session",
+      "target": "docs_pages_mypages_notiscenter_2026_12_15_startsida_koncept_html",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/pages/mypages.md",
+      "source_location": "L104",
+      "weight": 1.0
+    },
+    {
+      "source": "docs_pages_mypages_my_pages_bankid_signing_sortimentsroller_littera_littera_session",
+      "target": "docs_pages_mypages_startsida_fr\u00e5n_koncept_2026_12_16",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/pages/mypages.md",
+      "source_location": "L108",
+      "weight": 1.0
+    },
+    {
+      "source": "docs_pages_mypages_my_pages_bankid_signing_sortimentsroller_littera_littera_session",
       "target": "docs_pages_mypages_littera_bar_2026_12_13",
       "relation": "contains",
       "_origin": "ast",
@@ -91594,7 +91640,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "eco-design-system/figma-sync.md",
-      "source_location": "L23",
+      "source_location": "L25",
       "weight": 1.0
     },
     {
@@ -91605,7 +91651,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "eco-design-system/figma-sync.md",
-      "source_location": "L31",
+      "source_location": "L33",
       "weight": 1.0
     },
     {
@@ -91616,7 +91662,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "eco-design-system/figma-sync.md",
-      "source_location": "L40",
+      "source_location": "L42",
       "weight": 1.0
     },
     {
@@ -91627,7 +91673,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "eco-design-system/figma-sync.md",
-      "source_location": "L45",
+      "source_location": "L47",
       "weight": 1.0
     },
     {
@@ -109329,5 +109375,5 @@
       "source_file": "mypages/users.html"
     }
   ],
-  "built_at_commit": "68cb4866efedf1c899488362bdbfefc2aa655ae9"
+  "built_at_commit": "e03747c20ada62a610417e37f667cf8b38d29687"
 }
