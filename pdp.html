@@ -2494,7 +2494,9 @@
     .pcard .btn { width: 100%; }
     /* Whole card is the link (click handler below); hover = border-hover, no underline on the title */
     .pcard:hover, .pdp-acc:hover { border-color: var(--color-border-hover); }
-    .pcard__name:hover, .pdp-acc__name:hover { text-decoration: none; }
+    /* Product card titles: no underline, no colour change on hover. Two classes: notifications.css and a second inline-link.css load after this style */
+    .inline-link.pcard__name, .inline-link.pdp-acc__name, .inline-link.rd-name { text-decoration: none; }
+    .inline-link.pcard__name:hover, .inline-link.pdp-acc__name:hover, .inline-link.rd-name:hover { text-decoration: none; color: var(--color-text-action-primary); }
     .pcard:hover .btn:not(:disabled)::before, .pdp-acc:hover .btn:not(:disabled)::before { opacity: 1; }   /* the card is one target: its button shows the hover layer too */
     @media (max-width: 768px) {   /* below 769px the row runs to the screen edge (Figma Mobile and Tablet) */
       .pc__track { margin-inline: calc(-1 * var(--px-full)); padding-inline: var(--px-full); scroll-padding-inline: var(--px-full); }
@@ -4780,36 +4782,36 @@
       var q = function (s) { return document.querySelector(s); }, qa = function (s) { return [].slice.call(document.querySelectorAll(s)); };
       var D6 = 'Normal leverans 6-7 arbetsdagar';
       var S = {
-        'lager100':      { label: 'Normal, 100 i lager', web: { n: 100, text: '100 i lager (Normal leverans 1-2 arbetsdagar)', short: '100 st i lager' } },
-        'lager4-lev':    { label: 'Normal, 4 i lager + leverantör', web: { n: 4, text: '4 i lager (Normal leverans 1-2 arbetsdagar)', short: '4 st i lager' }, sup: { days: '6-7 arbetsdagar' } },
-        'lager4':        { label: 'Normal, 4 i lager, ingen leverantör', web: { n: 4, text: '4 i lager (Normal leverans 1-2 arbetsdagar)', short: '4 st i lager' } },
-        'slut-bekraftad':{ label: 'Normal, slut, bekräftad inleverans', web: { n: 0, text: 'Ej i lager (Bekräftad inleverans 24-10-02 skickas dagen efter)', short: 'Ej i lager' } },
-        'bestall-bekraftad': { label: 'Beställningsvara, slut, bekräftad inleverans', web: { n: 0, text: 'Ej i lager (Bekräftad inleverans 24-10-02)', short: 'Ej i lager' } },
-        'slut-6-8':      { label: 'Normal, slut, leverans 6-8 dagar', web: { n: 0, text: 'Ej i lager (Leverans 6-8 arbetsdagar)', short: 'Ej i lager' } },
-        'slut':          { label: 'Normal, slut, inget datum (knapp Beställ)', web: { n: 0, text: 'Ej i lager', short: 'Ej i lager' }, order: 'Beställ' },   /* no web stock, still orderable: cart, then Köp & Hämta if wanted (user 2026-12-07) */
-        'ksl-lager':     { label: 'Kundunikt lager, i lager', web: { n: 10320, text: '10 320 st (Normal leverans 1-2 arbetsdagar)', short: '10 320 st', ksl: 1 } },
-        'ksl-slut':      { label: 'Kundunikt lager, slut', web: { n: 0, text: 'Ej i lager (Inleverans 800 st, 24-10-02) - <a href="#" class="inline-link inline-link--medium">Mer information</a>', short: 'Ej i lager (inleverans 800 st)', ksl: 1 } },
-        'skrymmande':    { label: 'Skrymmande artikel', web: { n: 100, text: '100 i lager (Normal leverans 1-2 arbetsdagar)', short: '100 st i lager' }, hazard: 'Skrymmande artikel.' },
-        'farligt':       { label: 'Farligt gods', web: { n: 100, text: '100 i lager (Normal leverans 1-2 arbetsdagar)', short: '100 st i lager' }, hazard: 'Artikel klassad som farligt gods.' },
-        'utgaende-butik':{ label: 'Utgående (Slut utgå), slut, finns i butik', web: { n: 0, text: '', short: 'Utgått', hide: 1 }, closing: 1, boras: 12 },
-        'utgaende-centrallager': { label: 'Utgående (Slut utgå), slut centrallager och alla butiker', web: { n: 0, text: '', short: 'Utgått', hide: 1 }, closing: 1, noStores: 1, boras: 0 },
-        'utgaende-ingen':{ label: 'Utgående (Slut utgå), slut, ingen butik', web: { n: 0, text: '', short: 'Utgått', hide: 1 }, closing: 1, btnOff: 1, boras: 0 },
-        'utgaende-lager':{ label: 'Utgående (Slut utgå), 4 i lager', web: { n: 4, text: '4 i lager (Normal leverans 1-2 arbetsdagar)', short: '4 st i lager' }, closing: 1, boras: 12, pre: { text: 'Produkten är utgående och säljs så länge den finns i lager.', icon: 'production_quantity_limits' } },
-        'utgaende-ksl-lager': { label: 'Utgående (Slut utgå), kundunikt lager i lager', web: { n: 10320, text: '10 320 st (Normal leverans 1-2 arbetsdagar) - <a href="#" class="inline-link inline-link--medium">Mer information</a>', short: '10 320 st', ksl: 1 }, closing: 1, btnOff: 1, pre: { text: 'Produkten är utgående och säljs så länge den finns i lager.', icon: 'production_quantity_limits' } },
-        'utgaende-ksl':  { label: 'Utgående (Slut utgå), kundunikt lager, knapp av', web: { n: 10320, text: '10 320 st (Normal leverans 1-2 arbetsdagar) - <a href="#" class="inline-link inline-link--medium">Mer information</a>', short: '10 320 st', ksl: 1 }, closing: 1, btnOff: 1, pre: { text: 'Denna produkt har utgått ur vårt sortiment och är slut. Den kan finnas i butik.' } },
-        'utgaende-ksl-slut': { label: 'Utgående (Slut utgå), kundunikt lager slut, knapp på (Figma)', web: { n: 0, text: 'Ej i lager (Inleverans 800 st, 24-10-02) - <a href="#" class="inline-link inline-link--medium">Mer information</a>', short: 'Ej i lager (inleverans 800 st)', ksl: 1 }, closing: 1, btnOff: 1 },   /* comments 2026-12-11: button disabled, no "Slut på centrallagret" line */
-        'butik-lev':     { label: 'Butiksartikel, 0 i lager, leverantörslager', web: { n: 0, ok: 1, text: 'Leverantörslager (Normal leverans 6-7 arbetsdagar)', short: 'Leverantörslager (6-7 arbetsdagar)' }, order: 'Beställ' },
-        'ksl-extern':    { label: 'Kundunikt lager, beställs från extern leverantör', web: { n: 10320, text: '10 320 st (Normal leverans 1-2 arbetsdagar)', short: '10 320 st', ksl: 1 }, order: 'Beställ', noWebLine: 1, pre: 'Finns ej i lager men går att beställa, skickas direkt från extern leverantör: 2026-12-04' },
-        'butiksartikel': { label: 'Visa inte köp: Butiksartikel (endast butik)', web: { n: 0, text: '', short: '', hide: 1 }, storeOnly: 1, pre: 'Butiksartikel, kan endast levereras till våra butiker.' },
-        'butiksartikel-ksl': { label: 'Butiksartikel + kundunikt lager', web: { n: 10320, text: '10 320 st - <a href="#" class="inline-link inline-link--medium">Mer information</a>', short: '10 320 st', ksl: 1 }, storeOnly: 1, pre: 'Butiksartikel, kan endast levereras till våra butiker.' },
-        'butiksartikel-ksl-slut': { label: 'Butiksartikel + kundunikt lager slut', web: { n: 0, text: 'Ej i lager (Inleverans 800 st, 24-10-02) - <a href="#" class="inline-link inline-link--medium">Mer information</a>', short: 'Ej i lager (inleverans 800 st)', ksl: 1 }, storeOnly: 1, pre: 'Butiksartikel, kan endast levereras till våra butiker.' },
-        'sasong':        { label: 'Säsongsartikel, 100 i lager', web: { n: 100, text: '100 i lager (Normal leverans 1-2 arbetsdagar)', short: '100 st i lager' }, pre: 'Säsongsartikel.' },
-        'sasong-lager4': { label: 'Säsongsartikel, 4 i lager', web: { n: 4, text: '4 i lager (Normal leverans 1-2 arbetsdagar)', short: '4 st i lager' }, pre: 'Säsongsartikel.' },
-        'sasong-slut':   { label: 'Säsongsartikel, slut', web: { n: 0, text: 'Ej i lager (Produkten har utgått för säsong men kan finnas i butik)', short: 'Ej i lager (utgått för säsong)' }, btnOff: 1, btnLabel: 'Säsongsartikel', pre: 'Säsongsartikel.' },
-        'sasong-ksl':    { label: 'Säsongsartikel, kundunikt lager', web: { n: 10320, text: '10 320 st (Normal leverans 1-2 arbetsdagar) - <a href="#" class="inline-link inline-link--medium">Mer information</a>', short: '10 320 st', ksl: 1 }, pre: 'Säsongsartikel.' },
-        'sasong-ksl-slut': { label: 'Säsongsartikel, kundunikt lager slut', web: { n: 0, text: 'Ej i lager (Inleverans 800 st, 24-10-02) - <a href="#" class="inline-link inline-link--medium">Mer information</a>', short: 'Ej i lager (inleverans 800 st)', ksl: 1 }, pre: 'Säsongsartikel.' },
-        'dropship':      { label: 'Drop ship, leverantörslager', web: { n: 0, text: 'Leverantörslager (Normal leverans 6-7 arbetsdagar)', short: 'Leverantörslager (6-7 arbetsdagar)', drop: 1 }, boras: 3, pre: 'Skickas direkt från externt leverantörslager.' },
-        'dropship-ksl':  { label: 'Drop ship, kundunikt lager', web: { n: 10320, text: '10 320 st (Normal leverans 1-2 arbetsdagar)', short: '10 320 st', ksl: 1, drop: 1 }, boras: 3, pre: 'Skickas direkt från externt leverantörslager.' }
+        'lager100':      { label: 'Normal, 100 in stock', web: { n: 100, text: '100 i lager (Normal leverans 1-2 arbetsdagar)', short: '100 st i lager' } },
+        'lager4-lev':    { label: 'Normal, 4 in stock + supplier', web: { n: 4, text: '4 i lager (Normal leverans 1-2 arbetsdagar)', short: '4 st i lager' }, sup: { days: '6-7 arbetsdagar' } },
+        'lager4':        { label: 'Normal, 4 in stock, no supplier', web: { n: 4, text: '4 i lager (Normal leverans 1-2 arbetsdagar)', short: '4 st i lager' } },
+        'slut-bekraftad':{ label: 'Normal, out of stock, confirmed delivery', web: { n: 0, text: 'Ej i lager (Bekräftad inleverans 24-10-02 skickas dagen efter)', short: 'Ej i lager' } },
+        'bestall-bekraftad': { label: 'Order item, out of stock, confirmed delivery', web: { n: 0, text: 'Ej i lager (Bekräftad inleverans 24-10-02)', short: 'Ej i lager' } },
+        'slut-6-8':      { label: 'Normal, out of stock, delivery 6-8 days', web: { n: 0, text: 'Ej i lager (Leverans 6-8 arbetsdagar)', short: 'Ej i lager' } },
+        'slut':          { label: 'Normal, out of stock, no date (button Beställ)', web: { n: 0, text: 'Ej i lager', short: 'Ej i lager' }, order: 'Beställ' },   /* no web stock, still orderable: cart, then Köp & Hämta if wanted (user 2026-12-07) */
+        'ksl-lager':     { label: 'Customer-specific stock, in stock', web: { n: 10320, text: '10 320 st (Normal leverans 1-2 arbetsdagar)', short: '10 320 st', ksl: 1 } },
+        'ksl-slut':      { label: 'Customer-specific stock, out of stock', web: { n: 0, text: 'Ej i lager (Inleverans 800 st, 24-10-02) - <a href="#" class="inline-link inline-link--medium">Mer information</a>', short: 'Ej i lager (inleverans 800 st)', ksl: 1 } },
+        'skrymmande':    { label: 'Bulky item', web: { n: 100, text: '100 i lager (Normal leverans 1-2 arbetsdagar)', short: '100 st i lager' }, hazard: 'Skrymmande artikel.' },
+        'farligt':       { label: 'Dangerous goods', web: { n: 100, text: '100 i lager (Normal leverans 1-2 arbetsdagar)', short: '100 st i lager' }, hazard: 'Artikel klassad som farligt gods.' },
+        'utgaende-butik':{ label: 'Discontinued (sell until gone), out of stock, in store', web: { n: 0, text: '', short: 'Utgått', hide: 1 }, closing: 1, boras: 12 },
+        'utgaende-centrallager': { label: 'Discontinued (sell until gone), out in central warehouse and all stores', web: { n: 0, text: '', short: 'Utgått', hide: 1 }, closing: 1, noStores: 1, boras: 0 },
+        'utgaende-ingen':{ label: 'Discontinued (sell until gone), out of stock, no store', web: { n: 0, text: '', short: 'Utgått', hide: 1 }, closing: 1, btnOff: 1, boras: 0 },
+        'utgaende-lager':{ label: 'Discontinued (sell until gone), 4 in stock', web: { n: 4, text: '4 i lager (Normal leverans 1-2 arbetsdagar)', short: '4 st i lager' }, closing: 1, boras: 12, pre: { text: 'Produkten är utgående och säljs så länge den finns i lager.', icon: 'production_quantity_limits' } },
+        'utgaende-ksl-lager': { label: 'Discontinued (sell until gone), customer-specific stock, in stock', web: { n: 10320, text: '10 320 st (Normal leverans 1-2 arbetsdagar) - <a href="#" class="inline-link inline-link--medium">Mer information</a>', short: '10 320 st', ksl: 1 }, closing: 1, btnOff: 1, pre: { text: 'Produkten är utgående och säljs så länge den finns i lager.', icon: 'production_quantity_limits' } },
+        'utgaende-ksl':  { label: 'Discontinued (sell until gone), customer-specific stock, button off', web: { n: 10320, text: '10 320 st (Normal leverans 1-2 arbetsdagar) - <a href="#" class="inline-link inline-link--medium">Mer information</a>', short: '10 320 st', ksl: 1 }, closing: 1, btnOff: 1, pre: { text: 'Denna produkt har utgått ur vårt sortiment och är slut. Den kan finnas i butik.' } },
+        'utgaende-ksl-slut': { label: 'Discontinued (sell until gone), customer-specific stock out, button on (Figma)', web: { n: 0, text: 'Ej i lager (Inleverans 800 st, 24-10-02) - <a href="#" class="inline-link inline-link--medium">Mer information</a>', short: 'Ej i lager (inleverans 800 st)', ksl: 1 }, closing: 1, btnOff: 1 },   /* comments 2026-12-11: button disabled, no "Slut på centrallagret" line */
+        'butik-lev':     { label: 'Store item, 0 in stock, supplier stock', web: { n: 0, ok: 1, text: 'Leverantörslager (Normal leverans 6-7 arbetsdagar)', short: 'Leverantörslager (6-7 arbetsdagar)' }, order: 'Beställ' },
+        'ksl-extern':    { label: 'Customer-specific stock, ordered from external supplier', web: { n: 10320, text: '10 320 st (Normal leverans 1-2 arbetsdagar)', short: '10 320 st', ksl: 1 }, order: 'Beställ', noWebLine: 1, pre: 'Finns ej i lager men går att beställa, skickas direkt från extern leverantör: 2026-12-04' },
+        'butiksartikel': { label: 'No buy button: store item (store only)', web: { n: 0, text: '', short: '', hide: 1 }, storeOnly: 1, pre: 'Butiksartikel, kan endast levereras till våra butiker.' },
+        'butiksartikel-ksl': { label: 'Store item + customer-specific stock', web: { n: 10320, text: '10 320 st - <a href="#" class="inline-link inline-link--medium">Mer information</a>', short: '10 320 st', ksl: 1 }, storeOnly: 1, pre: 'Butiksartikel, kan endast levereras till våra butiker.' },
+        'butiksartikel-ksl-slut': { label: 'Store item + customer-specific stock out', web: { n: 0, text: 'Ej i lager (Inleverans 800 st, 24-10-02) - <a href="#" class="inline-link inline-link--medium">Mer information</a>', short: 'Ej i lager (inleverans 800 st)', ksl: 1 }, storeOnly: 1, pre: 'Butiksartikel, kan endast levereras till våra butiker.' },
+        'sasong':        { label: 'Seasonal item, 100 in stock', web: { n: 100, text: '100 i lager (Normal leverans 1-2 arbetsdagar)', short: '100 st i lager' }, pre: 'Säsongsartikel.' },
+        'sasong-lager4': { label: 'Seasonal item, 4 in stock', web: { n: 4, text: '4 i lager (Normal leverans 1-2 arbetsdagar)', short: '4 st i lager' }, pre: 'Säsongsartikel.' },
+        'sasong-slut':   { label: 'Seasonal item, out of stock', web: { n: 0, text: 'Ej i lager (Produkten har utgått för säsong men kan finnas i butik)', short: 'Ej i lager (utgått för säsong)' }, btnOff: 1, btnLabel: 'Säsongsartikel', pre: 'Säsongsartikel.' },
+        'sasong-ksl':    { label: 'Seasonal item, customer-specific stock', web: { n: 10320, text: '10 320 st (Normal leverans 1-2 arbetsdagar) - <a href="#" class="inline-link inline-link--medium">Mer information</a>', short: '10 320 st', ksl: 1 }, pre: 'Säsongsartikel.' },
+        'sasong-ksl-slut': { label: 'Seasonal item, customer-specific stock out', web: { n: 0, text: 'Ej i lager (Inleverans 800 st, 24-10-02) - <a href="#" class="inline-link inline-link--medium">Mer information</a>', short: 'Ej i lager (inleverans 800 st)', ksl: 1 }, pre: 'Säsongsartikel.' },
+        'dropship':      { label: 'Drop ship, supplier stock', web: { n: 0, text: 'Leverantörslager (Normal leverans 6-7 arbetsdagar)', short: 'Leverantörslager (6-7 arbetsdagar)', drop: 1 }, boras: 3, pre: 'Skickas direkt från externt leverantörslager.' },
+        'dropship-ksl':  { label: 'Drop ship, customer-specific stock', web: { n: 10320, text: '10 320 st (Normal leverans 1-2 arbetsdagar)', short: '10 320 st', ksl: 1, drop: 1 }, boras: 3, pre: 'Skickas direkt från externt leverantörslager.' }
       };
       var key = new URLSearchParams(location.search).get('scenario') || '', scn = S[key] || null;
       /* Each variant has its own scenario (user 2026-11-26), so different sizes added to the cart show different stock lines, notes and limits there.
@@ -5067,7 +5069,7 @@
       /* a scenario that a variant has = choose that variant (same as picking it in the table or the size drawer); others are forced on every variant */
       function vOf(k) { return (window.PDP_VARIANTS || []).filter(function (r) { return VS[r.size] === k; })[0]; }
       var selKey = key || ((curRow() && VS[curRow().size]) || '');
-      sw.innerHTML = '<span>Scenario</span><select aria-label="Lagerscenario">' + '<option value="">Per variant (standard)</option>' + Object.keys(S).map(function (k) { var v = vOf(k); return '<option value="' + k + '"' + (k === selKey ? ' selected' : '') + '>' + S[k].label + (v ? ' (' + v.size + ')' : '') + '</option>'; }).join('') + '</select>';
+      sw.innerHTML = '<span>Scenario</span><select aria-label="Stock scenario">' + '<option value="">Per variant (default)</option>' + Object.keys(S).map(function (k) { var v = vOf(k); return '<option value="' + k + '"' + (k === selKey ? ' selected' : '') + '>' + S[k].label + (v ? ' (' + v.size + ')' : '') + '</option>'; }).join('') + '</select>';
       sw.querySelector('select').addEventListener('change', function (e) {
         var u = new URL(location.href), v = vOf(e.target.value); u.searchParams.delete('scenario');
         if (v) u.searchParams.set('variant', v.art);
@@ -5076,13 +5078,13 @@
       });
       /* a variant chosen in the table, cards or size drawer updates the dropdown (no reload); choosing a variant ends a forced scenario (?scenario=): the variant's own scenario applies again */
       window.PDP_SYNC_SCN = function () { key = ''; var r = curRow(); sw.querySelector('select').value = (r && VS[r.size]) || ''; };
-      var SM = { '': 'Butik: vald, variantens lager', 's100': 'Butik: vald, i lager', 's0': 'Butik: vald, slut', 'none': 'Butik: ingen vald', 'b2b': 'Butik: företag, förbestämd', 'hide': 'Butik: företaget kan inte handla i butik' };
-      var sw2 = document.createElement('select'); sw2.setAttribute('aria-label', 'Butiksläge'); sw2.innerHTML = Object.keys(SM).map(function (k) { return '<option value="' + k + '"' + (k === smode ? ' selected' : '') + '>' + SM[k] + '</option>'; }).join('');
+      var SM = { '': 'Store: selected, variant stock', 's100': 'Store: selected, in stock', 's0': 'Store: selected, out of stock', 'none': 'Store: none selected', 'b2b': 'Store: company, preset', 'hide': 'Store: company cannot buy in store' };
+      var sw2 = document.createElement('select'); sw2.setAttribute('aria-label', 'Store mode'); sw2.innerHTML = Object.keys(SM).map(function (k) { return '<option value="' + k + '"' + (k === smode ? ' selected' : '') + '>' + SM[k] + '</option>'; }).join('');
       sw2.addEventListener('change', function (e) { var u = new URL(location.href); if (e.target.value) u.searchParams.set('store', e.target.value); else u.searchParams.delete('store'); u.searchParams.set('variant', (window.PDP_VARIANTS.filter(function (r) { return r.current; })[0] || window.PDP_VARIANTS[1]).art); location.href = u.href; });
       sw.appendChild(sw2);
       /* AE-3742: replacement state (only shows on a closing scenario: utgående-*) */
-      var RM = { avail: 'Ersättare: tillgänglig', assortment: 'Ersättare: ej i ditt sortiment', none: 'Ersättare: finns ej' };
-      var sw3 = document.createElement('select'); sw3.setAttribute('aria-label', 'Ersättningsprodukt'); sw3.innerHTML = Object.keys(RM).map(function (k) { return '<option value="' + k + '"' + (k === rmode ? ' selected' : '') + '>' + RM[k] + '</option>'; }).join('');
+      var RM = { avail: 'Replacement: available', assortment: 'Replacement: not in your assortment', none: 'Replacement: none' };
+      var sw3 = document.createElement('select'); sw3.setAttribute('aria-label', 'Replacement product'); sw3.innerHTML = Object.keys(RM).map(function (k) { return '<option value="' + k + '"' + (k === rmode ? ' selected' : '') + '>' + RM[k] + '</option>'; }).join('');
       sw3.addEventListener('change', function (e) { rmode = e.target.value; var u = new URL(location.href); u.searchParams.set('repl', rmode); history.replaceState(null, '', u.href); renderNotes(); });
       sw.appendChild(sw3);
       if (window.ECO_LITTERA) sw.appendChild(ECO_LITTERA.scenarioSelect());   /* login scenarios, shared with cart.html */

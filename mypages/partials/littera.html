@@ -441,10 +441,10 @@
 
   /* Prototype: the login scenario select (same options and localStorage keys as startsida.html). Used by pdp.html and cart.html. */
   function scenarioSelect() {
-    var LG = { foretag: 'Företag utan littera-behörighet', littera: 'Littera admin', bestallare: 'Littera, vanlig beställare', tom: 'Företag, inga order än', full: 'Littera, varukorg med artiklar', manga: 'Många littera, loggar in igen' };
+    var LG = { foretag: 'Company without littera access', littera: 'Littera admin', bestallare: 'Littera, regular orderer', tom: 'Company, no orders yet', full: 'Littera, cart with items', manga: 'Many litteras, logging in again' };
     var isLit = function (v) { return v === 'littera' || v === 'full' || v === 'bestallare' || v === 'manga'; };
     var roleOf = function (v) { return v === 'bestallare' ? 'anvandare' : 'admin'; };
-    var sel = document.createElement('select'); sel.setAttribute('aria-label', 'Inloggning');
+    var sel = document.createElement('select'); sel.setAttribute('aria-label', 'Login');
     sel.innerHTML = Object.keys(LG).map(function (k) { return '<option value="' + k + '">' + LG[k] + '</option>'; }).join('');
     var lg = localStorage.getItem('eco-login') === 'littera' ? 'littera' : 'foretag', ss = localStorage.getItem('eco-scenario'), role = window.ECO_ROLL();
     sel.value = ss && LG[ss] && (isLit(ss) ? 'littera' : 'foretag') === lg && roleOf(ss) === role ? ss : (role === 'anvandare' && lg === 'littera' ? 'bestallare' : lg);
