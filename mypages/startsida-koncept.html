@@ -2315,7 +2315,7 @@
     /* Koncept: notification centre (Figma 5096:335164 desktop, 5096:335166 mobile). Drawer chrome = .drawer-* above. */
     .notis-bell__dot { position: absolute; top: var(--dimension-spacing-space-4); right: var(--dimension-spacing-space-4); box-shadow: 0 0 0 2px var(--color-background-primary); /* white ring keeps the dot readable on the icon */ transform: scale(0); }
     .notis-bell__dot.is-on { transform: scale(1); }
-    @media (prefers-reduced-motion: no-preference) { .notis-bell__dot { transition: transform var(--duration-slow-1) var(--ease-overshoot); } } /* peaks ~1.2x before settling at 1 */
+    @media (prefers-reduced-motion: no-preference) { .notis-bell__dot { transition: transform var(--duration-fast-3) var(--ease-standard); } .notis-bell__dot.is-on { transition: transform var(--duration-slow-1) var(--ease-overshoot); } } /* overshoot on entrance only: on exit it would go to a negative scale */ /* peaks ~1.2x before settling at 1 */
     .notis-bell__icon { transform-origin: 50% 15%; }
     @media (prefers-reduced-motion: no-preference) {
       .notis-bell__icon.is-ring { animation: notis-ring 700ms var(--ease-standard); }

@@ -190,3 +190,7 @@ Shadows used only for specific components. Detailed in each component's own desc
 | form-row | `flex-direction: row` | `flex-direction: column`, gap 16px |
 
 ---
+
+### Where it is documented
+
+`eco-design-system/foundations/elevation.html` (Overview: the Bottom and Top layer stacks, terms, choosing elevation, usage) and `elevation-tokens.html` (all shadow tokens in four groups with examples, layers and usage, plus code). Rendered live from `tokens.json`; built by `gen/gen_elevation.py`.

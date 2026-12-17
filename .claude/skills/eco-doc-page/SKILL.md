@@ -10,7 +10,7 @@ description: Use when building or changing a documentation/showcase page for the
 `eco-design-system/` is the documentation site for ECO. It replaces the older `tokens/*.html` showcase pages, which stay in place until the user asks to remove them. No site header or footer; the breadcrumb stays.
 See [references/file-map.md](references/file-map.md) for every page and script.
 
-**Page type attribute.** Every page sets `data-ds` on `<body>`: `foundation` (`<body data-ds="foundation">`) or `component` (`<body data-ds="component">`). The migrated Colors and Layout pages use `component` (see "Foundations in the new structure"). `docs.css` uses it to scope the spacing and card rules below, so a rule for one page type never leaks into the other.
+**Page type attribute.** Every page sets `data-ds` on `<body>`: `foundation` (`<body data-ds="foundation">`) or `component` (`<body data-ds="component">`). The migrated foundation pages (Colors, Layout, Shadows & Elevation, Typography, Motion) use `component` (see "Foundations in the new structure"). `docs.css` uses it to scope the spacing and card rules below, so a rule for one page type never leaks into the other.
 
 **Page top padding** (`--pt-page` on `body`): 16px xs, 32px sm, 32px md, 40px lg, 48px xl. The breadcrumb has no top padding of its own (only 16px below).
 

@@ -52,7 +52,7 @@ document.documentElement.classList.add('ds-frame');   // framed layout on every 
 
   window.ECO_NAV = NAV;   // read by the start page (index.html) to count the pages live
 
-  var pageId = decodeURIComponent(location.pathname).replace(/\/+$/, '').split('/').pop().replace(/\.html$/, '').replace(/-(specifications|code|storyblok|usage|reference|primitives|tokens|breakpoints|spacing|library|add)$/, '');
+  var pageId = decodeURIComponent(location.pathname).replace(/\/+$/, '').split('/').pop().replace(/\.html$/, '').replace(/-(specifications|code|storyblok|usage|reference|primitives|tokens|breakpoints|spacing|library|add|typesetting|examples|easing|duration)$/, '');
   var fullId = decodeURIComponent(location.pathname).replace(/\/+$/, '').split('/').pop().replace(/\.html$/, '');   // file name incl. -storyblok: the Storyblok group items match on it
   var cur = null;   // { cat, id }
   Object.keys(NAV).forEach(function (k) {

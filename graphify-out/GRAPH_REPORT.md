@@ -1,16 +1,16 @@
-# Graph Report - swedol-ui-prototype  (2026-12-16)
+# Graph Report - swedol-ui-prototype  (2026-12-17)
 
 ## Corpus Check
-- 447 files · ~2,748,728 words
+- 450 files · ~2,772,850 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 4291 nodes · 4991 edges · 394 communities (352 shown, 27 thin omitted)
-- Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 126 edges (avg confidence: 0.83)
+- 4307 nodes · 5010 edges · 397 communities (353 shown, 29 thin omitted)
+- Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 129 edges (avg confidence: 0.83)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `e03747c2`
+- Built from commit: `aa8cf90e`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -64,7 +64,7 @@
 - Pagination component
 - switch.js
 - Feature comparison with role tiers page
-- menu.css
+- segment-control.html
 - link_large
 - hero_button_iso.py
 - gen_links_guide.py
@@ -74,6 +74,7 @@
 - upload-jira-images.sh
 - eco-collapsible skill
 - color-kit.js
+- Hairline-figurer för component-korten
 - run
 - eco-badge skill
 - patterns-overview.html docs page
@@ -139,7 +140,7 @@
 - setup
 - picker-stepper.js
 - SNOWFLAKES.md
-- js/tabs.js
+- select.css
 - Dark mode
 - How to implement
 - Agentic JavaScript Tools
@@ -368,7 +369,7 @@
 - Persistent Top Layer UI
 - Platform Controls Dismiss Dialog
 - Accessible generated content
-- Doc page generator (gen/)
+- tokens-loader.js
 - Design review round 2: ECO Notifications: Toast (AE-3542)
 - Design review, round 2: Modal (AE-3543)
 - Design review: Toast E-Com (Storybook, round 2)
@@ -394,6 +395,8 @@
 - pdp-sticky.md
 - PDP stock scenarios, store stock, Köp & Hämta, replacement product
 - search-header.md
+- gen_icon.py
+- gen/README.md
 
 ## God Nodes (most connected - your core abstractions)
 1. `input.css` - 39 edges
@@ -474,7 +477,7 @@
 - **Användare page versions** — mypages_users, mypages_users_v1, mypages_users_dashboard [INFERRED 0.85]
 - **Användare page versions** — mypages_users, mypages_users_v1, mypages_users_dashboard [INFERRED 0.85]
 
-## Communities (394 total, 27 thin omitted)
+## Communities (397 total, 29 thin omitted)
 
 ### Community 0 - "on-site-delivery-sammanfattning.md"
 Cohesion: 0.05
@@ -485,8 +488,8 @@ Cohesion: 0.10
 Nodes (21): anat(), cap(), dont(), half(), img(), layout(), lobj(), mitem() (+13 more)
 
 ### Community 2 - "pageNav"
-Cohesion: 0.13
-Nodes (16): pageNav(), offset(), onScroll(), pick(), pos(), setCurrent(), spy(), vH() (+8 more)
+Cohesion: 0.15
+Nodes (15): pageNav(), offset(), onScroll(), pick(), pos(), spy(), vH(), vTop() (+7 more)
 
 ### Community 3 - "Persona 2 – Lars, senior snickare och arbetsledare (kundtyp *Effektivitet och säkerhet*)"
 Cohesion: 0.04
@@ -502,7 +505,7 @@ Nodes (34): ECO Badge component (non-interactive status/label/count marker), bad
 
 ### Community 6 - "build.py"
 Cohesion: 0.05
-Nodes (16): crumbs(), emit(), head(), intro(), old_js(), page(), PG(), Frame for the three-page component docs (reference: tooltip.html / tooltip-… (+8 more)
+Nodes (15): crumbs(), emit(), head(), intro(), old_js(), page(), PG(), Frame for the three-page component docs (reference: tooltip.html / tooltip-… (+7 more)
 
 ### Community 7 - "eco-button skill"
 Cohesion: 0.17
@@ -529,8 +532,8 @@ Cohesion: 0.36
 Nodes (9): _crop(), frac(), load(), prev(), Crop the AhGroupCard_* browser screenshots (images/, full browser windows) into…, panel contact-sheet coordinates (470px wide tile = crop .74W..965W, from .08H), preview contact-sheet coordinates (900px wide tile = crop .02W..76W, from .07H), save() (+1 more)
 
 ### Community 13 - "hairline/README.md"
-Cohesion: 0.14
-Nodes (15): Hairline card embed (embed.js, hairline-card.css, kernel.js), Hairline animated figure, Hairline button (first version, pill), Hairline button pair (clean page), Hairline button pair (ECO-styled page), Hairline radio (clean page), Hairline radio (ECO-styled page), Hairline switch (clean page) (+7 more)
+Cohesion: 0.28
+Nodes (8): Hairline card embed (embed.js, hairline-card.css, kernel.js), Hairline button (first version, pill), Hairline button pair (clean page), Hairline button pair (ECO-styled page), Hairline radio (clean page), Hairline radio (ECO-styled page), Hairline switch (clean page), Hairline switch (ECO-styled page)
 
 ### Community 14 - "notif.py"
 Cohesion: 0.07
@@ -664,13 +667,13 @@ Nodes (3): ARROW, mount(), SW
 Cohesion: 0.50
 Nodes (5): Role tier comparison (Standard vs Administrator), Feature comparison page (permission levels), Feature comparison with role tiers page, Feature comparison roles (backup), Erbjudandedagar campaign page
 
-### Community 49 - "menu.css"
-Cohesion: 0.26
-Nodes (10): menu.css, range.css, Banner: Code (docs page), modal-code.html docs page, Modal component, modal-specifications.html docs page, Input (old docs page), Menu (old docs page) (+2 more)
+### Community 49 - "segment-control.html"
+Cohesion: 0.42
+Nodes (7): pill-segment-control.css, init(), move(), ECO Pill segment control component, Pill segment control: Code, Pill segment control: Specifications, Pill segment control (old docs page)
 
 ### Community 50 - "link_large"
-Cohesion: 0.33
-Nodes (6): link_large(), items: [(url, name, note)], refs(), three_pages(), L(), parts_note()
+Cohesion: 0.10
+Nodes (14): link_large(), items: [(url, name, note)], refs(), three_pages(), Shadows & Elevation: third Foundation in the new structure (2026-12-17), after…, sec(), L(), Motion: fifth Foundation in the new structure (2026-12-17), after Colors,… (+6 more)
 
 ### Community 51 - "hero_button_iso.py"
 Cohesion: 0.70
@@ -695,6 +698,10 @@ Nodes (3): eco-collapsible skill, components/css/collapsible.css, components/js/
 ### Community 59 - "color-kit.js"
 Cohesion: 0.19
 Nodes (18): add(), card(), contrast(), copyBtn(), el(), finish(), fit(), getLive() (+10 more)
+
+### Community 60 - "Hairline-figurer för component-korten"
+Cohesion: 0.33
+Nodes (6): Arbetsregler, Filer (referens: Button), Hairline-figurer för component-korten, På korten (Button, Switch), Önskemål för nya figurer, Öppet
 
 ### Community 65 - "banner.js"
 Cohesion: 0.24
@@ -773,8 +780,8 @@ Cohesion: 0.27
 Nodes (9): ARROW, CARET, flat(), G, GW(), lay(), LINES, mount() (+1 more)
 
 ### Community 91 - "docs.css"
-Cohesion: 0.12
-Nodes (24): action-link.css, inline-link.css, list-item.css, notifications.css, pagination.css, role-tier.css, docs.css, Divider (old docs page) (+16 more)
+Cohesion: 0.11
+Nodes (28): action-link.css, inline-link.css, list-item.css, notifications.css, pagination.css, role-tier.css, docs.css, Divider (old docs page) (+20 more)
 
 ### Community 92 - "build-docs.mjs"
 Cohesion: 0.29
@@ -817,8 +824,8 @@ Cohesion: 0.48
 Nodes (4): esc(), glyph(), render(), item()
 
 ### Community 106 - "Foundation pages"
-Cohesion: 0.33
-Nodes (5): Contents, Foundation pages, Foundation pages, Foundations in the new structure (Colors, 2026-10-22), Layout (2026-10-22)
+Cohesion: 0.29
+Nodes (6): Contents, Elevation, Typography and Motion (2026-12-17), Foundation pages, Foundation pages, Foundations in the new structure (Colors, 2026-10-22), Layout (2026-10-22)
 
 ### Community 107 - "Building blocks, spacing and cards"
 Cohesion: 0.40
@@ -904,9 +911,9 @@ Nodes (8): expand(), init(), setup(), drop(), go(), left(), roll(), show()
 Cohesion: 0.83
 Nodes (3): init(), limits(), sync()
 
-### Community 133 - "js/tabs.js"
+### Community 133 - "select.css"
 Cohesion: 0.12
-Nodes (34): switch.css, textarea.css, tile-link.css, choose(), close(), holder(), leave(), openMenu() (+26 more)
+Nodes (32): select.css, switch.css, textarea.css, tile-link.css, choose(), close(), holder(), leave() (+24 more)
 
 ### Community 134 - "Dark mode"
 Cohesion: 0.07
@@ -921,8 +928,8 @@ Cohesion: 0.08
 Nodes (23): Agentic JavaScript Tools, API Notes, Cancelling in-flight executions, Controlling cross-origin tool exposure with `exposedTo`, Declaring Return Values with `outputSchema`, Defining Parameters, Discovering available tools with `getTools()`, Execution Patterns (+15 more)
 
 ### Community 137 - "input.css"
-Cohesion: 0.33
-Nodes (17): badge.css, button.css, divider.css, input.css, radio.css, select.css, tabs.css, Badge (docs page) (+9 more)
+Cohesion: 0.23
+Nodes (22): badge.css, button.css, divider.css, input.css, radio.css, tabs.css, ECO Tabs component, Doc page generator (gen/) (+14 more)
 
 ### Community 138 - "CSS: Modern Architecture"
 Cohesion: 0.09
@@ -973,8 +980,8 @@ Cohesion: 0.11
 Nodes (17): Basic markup, Fades, or shadows on any background: `IntersectionObserver`, Fading the edges, Fallback strategies, Fallbacks & browser support for focusgroup, Fallbacks & browser support for `hidden=until-found`, Fallbacks & browser support for `interpolate-size`, Fallbacks & browser support for scroll-driven animations (+9 more)
 
 ### Community 150 - "collapsible-specifications.html"
-Cohesion: 0.26
-Nodes (6): components/css/collapsible.css, components/js/collapsible.js, Storyblok collapsible widget, section.css, Collapsible: Code (docs page), Collapsible
+Cohesion: 0.42
+Nodes (5): components/css/collapsible.css, components/js/collapsible.js, Storyblok collapsible widget, section.css, Collapsible: Code (docs page)
 
 ### Community 151 - "Design review: Modal (AE-3543)"
 Cohesion: 0.11
@@ -1009,7 +1016,7 @@ Cohesion: 0.12
 Nodes (15): Border area, Border shape, Choose a technique, Control where the line is skipped, Custom text decorations, Draw a custom line with a pseudo-element, Fallback Strategies, Ink skipping (+7 more)
 
 ### Community 159 - "tooltip.html"
-Cohesion: 0.30
+Cohesion: 0.24
 Nodes (10): alignSide(), globalTip(), needsFlip(), placeWrap(), safeTop(), show(), Tooltip: Code, Tooltip: Specifications (+2 more)
 
 ### Community 160 - "Summarizer"
@@ -1393,8 +1400,8 @@ Cohesion: 0.22
 Nodes (8): Adjacent Element SVG Masking, Direct Element SVG Masking, Fallback strategies, Implementation, Overview, Shaped Cutouts, Using a Single CSS Gradient for Simple Cutouts, Using an SVG Mask
 
 ### Community 255 - "toast.html"
-Cohesion: 0.15
-Nodes (16): pill-segment-control.css, init(), move(), init(), ECO Pill segment control component, ECO Toast component, ECO E-Com Toast component, Pill segment control: Code (+8 more)
+Cohesion: 0.17
+Nodes (17): menu.css, range.css, init(), ECO Toast component, ECO E-Com Toast component, Banner: Code (docs page), modal-code.html docs page, Modal component (+9 more)
 
 ### Community 256 - "Animate to Intrinsic Sizes"
 Cohesion: 0.25
@@ -1489,8 +1496,8 @@ Cohesion: 0.25
 Nodes (7): Alpha vs Luminance Masking Modes, Fallback strategies, Implementation, Method 1: Using a repeating raster image (Recommended for realistic textures), Method 2: Using CSS Gradients for geometric patterns, Overview, Visually Texture Content
 
 ### Community 279 - "eco-card-animation/SKILL.md"
-Cohesion: 0.25
-Nodes (6): Also on the component page, Open / always ask, Procedure (one component), Reusable pieces (do not rewrite), Techniques learned on Switch (reuse), Archived card visuals
+Cohesion: 0.22
+Nodes (7): Also on the component page, Open / always ask, Procedure (one component), Reusable pieces (do not rewrite), Techniques learned on Switch (reuse), Hairline animated figure, Archived card visuals
 
 ### Community 280 - "1. Content Navigability and Structure"
 Cohesion: 0.29
@@ -1816,9 +1823,9 @@ Nodes (3): Fallback strategies, Persistent Top Layer UI, Reparenting open top-la
 Cohesion: 0.50
 Nodes (3): Accessibility considerations, Fallback strategies, Platform Controls Dismiss Dialog
 
-### Community 365 - "Doc page generator (gen/)"
-Cohesion: 0.17
-Nodes (11): Doc page generator (gen/), Colors, Shadows &amp; Elevation, Motion, Foundations, Typography, Banner, Checkbox (+3 more)
+### Community 365 - "tokens-loader.js"
+Cohesion: 0.31
+Nodes (7): Colors, Shadows &amp; Elevation, Motion, Foundations, Typography, watch(), ECO foundations: colors, typography, spacing, elevation, motion
 
 ### Community 366 - "Design review round 2: ECO Notifications: Toast (AE-3542)"
 Cohesion: 0.14
@@ -1885,9 +1892,9 @@ Cohesion: 0.29
 Nodes (6): Littera bar (2026-12-13), Littera card on startsida.html (2026-12-16), Littera picker: search, last used, started cart (2026-12-13), My Pages: BankID signing, sortimentsroller/Littera, Littera session, Notiscenter (2026-12-15, startsida-koncept.html), Startsida från koncept (2026-12-16)
 
 ## Knowledge Gaps
-- **2288 isolated node(s):** `ARROW`, `G`, `PAGE`, `BTN`, `SNAP` (+2283 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 2772 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **27 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **2289 isolated node(s):** `ARROW`, `G`, `PAGE`, `BTN`, `SNAP` (+2284 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 2781 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **29 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
@@ -1895,14 +1902,14 @@ _Questions this graph is uniquely positioned to answer:_
 - **Why does `CLAUDE.md (project design guidelines)` connect `CLAUDE.md (project design guidelines)` to `Persona 2 – Lars, senior snickare och arbetsledare (kundtyp *Effektivitet och säkerhet*)`, `eco-button skill`, `eco-doc-page skill (docs page structure)`, `eco-card-animation/SKILL.md`, `Tabs (ECO Design System)`, `Table (ECO Design System) — first version`, `eco-pill-segment-control skill`?**
   _High betweenness centrality (0.002) - this node is a cross-community bridge._
 - **Why does `ECO Design System` connect `Persona 2 – Lars, senior snickare och arbetsledare (kundtyp *Effektivitet och säkerhet*)` to `CLAUDE.md (project design guidelines)`?**
+  _High betweenness centrality (0.002) - this node is a cross-community bridge._
+- **Why does `List Item (ECO Design System)` connect `List Item (ECO Design System)` to `CLAUDE.md (project design guidelines)`?**
   _High betweenness centrality (0.001) - this node is a cross-community bridge._
 - **What connects `ARROW`, `G`, `PAGE` to the rest of the system?**
-  _2288 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _2289 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `on-site-delivery-sammanfattning.md` be split into smaller, more focused modules?**
   _Cohesion score 0.046511627906976744 - nodes in this community are weakly interconnected._
 - **Should `gen_ah_group_card_widget.py` be split into smaller, more focused modules?**
   _Cohesion score 0.10256410256410256 - nodes in this community are weakly interconnected._
 - **Should `pageNav` be split into smaller, more focused modules?**
-  _Cohesion score 0.13438735177865613 - nodes in this community are weakly interconnected._
-- **Should `Persona 2 – Lars, senior snickare och arbetsledare (kundtyp *Effektivitet och säkerhet*)` be split into smaller, more focused modules?**
-  _Cohesion score 0.041666666666666664 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.14761904761904762 - nodes in this community are weakly interconnected._

@@ -191,3 +191,7 @@ font-feature-settings: 'ss02' 1, 'ss03' 1; /* not 'ss06' */
 ```
 
 ---
+
+### Where it is documented
+
+`eco-design-system/foundations/typography.html` (Overview: weights, anatomy, roles, every style, modifiers, usage), `typography-typesetting.html` (hierarchy, line length, paragraph spacing, spacing after a style), `typography-examples.html` (playground, article, product card, form field, campaign banner) and `typography-tokens.html` (token table, generated CSS). Rendered live from `tokens.json`; built by `gen/gen_typography.py`.

@@ -221,3 +221,7 @@ To find animation opportunities in a page or flow (state changes that jump) and 
 ### Choosing motion in docs
 
 Component docs pages that animate get a live **Motion** section (easing, duration, collapse, recommended default marked `*`, warnings for choices that clash with these rules). See `eco-doc-page`, "Motion section".
+
+### Where it is documented
+
+`eco-design-system/foundations/motion.html` (Overview: general guidelines, usage), `motion-easing.html` (the easing sets, compare, the provisional overshoot), `motion-duration.html` (distances, fades, the duration scale) and `motion-code.html` (custom properties). The values are in the page script (`EASE`, `DUR`), not in `tokens.json`; built by `gen/gen_motion.py`.
