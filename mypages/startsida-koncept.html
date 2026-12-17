@@ -2462,7 +2462,7 @@
 
       <div>
         <h1 class="page-title" id="dash-greeting">Hej Stina</h1>
-        <p class="page-preamble">Prototyp: namn, projekt, littera och order är påhittade.</p>
+        <p class="page-preamble" id="scn-note">Prototyp med exempeldata.</p>
       </div>
 
       <!-- B2 genvägar -->
@@ -3319,8 +3319,17 @@
       $('ctx-change').addEventListener('click', function () { ECO_LITTERA.open(); });
       document.addEventListener('click', function (e) { if (e.target.closest('a[href="#"]')) e.preventDefault(); });
 
+      var SCN_TEXT = { /* prototype note under the page title, one line per scenario */
+        foretag: 'Företag utan littera-behörighet: inget littera-kort, ingen banner. Exempeldata.',
+        littera: 'Littera-administratör: välj littera i startmodalen, byt via kortet eller bannern. Exempeldata.',
+        bestallare: 'Beställare med littera: som administratör, men utan notiser om fakturor och attest. Exempeldata.',
+        tom: 'Företag utan ordrar än: inga notiser om fakturor, attest eller sortiment. Exempeldata.',
+        full: 'Littera med artiklar i varukorgen: ett byte kräver att varukorgen töms. Exempeldata.',
+        manga: 'Många littera: sökfält i valet, och varukorgen börjades på ett annat littera. Exempeldata.'
+      };
       function apply(v, byUser) {
         noOrders = v === 'tom';
+        var note = $('scn-note'); if (note && SCN_TEXT[v]) note.textContent = SCN_TEXT[v];
         var login = isLit(v) ? 'littera' : 'foretag', roll = roleOf(v);
         /* Picking a scenario sets the cart (only "full" has articles, to see the change warning). Page load never touches the cart: a reload must not refill or wipe it. */
         if (byUser && window.ECO_MINICART) {
