@@ -2324,7 +2324,7 @@
           <span class="ms dash-ctx__icon" id="ctx-icon" aria-hidden="true">person</span>
           <div>
             <p class="dash-ctx__label" id="ctx-label">Inget littera valt</p>
-            <p class="dash-ctx__name" id="ctx-name">Du handlar på företagets villkor</p>
+            <p class="dash-ctx__name" id="ctx-name">Du handlar som vanligt</p>
             <p class="dash-ctx__sub" id="ctx-sub">Välj ett littera när du handlar till ett projekt.</p>
           </div>
         </div>
@@ -2994,7 +2994,7 @@
         var ctxEl = $('ctx-name').parentNode, prevName = $('ctx-name').textContent;
         $('ctx-icon').textContent = inLit ? 'foundation' : 'person';
         $('ctx-label').textContent = inLit ? 'Du handlar mot littera' : 'Inget littera valt';
-        $('ctx-name').textContent = inLit ? st.littera : 'Du handlar på företagets villkor';
+        $('ctx-name').textContent = inLit ? st.littera : 'Du handlar som vanligt';
         $('ctx-sub').textContent = inLit ? 'Projekt: ' + st.project : 'Välj ett littera när du handlar till ett projekt.';
         $('ctx-change').querySelector('.btn__label').textContent = inLit ? 'Byt littera' : 'Välj littera';
         if (prevName !== $('ctx-name').textContent && !firstRender) { ctxEl.classList.remove('eco-swap-in'); void ctxEl.offsetWidth; ctxEl.classList.add('eco-swap-in'); }
