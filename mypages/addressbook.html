@@ -2199,7 +2199,8 @@
     @media (min-width: 769px) { .addr-item__body { padding-right: 72px; min-height: 100px; } }
     .addr-item__text { overflow-wrap: anywhere; }
     .addr-item__body--locked { padding-right: 0; }   /* littera address: no row actions to make room for */
-    .addr-item__badge { align-self: flex-start; margin-bottom: var(--dimension-spacing-space-4); }
+    .addr-item__badge { align-self: flex-start; margin-bottom: var(--dimension-spacing-space-4); background: var(--color-accent-light); color: var(--color-text-action-primary); }   /* snowflake #5 (SNOWFLAKES.md): littera banner accent */
+    .addr-item__badge .badge-basic__icon { font-size: 14px; line-height: 14px; font-variation-settings: 'opsz' 20; }
     .addr-empty { grid-column: 1 / -1; color: var(--color-text-secondary); padding: var(--dimension-spacing-space-24) 0; }
 
     /* Row actions: xs/sm = delete + edit bottom right; md+ = "…" popover menu (click, tap, Enter, ArrowDown) */
@@ -3083,9 +3084,9 @@
 
       /* ── Data ── */
       var ADDRESSES = [
-        { id: 1, name: 'GRANITOR ELECTRO AB (LUDVIKA)', street: 'Kranvägen 1', co: '', city: 'LUDVIKA', zip: '771 41', littera: 'Brofäste A' },
-        { id: 2, name: 'GRANITOR ELECTRO AB', street: 'Torslandaverken', co: 'Tb2 Entreprenadsplan', city: 'GÖTEBORG', zip: '418 78', littera: 'Brofäste D' },
-        { id: 3, name: 'GRANITOR Electro AB', street: 'Industrigatan 8', co: '', city: 'Bollnäs', zip: '821 41', littera: 'Schakt 2' },
+        { id: 1, name: 'Granitor Electro AB', street: 'Brovägen 12', co: '', city: 'Göteborg', zip: '411 04', littera: 'Brofäste A', projekt: 'Bygga bro' },
+        { id: 2, name: 'Granitor Electro AB', street: 'Kajgatan 4', co: '', city: 'Göteborg', zip: '411 04', littera: 'Brofäste D', projekt: 'Bygga bro' },
+        { id: 3, name: 'Granitor Electro AB', street: 'Schaktvägen 2', co: '', city: 'Mölndal', zip: '431 37', littera: 'Schakt 2', projekt: 'Tunnel Syd' },
         { id: 4, name: 'Granitor Electro AB', street: 'Moje, Rg23B-1, Port 904', co: 'Ringhals Ab', city: 'VÄRÖBACKA', zip: '432 85' },
         { id: 5, name: 'Granitor Electro AB', street: 'Havgatan 3', co: '', city: 'Kristinehamn', zip: '681 42' },
         { id: 6, name: 'Granitor Electro AB', street: 'Kasernhöjden 7', co: '', city: 'Karlstad', zip: '653 39' },
@@ -3167,7 +3168,7 @@
       /* ── Delivery address list ── */
       function filtered() {
         var q = query.trim().toLowerCase();
-        return !q ? ADDRESSES : ADDRESSES.filter(function (a) { return [a.name, a.street, a.co, a.city, a.zip, a.littera].join(' ').toLowerCase().indexOf(q) > -1; });
+        return !q ? ADDRESSES : ADDRESSES.filter(function (a) { return [a.name, a.street, a.co, a.city, a.zip, a.littera, a.projekt].join(' ').toLowerCase().indexOf(q) > -1; });
       }
       function lines(a) { return (a.co ? a.co.split('|').map(esc).join('<br>') + '<br>' : '') + esc(a.street) + '<br>' + esc(a.city) + ' ' + esc(a.zip) + '<br>Sverige'; }
       function render(animate) {
@@ -3175,7 +3176,7 @@
         var all = filtered(), shown = all.slice(0, visible);
         $('addr-list').innerHTML = shown.length ? shown.map(function (a) {
           return '<article class="addr-item" style="view-transition-name:addr-' + a.id + '" aria-label="' + esc(a.name) + '">' +
-            '<div class="addr-item__body' + (a.littera ? ' addr-item__body--locked' : '') + '">' + (a.littera ? '<span class="badge-basic badge-basic--large badge-basic--neutral-grey badge-basic--weak addr-item__badge">Littera: ' + esc(a.littera) + '</span>' : '') + '<h3 class="addr-card__title">' + esc(a.name) + '</h3><p class="addr-card__text addr-item__text">' + lines(a) + '</p></div>' +
+            '<div class="addr-item__body' + (a.littera ? ' addr-item__body--locked' : '') + '">' + (a.littera ? '<span class="badge-basic badge-basic--large addr-item__badge"><span class="ms badge-basic__icon" aria-hidden="true">foundation</span>Littera: ' + esc(a.littera) + '</span>' : '') + '<h3 class="addr-card__title">' + esc(a.name) + '</h3><p class="addr-card__text addr-item__text">' + lines(a) + '</p>' + (a.projekt ? '<p class="addr-card__text addr-card__text--tertiary">Projekt: ' + esc(a.projekt) + '</p>' : '') + '</div>' +
             (a.littera ? '' : /* littera addresses are read-only: no edit/delete */
             '<div class="addr-item__more"><button type="button" class="btn btn--blank btn--xs btn--icon" aria-haspopup="menu" aria-expanded="false" style="anchor-name:--mt-' + a.id + '" id="mt-' + a.id + '" commandfor="mp-' + a.id + '" command="toggle-popover" aria-label="Åtgärder för ' + esc(a.name) + '"><span class="btn__icon" aria-hidden="true">more_horiz</span></button>' +
               '<div id="mp-' + a.id + '" popover="auto" class="addr-item__menu" style="position-anchor:--mt-' + a.id + '"><div focusgroup="menu nomemory" aria-labelledby="mt-' + a.id + '">' +
