@@ -16,9 +16,11 @@ Started 2026-10-27 (premium extras for the docs start page hero).
 | 2 | `--color-surface-opacity-black-80` | `rgba(0,0,0,0.8)` | Color → Surface → Opacity (next to Black 50) | Scrim behind inverted text over moving imagery or video. | [ ] Figma [ ] package |
 | 3 | `--blur-edge` | `12px` | Effects → Blur (new group; Figma "Background blur" effect style) | Edge softening at the top and bottom of a decorative moving background. Not for glass panels. | [ ] Figma [ ] package |
 | 4 | `--opacity-grain` | `0.05` | Effects → Opacity (number, 5%) or a "Grain" effect/fill style | Static noise layer over a dark hero. | [ ] Figma [ ] package |
+| 10 | `--ease-overshoot` | `cubic-bezier(.34, 1.56, .64, 1)` | Motion → Easing (next to the four existing curves) | Small marker pops in past its size and settles (Badge Dot on the notification bell). Duration `duration-slow-1`. Docs: Foundations → Motion. | [x] Figma (2026-12-15, variable `Easing/ease-overshoot` in collection Motion, id `VariableID:25607:3`) [ ] package |
 
+Figma name fixes 2026-12-15 (Motion collection): `ease-accelerate-generic` held the decelerate-generic text and is now `ease-decelerate-generic` with (.16,.38,.58,1); `ease-decelerate-emphasized 2` is now `ease-accelerate-generic`. A to-do note sits under the Info frame on the Motion page (node `25608:504`).
 
-Check in Figma: are values 1–4 right? If you change one, tell Claude and it updates `premium.css`.
+Check in Figma: are values 1–4 and 10 right? If you change one, tell Claude and it updates `premium.css`.
 
 ## 2. Text style to add
 

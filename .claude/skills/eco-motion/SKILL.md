@@ -34,6 +34,7 @@ Choose easing based on how a transition moves relative to the screen:
 | `ease-decelerate-generic` | `cubic-bezier(.16,.38,.58,1)` | Ease Out – Generic | Starts fast, brakes gradually. Less emphasized variant. | onClick, enter selected states. Form elements, Tabs, Toggled buttons, Tooltip. |
 | `ease-decelerate-emphasized` | `cubic-bezier(.16,0,.16,1)` | Ease Out – Emphasized ★ | More pronounced braking. Default choice for bringing elements in from off-screen. | Drawers (all variants), Main/Account menu, Product menu, Notifications. |
 | `ease-accelerate-generic` | `cubic-bezier(.36,.09,1,.58)` | Ease In – Generic | Starts slow, speeds up. Like an object falling. | Removing elements from the screen (exit animations). |
+| `ease-overshoot` (provisional, 2026-12-15) | `cubic-bezier(.34,1.56,.64,1)` | Ease Out – Overshoot | Passes the end value (~1.2x) and settles. Small markers only; not in Figma or the package yet (`eco-design-system/figma-sync.md` #10, defined in `components/css/premium.css`). | Badge Dot popping in on the notification bell (`startsida-koncept.html`). Never for large surfaces or moving content. |
 | `ease-standard` | `cubic-bezier(.35,0,.35,1)` | Ease InOut – Standard | Starts slow, speeds up, brakes. All-round easing. | Hover states (the majority). Button, Product Card, Text Link, Breadcrumb, Collapsible, Overflow menu, Form elements, Tab bar, Drawer Link. |
 
 > Doc pages with `data-subnav="tabs"` (the Tooltip draft) jump to a section with `ease-decelerate-generic` and durations one step faster than the default (fast-3 / fast-4 / medium-2 / slow-1 by distance); other doc pages keep `ease-decelerate-emphasized`. Scroll animations must scroll with `behavior: 'instant'` per frame, otherwise `html { scroll-behavior: smooth }` stretches them.
@@ -220,3 +221,7 @@ To find animation opportunities in a page or flow (state changes that jump) and 
 ### Choosing motion in docs
 
 Component docs pages that animate get a live **Motion** section (easing, duration, collapse, recommended default marked `*`, warnings for choices that clash with these rules). See `eco-doc-page`, "Motion section".
+
+### Where it is documented
+
+`eco-design-system/foundations/motion.html` (Overview: general guidelines, usage), `motion-easing.html` (the easing sets, compare, the provisional overshoot), `motion-duration.html` (distances, fades, the duration scale) and `motion-code.html` (custom properties). The values are in the page script (`EASE`, `DUR`), not in `tokens.json`; built by `gen/gen_motion.py`.

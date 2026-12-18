@@ -6,3 +6,12 @@
 .table thead th { height: 56px; font-weight: 600; white-space: nowrap; background: var(--color-surface-02); border-bottom-color: var(--color-border-primary); box-shadow: inset 0 4px 3px -3px var(--color-surface-opacity-black-05); }   /* soft inset shadow along the top edge only */
 .table tbody th { font-weight: 600; white-space: nowrap; }
 .table tbody tr:last-child > * { border-bottom: 0; }
+
+/* Outer edge padding 24px on every table from 769px (md-xl), user request 2026-12-14. Applies to page tables too
+   (users, addr, upload preview, feature comparison); the selector outweighs their own cell padding. */
+@media (min-width: 769px) {
+  table[class] tr > :is(th, td):first-child { padding-left: var(--dimension-spacing-space-24); }
+  table[class] tr > :is(th, td):last-child,
+  table[class] tr > :is(th, td).col-action { padding-right: var(--dimension-spacing-space-24); }
+  table.fc-table .fc-cat-btn { padding-left: var(--dimension-spacing-space-24); padding-right: var(--dimension-spacing-space-24); }
+}

@@ -394,6 +394,7 @@ body.keyboard-nav .banner-notification--promotion:has(.inline-link:focus) { outl
 .banner-notification--light  { background: var(--color-surface-raised-primary); color: var(--color-text-primary); }
 .banner-notification--accent-strong { background: var(--color-accent-default); color: var(--color-text-action-accent); }
 .banner-notification--accent-weak   { background: var(--color-accent-light); color: var(--color-text-action-primary); }
+.banner-notification--accent-weak .banner-notification__left-border { background: var(--color-accent-default); }  /* system banner in brand accent (Figma 25584:125575, littera bar) */
 .banner-notification--promotion .inline-link { color: inherit; }  /* brand-accent promotions: no hover token, so only the underline goes (open point) */
 .banner-notification--dark .inline-link { color: var(--color-text-action-primary-inverted); }
 /* @end banner */

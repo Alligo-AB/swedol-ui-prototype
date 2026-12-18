@@ -2011,9 +2011,6 @@
       z-index: 1;
       transition: box-shadow var(--duration-fast-3) var(--ease-standard);
     }
-    .drawer-header--elevated {
-      box-shadow: 0px 4px 8px 0px rgba(0,0,0,0.10), 0px 0px 1px 0px rgba(0,0,0,0.05);
-    }
     .drawer-header__content { flex: 1; padding: 4px 0; }
     .drawer-title {
       font-family: 'Breuer Condensed', Arial, sans-serif;
@@ -2658,6 +2655,7 @@
   </style>
   <link rel="stylesheet" href="/eco-design-system/notifications.css">
   <script src="/eco-design-system/notifications.js" defer></script>
+  <link rel="stylesheet" href="/components/css/table.css">
 </head>
 <body>
 
@@ -2714,7 +2712,7 @@
       <div class="company-logo">
         <img src="/images/samhall-logo.png" alt="Samhall" style="width:80px;height:auto;display:block;" />
       </div>
-      <button class="icon-btn icon-btn--sm" aria-label="Byt bolag" onclick="openAccountNavDrawer()">
+      <button class="icon-btn icon-btn--sm" aria-label="Byt företag" onclick="openAccountNavDrawer()">
         <span class="ms" style="color:#000">sync_alt</span>
       </button>
       <div class="divider-v"></div>

@@ -13,7 +13,9 @@ eco-design-system/
   foundations/layout.html, layout-breakpoints.html, layout-spacing.html, layout-tokens.html   the second migrated Foundation (2026-10-22): Grid / Breakpoints / Spacing / Tokens, built by `gen/gen_layout.py` (see "Foundations in the new structure"); replaces the old `foundations/spacing.html` (kept in `gen/old-source/spacing.html`)
   layout-kit.js            shared by the four Layout pages: breakpoint list, scaled grid figure, package reader (global LAYOUT)
   color-kit.js             shared by the three Colors pages: swatch card, Cards / Table switch, primitives read from the token package (global COLORKIT)
-  foundations/<name>.html  typography, spacing, elevation, motion …
+  foundations/elevation.html, elevation-tokens.html   Shadows & Elevation (2026-12-17): Overview / Tokens, `gen/gen_elevation.py`
+  foundations/typography.html, typography-typesetting.html, typography-examples.html, typography-tokens.html   Typography (2026-12-17): Overview / Typesetting / Examples / Tokens, `gen/gen_typography.py`
+  foundations/motion.html, motion-easing.html, motion-duration.html, motion-code.html   Motion (2026-12-17): Overview / Easing / Duration / Code, `gen/gen_motion.py`
   components/tooltip.html, tooltip-specifications.html, tooltip-code.html   reference implementation for component pages (three pages, see "Split component pages")
   components/checkbox*.html, input*.html …   the Form components (checkbox, input, textarea, radio, select, switch, tabs, segment-control, range, icon-picker), converted to three pages 2026-10-12: reference for the form-control playground, toggles, states matrix and card treatment
   components/button*.html, button-group*.html   the Actions components (button, button-group), converted to three pages 2026-10-13: reference for a component with variants, sizes, content options and a badge, and for the dark-surface variants

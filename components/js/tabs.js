@@ -209,7 +209,7 @@
       place(list, false, intro ? prev : null);
       if (intro) requestAnimationFrame(function () { requestAnimationFrame(function () { intro = false; arrive(list, cur); place(list, true); }); });
       var jump = function () { if (!intro) place(list, false); };
-      if (window.ResizeObserver) new ResizeObserver(jump).observe(list);
+      if (window.ResizeObserver) { var ro = new ResizeObserver(jump); ro.observe(list); Array.prototype.forEach.call(list.querySelectorAll('.tab'), function (t) { ro.observe(t); }); }   /* a hidden or renamed tab moves the line too */
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(jump);
 
       if (list.classList.contains('tab-bar--page')) pageNav(list);

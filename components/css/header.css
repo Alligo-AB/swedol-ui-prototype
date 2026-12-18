@@ -2,7 +2,8 @@
    Single source for the header styling, linked by mypages/partials/header.html, so every page with the header gets the same look.
    Moved here from the copies that every page carried (2026-11-05); edit ONLY here. Mobile-first: the mobile header (.site-header__sm / .sh-sm__*)
    shows up to 768px, the desktop header (.site-header) from 769px. Tokens only where the original used them.
-   Not in this file: the header icon buttons .icon-btn and the counter .badge (also used outside the header; still in each page), the search fields
+   Not in this file: the base .icon-btn and counter .badge (also used outside the header; still in each page; only the header size
+   overrides .site-header__right > .icon-btn are here), the search fields
    (components/css/input.css, input-box--search) and the search panel (mypages/partials/search-panel.html). */
 
 .site-header {
@@ -113,6 +114,21 @@
   align-items: center;
   gap: 8px;
 }
+/* Header icon buttons, 48px (Figma 648:17702). Scoped: button.css and notifications.css, linked later by the
+   header's drawers, give .icon-btn their own 24px size. */
+.site-header__right > .icon-btn {
+  width: 48px;
+  height: 48px;
+  padding: var(--dimension-spacing-space-12);
+}
+.site-header__right > .icon-btn:hover { background: var(--color-surface-opacity-white-20); }
+.site-header__right > .icon-btn > .badge { right: var(--dimension-spacing-space-4); }
+/* My Pages account-nav icon buttons (swap company, notifications): 32px, 20px icon. Same override problem. */
+.account-nav__right > .icon-btn {
+  width: 32px;
+  height: 32px;
+}
+.account-nav__right > .icon-btn:hover { background: var(--color-surface-opacity-black-05); }
 .account-info {
   display: flex;
   align-items: center;
@@ -610,3 +626,7 @@ body.has-impersonation-banner .impersonation-banner-placeholder { display: block
   .impersonation-banner__text,
   .impersonation-banner__link { font-size: 14px; line-height: 20px; letter-spacing: 0.36px; }
 }
+
+/* Drawer rule (site-wide): while a drawer is open the page itself cannot scroll, so there is no second scrollbar.
+   A new drawer must use one of these classes or be added here. */
+html:has(.drawer-overlay.is-open, .drawer-panel.is-open, .lit-drawer[open], dialog.drawer[open], .mc.is-open) { overflow: hidden; }

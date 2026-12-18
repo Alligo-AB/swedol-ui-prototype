@@ -7,7 +7,7 @@
      Figma ECO Design System: Desktop 25247:113997, Mobile 1313:50093,
      Details expanded Desktop 25229:62052, Mobile 25229:62137.
      API: window.ECO_MINICART = { items, setQty, remove, clear, patch (cart page), open, close, add({ id, name, desc, img, price, old, qty, max }) -> { added, inCart, capped }, count(), qty(id) }
-     Startar tom. localStorage ('eco-minicart-v2'): shared by every tab and page of the prototype (a page opened in a new tab sees the same cart); open tabs follow each other through the storage event. Priser exkl. moms, moms 25 %.
+     Startar tom. localStorage ('eco-minicart-v3'): shared by every tab and page of the prototype (a page opened in a new tab sees the same cart); open tabs follow each other through the storage event. Priser exkl. moms, moms 25 %.
 ═══════════════════════════════════════════════════════════════ -->
 <script>
   /* Link the component CSS only when the page does not have it already (a link added here would come after the page's own <style>). */
@@ -26,7 +26,6 @@
   .mc.is-open { transform: translateX(0); visibility: visible; box-shadow: var(--shadow-elevation-drawer-right); transition-delay: 0s; }
 
   .mc__head { position: relative; z-index: 1; flex-shrink: 0; display: flex; flex-direction: column; gap: var(--dimension-spacing-space-4); padding: 16px 24px; transition: box-shadow var(--duration-fast-3) var(--ease-standard); }
-  .mc__head.is-elevated { box-shadow: var(--shadow-elevation-b-60); }
   .mc__title-row { display: flex; align-items: center; gap: var(--dimension-spacing-space-8); }
   .mc__title { flex: 1; min-width: 0; margin: 0; display: flex; align-items: center; gap: var(--dimension-spacing-space-8);
     font-size: 22px; line-height: 22px; font-weight: 600; text-transform: uppercase; color: var(--color-text-primary); font-feature-settings: 'ss02' 1, 'ss03' 1; }   /* display-sm */
@@ -139,7 +138,7 @@
 
 <script>
 (function () {
-  var KEY = 'eco-minicart-v2', VAT = 0.25, SHIP = 99;
+  var KEY = 'eco-minicart-v3', VAT = 0.25, SHIP = 99;
   var items; try { items = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
   if (!Array.isArray(items)) items = [];   /* starts empty */
 
@@ -148,7 +147,9 @@
   function kr(n) { return n.toLocaleString('sv-SE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).replace(/\s/g, ' ') + ' kr'; }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function count() { return items.reduce(function (n, i) { return n + i.qty; }, 0); }
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(items)); } catch (e) {} document.dispatchEvent(new CustomEvent('eco-cart-change')); }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(items)); } catch (e) {} }
+  /* Only a change the user makes here is written. Redraws (load, open, VAT, another tab's change) never write: two tabs echoing each other's stale list made the rows blink and brought removed articles back. */
+  function commit() { save(); render(); }
 
   var warned = {}, flashId = null;   /* which rows already show the limit warning; row to blink after a cut */
   function render() {
@@ -175,7 +176,7 @@
     $('mc-total').textContent = kr(sub + ship + vat);
     $('mc-disc').hidden = disc <= 0; $('mc-discv').textContent = kr(disc);
     document.querySelectorAll('.icon-btn[aria-label="Kundvagn"] .badge, .sh-sm__icon-btn[aria-label="Kundvagn"] .badge').forEach(function (b) { b.textContent = count(); b.style.display = count() ? '' : 'none'; });
-    save(); shade();
+    shade(); document.dispatchEvent(new CustomEvent('eco-cart-change'));
   }
   function shade() { var b = $('mc-body'); $('mc-foot').classList.toggle('is-elevated', b.scrollHeight - b.scrollTop - b.clientHeight > 1); }
 
@@ -190,13 +191,13 @@
     var extra = {}; Object.keys(o).forEach(function (k) { if (['id', 'name', 'desc', 'img', 'price', 'old', 'qty', 'max'].indexOf(k) < 0) extra[k] = o[k]; });   /* cart-page fields: sku, size, stock, stock2, note, split, store ... */
     if (q > 0) { if (hit) { hit.qty += q; hit.max = max || hit.max; Object.assign(hit, extra); } else items.push(Object.assign({ id: o.id, name: o.name, desc: o.desc || '', img: o.img || '', price: o.price || 0, old: o.old || 0, qty: q, max: max }, extra)); }
     if (capped && hit) flashId = o.id;
-    render();
+    commit();
     return { added: q, inCart: have + q, capped: capped };
   }
-  /* Another tab changed the cart: take over its list and redraw (badge, drawer, cart page). render() saves the same text again, which fires no further event. */
+  /* Another tab changed the cart: take over its stored list (not e.newValue, which can be stale) and redraw (badge, drawer, cart page). */
   window.addEventListener('storage', function (e) {
     if (e.key !== KEY) return;
-    var next; try { next = JSON.parse(e.newValue); } catch (x) {}
+    var next; try { next = JSON.parse(localStorage.getItem(KEY)); } catch (x) {}
     items.length = 0; (Array.isArray(next) ? next : []).forEach(function (i) { items.push(i); });
     render();
   });
@@ -206,11 +207,11 @@
     if (e.target.closest('[aria-label="Kundvagn"]')) { e.preventDefault(); if (!window.ECO_CART_PAGE) open(); return; }   /* cart page: already here */
     if (e.target.closest('#mc-overlay, [data-mc-close]')) { close(); return; }
     if (e.target.closest('#mc-toggle')) { var t = $('mc-toggle'), on = t.getAttribute('aria-expanded') !== 'true'; t.setAttribute('aria-expanded', on); $('mc-sums').classList.toggle('is-open', on); $('mc-toggle-l').textContent = on ? 'Dölj detaljer' : 'Visa detaljer'; setTimeout(shade, 300); return; }
-    var del = e.target.closest('[data-del]'); if (del && mc.contains(del)) { items.splice(+del.closest('.mc-item').dataset.i, 1); render(); }
+    var del = e.target.closest('[data-del]'); if (del && mc.contains(del)) { items.splice(+del.closest('.mc-item').dataset.i, 1); commit(); }
   });
   document.addEventListener('change', function (e) {
     if (e.target.id === 'mc-vat') { inclVat = e.target.checked; render(); return; }
-    if (e.target.matches('#mc .picker-stepper__input')) { var it = items[+e.target.closest('.mc-item').dataset.i]; if (it) { it.qty = parseInt(e.target.value, 10) || 1; render(); } }
+    if (e.target.matches('#mc .picker-stepper__input')) { var it = items[+e.target.closest('.mc-item').dataset.i]; if (it) { it.qty = parseInt(e.target.value, 10) || 1; commit(); } }
   });
   document.addEventListener('keydown', function (e) {
     if (!mc.classList.contains('is-open')) return;
@@ -219,13 +220,12 @@
   }, true);
   $('mc-body').addEventListener('scroll', shade);
   addEventListener('resize', shade);
-  $('mc-body').addEventListener('scroll', function () { $('mc-body').previousElementSibling.classList.toggle('is-elevated', $('mc-body').scrollTop > 0); });
 
   /* items(): live list for the cart page; setQty / remove / clear change it and re-render (fires 'eco-cart-change' on document). */
-  function setQty(id, q) { var h = items.filter(function (i) { return i.id === id; })[0]; if (!h) return; h.qty = Math.max(1, Math.min(h.max || 999, q)); render(); }
-  function remove(id) { items = items.filter(function (i) { return i.id !== id; }); render(); }
-  function clear() { items = []; render(); }
-  function patch(id, o) { var h = items.filter(function (i) { return i.id === id; })[0]; if (h) { Object.assign(h, o); render(); save(); } }
+  function setQty(id, q) { var h = items.filter(function (i) { return i.id === id; })[0]; if (!h) return; h.qty = Math.max(1, Math.min(h.max || 999, q)); commit(); }
+  function remove(id) { items = items.filter(function (i) { return i.id !== id; }); commit(); }
+  function clear() { items = []; commit(); }
+  function patch(id, o) { var h = items.filter(function (i) { return i.id === id; })[0]; if (h) { Object.assign(h, o); commit(); } }
   window.ECO_MINICART = { open: open, close: close, add: add, count: count, qty: qtyOf, items: function () { return items; }, setQty: setQty, remove: remove, clear: clear, patch: patch };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', render); else render();
 })();

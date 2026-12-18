@@ -49,3 +49,11 @@ Moved out of CLAUDE.md 2026-12-10 unchanged (history notes, newest last). Update
 **Utgående, slut everywhere (2026-12-07):** `utgaende-centrallager` on `pdp.html` is now sold out centrally AND in every store (`noStores`), with a disabled "Utgått" button. It replaces the earlier "knapp på (Figma)" variant of that scenario.
 
 **Utgående motion (2026-12-07):** on `pdp.html` "se ersättare" gives the replacement card a 2px `border-selected` ring for 1.6s (off under reduced motion). A sticky line fade and button label cross-fade on variant change were built and removed the same day: the sticky bar is hidden while a variant is chosen, so nobody saw them.
+
+## Scenario comments (2026-12-11)
+- Button **disabled** (label "Lägg i varukorgen", was "Utgått"): `utgaende-ingen`, `utgaende-ksl-lager`, `utgaende-ksl`, `utgaende-ksl-slut` (was btnOn), and all three `butiksartikel*` (label "Butiksartikel"). Disabled closing items show no "Slut på centrallagret" line.
+- Button **"Beställ"** (`order`): `butik-lev`, `ksl-extern`. `ksl-extern` also drops the "Kundunikt lager: 10 320 st" sticky line (`noWebLine`).
+- Store-only: button no longer opens the store list; the "Välj butik / Tillgänglig i N butiker" link in the sticky bar is the way (checked: opens the drawer with a real click).
+
+**Littera availability in pdp.html (2026-12-16, prototype, mock data):** built as a copy (`pdp-littera.html`), then merged back over `pdp.html` the same day; the copy is gone. With a littera login and a chosen littera, the web/store block is replaced by the littera and the stock of its supplying place (`ECO_LITTERA_LAGER` in `mypages/partials/littera-data.js`: a store name, or `central` = web stock). The block, sticky bar and variant table/cards read one function (`PDP_LIT`), so they always agree. Central uses the Webb icon (`package_2`); a store shows name and hours; the sticky store link is hidden; no "Byt" in the block. Without a littera (company login, or "Handla som vanligt") the page behaves as before. The old block stays in the DOM hidden because the page scripts write into it.
+Its scenario bar has the same login scenarios as `startsida.html` (6 options, same `localStorage` keys and demo cart). The select is `ECO_LITTERA.scenarioSelect()` in `partials/littera.html`, shared with `cart.html`.

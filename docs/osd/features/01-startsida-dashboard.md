@@ -40,8 +40,8 @@ Kontrollera xs, sm, md och lg separat (sm ser ut som mobil).
 
 ## Finns redan i repot
 
-- `mypages/startsida.html` (ersatte `dashboard_test.html` 2026-12-10; scenarioväljare `?scenario=foretag|littera|tom`).
-- `mypages/partials/littera.html`: dialog, bar under headern, tillstånd i `sessionStorage` (`eco-login`, `eco-littera`).
+- `mypages/startsida.html` (ersatte `dashboard_test.html` 2026-12-10; scenarioväljare `?scenario=foretag|littera|bestallare|tom|full|manga`, enligt koden 2026-12-14).
+- `mypages/partials/littera.html`: dialog, bar under headern, tillstånd i `localStorage` (`eco-login`, `eco-littera`, `eco-scenario`; delas mellan flikar, `storage`-event uppdaterar öppna flikar).
 - `mypages/mypages-template.html` är mallen för inloggade sidor.
 
 ## Öppet
@@ -58,3 +58,21 @@ Beslutat 2026-12-10: startsidan ersätter `dashboard_test.html` (nu `startsida.h
 ## Startprompt (klistra in i en ny session)
 
 > Läs docs/osd/prd.md och docs/osd/features/01-startsida-dashboard.md. Börja med att söka inspiration i Mobbin för kontextväljare och startsidor för inloggade B2B-användare, och föreslå startsidans innehåll som numrerad lista. Bygg inget förrän jag valt. Följ CLAUDE.md och ECO. Fråga innan du uppfinner värden.
+
+## Konceptsida (2026-12-14)
+
+`mypages/startsida-koncept.html` är en kopia av startsidan för disposition och framtida förslag. Innehåll utanför PRD (attest, faktura, saldo, statistik) får visas där som påhittad mockdata (användarbeslut). "Ditt saldo" = den pott företaget tilldelat användaren att handla för. PRD ändras inte. Byggt: punkt 1 "Att göra" (max fem rader, viktigast först, döljs när tom, faktura och attest bara för administratör).
+
+Layout (2026-12-14): bento-rutnät, skarpa hörn. Desktop 12 kolumner: Att göra (8, två rader) | Kontext (4) och Ditt saldo (4); "Vad vill du göra idag?" (12); Ordrar (8) | Fakturor (4, bara administratör); Sortiment (6) | Statistik (6). Under 769px en kolumn: kontext, att göra, genvägar, saldo, ordrar, fakturor, sortiment, statistik. Gula littera-baren under headern finns kvar (användarbeslut). Fakturor, Sortiment och Statistik är platshållare. "Ditt saldo" är byggt (mock): kvar av tilldelad pott + färgkodad stapel (grön över 50 %, gul 20–50 %, röd under 20 %, gränserna är antagna) med badge i ord. Stapeln är ett nytt mönster, ECO har ingen förloppsstapel.
+
+Littera-kortet (konceptsidan) visar i littera-läge: nästa leverans och bryttid, leveransadress, webbsortiment och tillfällig instruktion (bara när den finns). Leverans, adress och instruktion är påhittad mockdata; i verkligheten från Jeeves/littera.
+
+Layout ändrad 2026-12-14 (ersätter radspannet ovan): desktop har två fristående kolumner, huvud (8): Att göra, genvägar, ordrar; sida (4): kontext, saldo, fakturor. Under dem Sortiment | Statistik (6+6). Ingen ruta sträcks efter grannen. Mobilordningen är oförändrad.
+
+Konceptsidan (2026-12-14): företag utan littera-behörighet ser inget kontextkort; saldot ligger då överst i sidokolumnen.
+
+Konceptsidan (2026-12-14, på prov): genvägarna ”Vad vill du göra idag?” ligger som egen rad direkt under hälsningen, utan vit ruta, före kontext och Att göra.
+
+Konceptsidan, genvägar (2026-12-14): samma genvägar som tidigare (Orderhistorik, Användare, Adressbok, Varukorg). Lång text från md (769px): ”Se dina beställningar”, ”Hantera dina användare”, ”Dina leveransadresser” och för varukorgen ”Slutför ditt köp (n artiklar)” eller, när den är tom, ”Börja handla” (länk till /). Saklig ton, inget spexigt; kort text under.
+
+Konceptsidan (2026-12-14): varje rad i Senaste order har en knapp, Blank XSmall, bara ikon (kopiera, med tooltip), i radens slut,, som lägger orderns artiklar i varukorgen och öppnar minicarten. Mockdata: samma två artiklar för alla order.

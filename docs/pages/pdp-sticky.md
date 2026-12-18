@@ -59,3 +59,7 @@ Moved out of CLAUDE.md 2026-12-10 unchanged (history notes, newest last). Update
 **Sticky order (2026-12-07):** on `pdp.html` the sticky bar shows "Slut på centrallagret" before the store status.
 
 **Sticky, utgående and gone (2026-12-07):** on `pdp.html` the sticky button is a disabled "Utgått" (no "Visa ersättare" button any more) and the stock list shows the blue-dot line "Utgående, se ersättare" (link scrolls to `#pdp-repl`), the same as for a buyable closing item. Replaces the "Visa ersättare" text above.
+
+**Sticky scenarios in Figma (2026-12-16):** section `14201:334717` (UI – PLP, PDP 1.0) has a column "Scenarios – <breakpoint>" per breakpoint, 20 scenarios each, headings and notes in English (developers read English only; UI strings stay Swedish), built from the prototype as copies of the "Variant vald" frames. Update Figma when the sticky stock lines change. Section `14374:231520` (Ersättningsprodukt) was moved down to make room.
+
+**Sticky xs two columns kept (2026-12-16, user decision):** below 640px long stock lines wrap inside the left column; "Storlek" and the store link stay to the right (no `flex-wrap` on `.sa-xs__info`). Figma `14201:334717` XS scenarios show the same.

@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Typography: Tokens – ECO Design System</title>
+  <link rel="stylesheet" href="https://unpkg.com/alligo-design-tokens@latest/dist/css/fonts.css">
+  <link rel="stylesheet" href="https://unpkg.com/alligo-design-tokens@latest/dist/css/index.css">
+  <link rel="stylesheet" href="../docs.css">
+  <link rel="stylesheet" href="../docnav.css">
+  <link rel="stylesheet" href="../../components/css/badge.css">
+  <link rel="stylesheet" href="../../components/css/divider.css">
+  <link rel="stylesheet" href="../../components/css/input.css">
+  <link rel="stylesheet" href="../../components/css/button-group.css">
+  <link rel="stylesheet" href="../../components/css/button.css">
+  <link rel="stylesheet" href="../../components/css/select.css">
+  <link rel="stylesheet" href="../../components/css/tabs.css">
+  <link rel="stylesheet" href="../../components/css/menu.css">
+  <link rel="stylesheet" href="../../components/css/radio.css">
+  <script src="../../components/js/tabs.js"></script>
+</head>
+<body data-ds="component">
+<script src="../docnav.js"></script>
+<div class="ds-page">
+  <nav class="breadcrumb" aria-label="Breadcrumbs">
+    <div class="breadcrumb__bar"><a href="../../index.html" class="breadcrumb-item">Home</a><span class="breadcrumb-sep">/</span><a href="../index.html" class="breadcrumb-item">ECO Design System</a><span class="breadcrumb-sep">/</span><a href="../foundations-overview.html" class="breadcrumb-item">Foundations</a><span class="breadcrumb-sep">/</span><a href="typography.html" class="breadcrumb-item">Typography</a><span class="breadcrumb-sep">/</span><span class="breadcrumb-item breadcrumb-item--active" aria-current="page">Tokens</span></div>
+  </nav>
+</div>
+
+<section class="ds-section ds-section--first">
+  <div class="ds-page ds-inner">
+    <div class="ds-eyebrow-row"><span class="ds-eyebrow">Foundations</span></div>
+    <h1 class="ds-title">Typography</h1>
+    <p class="ds-lead">ECO type is <strong>modular</strong>: <span id="n-styles">20</span> base styles, each built from a <em>role</em>, a <em>size</em> and, when needed, a <em>modifier</em>. One typeface, Breuer Condensed, carries every Alligo brand.</p><p class="ds-lead">Every typography token with its mobile and desktop values, and the CSS generated from <code>tokens.json</code> with the same function that styles the examples.</p></div>
+</section>
+<div class="ds-tabs"><nav class="tab-bar tab-bar--primary" aria-label="Typography"><a class="tab" href="typography.html"><span class="tab__label">Overview</span></a><a class="tab" href="typography-typesetting.html"><span class="tab__label">Typesetting</span></a><a class="tab" href="typography-examples.html"><span class="tab__label">Examples</span></a><a class="tab" aria-current="page" href="typography-tokens.html"><span class="tab__label">Tokens</span></a></nav></div>
+
+<div class="ds-doc" data-subnav="tabs">
+<section class="ds-section" id="tokens"><div class="ds-page ds-inner ds-prose">    <h2 class="ds-h2">Tokens</h2>
+    <p class="ds-desc">Typography tokens are not CSS variables in the package. Use the values below, or the generated CSS in the Code section. Desktop values apply from 769px; below that, mobile.</p>
+    <div class="ds-table-wrap">
+      <table class="ds-table">
+        <thead><tr><th>Token</th><th>Mobile</th><th>Desktop</th><th>Weight (CSS / Figma)</th><th>Case</th></tr></thead>
+        <tbody id="tok-table"></tbody>
+      </table>
+    </div>
+    <p class="ds-desc ds-note" id="coverage"></p></div></section>
+<div class="ds-sep"><hr class="divider" /></div>
+<section class="ds-section" id="code"><div class="ds-page ds-inner ds-prose">    <h2 class="ds-h2">Code</h2>
+    <p class="ds-desc">Generated from <code>tokens.json</code> with the same function that styles the examples above, so it cannot drift.</p>
+    <div class="ds-code">
+      <div class="ds-code__bar"><span>Base rule (every style)</span><button type="button" class="mo-copy" data-copy="code-base" aria-label="Copy"><span class="mo-ic" aria-hidden="true">content_copy</span></button></div>
+      <pre id="code-base"></pre>
+    </div>
+    <div class="ds-code">
+      <div class="ds-code__bar"><span>All styles, mobile first</span><button type="button" class="mo-copy" data-copy="code-all" aria-label="Copy"><span class="mo-ic" aria-hidden="true">content_copy</span></button></div>
+      <pre id="code-all"></pre>
+    </div>
+    <div class="ds-code">
+      <div class="ds-code__bar"><span>Use in markup</span><button type="button" class="mo-copy" data-copy="code-use" aria-label="Copy"><span class="mo-ic" aria-hidden="true">content_copy</span></button></div>
+      <pre id="code-use">&lt;h1 class="t-display-lg"&gt;Dressed for the job&lt;/h1&gt;
+&lt;p class="t-body-xl"&gt;What to look for in work wear.&lt;/p&gt;
+&lt;p class="t-body-lg"&gt;A heavier weave resists wear.&lt;/p&gt;
+&lt;span class="t-alt-label-sm"&gt;Company name&lt;/span&gt;</pre>
+    </div></div></section>
+</div>
+
+<script src="../doc-kit.js"></script>
+<script src="../tokens-loader.js"></script>
+<script>
+(function () {
+  var $ = DK.$, $$ = DK.$$, clear = DK.clear, esc = DK.esc;
+  /* one script for the four pages: an element that the page does not have is a detached stand-in, so every render function can run on every page */
+  function byId(id) { return document.getElementById(id) || document.createElement('div'); }
+var TOKENS_URL = '../../.claude/skills/eco-tokens/tokens.json';
+  var FONT = "'Breuer Condensed', Arial, sans-serif";
+  var BASE = "font-family: " + FONT + ";\nfont-style: normal;\nfont-feature-settings: 'ss02' 1, 'ss03' 1;";
+  var ROLES = [
+    { id: 'display', name: 'Display', upper: true, purpose: 'Short, important text or numerals: banners, campaigns, attention-grabbing content.', use: 'Hero and campaign text. Use sparingly.' },
+    { id: 'headline', name: 'Headline', purpose: 'High-emphasis, shorter text that divides content into sections and gives a clear hierarchy.', use: 'Primary headings and content regions.' },
+    { id: 'title', name: 'Title', purpose: 'Medium-emphasis text that stays short, smaller than a headline.', use: 'Component text and secondary content division.' },
+    { id: 'label', name: 'Label', upper: true, purpose: 'Utilitarian, smaller styles for the text inside components.', use: 'Button text, form fields, component labels.' },
+    { id: 'alt-label', name: 'Alt-Label', upper: true, purpose: 'Alternative utilitarian style that complements Label with lower emphasis.', use: 'Labeling form fields, component text and user info.' },
+    { id: 'body', name: 'Body', purpose: 'Longer passages of text, readable at smaller sizes. Body XLarge is for short intro passages.', use: 'Paragraphs and extended content.' }
+  ];
+  var SIZES = ['xl', 'lg', 'md', 'sm'], SIZE_NAME = { xl: 'XLarge', lg: 'Large', md: 'Medium', sm: 'Small' };
+  var USE = {
+    'display-lg': 'H1 on a page or article. Primary focal point.', 'display-md': 'Medium hero and promotional content.', 'display-sm': 'Compact promotional headings.',
+    'headline-xl': 'H1 content with strong emphasis (not with display-lg).', 'headline-lg': 'Major sections, typically H2.', 'headline-md': 'Prominent sections, typically H3. Also blockquote.', 'headline-sm': 'Compact section intros, typically H4.',
+    'title-lg': 'Important subsections, H5.', 'title-md': 'Standard components, H6.', 'title-sm': 'Compact component content.',
+    'label-lg': 'Buttons, navigation, high visibility.', 'label-md': 'Standard interface controls.', 'label-sm': 'Badges, small buttons, dense controls.',
+    'alt-label-lg': 'Content categorization.', 'alt-label-md': 'Secondary context.', 'alt-label-sm': 'Low-emphasis metadata and field labels.',
+    'body-xl': 'Short intro passages (preamble).', 'body-lg': 'Spacious reading, articles.', 'body-md': 'Compact reading, dense content.', 'body-sm': 'Secondary information and helper text.'
+  };
+  var HIER = [
+    ['Pre-heading / Kicker', 'Alt-label Large', '–', 'alt-label-lg'],
+    ['H1', 'Display Large, Headline XLarge', '–', 'display-lg, headline-xl'],
+    ['H2 (H1 on my pages)', 'Headline Large', '–', 'headline-lg'],
+    ['H3', 'Headline Medium', '–', 'headline-md'],
+    ['H4', 'Headline Small', '–', 'headline-sm'],
+    ['H5', 'Title Large', '–', 'title-lg'],
+    ['H6', 'Title Medium', '–', 'title-md'],
+    ['Preamble', 'Body XLarge', 'Preamble', 'body-xl-preamble'],
+    ['Paragraph', 'Body Large, Body Medium (use of style depends on the context)', '–', 'body-lg, body-md'],
+    ['Button', 'Label Large, Medium, Small', '–', 'label-lg, label-md, label-sm'],
+    ['List', 'Body Large, Body Medium', '–', 'body-lg, body-md'],
+    ['Table', 'Body Medium', '–', 'body-md'],
+    ['Blockquote', 'Headline Medium', 'Blockquote', 'headline-md-blockquote']
+  ];
+
+  function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+  function roleOf(k) { return k.replace(/-(xl|lg|md|sm)$/, ''); }
+  function roleMeta(id) { return ROLES.filter(function (r) { return r.id === id; })[0]; }
+  function isUpper(k) { return !!roleMeta(roleOf(k)).upper; }
+  function cssW(w) { return Math.max(400, (+w) - 100); }                 // Figma weight -> CSS weight
+  function resolve(t, bp) { return Object.assign({}, t.mobile, bp === 'desktop' ? t.desktopOverride : {}); }
+  function bpOf(v) { return v === 'auto' ? (window.innerWidth >= 769 ? 'desktop' : 'mobile') : v; }
+  function decl(v, k, withWeight) {
+    return 'font-size: ' + v['font-size'] + '; line-height: ' + v['line-height'] + '; letter-spacing: ' + (v['letter-spacing'] || '0px') + ';' +
+      (withWeight ? ' font-weight: ' + cssW(v['font-weight']) + ';' + (isUpper(k) ? ' text-transform: uppercase;' : '') : '');
+  }
+  function fullBlock(k, t, bp) {
+    var v = resolve(t, bp);
+    return 'font-size: ' + v['font-size'] + ';\nline-height: ' + v['line-height'] + ';\nletter-spacing: ' + (v['letter-spacing'] || '0px') + ';\nfont-weight: ' + cssW(v['font-weight']) + ';' + (isUpper(k) ? '\ntext-transform: uppercase;' : '');
+  }
+
+  /* ── generated CSS ───────────────────────────────────────── */
+  function cleanCss(T) {
+    var mobile = '', desk = '';
+    Object.keys(T).forEach(function (k) {
+      var t = T[k], m = resolve(t, 'mobile');
+      mobile += '.t-' + k + ' { ' + decl(m, k, true) + ' }\n';
+      var o = t.desktopOverride || {}, parts = [];
+      ['font-size', 'line-height', 'letter-spacing'].forEach(function (p) { if (o[p]) parts.push(p + ': ' + o[p] + ';'); });
+      if (parts.length) desk += '  .t-' + k + ' { ' + parts.join(' ') + ' }\n';
+    });
+    return mobile + '\n@media (min-width: 769px) {\n' + desk + '}';
+  }
+  function liveCss(T) {
+    var s = '.t-' + Object.keys(T).join(',.t-') + '{' + BASE.replace(/\n/g, ' ') + '}\n' + cleanCss(T) + '\n';
+    Object.keys(T).forEach(function (k) {
+      s += '[data-bp="desktop"] .t-' + k + '{' + decl(resolve(T[k], 'desktop'), k, true) + '}\n';
+      s += '[data-bp="mobile"] .t-' + k + '{' + decl(resolve(T[k], 'mobile'), k, true) + '}\n';
+    });
+    return s;
+  }
+
+  /* ── copy helper ─────────────────────────────────────────── */
+  function wireCopy(btn, getText, label) {
+    btn.addEventListener('click', function () {
+      var ic = btn.querySelector('.mo-ic'); var done = function () { if (ic) { ic.textContent = 'check'; setTimeout(function () { ic.textContent = 'content_copy'; }, 1200); } else { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = label; }, 1200); } };
+      if (navigator.clipboard) navigator.clipboard.writeText(getText()).then(done, done); else done();
+    });
+  }
+
+  /* ── state shared by the toggles ─────────────────────────── */
+  var T = null, pgRole = 'headline', pgSize = 'lg';
+  var SAMPLE = 'Work wear that works as hard as you do.';
+  var bpMode = 'auto';
+
+  function setBp(v) {
+    bpMode = v;
+    if (v === 'auto') document.body.removeAttribute('data-bp'); else document.body.setAttribute('data-bp', v);
+    document.querySelectorAll('[data-bp-toggle] button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-v') === v)); });
+    if (T) { renderMeta(); renderSpacing(); renderPlayground(); }
+  }
+  document.querySelectorAll('[data-bp-toggle] button').forEach(function (b) {
+    b.addEventListener('click', function () { setBp(b.getAttribute('data-v')); });
+  });
+  window.addEventListener('resize', function () { if (T && bpMode === 'auto') { renderMeta(); renderSpacing(); renderPlayground(); } });
+
+  var artSize = 'lg';
+  function setArticle(v) {
+    artSize = v;
+    var art = byId('article'); art.setAttribute('data-size', v);
+    art.querySelectorAll('.ty-body').forEach(function (n) { n.classList.remove('t-body-lg', 't-body-md'); n.classList.add('t-body-' + v); });
+    document.querySelectorAll('#article-size button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-v') === v)); });
+  }
+  document.querySelectorAll('#article-size button').forEach(function (b) { b.addEventListener('click', function () { setArticle(b.getAttribute('data-v')); }); });
+  setArticle('lg');
+
+  /* ── sections ────────────────────────────────────────────── */
+  function renderWeights() {
+    var host = byId('weights'); host.textContent = '';
+    [['Regular', 400, 500, 'Body'], ['Medium', 500, 600, 'Alt-Label'], ['Bold', 600, 700, 'Label, Title, Headline, Display']].forEach(function (w) {
+      var row = el('div', 'ty-row');
+      var meta = el('div', 'ty-meta');
+      meta.appendChild(el('span', 'ty-meta__name', w[0]));
+      meta.appendChild(el('span', 'ty-meta__val', 'CSS ' + w[1] + ' · Figma ' + w[2]));
+      meta.appendChild(el('span', 'ty-meta__use', w[3]));
+      var s = el('p', 'ty-sample', 'Breuer Condensed – The quick brown fox jumps over the lazy dog 0123456789');
+      s.style.cssText = 'font-family:' + FONT + ';font-weight:' + w[1] + ';font-size:28px;line-height:32px;';
+      row.appendChild(meta); row.appendChild(s); host.appendChild(row);
+    });
+  }
+
+  function renderRoles() {
+    var host = byId('roles-table'); host.textContent = '';
+    ROLES.forEach(function (r) {
+      var sizes = SIZES.filter(function (s) { return T[r.id + '-' + s]; }).map(function (s) { return SIZE_NAME[s]; }).join(', ');
+      var tr = el('tr');
+      var th = el('th'); th.scope = 'row'; th.textContent = r.name;
+      tr.appendChild(th); tr.appendChild(el('td', null, r.upper ? 'Uppercase' : 'Normal case')); tr.appendChild(el('td', null, sizes)); tr.appendChild(el('td', null, r.purpose));
+      host.appendChild(tr);
+    });
+  }
+
+  function renderMeta() {                       // numbers in the scale and tokens table depend on the breakpoint
+    renderScale();
+  }
+
+  function renderScale() {
+    var host = byId('scale'); host.textContent = '';
+    var bp = bpOf(bpMode);
+    ROLES.forEach(function (r, i) {
+      var keys = SIZES.map(function (s) { return r.id + '-' + s; }).filter(function (k) { return T[k]; });
+      var h = el('h3', 'ds-h3', r.name); if (i === 0) h.style.marginTop = '0';
+      host.appendChild(h);
+      host.appendChild(el('p', 'ds-desc', r.purpose));
+      var card = el('div', 'ty-card');
+      keys.forEach(function (k) {
+        var v = resolve(T[k], bp);
+        var row = el('div', 'ty-row');
+        var meta = el('div', 'ty-meta');
+        meta.appendChild(el('span', 'ty-meta__name', k));
+        meta.appendChild(el('span', 'ty-meta__val', v['font-size'] + ' / ' + v['line-height'] + ' · ' + (v['letter-spacing'] || '0px') + ' · ' + cssW(v['font-weight'])));
+        meta.appendChild(el('span', 'ty-meta__use', USE[k] || ''));
+        var cw = el('span', 'ds-copyname'), b = el('button', 'mo-copy'); b.type = 'button'; b.setAttribute('aria-label', 'Copy class t-' + k);
+        var cic = el('span', 'mo-ic', 'content_copy'); cic.setAttribute('aria-hidden', 'true'); b.appendChild(cic);
+        cw.appendChild(el('span', 'ds-copyname__text', '.t-' + k));
+        wireCopy(b, function () { return 't-' + k; }, ''); cw.appendChild(b);
+        meta.appendChild(cw);
+        var s = el('p', 't-' + k + ' ty-sample', r.id === 'body' ? 'Work wear that works as hard as you do. Jackets, trousers and boots built for a full day of work.' : (r.upper ? 'Dressed for the job' : 'Dressed for the job'));
+        row.appendChild(meta); row.appendChild(s); card.appendChild(row);
+      });
+      host.appendChild(card);
+    });
+  }
+
+  function renderTypesetting() {
+    var host = byId('hier-table'); host.textContent = '';
+    HIER.forEach(function (h) {
+      var tr = el('tr'); var th = el('th'); th.scope = 'row'; th.textContent = h[0]; tr.appendChild(th);
+      for (var i = 1; i < 4; i++) tr.appendChild(el('td', null, h[i]));
+      host.appendChild(tr);
+    });
+  }
+
+  var SP = [
+    ['display-lg', [16, 8, 4], [16, 8, 4]], ['display-md', [12, 8], [12, 8]], ['display-sm', [12, 8], [12, 8]],
+    ['headline-xl', [16, 8], [12, 8]], ['headline-lg', [12, 8], [12, 8]], ['headline-md', [12, 8], [12, 8]], ['headline-sm', [12, 8], [12, 8]],
+    ['title-lg', [12, 8], [12, 8]], ['title-md', [12], [8]], ['title-sm', [8, 4], [8, 4]],
+    ['label-lg', [8, 4], [8, 4]], ['label-md', [8, 4], [8, 4]], ['label-sm', [8, 4], [8, 4]],
+    ['alt-label-lg', [12], [12]], ['alt-label-md', [8, 4], [8, 4]], ['alt-label-sm', [8, 4], [8, 4]],
+    ['body-xl', [32], [24]], ['body-lg', [32], [24]], ['body-md', [24], [24]], ['body-sm', [16], [16]]
+  ];
+  function renderSpacing() {
+    var host = byId('sp-table'); host.textContent = '';
+    var bp = bpOf(bpMode);
+    SP.forEach(function (r) {
+      if (!T[r[0]]) return;
+      var tr = el('tr'); var th = el('th'); th.scope = 'row'; th.textContent = r[0]; tr.appendChild(th);
+      var td = el('td');
+      td.appendChild(el('div', 't-' + r[0], 'Clearance Sale!'));
+      var bar = el('div', 'ty-sp-bar'); bar.style.height = (bp === 'desktop' ? r[1] : r[2])[0] + 'px'; bar.setAttribute('aria-hidden', 'true');
+      td.appendChild(bar); tr.appendChild(td);
+      [r[1], r[2]].forEach(function (vals) {
+        tr.appendChild(el('td', null, vals.map(function (v) { return v + 'px (space-' + v + ')'; }).join(', ')));
+      });
+      host.appendChild(tr);
+    });
+  }
+
+  function renderPlayground() {
+    var bp = bpOf(bpMode), k = pgRole + '-' + pgSize;
+    if (!T[k]) { pgSize = SIZES.filter(function (s) { return T[pgRole + '-' + s]; })[0]; k = pgRole + '-' + pgSize; }
+    document.querySelectorAll('input[name="pg-l-role"]').forEach(function (r) { r.checked = r.value === pgRole; });
+    var sizeHost = byId('pg-size'); sizeHost.textContent = '';
+    SIZES.forEach(function (s) {
+      var b = el('button', null, SIZE_NAME[s]); b.type = 'button';
+      b.disabled = !T[pgRole + '-' + s]; b.setAttribute('aria-pressed', String(s === pgSize));
+      b.addEventListener('click', function () { pgSize = s; renderPlayground(); });
+      sizeHost.appendChild(b);
+    });
+    var v = resolve(T[k], bp);
+    var smp = byId('pg-sample');
+    smp.className = 'ty-sample t-' + k;
+    smp.textContent = byId('pg-text').value || SAMPLE;
+    byId('pg-cap').textContent = k + ' · ' + v['font-size'] + ' / ' + v['line-height'] + ' · ' + bp;
+    byId('pg-code').textContent = '.t-' + k + ' {\n  ' + BASE.replace(/\n/g, '\n  ') + '\n  ' + fullBlock(k, T[k], bp).replace(/\n/g, '\n  ') + '\n}';
+  }
+  byId('pg-text').addEventListener('input', function () { if (T) renderPlayground(); });
+  wireCopy(byId('pg-copy'), function () { return byId('pg-code').textContent; }, 'Copy');
+
+  function renderTokens() {
+    var host = byId('tok-table'); host.textContent = '';
+    var keys = [];
+    ROLES.forEach(function (r) { SIZES.forEach(function (s) { if (T[r.id + '-' + s]) keys.push(r.id + '-' + s); }); });
+    var rest = Object.keys(T).filter(function (k) { return keys.indexOf(k) < 0; });
+    keys = keys.concat(rest);
+    keys.forEach(function (k) {
+      var m = resolve(T[k], 'mobile'), d = resolve(T[k], 'desktop');
+      var f = function (v) { return v['font-size'] + ' / ' + v['line-height'] + ' · ' + (v['letter-spacing'] || '0px'); };
+      var tr = el('tr'); var th = el('th'); th.scope = 'row'; th.textContent = k; tr.appendChild(th);
+      tr.appendChild(el('td', null, f(m))); tr.appendChild(el('td', null, f(d)));
+      tr.appendChild(el('td', null, cssW(m['font-weight']) + ' / ' + m['font-weight']));
+      tr.appendChild(el('td', null, isUpper(k) ? 'Uppercase' : 'Normal'));
+      host.appendChild(tr);
+    });
+    byId('coverage').textContent = keys.length + ' typography tokens' + (rest.length ? ' (' + rest.length + ' not placed in a role: ' + rest.join(', ') + ')' : ', all shown on this page') + '. Source: .claude/skills/eco-tokens/tokens.json (this page reloads its content when that file changes).';
+    byId('n-styles').textContent = keys.length;
+  }
+
+  function renderCode() {
+    byId('code-base').textContent = '[class^="t-"] {\n  ' + BASE.replace(/\n/g, '\n  ') + '\n}';
+    byId('code-all').textContent = cleanCss(T);
+  }
+
+  ECO.watch(TOKENS_URL, function (j) {
+    var err = byId('load-error'); if (err) err.remove();
+    T = j.typography;
+    var live = document.getElementById('ty-live'); if (!live) { live = document.createElement('style'); live.id = 'ty-live'; document.head.appendChild(live); } live.textContent = liveCss(T);
+    renderWeights(); renderRoles(); renderScale(); renderTypesetting(); renderSpacing(); renderPlayground(); renderTokens(); renderCode();
+  }, function () {
+    if (byId('load-error')) return;
+    var m = el('p', 'ds-desc', 'Could not load tokens.json. Open this page through the local server (npx serve), not as a file.');
+    m.id = 'load-error';
+    document.querySelector('.ds-doc .ds-inner').appendChild(m);
+  });
+
+  document.querySelectorAll('input[name="pg-l-role"]').forEach(function (r) { r.addEventListener('change', function () { pgRole = r.value; if (T) renderPlayground(); }); });
+
+})();
+</script>
+<script src="../toc.js"></script>
+<script src="../subnav.js"></script>
+</body>
+</html>

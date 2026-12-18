@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Motion: Code – ECO Design System</title>
+  <link rel="stylesheet" href="https://unpkg.com/alligo-design-tokens@latest/dist/css/fonts.css">
+  <link rel="stylesheet" href="https://unpkg.com/alligo-design-tokens@latest/dist/css/index.css">
+  <link rel="stylesheet" href="../docs.css">
+  <link rel="stylesheet" href="../docnav.css">
+  <link rel="stylesheet" href="../../components/css/badge.css">
+  <link rel="stylesheet" href="../../components/css/divider.css">
+  <link rel="stylesheet" href="../../components/css/input.css">
+  <link rel="stylesheet" href="../../components/css/button-group.css">
+  <link rel="stylesheet" href="../../components/css/button.css">
+  <link rel="stylesheet" href="../../components/css/select.css">
+  <link rel="stylesheet" href="../../components/css/tabs.css">
+  <script src="../../components/js/tabs.js"></script>
+  <style>
+    /* page-local: layout and state forcing for the demo only; no component or token values */
+/* Overshoot example: the status dot on the notification bell. Same values as startsida-koncept.html (Badge Dot Medium, 8px, danger). */
+    .mo-os { display: flex; align-items: center; gap: var(--dimension-spacing-space-24); flex-wrap: wrap; padding: var(--dimension-spacing-space-32); background: var(--color-surface-raised-primary); border: 1px solid var(--color-border-primary); }
+    .mo-os__bell { position: relative; display: grid; place-items: center; width: 48px; height: 48px; }
+    .mo-os__bell .material-symbols-outlined { font-size: 32px; font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 32; }
+    .mo-os__dot { position: absolute; top: 6px; right: 6px; width: 8px; height: 8px; border-radius: 50%; background: var(--color-surface-danger-default); box-shadow: 0 0 0 2px var(--color-background-primary); transform: scale(0); }
+    .mo-os__dot.is-on { transform: scale(1); }
+    /* The curve belongs to the entrance only: on exit it would undershoot to a negative scale (a mirrored dot). */
+    @media (prefers-reduced-motion: no-preference) { .mo-os__dot { transition: transform 150ms cubic-bezier(.35, 0, .35, 1); } .mo-os__dot.is-on { transition: transform var(--mo-os-d, 450ms) var(--mo-os-e, cubic-bezier(.34, 1.56, .64, 1)); } }
+    .mo-os__cmp { display: flex; gap: var(--dimension-spacing-space-24); }
+    .mo-os__cmp figure { margin: 0; display: grid; justify-items: center; gap: var(--dimension-spacing-space-8); font-size: 14px; line-height: 20px; color: var(--color-text-secondary); }
+  </style>
+</head>
+<body data-ds="component">
+<script src="../docnav.js"></script>
+<div class="ds-page">
+  <nav class="breadcrumb" aria-label="Breadcrumbs">
+    <div class="breadcrumb__bar"><a href="../../index.html" class="breadcrumb-item">Home</a><span class="breadcrumb-sep">/</span><a href="../index.html" class="breadcrumb-item">ECO Design System</a><span class="breadcrumb-sep">/</span><a href="../foundations-overview.html" class="breadcrumb-item">Foundations</a><span class="breadcrumb-sep">/</span><a href="motion.html" class="breadcrumb-item">Motion</a><span class="breadcrumb-sep">/</span><span class="breadcrumb-item breadcrumb-item--active" aria-current="page">Code</span></div>
+  </nav>
+</div>
+
+<section class="ds-section ds-section--first">
+  <div class="ds-page ds-inner">
+    <div class="ds-eyebrow-row"><span class="ds-eyebrow">Foundations</span></div>
+    <h1 class="ds-title">Motion</h1>
+    <p class="ds-lead">Interaction is a combination of functionality, intention and connection and are conveyed through the use of motion. This section covers <strong>easing</strong> and <strong>duration</strong>.</p><p class="ds-lead">The easing and duration custom properties, and how to combine one easing with one duration in CSS.</p></div>
+</section>
+<div class="ds-tabs"><nav class="tab-bar tab-bar--primary" aria-label="Motion"><a class="tab" href="motion.html"><span class="tab__label">Overview</span></a><a class="tab" href="motion-easing.html"><span class="tab__label">Easing</span></a><a class="tab" href="motion-duration.html"><span class="tab__label">Duration</span></a><a class="tab" aria-current="page" href="motion-code.html"><span class="tab__label">Code</span></a></nav></div>
+
+<div class="ds-doc" data-subnav="tabs">
+<section class="ds-section" id="code"><div class="ds-page ds-inner ds-prose">    <h2 class="ds-h2">Code</h2>
+    <p class="ds-desc">Copy the custom properties, then combine one easing with one duration.</p>
+    <div class="ds-code">
+      <div class="ds-code__bar"><span>Custom properties</span><button type="button" class="mo-copy" data-copy="code-all" aria-label="Copy"><span class="mo-ic" aria-hidden="true">content_copy</span></button></div>
+      <pre id="code-all"></pre>
+    </div>
+    <div class="ds-code">
+      <div class="ds-code__bar"><span>Use in CSS</span><button type="button" class="mo-copy" data-copy="code-use" aria-label="Copy"><span class="mo-ic" aria-hidden="true">content_copy</span></button></div>
+      <pre id="code-use">/* Drawer slides in */
+.drawer { transition: transform var(--duration-medium-3) var(--ease-decelerate-emphasized); }
+/* Button hover */
+.btn    { transition: background-color var(--duration-fast-4) var(--ease-standard); }
+/* Element leaves the screen */
+.toast--exit { transition: opacity var(--duration-fast-3) var(--ease-accelerate-generic); }</pre>
+    </div></div></section>
+</div>
+
+<script src="../doc-kit.js"></script>
+<script>
+(function () {
+  var $ = DK.$, $$ = DK.$$, clear = DK.clear, esc = DK.esc;
+  /* one script for the four pages: an element that the page does not have is a detached stand-in, so every render function can run on every page */
+  function byId(id) { return document.getElementById(id) || document.createElement('div'); }
+  function qs(sel) { return document.querySelector(sel) || document.createElement('div'); }
+  /* Source: Figma "Motion" (ECO Design System) and .claude/skills/eco-motion. Not in tokens.json yet. */
+  var EASE = [
+    { k: 'decelerate-generic', v: [.16, .38, .58, 1], t: 'Ease Out  - Decelerate Generic',
+      p: ['Ease-Out animations begin quickly and gradually decelerate. Imagine a football being kicked and then slowly falling to the ground. Because of the sudden start and gradual end, ease-out is a good use when bringing an object onto the screen from outside or on screen fading in. We mostly use Ease Out Decelerate Emphasised<i>*</i> for this but the Generic is of course less emphasised.', 'Mostly used used for onClick as to enter selected states.', '<b>Used on Components:</b> Form Elements, Tabs, Toggled buttons, Tooltip.'] },
+    { k: 'decelerate-emphasized', v: [.16, 0, .16, 1], t: 'Ease Out  - Decelerate Emphasized <i>*</i>',
+      p: ['Ease-Out animations begin quickly and gradually decelerate. Imagine a football being kicked and then slowly falling to the ground. Because of the sudden start and gradual end, ease-out is a good use when bringing an object onto the screen from outside or on screen fading in. We mostly use Ease Out Emphasised for this but the Generic is of course is less emphasised.', '<b>Mostly used:</b> for moving Items from off screen to on screen and vice versa. Used for anchor linking from top to bottom and vice versa.', '<b>Used together with components:</b> Main Drawer Menu, My Account Drawer Menu, Product Menu, Drawers in General, Notifications.'] },
+    { k: 'accelerate-generic', v: [.36, .09, 1, .58], t: 'Ease In  - Accelerate Generic',
+      p: ['Slow animations that speed up are called ease-in animations. Imagine a stone falling from a building, starting off slowly and then suddenly hitting the ground. This timing is great for removing objects from the screen.'] },
+    { k: 'standard', v: [.35, 0, .35, 1], t: 'Ease InOut  - Standard',
+      p: ['Ease InOut animations begin slowly, then pick up speed before slowing down at the end. It\u2019s like a car going fast and then quickly decelerating. This timing is great for moving objects already on the screen from one place to another.', 'Used for mostly all hover states.', '<b>Used on Components:</b> Button, Product Card, Text Link, Action Link, Breadcrumb, Link Tile, Collapsible state, Collapsible base, Overflow menu, Form elements, Menu List states, Avatar photo, Stepper, Tab bar, Quantity picker, Drawer Link.'] },
+    { k: 'overshoot', v: [.34, 1.56, .64, 1], t: 'Ease Out  - Overshoot <i>(provisional)</i>',
+      p: ['Ease-Out that passes its end value and settles back, so the element grows to about 1.2x its size before it rests at 1. It draws the eye to a small new marker, like the status dot on the notification bell when something new arrives.', 'Only for small elements that pop in (dots, counters). Never for large surfaces, drawers, or content that moves. Not in Figma or the token package yet: listed in <code>figma-sync.md</code>.', '<b>Used on Components:</b> Badge Dot on the notification bell.'] }
+  ];
+  var DUR = [
+    ['fast-1', 50, 'Duration fast 1'], ['fast-2', 100, 'Duration fast 2'], ['fast-3', 150, 'Duration fast 3'], ['fast-4', 200, 'Duration fast 4'],
+    ['medium-1', 250, 'Duration medium 1'], ['medium-2', 300, 'Duration medium 2'], ['medium-3', 350, 'Duration medium 3'], ['medium-4', 400, 'Duration medium 4'],
+    ['slow-1', 450, 'Duration slow 1'], ['slow-2', 500, 'Duration slow 2'], ['slow-3', 550, 'Duration slow 3'], ['slow-4', 600, 'Duration slow 4']
+  ];
+  var PICK = ['fast-3', 'fast-4', 'medium-2', 'slow-1', 'slow-4'];
+  var OPTS = { ease: PICK, race: PICK, fade: ['slow-1', 'slow-2', 'slow-3', 'slow-4'] };
+  var DURS = { ease: 300, race: 300, fade: 450 }, paused = false, root = document.documentElement;
+
+  function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+  function bez(v) { return 'cubic-bezier(' + v.join(',') + ')'; }
+  function ms(n) { return n + 'ms'; }
+  var BALL = 'sports_soccer';
+  function track(e, d, k, hover) {
+    var t = el('div', 'mo-track' + (hover ? ' mo-track--hover' : '')); t.setAttribute('aria-hidden', hover ? 'false' : 'true'); if (hover) { t.tabIndex = 0; t.setAttribute('aria-hidden', 'false'); t.setAttribute('role', 'img'); t.setAttribute('aria-label', 'Ball rolls on hover or focus'); }
+    var b = el('span', 'mo-ic mo-ball', BALL); b.setAttribute('aria-hidden', 'true'); b.style.setProperty('--mo-e', bez(e)); if (d) b.style.setProperty('--mo-d', ms(d));
+    if (k) { t.style.width = k * 100 + '%'; t.style.minWidth = '112px'; b.style.setProperty('--mo-rot', Math.round(1080 * k) + 'deg'); }
+    t.appendChild(b); return t;
+  }
+  function wireCopy(btn, getText, lab) {
+    btn.addEventListener('click', function () {
+      var ic = btn.querySelector('.mo-ic'); var done = function () { if (ic) { ic.textContent = 'check'; setTimeout(function () { ic.textContent = 'content_copy'; }, 1200); } else { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = lab; }, 1200); } };
+      if (navigator.clipboard) navigator.clipboard.writeText(getText()).then(done, done); else done();
+    });
+  }
+  function td(c) { var x = el('td'); if (c) x.appendChild(c); return x; }
+  function row(host, cells) { var tr = el('tr'); cells.forEach(function (c) { tr.appendChild(c); }); host.appendChild(tr); }
+  function demoBar(e, d, s) { var b = el('div', 'mo-bar'); b.setAttribute('aria-hidden', 'true'); b.style.setProperty('--mo-e', bez(e)); b.style.setProperty('--mo-d', ms(d)); if (s) b.style.setProperty('--mo-s', s); return b; }
+  var STD = EASE[3].v;
+
+  var COPY_ICON = '<span class="mo-ic" aria-hidden="true">content_copy</span>';
+  function copyName(text) {
+    var w = el('span', 'ds-copyname'), b = el('button', 'mo-copy'); w.appendChild(el('span', 'ds-copyname__text', text));
+    b.type = 'button'; b.innerHTML = COPY_ICON; b.setAttribute('aria-label', 'Copy ' + text); wireCopy(b, function () { return text; }, ''); w.appendChild(b); return w;
+  }
+  function chip(text) { return copyName(text); }
+  function link(text) { return copyName(text); }
+  function graph(e) {
+    var g = el('div', 'mo-graph'); g.setAttribute('aria-hidden', 'true');
+    g.appendChild(el('span', 'mo-axis mo-axis--y', 'Value'));
+    var plot = el('div', 'mo-plot'), S = 'http://www.w3.org/2000/svg', v = e.v, R = 224;
+    var svg = document.createElementNS(S, 'svg'); svg.setAttribute('viewBox', '0 0 ' + R + ' ' + R); svg.style.overflow = 'visible'; /* overshoot curves leave the box */
+    var p = document.createElementNS(S, 'path'); p.setAttribute('d', 'M0 ' + R + ' C' + v[0] * R + ' ' + (R - v[1] * R) + ' ' + v[2] * R + ' ' + (R - v[3] * R) + ' ' + R + ' 0'); svg.appendChild(p); plot.appendChild(svg);
+    g.appendChild(plot); g.appendChild(el('span', 'mo-axis mo-axis--x', 'Duration **'));
+    return g;
+  }
+  function renderEase() {
+    var h = byId('t-ease'); h.textContent = '';
+    EASE.forEach(function (e) {
+      var c1 = td(); c1.className = 'mo-c1';
+      var n = el('span', 'mo-name'); n.innerHTML = e.t; c1.appendChild(n);
+      c1.appendChild(graph(e));
+      var c2 = td(); e.p.forEach(function (t) { var p = el('p', 'mo-p'); p.innerHTML = t; c2.appendChild(p); });
+      row(h, [c1, c2, td()]); h.lastChild.className = 'mo-row-main';
+      var tk = el('div', 'mo-toks'); tk.appendChild(el('h3', 'mo-toks__title', 'Tokens'));
+      var cols = el('div', 'mo-toks__cols');
+      [['CSS', copyName('ease-' + e.k)], ['Timing Function', link(bez(e.v))]].forEach(function (c) { var col = el('div'); col.appendChild(el('div', 'mo-val', c[0])); col.appendChild(c[1]); cols.appendChild(col); });
+      tk.appendChild(cols);
+      var d = td(track(e.v, DURS.ease)); d.colSpan = 2; row(h, [d, td()]); h.lastChild.className = 'mo-row-demo';
+      var tc = td(tk); tc.colSpan = 2; row(h, [tc, td()]); h.lastChild.className = 'mo-row-toks';
+    });
+  }
+  function exCell(n, wide) { var c = td(n); c.className = 'mo-ex' + (wide ? ' mo-ex--wide' : ''); return c; }
+  function renderRace() {
+    var h = byId('race'); h.textContent = '';
+    EASE.forEach(function (e) {
+      var r = el('div', 'mo-race__row'); r.appendChild(el('b', null, 'ease-' + e.k)); var t = track(e.v, DURS.race); r.appendChild(t); h.appendChild(r);
+    });
+  }
+  function tokCell(k) { var c = td(chip('duration-' + k)); c.className = 'mo-right ds-tokcell'; return c; }
+  function renderDist() {
+    var h = byId('t-dist'); h.textContent = '';
+    [['Short', '25% or less of the total view width. Use the short duration tokens for shorter distances, as it covers a smaller portion of the view width in less time.', 25, 'fast-4', 200],
+     ['Medium', '26% - 50% of view width. Use the medium duration tokens.', 50, 'medium-2', 300],
+     ['Long', '51% - 100% of viewport. Utilize the long duration tokens for longer distances to ensure smooth transitions.', 100, 'slow-1', 450]].forEach(function (d) {
+      var t = track(EASE[1].v, d[4], d[2] / 100, true);
+      var c = td(el('p', 'mo-p', d[1])); t.style.marginTop = '16px'; c.appendChild(t);
+      row(h, [td(el('span', null, d[0])), c, tokCell(d[3])]);
+    });
+  }
+  function renderFades() {
+    var h = byId('t-fade'); h.textContent = '';
+    function fast() { var b = el('button', 'btn btn--primary btn--lg'); b.type = 'button'; var ic = el('span', 'btn__icon', 'shopping_cart'); ic.setAttribute('aria-hidden', 'true'); b.appendChild(ic); b.appendChild(el('span', 'btn__label', 'Add to cart')); return b; }
+    function medium(d) {
+      var w = el('div', 'mo-dash'); w.style.setProperty('--mo-d', ms(d));
+      [['receipt_long', 'Orders', '128'], ['payments', 'Revenue', '48 200'], ['description', 'Invoices', '12']].forEach(function (s) {
+        var c = el('div', 'mo-stat'); c.tabIndex = 0; var i = el('span', 'mo-ic', s[0]); i.setAttribute('aria-hidden', 'true');
+        c.appendChild(i); c.appendChild(el('span', null, s[1])); c.appendChild(el('b', null, s[2])); w.appendChild(c);
+      });
+      return w;
+    }
+    function slow(d) {
+      var w = el('div', 'mo-bulb'); w.style.setProperty('--mo-d', ms(d)); w.setAttribute('role', 'img'); w.setAttribute('aria-label', 'A light bulb that fades on and off'); w.appendChild(el('span', 'mo-bulb__glow')); var i = el('span', 'mo-ic', 'lightbulb'); i.setAttribute('aria-hidden', 'true'); w.appendChild(i);
+      var box = el('div'); box.appendChild(w);
+      var ctl = el('div', 'ds-toolbar mo-inline-tb'), lab = el('span', 'ds-toolbar__label', 'Example duration **'); lab.id = 'dl-fade'; ctl.appendChild(lab);
+      var sg = el('div', 'btn-group'); sg.setAttribute('role', 'group'); sg.setAttribute('aria-labelledby', 'dl-fade'); sg.setAttribute('data-dur', 'fade'); ctl.appendChild(sg); box.appendChild(ctl); return box;
+    }
+    [['Fast fade', 'Fast fades are used in your standard, small interactions, such as with buttons and list items. Make use of the fast duration token.', 100, 'fast-2', fast, 'The real button (eco-button): the hover layer dissolves in over 100ms with ease-standard. Hover it, or focus it with Tab.'],
+     ['Medium fade', 'Medium fades are used for medium sized interactions. Think objects that will elevate from the surface, such as cards.', 300, 'medium-2', medium, 'Hover or focus a card.'],
+     ['Slow fade', 'Use slow fades for key elements like empty states and loading phases, utilizing the slow duration token.', DURS.fade, DUR.filter(function (x) { return x[1] === DURS.fade; })[0][0], slow, 'Loops on its own.']].forEach(function (f) {
+      var box = el('div'); box.appendChild(f[4](f[2])); box.appendChild(el('p', 'mo-spec', f[5]));
+      row(h, [td(el('span', null, f[0])), td(el('p', 'mo-p', f[1])), exCell(box, true), tokCell(f[3])]);
+    });
+    renderSeg('fade');
+  }
+  function renderDur() {
+    var h = byId('t-dur'); h.textContent = '';
+    DUR.forEach(function (d) { row(h, [td(el('span', null, ms(d[1]))), td(el('span', null, d[2])), exCell(demoBar(STD, d[1])), tokCell(d[0])]); });
+  }
+  function renderCode() {
+    var s = ':root {\n  /* Easing */\n';
+    EASE.forEach(function (e) { s += '  --ease-' + e.k + ': ' + bez(e.v).replace(/,/g, ', ') + ';\n'; });
+    s += '\n  /* Duration */\n';
+    DUR.forEach(function (d) { s += '  --duration-' + d[0] + ': ' + ms(d[1]) + ';\n'; });
+    byId('code-all').textContent = s + '}';
+  }
+  /* Duration picker + pause */
+  function renderSeg(kind) {
+    var seg = qs('[data-dur="' + kind + '"]'); seg.textContent = '';
+    OPTS[kind].forEach(function (k) {
+      var d = DUR.filter(function (x) { return x[0] === k; })[0];
+      var b = el('button', null, d[2].replace('Duration f', 'F').replace('Duration m', 'M').replace('Duration s', 'S')); b.type = 'button'; b.className = 'tooltip-wrap'; b.setAttribute('aria-pressed', String(d[1] === DURS[kind]));
+      var tip = 'duration-' + k + ' \u00b7 ' + d[1] + 'ms'; b.setAttribute('aria-label', tip); var tt = el('span', 'tooltip tooltip--top', tip); tt.setAttribute('aria-hidden', 'true'); b.appendChild(tt);   /* eco-tooltip: hover only */
+      b.addEventListener('click', function () { DURS[kind] = d[1]; if (kind === 'ease') { renderSeg(kind); renderEase(); } else if (kind === 'race') { renderSeg(kind); renderRace(); } else renderFades(); });
+      seg.appendChild(b);
+    });
+  }
+  document.querySelectorAll('.mo-pause').forEach(function (b) {
+    b.addEventListener('click', function () { paused = !paused; document.querySelectorAll('.mo-pause').forEach(function (x) { x.setAttribute('aria-pressed', String(paused)); }); });
+  });
+
+  setInterval(function () { if (!paused) root.classList.toggle('mo-end'); }, 1600);
+  function osPlay() { ['os-a', 'os-b'].forEach(function (id) { var d = byId(id); d.classList.remove('is-on'); void d.offsetWidth; setTimeout(function () { d.classList.add('is-on'); }, 350); }); }
+  byId('os-replay').addEventListener('click', osPlay); osPlay();
+  renderSeg('ease'); renderSeg('race'); renderEase(); renderRace(); renderDist(); renderFades(); renderDur(); renderCode();
+
+})();
+</script>
+<script src="../toc.js"></script>
+<script src="../subnav.js"></script>
+<script src="../../components/js/tooltip.js"></script>
+</body>
+</html>

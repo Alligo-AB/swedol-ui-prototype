@@ -52,7 +52,7 @@ Font: `Breuer Condensed`, sans-serif. `font-feature-settings: 'ss02' 1, 'ss03' 1
 
 | Token | Name | Size | Line-height | Letter-spacing | Weight |
 |---|---|---|---|---|---|
-| `title-sm` | Title Small | 16px | 18px | 0px | 600 |
+| `title-sm` | Title Small | 17px | 20px | 0px | 600 |
 | `title-md` | Title Medium | 20px | 24px | 0px | 600 |
 | `title-lg` | Title Large | 24px | 28px | 0px | 600 |
 
@@ -191,3 +191,7 @@ font-feature-settings: 'ss02' 1, 'ss03' 1; /* not 'ss06' */
 ```
 
 ---
+
+### Where it is documented
+
+`eco-design-system/foundations/typography.html` (Overview: weights, anatomy, roles, every style, modifiers, usage), `typography-typesetting.html` (hierarchy, line length, paragraph spacing, spacing after a style), `typography-examples.html` (playground, article, product card, form field, campaign banner) and `typography-tokens.html` (token table, generated CSS). Rendered live from `tokens.json`; built by `gen/gen_typography.py`.

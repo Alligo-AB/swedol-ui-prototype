@@ -1,0 +1,44 @@
+/* Variant: littera banner lives in the account drawer, littera icon in the header opens it. Used by startsida-littera-header.html and pdp-littera-header.html. */
+/* Figma 5135:153502 (desktop) and 5135:153506 (below 769px): accent-weak banner without left border, Action Link "Byt" */
+.lit-bar--in-drawer { flex-shrink: 0; box-shadow: none; }
+.lit-bar--in-drawer .banner-notification__left-border { display: none; }
+.lit-bar--in-drawer .banner-notification__inner { padding: var(--dimension-spacing-space-8) var(--dimension-spacing-space-24); }
+.lit-bar--in-drawer .banner-notification__text { font-size: 12px; line-height: 18px; letter-spacing: 0.24px; }
+.lit-bar--in-drawer .banner-notification__title { font-size: 12px; line-height: 12px; letter-spacing: 0.48px; font-weight: 600; text-transform: uppercase; }
+.lit-bar--in-drawer .action-link__label { text-transform: uppercase; }
+/* Whole banner is the Byt target (stretched link); hover tints it instead of underlining "Byt" */
+.lit-bar--in-drawer { position: relative; }
+.lit-bar--in-drawer .action-link { position: static; }
+.lit-bar--in-drawer .action-link::after { top: 0; bottom: 0; height: auto; transform: none; z-index: 1; }
+.lit-bar--in-drawer .action-link:hover { color: var(--color-text-action-primary); }
+.lit-bar--in-drawer .action-link:hover .action-link__label { text-decoration: none; }
+.lit-bar--in-drawer:hover { cursor: pointer; }
+.lit-bar--in-drawer:is(:hover, :active)::after { /* :active = press tint on touch */ content: ''; position: absolute; inset: 0; background: var(--color-surface-navigation-hover); pointer-events: none; }
+@media (min-width: 769px) {
+  .lit-bar--in-drawer .banner-notification__inner { padding: var(--dimension-spacing-space-12) var(--dimension-spacing-space-32); }
+  .lit-bar--in-drawer .banner-notification__text { font-size: 14px; line-height: 20px; letter-spacing: 0.36px; }
+  .lit-bar--in-drawer .banner-notification__title { font-size: 14px; line-height: 14px; letter-spacing: 0.56px; }
+}
+/* Littera drawer pushes the account drawer's content out to the left, clipped by the drawer container (panel overflow hidden). Same ease/duration as .drawer-panel. */
+#account-nav-drawer-panel > * { transition: transform var(--duration-medium-3) var(--ease-decelerate-emphasized); }
+#account-nav-drawer-panel.is-pushed > * { transform: translateX(-100%); }
+.lit-hdr-btn[hidden] { display: none; }
+.lit-hdr-btn .ms { color: var(--color-accent-default); } /* accent on the dark header, same as the menu icon */
+
+/* Badge mode (Figma 5136:180104): Number badge, 18px on every breakpoint, accent, on the avatar's top right. */
+.lit-ava { position: relative; display: flex; flex-shrink: 0; }
+.lit-badge.badge-number { position: absolute; top: -6px; right: -4px; min-width: 18px; height: 18px; padding: 0; background: var(--color-accent-default); color: var(--color-text-primary); pointer-events: none; }
+.lit-badge.badge-number[hidden] { display: none; }
+.lit-badge .badge-number__icon { font-size: 15px; }
+/* xs: account-info is an icon button, so the badge takes the button's own badge corner (btn--md: 3px) */
+@media (max-width: 639px) {
+  .sh-sm__account-btn { position: relative; }
+  .sh-sm__account-btn .lit-ava { position: static; }
+  .sh-sm__account-btn .lit-badge.badge-number { top: 3px; right: 3px; }
+}
+
+/* Avatar right of the name (Figma 5138:232536, 5138:233509): badge sits where a button badge sits (top/right 4px; xs icon button 3px). 20px from 769px. */
+.lit-btn-r { position: relative; }
+.lit-btn-r .lit-badge.badge-number { top: 4px; right: 4px; }
+@media (min-width: 769px) { .lit-btn-r .lit-badge.badge-number { min-width: 20px; height: 20px; } }
+@media (max-width: 639px) { .lit-btn-r.sh-sm__account-btn { position: relative; } .lit-btn-r .lit-badge.badge-number { top: 3px; right: 3px; } }

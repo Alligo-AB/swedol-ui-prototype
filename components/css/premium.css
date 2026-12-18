@@ -7,6 +7,7 @@
   --duration-loop-slow: 90s;                        /* continuous loops (marquee, scrolling column grid); no ECO duration is longer than 600ms */
   --color-surface-opacity-black-80: rgba(0, 0, 0, 0.8);   /* scrim behind inverted text over moving imagery; the package stops at black-50 */
   --blur-edge: 12px;                                /* edge softening on decorative motion backgrounds only, never glass panels */
+  --ease-overshoot: cubic-bezier(.34, 1.56, .64, 1); /* a small element pops in past its size, then settles (status dot on the bell); never for large surfaces or moving content */
   --opacity-grain: 0.05;                            /* grain layer; eco-motion rule 8 */
 }
 

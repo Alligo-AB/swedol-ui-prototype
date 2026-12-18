@@ -2565,9 +2565,6 @@
       z-index: 1;
       transition: box-shadow var(--duration-fast-3) var(--ease-standard);
     }
-    .drawer-header--elevated {
-      box-shadow: 0px 4px 8px 0px rgba(0,0,0,0.10), 0px 0px 1px 0px rgba(0,0,0,0.05);
-    }
     .drawer-header__content { flex: 1; padding: 4px 0; }
     .drawer-title {
       font-family: 'Breuer Condensed', Arial, sans-serif;
@@ -3962,8 +3959,40 @@
         <span class="site-index-card__title">My Page — Start page</span>
         <span class="site-index-card__tag site-index-card__tag--new">New</span>
       </div>
-      <p class="site-index-card__desc">Start page after login (OSD feature 01): active trading context, shortcuts, latest orders. Scenarios: <code>?scenario=foretag|littera|tom</code>.</p>
+      <p class="site-index-card__desc">Start page after login (OSD feature 01): active trading context (littera card). Scenarios: <code>?scenario=foretag|littera|tom</code>.</p>
       <span class="site-index-card__path">mypages/startsida.html</span>
+    </a>
+    <a href="mypages/startsida-koncept.html" class="site-index-card" target="_blank" rel="noopener">
+      <div class="site-index-card__top">
+        <span class="site-index-card__title">My Page — Start page (concept)</span>
+        <span class="site-index-card__tag site-index-card__tag--wip">In progress</span>
+      </div>
+      <p class="site-index-card__desc">Concept version of the start page: to-do list, littera card, latest orders, balance, invoices. Scenarios: <code>?scenario=foretag|littera|tom</code>.</p>
+      <span class="site-index-card__path">mypages/startsida-koncept.html</span>
+    </a>
+    <a href="mypages/startsida-littera-header.html" class="site-index-card" target="_blank" rel="noopener">
+      <div class="site-index-card__top">
+        <span class="site-index-card__title">My Page — Start page (littera in header)</span>
+        <span class="site-index-card__tag site-index-card__tag--wip">In progress</span>
+      </div>
+      <p class="site-index-card__desc">Variant of the start page: littera banner moved into the account drawer, littera icon in the header opens it. Scenarios: <code>?scenario=foretag|littera|manga</code>.</p>
+      <span class="site-index-card__path">mypages/startsida-littera-header.html</span>
+    </a>
+    <a href="mypages/startsida-littera-badge.html" class="site-index-card" target="_blank" rel="noopener">
+      <div class="site-index-card__top">
+        <span class="site-index-card__title">My Page — Start page (littera badge)</span>
+        <span class="site-index-card__tag site-index-card__tag--wip">In progress</span>
+      </div>
+      <p class="site-index-card__desc">Variant of the start page: littera shown as a badge on the account-info in the header, banner in the account drawer.</p>
+      <span class="site-index-card__path">mypages/startsida-littera-badge.html</span>
+    </a>
+    <a href="mypages/startsida-littera-badge-right.html" class="site-index-card" target="_blank" rel="noopener">
+      <div class="site-index-card__top">
+        <span class="site-index-card__title">My Page — Start page (littera badge, avatar right)</span>
+        <span class="site-index-card__tag site-index-card__tag--wip">In progress</span>
+      </div>
+      <p class="site-index-card__desc">Variant of the littera badge page: avatar to the right of the name in the header, badge in the button's default badge position.</p>
+      <span class="site-index-card__path">mypages/startsida-littera-badge-right.html</span>
     </a>
     <a href="mypages/addressbook.html" class="site-index-card" target="_blank" rel="noopener">
       <div class="site-index-card__top">
@@ -4036,8 +4065,32 @@
         <span class="site-index-card__title">Product detail page (PDP)</span>
         <span class="site-index-card__tag site-index-card__tag--wip">In progress</span>
       </div>
-      <p class="site-index-card__desc">Product page rebuilt from Figma, with stock scenarios (<code>?scenario=</code>), sticky add to cart, size and colour drawers, the mini cart and a replacement product for closing items (AE-3742, <code>?repl=avail|assortment|none</code>).</p>
+      <p class="site-index-card__desc">Product page rebuilt from Figma, with stock scenarios (<code>?scenario=</code>), sticky add to cart, size and colour drawers, the mini cart and a replacement product for closing items (AE-3742, <code>?repl=avail|assortment|none</code>). With a littera login, availability follows the chosen littera (login scenarios in the scenario bar, mock mapping).</p>
       <span class="site-index-card__path">pdp.html</span>
+    </a>
+    <a href="pdp-littera-header.html" class="site-index-card" target="_blank" rel="noopener">
+      <div class="site-index-card__top">
+        <span class="site-index-card__title">Product detail page (littera in header)</span>
+        <span class="site-index-card__tag site-index-card__tag--wip">In progress</span>
+      </div>
+      <p class="site-index-card__desc">Variant of the PDP: littera banner moved into the account drawer, littera icon in the header opens it.</p>
+      <span class="site-index-card__path">pdp-littera-header.html</span>
+    </a>
+    <a href="pdp-littera-badge.html" class="site-index-card" target="_blank" rel="noopener">
+      <div class="site-index-card__top">
+        <span class="site-index-card__title">Product detail page (littera badge)</span>
+        <span class="site-index-card__tag site-index-card__tag--wip">In progress</span>
+      </div>
+      <p class="site-index-card__desc">Variant of the PDP: littera shown as a badge on the account-info in the header, banner in the account drawer.</p>
+      <span class="site-index-card__path">pdp-littera-badge.html</span>
+    </a>
+    <a href="pdp-littera-badge-right.html" class="site-index-card" target="_blank" rel="noopener">
+      <div class="site-index-card__top">
+        <span class="site-index-card__title">Product detail page (littera badge, avatar right)</span>
+        <span class="site-index-card__tag site-index-card__tag--wip">In progress</span>
+      </div>
+      <p class="site-index-card__desc">Variant of the littera badge page: avatar to the right of the name in the header, badge in the button's default badge position.</p>
+      <span class="site-index-card__path">pdp-littera-badge-right.html</span>
     </a>
     <a href="cart.html" class="site-index-card" target="_blank" rel="noopener">
       <div class="site-index-card__top">

@@ -1461,9 +1461,6 @@
       z-index: 1;
       transition: box-shadow var(--duration-fast-3) var(--ease-standard);
     }
-    .drawer-header--elevated {
-      box-shadow: 0px 4px 8px 0px rgba(0,0,0,0.10), 0px 0px 1px 0px rgba(0,0,0,0.05);
-    }
     .drawer-header__content { flex: 1; padding: 4px 0; }
     .drawer-title {
       font-family: 'Breuer Condensed', Arial, sans-serif;
@@ -2111,6 +2108,12 @@
     }
     .page-title-row .page-title { margin-bottom: 0; }
 
+    .cart-sum__mode[hidden] { display: none; }   /* littera context: no delivery choice */
+    /* Prototype scenario switch (same as pdp.html) */
+    .scn-switch { position: fixed; left: var(--dimension-spacing-space-16); bottom: calc(var(--sa-h, 0px) + var(--dimension-spacing-space-16)); z-index: 300; display: flex; align-items: center; gap: var(--dimension-spacing-space-8); padding: var(--dimension-spacing-space-8) var(--dimension-spacing-space-12); background: var(--color-surface-100); color: var(--color-text-primary-inverted, #fff); font-size: 14px; line-height: 20px; max-width: calc(100vw - 32px); }
+    .scn-switch span { text-transform: uppercase; letter-spacing: 0.42px; font-weight: 600; font-size: 12px; }
+    .scn-switch select { max-width: 60vw; font: inherit; padding: var(--dimension-spacing-space-4); }
+    @media (max-width: 1280px) { .scn-switch { bottom: calc(var(--dimension-spacing-space-80) + var(--dimension-spacing-space-16)); } }   /* above the sticky checkout bar */
   </style>
   <style>
   /* ══ CART PAGE (Figma Cart - Checkout, XLarge 1:55075; Large, Medium, Small, XSmall follow) ══
@@ -2550,7 +2553,7 @@
   function badge(text, kind, strong) { var st = kind === 'warning' ? 'warning' : 'info'; return '<div class="inline-notification inline-notification--' + st + ' inline-notification--small inline-notification--' + (strong ? 'strong' : 'weak') + '" role="status"><div class="inline-notification__base"><div class="inline-notification__left-border"></div><div class="inline-notification__container"><div class="inline-notification__inner"><div class="inline-notification__header"><span class="material-symbols-outlined inline-notification__icon" aria-hidden="true">' + st + '</span><p class="inline-notification__text">' + esc(text) + '</p></div></div></div></div></div>'; }
   function notes(i) {
     var out = '';
-    if (fulOf(i) === 'none') out += badge(mode() === 'home' ? 'Går inte att skicka till företaget, finns bara att hämta i butik.' : 'Går inte att hämta i ' + storeName() + '.', 'warning', true);
+    if (fulOf(i) === 'none') out += badge(lit() ? 'Går inte att leverera till littera ' + lit() + '.' : mode() === 'home' ? 'Går inte att skicka till företaget, finns bara att hämta i butik.' : 'Går inte att hämta i ' + storeName() + '.', 'warning', true);
     if (i.note) out += badge(i.note, i.noteKind);
     if (i.split && i.qty > i.split.n) out += badge(i.split.n + ' st skickas från webblagret, ' + (i.qty - i.split.n) + ' st beställs från leverantör (' + i.split.days + ').', 'info');
     if (i.closingN && i.qty >= i.closingN) out += badge('Utgående: bara ' + i.closingN + ' st kvar online.', 'warning', true);
@@ -2572,9 +2575,16 @@
   }
   /* one delivery method per order (user 2026-12-07): the choice is the cart's, a row can only fit it ('home' / 'pickup') or not ('none') */
   var MODE = ''; try { MODE = sessionStorage.getItem('eco-delivery-v2') || ''; } catch (e) {}
+  /* Littera context (as on pdp.html): the littera decides delivery and the supplying place, so no delivery or store choice */
+  function lit() { var s = window.ECO_LITTERA && ECO_LITTERA.state(); return s && s.access && s.littera || ''; }
+  function litStock(i) {
+    var l = lit(), src = (window.ECO_LITTERA_LAGER || {})[l] || 'central', st = i.stock || { text: 'I lager', state: 'ok' };
+    if (src !== 'central' && i.pick && i.pick.map) { var n = i.pick.map[src] || 0; st = { text: n ? n + ' st i lager' : 'Ej i lager', state: n ? 'ok' : 'none' }; }
+    return { text: l + (src === 'central' ? ' (centrallager)' : ' (' + src + ')') + ': ' + st.text, state: st.state };
+  }
   function fits(i, m) { var p = pickInfo(i); return m === 'pickup' ? !!(p && p.ok) : !(i.pick && (i.pick.storeOnly || i.pick.gone)); }
   /* default: Företagsleverans; pickup only when a row cannot be shipped and every row can be picked up (user 2026-12-07) */
-  function mode() { var all = function (m) { return C().items().every(function (i) { return fits(i, m); }); }; return MODE || (!all('home') && all('pickup') ? 'pickup' : 'home'); }
+  function mode() { var all = function (m) { return C().items().every(function (i) { return fits(i, m); }); }; return lit() ? 'home' : MODE || (!all('home') && all('pickup') ? 'pickup' : 'home'); }
   function setMode(m) { MODE = m; try { sessionStorage.setItem('eco-delivery-v2', m); } catch (e) {} render(); }
   function fulOf(i) { return fits(i, mode()) ? mode() : 'none'; }
   function fulBlock(i) {
@@ -2601,7 +2611,7 @@
         '<div class="cart-row__qty"><div class="picker-stepper picker-stepper--sm" role="group" aria-label="Antal, ' + esc(i.name) + '"><button type="button" class="picker-stepper__btn" data-step="-1" aria-label="Minska antal"' + (i.qty <= 1 ? ' disabled' : '') + '><span class="icon icon--sm" aria-hidden="true">remove</span></button><div class="picker-stepper__value"><input class="picker-stepper__input" type="text" inputmode="numeric" pattern="[0-9]*" value="' + i.qty + '" min="1" max="' + (i.max || 999) + '" aria-label="Antal, styck" autocomplete="off"><span class="picker-stepper__unit" aria-hidden="true">st</span></div><button type="button" class="picker-stepper__btn" data-step="1" aria-label="Öka antal"><span class="icon icon--sm" aria-hidden="true">add</span></button></div></div>' +
         '<div class="cart-row__sum"><b>' + kr(i.price * i.qty) + '</b><button type="button" class="icon-btn-compact" data-del aria-label="Ta bort ' + esc(i.name) + '"><span class="icon icon--sm" aria-hidden="true">delete</span></button></div>' +
       '</div>' +
-      '<div class="cart-row__stock">' + status(mode() === 'home' ? { text: st.text.replace(/\b([iI]) lager\b/, '$1 webblager'), state: st.state } : st) + (i.stock2 && !i.pick ? status(i.stock2) : '') + notes(i) + fulBlock(i) + replBlock(i) + '</div>' +
+      '<div class="cart-row__stock">' + (lit() ? status(litStock(i)) : status(mode() === 'home' ? { text: st.text.replace(/\b([iI]) lager\b/, '$1 webblager'), state: st.state } : st) + (i.stock2 && !i.pick ? status(i.stock2) : '')) + notes(i) + fulBlock(i) + replBlock(i) + '</div>' +
       '<div class="cart-row__foot">' + (size ? '<p class="cart-row__size">Storlek: ' + esc(size) + '</p>' : '') + (i.comment ? '<p class="cart-row__cm">Kommentar: ' + esc(i.comment) + '</p>' : '') +
         '<div class="cart-row__mark"><button type="button" class="action-link action-link--small" data-mark aria-expanded="false" aria-label="Radmärkning"><span class="cm-lbl"><span class="action-link__label">Radmärkning</span></span><span class="cm-ic" aria-hidden="true"><span class="icon icon--sm action-link__icon cm-ic__edit">edit</span><span class="icon icon--sm action-link__icon cm-ic__x">close</span></span></button></div></div>' +
       '<div class="cart-row__form"><div class="cart-row__form-in"><div class="cart-row__form-line"><i></i>' + NOTCH + '<i style="flex:0 0 5px"></i></div>' +
@@ -2713,8 +2723,10 @@
     $('cart-ship-bar').style.width = Math.min(100, homeNet / FREE_FROM * 100) + '%';
     $('cart-ship-bar').parentNode.setAttribute('aria-valuenow', Math.round(Math.min(100, homeNet / FREE_FROM * 100)));
     document.querySelector('.cart-sum__ship').hidden = !homeN;   /* nothing is shipped: no free-shipping bar */
-    var pk = $('cart-pick'); pk.hidden = !canPick;
-    if (canPick) {
+    var l = lit(), pk = $('cart-pick'); pk.hidden = !canPick && !l;
+    pk.querySelector('.cart-sum__mode').hidden = !!l; document.querySelector('.cart-card__note').hidden = !!l;
+    if (l) { $('cart-store').closest('.form-field').hidden = true; $('cart-split').textContent = 'Hela ordern levereras till littera ' + l + '. Fri frakt vid köp över ' + num(FREE_FROM).replace(',00', '') + ' kr.'; }
+    else if (canPick) {
       var sel = $('cart-store'), names = Object.keys(C().items().filter(function (i) { return i.pick; })[0].pick.map).sort(function (a, b) { return a.localeCompare(b, 'sv'); });
       if (sel.options.length !== names.length) sel.innerHTML = names.map(function (s) { return '<option>' + esc(s) + '</option>'; }).join('');
       sel.value = storeName();
@@ -2730,8 +2742,8 @@
     var bl = C().items().filter(function (i) { return fulOf(i) === 'none'; }), nb = bl.length, bx = $('cart-block'), go = $('cart-go'), sg = $('cart-sticky-go');
     if (nb) {
       var home = mode() === 'home', other = home ? 'pickup' : 'home';
-      var acts = (C().items().every(function (i) { return fits(i, other); }) ? '<a href="#" class="inline-link inline-link--small" data-fix="mode">' + (home ? 'Hämta allt i ' + esc(storeName()) : 'Leverera allt till företaget') + '</a>' : '') + (home ? '' : '<a href="#cart-store" class="inline-link inline-link--small" data-fix="store">Byt hämtbutik</a>') + '<a href="#" class="inline-link inline-link--small" data-fix="row">Gå till ' + (nb === 1 ? 'raden' : 'första raden') + '</a>';
-      $('cart-block-in').innerHTML = '<div class="inline-notification inline-notification--warning inline-notification--strong"><div class="inline-notification__base"><div class="inline-notification__left-border"></div><div class="inline-notification__container"><div class="inline-notification__inner"><div class="inline-notification__header"><span class="material-symbols-outlined inline-notification__icon" aria-hidden="true">warning</span><div class="cart-block__body"><p class="inline-notification__text">' + nb + (nb === 1 ? ' vara kan inte ' : ' varor kan inte ') + (home ? 'levereras till företaget' : 'hämtas i ' + esc(storeName())) + ', och en order kan bara ha ett leveranssätt. Byt leveranssätt eller ta bort ' + (nb === 1 ? 'varan' : 'varorna') + ' och beställ separat.</p><p class="cart-block__acts">' + acts + '</p></div></div></div></div></div></div>';
+      var acts = (!l && C().items().every(function (i) { return fits(i, other); }) ? '<a href="#" class="inline-link inline-link--small" data-fix="mode">' + (home ? 'Hämta allt i ' + esc(storeName()) : 'Leverera allt till företaget') + '</a>' : '') + (home ? '' : '<a href="#cart-store" class="inline-link inline-link--small" data-fix="store">Byt hämtbutik</a>') + '<a href="#" class="inline-link inline-link--small" data-fix="row">Gå till ' + (nb === 1 ? 'raden' : 'första raden') + '</a>';
+      $('cart-block-in').innerHTML = '<div class="inline-notification inline-notification--warning inline-notification--strong"><div class="inline-notification__base"><div class="inline-notification__left-border"></div><div class="inline-notification__container"><div class="inline-notification__inner"><div class="inline-notification__header"><span class="material-symbols-outlined inline-notification__icon" aria-hidden="true">warning</span><div class="cart-block__body"><p class="inline-notification__text">' + nb + (nb === 1 ? ' vara kan inte ' : ' varor kan inte ') + (l ? 'levereras till littera ' + esc(l) + '. Ta bort ' + (nb === 1 ? 'varan' : 'varorna') + ' för att fortsätta.' : (home ? 'levereras till företaget' : 'hämtas i ' + esc(storeName())) + ', och en order kan bara ha ett leveranssätt. Byt leveranssätt eller ta bort ' + (nb === 1 ? 'varan' : 'varorna') + ' och beställ separat.') + '</p><p class="cart-block__acts">' + acts + '</p></div></div></div></div></div></div>';
     }
     bx.classList.toggle('is-on', nb > 0);
     if (nb) go.setAttribute('aria-disabled', 'true'); else go.removeAttribute('aria-disabled');
@@ -2829,6 +2841,12 @@
   $('cs-code-in').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('cs-code-btn').click(); });
   $('cs-code-in').addEventListener('input', function () { $('cs-code-box').classList.remove('input-box--error'); $('cs-code-msg').hidden = true; });
   document.addEventListener('eco-cart-change', render);
+  var litShown = lit();   /* motion: stock lines and delivery text fade up only when the littera actually changes (eco-swap-in, partials/littera.html) */
+  document.addEventListener('eco-littera-change', function () {
+    render(); if (lit() === litShown) return; litShown = lit();
+    [].forEach.call(document.querySelectorAll('.cart-row__stock-s, #cart-split'), function (el) { el.classList.remove('eco-swap-in'); void el.offsetWidth; el.classList.add('eco-swap-in'); });
+  });
+  if (window.ECO_LITTERA) { var sw = document.createElement('div'); sw.className = 'scn-switch'; sw.innerHTML = '<span>Scenario</span>'; sw.appendChild(ECO_LITTERA.scenarioSelect()); document.body.appendChild(sw); }   /* prototype only */
   codeUI(); render();
   /* Below 1281px the summary sits under the list: a fixed checkout button shows while the summary's own button is out of view */
   var go = $('cart-go'), st = $('cart-sticky');
