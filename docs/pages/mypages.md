@@ -117,3 +117,11 @@ Variant 2 from Figma (file 37Dy81ZddsiSVJZzRFv0I7, node 5105:147834 littera, 510
 - startsida.html (2026-12-16, later): shortcuts ("Vad vill du göra idag?") and "Senaste order" (with order copy and empty state) removed on request; the page is greeting + littera card + page end. Scenario "tom" now only affects notifications.
 - Littera card below 769px (2026-12-16, Figma 5105:148683, 5105:148777, 5103:3064): 40px icon top-aligned, full-width button `btn--sm` (32px); replaces the "40px at every width" note above. From 769px: 48px icon, 40px hug button.
 - startsida-koncept.html (2026-12-16) has the same littera card and swap animations. The card sits in the 4/12 side column, so it keeps the stacked mobile layout at every width.
+
+## Start page variant: littera in header (2026-12-18)
+
+`mypages/startsida-littera-header.html` (copy of `startsida.html`, shared with `pdp-littera-header.html`, a copy of `pdp.html`: `mypages/partials/littera-header.css` + `.js`). Littera banner moved into the account drawer (Figma 5135:153502 desktop, 5135:153506 below 769px; hover tint `--color-surface-navigation-hover`, whole banner is the target). Littera icon (accent) in the header opens the drawer; on xs/sm it takes Compare's place. The littera drawer pushes the account drawer's content out to the left inside the drawer. Keyboard: focus moves into the drawer, is trapped, returns on close; Esc closes only the littera drawer. The focus handling lives in the shared `account-nav-drawer.html` (all pages with the drawer, incl. the template).
+
+The shared `account-nav-drawer.html` menu rows are real links since 2026-12-18 (rows without a page use `href="#"`).
+
+**Badge variant (2026-12-18):** `startsida-littera-badge.html` and `pdp-littera-badge.html` load `littera-header.js` with `data-mode="badge"`: no header icon, an 18px accent Number badge with the littera/person icon on the account-info avatar (Figma 5136:180104); on xs, where account-info is an icon button, it sits in the button's badge corner (3px).

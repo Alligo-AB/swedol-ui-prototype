@@ -60,7 +60,9 @@
       position: relative; display: flex; align-items: stretch;
       padding: 0 40px 0 32px; cursor: pointer;
       transition: background-color var(--duration-fast-3) var(--ease-standard);
+      color: inherit; text-decoration: none;
     }
+    .account-nav-drawer__menu-item:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: -2px; }
     .account-nav-drawer__menu-item:hover {
       background: #fafafa; /* surface-navigation-hover */
     }
@@ -79,7 +81,7 @@
     }
     .account-nav-drawer__company-row {
       display: flex; align-items: center; justify-content: space-between;
-      margin: 0 -32px; padding: 16px 40px 16px 32px;
+      margin: 0 -32px; padding: 16px 32px;
       cursor: pointer; transition: background-color var(--duration-fast-3) var(--ease-standard);
     }
     .account-nav-drawer__company-row:hover { background: #fafafa; }
@@ -188,46 +190,46 @@
 
       <!-- Menu -->
       <nav class="account-nav-drawer__menu" aria-label="Mina sidor">
-        <div class="account-nav-drawer__menu-item" data-tab-index="0" onclick="location.href='/mypages/startsida.html'" style="cursor:pointer;">
+        <a class="account-nav-drawer__menu-item" data-tab-index="0" href="/mypages/startsida.html">
 <div class="account-nav-drawer__menu-item-inner">
             <span class="account-nav-drawer__menu-text">Översikt</span>
           </div>
-        </div>
-        <div class="account-nav-drawer__menu-item" data-tab-index="1">
+        </a>
+        <a class="account-nav-drawer__menu-item" data-tab-index="1" href="#">
 <div class="account-nav-drawer__menu-item-inner">
             <span class="account-nav-drawer__menu-text">Mina Favoriter</span>
           </div>
-        </div>
-        <div class="account-nav-drawer__menu-item" data-tab-index="2" onclick="location.href='/mypages/addressbook.html'" style="cursor:pointer;">
+        </a>
+        <a class="account-nav-drawer__menu-item" data-tab-index="2" href="/mypages/addressbook.html">
 <div class="account-nav-drawer__menu-item-inner">
             <span class="account-nav-drawer__menu-text">Adressbok</span>
           </div>
-        </div>
-        <div class="account-nav-drawer__menu-item" data-tab-index="3" onclick="location.href='/mypages/users.html'" style="cursor:pointer;">
+        </a>
+        <a class="account-nav-drawer__menu-item" data-tab-index="3" href="/mypages/users.html">
 <div class="account-nav-drawer__menu-item-inner">
             <span class="account-nav-drawer__menu-text">Användare</span>
           </div>
-        </div>
-        <div class="account-nav-drawer__menu-item" data-tab-index="4">
+        </a>
+        <a class="account-nav-drawer__menu-item" data-tab-index="4" href="#">
 <div class="account-nav-drawer__menu-item-inner">
             <span class="account-nav-drawer__menu-text">Ordervy</span>
           </div>
-        </div>
-        <div class="account-nav-drawer__menu-item" data-tab-index="5">
+        </a>
+        <a class="account-nav-drawer__menu-item" data-tab-index="5" href="#">
 <div class="account-nav-drawer__menu-item-inner">
             <span class="account-nav-drawer__menu-text">Min Profil</span>
           </div>
-        </div>
-        <div class="account-nav-drawer__menu-item" data-tab-index="6">
+        </a>
+        <a class="account-nav-drawer__menu-item" data-tab-index="6" href="#">
 <div class="account-nav-drawer__menu-item-inner">
             <span class="account-nav-drawer__menu-text">Fakturor</span>
           </div>
-        </div>
-        <div class="account-nav-drawer__menu-item" data-tab-index="7">
+        </a>
+        <a class="account-nav-drawer__menu-item" data-tab-index="7" href="#">
 <div class="account-nav-drawer__menu-item-inner">
             <span class="account-nav-drawer__menu-text">Attestera</span>
           </div>
-        </div>
+        </a>
       </nav>
 
       <!-- Company section -->
@@ -235,8 +237,8 @@
         <div class="account-nav-drawer__company-row">
           <img class="account-nav-drawer__company-logo" src="/images/samhall-logo.png" alt="Samhall" />
           <button class="account-nav-drawer__action-link">
-            <span class="ms">sync_alt</span>
-            <span>Byt bolag</span>
+            <span>Byt företag</span>
+            <span class="ms" aria-hidden="true">chevron_right</span>
           </button>
         </div>
         <div class="account-nav-drawer__contact">
@@ -323,8 +325,30 @@
       }).observe(panel, { attributeFilter: ['class'] });
     })();
 
+    /* Keyboard: closed panel is inert; open moves focus to the close button and keeps Tab inside; close gives it back */
+    (function() {
+      var panel = document.getElementById('account-nav-drawer-panel');
+      if (!panel) return;
+      var opener = null, wasOpen = false;
+      panel.inert = true;
+      new MutationObserver(function() {
+        var open = panel.classList.contains('is-open');
+        if (open === wasOpen) return;
+        wasOpen = open; panel.inert = !open;
+        if (open) { opener = document.activeElement; panel.querySelector('.drawer-close-btn').focus({ preventScroll: true }); }
+        else if (opener) opener.focus({ preventScroll: true });
+      }).observe(panel, { attributeFilter: ['class'] });
+      panel.addEventListener('keydown', function(e) {
+        if (e.key !== 'Tab') return;
+        var f = [].filter.call(panel.querySelectorAll('button, a[href]'), function(el) { return el.getClientRects().length; });
+        var first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      });
+    })();
+
     document.addEventListener('keydown', function(e) {
-      if (e.key === 'Escape') {
+      if (e.key === 'Escape' && !document.querySelector('dialog:modal')) { /* a dialog on top closes first, alone */
         var panel = document.getElementById('account-nav-drawer-panel');
         if (panel && panel.classList.contains('is-open')) closeAccountNavDrawer();
       }
