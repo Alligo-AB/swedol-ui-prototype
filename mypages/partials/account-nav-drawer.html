@@ -114,26 +114,9 @@
     .account-nav-drawer__contact-item .ms {
       font-size: 20px; font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20;
     }
-    .account-nav-drawer__credit {
-      background: var(--color-surface-raised-secondary); border-top: 1px solid var(--color-surface-10);
-      flex-shrink: 0;
-    }
-    .account-nav-drawer__credit-inner {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 4px 32px; min-height: 40px;
-    }
-    .account-nav-drawer__credit-label {
-      font-family: 'Breuer Condensed', Arial, sans-serif; font-size: 16px; font-weight: 600;
-      line-height: 18px; color: var(--color-text-primary); font-feature-settings: 'ss02' 1, 'ss03' 1;
-    }
-    .account-nav-drawer__credit-amount {
-      font-family: 'Breuer Condensed', Arial, sans-serif; font-size: 16px; font-weight: 400;
-      line-height: 22px; letter-spacing: 0.32px; color: var(--color-text-primary);
-      font-feature-settings: 'ss02' 1, 'ss03' 1, 'ss06' 1; white-space: nowrap;
-    }
-    .account-nav-drawer__credit-limit { color: var(--color-surface-60); }
     .account-nav-drawer__footer {
       padding: 24px 32px; background: #fff; flex-shrink: 0;
+      border-top: 1px solid var(--color-border-secondary); /* Figma ECO 1313:49578 */
       position: relative; z-index: 1;
       cursor: pointer;
       transition: background-color var(--duration-fast-3) var(--ease-standard), box-shadow var(--duration-fast-3) var(--ease-standard);
@@ -155,7 +138,6 @@
     @media (max-width: 768px) {
       .account-nav-drawer__company { padding: 0 24px 16px; gap: 16px; }
       .account-nav-drawer__company-row { margin: 0 -24px; padding: 16px 32px 16px 24px; }
-      .account-nav-drawer__credit-inner { padding: 4px 24px; }
       .account-nav-drawer__footer { padding: 16px 24px; }
       .account-nav-drawer__menu-text { font-size: 20px; line-height: 20px; }
       .account-nav-drawer__menu { padding-bottom: 24px; }
@@ -253,16 +235,6 @@
               <span>kundservice@swedol.se</span>
             </div>
           </div>
-        </div>
-      </div>
-
-      <!-- Credit -->
-      <div class="account-nav-drawer__credit">
-        <div class="account-nav-drawer__credit-inner">
-          <span class="account-nav-drawer__credit-label">Kreditgräns</span>
-          <span class="account-nav-drawer__credit-amount">
-            125 000 kr <span class="account-nav-drawer__credit-limit">/ 200 000 kr</span>
-          </span>
         </div>
       </div>
 
