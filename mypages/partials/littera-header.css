@@ -20,5 +20,5 @@
   .lit-bar--in-drawer .banner-notification__title { font-size: 14px; line-height: 14px; letter-spacing: 0.56px; }
 }
 /* Littera drawer pushes the account drawer's content out to the left, clipped by the drawer container (panel overflow hidden). Same ease/duration as .drawer-panel. */
-#account-nav-drawer-panel > * { transition: transform var(--duration-medium-3) var(--ease-decelerate-emphasized); }
+@media (prefers-reduced-motion: no-preference) { #account-nav-drawer-panel > * { transition: transform var(--duration-medium-3) var(--ease-decelerate-emphasized); } }
 #account-nav-drawer-panel.is-pushed > * { transform: translateX(-100%); }
