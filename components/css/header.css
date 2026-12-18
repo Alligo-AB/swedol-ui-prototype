@@ -630,3 +630,14 @@ body.has-impersonation-banner .impersonation-banner-placeholder { display: block
 /* Drawer rule (site-wide): while a drawer is open the page itself cannot scroll, so there is no second scrollbar.
    A new drawer must use one of these classes or be added here. */
 html:has(.drawer-overlay.is-open, .drawer-panel.is-open, .lit-drawer[open], dialog.drawer[open], .mc.is-open) { overflow: hidden; }
+
+/* Littera badge on the account button (Figma My Account 5138:232536, 5138:233509): avatar sits right of the name, badge in the button badge corner. */
+.account-info, .sh-sm__account-btn { position: relative; }
+.lit-badge.badge-number { position: absolute; top: 4px; right: 4px; min-width: 18px; height: 18px; padding: 0; background: var(--color-accent-default); color: var(--color-text-primary); pointer-events: none; }
+/* Pops in when a littera is activated or changed, like the dot on the notification bell (startsida.html .notis-bell__dot). */
+.lit-badge.badge-number { scale: 0; visibility: hidden; }
+.lit-badge.badge-number.is-on { scale: 1; visibility: visible; }
+@media (prefers-reduced-motion: no-preference) { .lit-badge.badge-number { transition: scale var(--duration-slow-1) var(--ease-overshoot, cubic-bezier(.34,1.56,.64,1)), visibility var(--duration-slow-1); } } /* fallback: --ease-overshoot lives in premium.css, not on every page */
+.lit-badge .badge-number__icon { font-size: 15px; }
+@media (min-width: 769px) { .lit-badge.badge-number { min-width: 20px; height: 20px; } }
+@media (max-width: 639px) { .sh-sm__account-btn .lit-badge.badge-number { top: 3px; right: 3px; } }

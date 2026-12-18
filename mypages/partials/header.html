@@ -64,14 +64,15 @@
 
       <!-- Right: account info + cart + hamburger -->
       <div class="sh-sm__bar1-right">
-        <button class="sh-sm__account-btn" aria-label="Konto">
-          <div class="avatar" style="width:24px;height:24px;flex-shrink:0;">
-            <img src="/images/stina-avatar.png" alt="Stina Carlström" style="width:100%;height:100%;object-fit:cover;border-radius:50%;" />
-          </div>
+        <button class="sh-sm__account-btn" aria-label="Konto" onclick="openAccountNavDrawer()">
           <div class="sh-sm__account-info">
             <div class="sh-sm__account-name">Stina Carlström</div>
             <div class="sh-sm__account-sub">Kundnummer: 326920</div>
           </div>
+          <div class="avatar" style="width:24px;height:24px;flex-shrink:0;">
+            <img src="/images/stina-avatar.png" alt="Stina Carlström" style="width:100%;height:100%;object-fit:cover;border-radius:50%;" />
+          </div>
+          <span class="badge-number badge-number--md lit-badge" role="img"><span class="badge-number__icon" aria-hidden="true">foundation</span></span>
         </button>
         <button class="sh-sm__icon-btn sh-sm__icon-btn--24" aria-label="Kundvagn">
           <span class="ms ms--24">shopping_cart</span>
@@ -165,13 +166,14 @@
       <!-- Right icons -->
       <div class="site-header__right">
         <button class="account-info" onclick="openAccountNavDrawer()">
-          <div class="avatar">
-            <img src="/images/stina-avatar.png" alt="Stina Carlström" style="width:100%;height:100%;object-fit:cover;border-radius:50%;" />
-          </div>
           <div>
             <div class="account-info__name">Stina Carlström</div>
             <div class="account-info__sub">Kundnummer: 326920</div>
           </div>
+          <div class="avatar">
+            <img src="/images/stina-avatar.png" alt="Stina Carlström" style="width:100%;height:100%;object-fit:cover;border-radius:50%;" />
+          </div>
+          <span class="badge-number badge-number--md lit-badge" role="img"><span class="badge-number__icon" aria-hidden="true">foundation</span></span>
         </button>
 
         <button class="icon-btn" aria-label="Favoriter">
@@ -242,3 +244,9 @@
     return xhr.responseText;
   })());
 </script>
+
+<!-- Littera in the header: badge on the account button (styles in header.css), banner inside the account drawer. -->
+<link rel="stylesheet" href="/components/css/badge.css">
+<link rel="stylesheet" href="/components/css/action-link.css">
+<link rel="stylesheet" href="/mypages/partials/littera-header.css">
+<script src="/mypages/partials/littera-header.js"></script>
