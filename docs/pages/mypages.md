@@ -125,3 +125,5 @@ Variant 2 from Figma (file 37Dy81ZddsiSVJZzRFv0I7, node 5105:147834 littera, 510
 The shared `account-nav-drawer.html` menu rows are real links since 2026-12-18 (rows without a page use `href="#"`).
 
 **Badge variant (2026-12-18):** `startsida-littera-badge.html` and `pdp-littera-badge.html` load `littera-header.js` with `data-mode="badge"`: no header icon, an 18px accent Number badge with the littera/person icon on the account-info avatar (Figma 5136:180104); on xs, where account-info is an icon button, it sits in the button's badge corner (3px).
+
+**Avatar right (2026-12-18):** `startsida-littera-badge-right.html` and `pdp-littera-badge-right.html` (`data-mode="badge-right"` in `littera-header.js`): avatar after the name, Number badge in the button badge corner (4px, xs 3px; 18px, 20px from 769px). Figma My Account 5138:232536 (desktop), 5138:233509 (mobile/tablet).

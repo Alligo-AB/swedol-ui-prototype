@@ -36,3 +36,9 @@
   .sh-sm__account-btn .lit-ava { position: static; }
   .sh-sm__account-btn .lit-badge.badge-number { top: 3px; right: 3px; }
 }
+
+/* Avatar right of the name (Figma 5138:232536, 5138:233509): badge sits where a button badge sits (top/right 4px; xs icon button 3px). 20px from 769px. */
+.lit-btn-r { position: relative; }
+.lit-btn-r .lit-badge.badge-number { top: 4px; right: 4px; }
+@media (min-width: 769px) { .lit-btn-r .lit-badge.badge-number { min-width: 20px; height: 20px; } }
+@media (max-width: 639px) { .lit-btn-r.sh-sm__account-btn { position: relative; } .lit-btn-r .lit-badge.badge-number { top: 3px; right: 3px; } }

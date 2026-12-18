@@ -1,7 +1,7 @@
 /* Load after header.html and account-nav-drawer.html. See littera-header.css. */
 (function () {
   /* data-mode="badge": no littera icon button; a Number badge sits on the account-info avatar instead (Figma 5136:180104). */
-  var badgeMode = document.currentScript && document.currentScript.dataset.mode === 'badge', badges = [], accBtns = [];
+  var mode = (document.currentScript && document.currentScript.dataset.mode) || '', badgeMode = mode.indexOf('badge') === 0, avaRight = mode === 'badge-right', badges = [], accBtns = [];
   var bar = document.getElementById('lit-bar'), drawer = document.querySelector('.account-nav-drawer__body'), menu = drawer && drawer.querySelector('.account-nav-drawer__menu');
   if (bar && menu) { bar.classList.add('lit-bar--in-drawer'); menu.after(bar); } /* same element, so the Byt button and text updates keep working */
   var byt = document.getElementById('lit-bar-change');
@@ -14,12 +14,14 @@
     b.addEventListener('click', function () { openAccountNavDrawer(); });
     before.before(b); btns.push(b);
   }
+  /* data-mode="badge-right" (Figma 5138:232536 / 5138:233509): avatar after the name, badge in the button's own badge corner. */
   if (badgeMode) {
     document.querySelectorAll('.account-info, .sh-sm__account-btn').forEach(function (btn) {
       var ava = btn.querySelector('.avatar'); if (!ava) return;
       var w = document.createElement('span'); w.className = 'lit-ava'; ava.before(w); w.appendChild(ava);
       var b = document.createElement('span'); b.className = 'badge-number badge-number--md lit-badge'; b.hidden = true; b.setAttribute('role', 'img');
       b.innerHTML = '<span class="badge-number__icon" aria-hidden="true">foundation</span>'; w.appendChild(b); badges.push(b); accBtns.push(btn);
+      if (avaRight) { btn.classList.add('lit-btn-r'); btn.append(w, b); }
       if (!btn.getAttribute('onclick')) btn.addEventListener('click', function () { openAccountNavDrawer(); }); /* the mobile account button opens nothing in the shared header */
     });
   } else {
