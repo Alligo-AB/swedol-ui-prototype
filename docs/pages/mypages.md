@@ -140,3 +140,5 @@ Chosen design (the icon and avatar-left variants were deleted). Account button: 
 **Trial (2026-12-20, user):** the page-end divider is removed again and `.page-end` has top padding 0 (was 32/48/56/72); the space above is the page content's bottom padding.
 
 **Gap between the page-end blocks (2026-12-20, user):** 16px at xs, 24px from sm (was 48; tried 24 / 32 / 40 first).
+
+**Store buttons both Secondary (2026-12-20, Figma `2926:97880` update):** "Besök butikssidan" was Primary.
