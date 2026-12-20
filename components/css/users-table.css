@@ -1,0 +1,10 @@
+/* My Pages tables (.users-table, .upload-preview-table): white rows, subtle dividers, row hover as on startsida-koncept. No zebra stripes.
+   Link AFTER the page <style>. Never copy rules into a page. */
+.users-table tbody td,
+.upload-preview-table tbody td { border-top: 1px solid var(--color-border-secondary); }
+
+.users-table tbody tr:hover,
+.users-table tbody tr:hover > td:first-child,
+.users-table tbody tr:hover > td.col-action,
+.users-table tbody tr:hover .row-action-overlay,
+.upload-preview-table tbody tr:hover { background: var(--color-surface-02); }

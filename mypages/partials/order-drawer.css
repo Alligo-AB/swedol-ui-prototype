@@ -1,0 +1,57 @@
+/* Order drawer (mypages/partials/orders.js). Chrome = the page's .drawer-* rules. Progress steps have no ECO component yet (flagged). */
+    /* Koncept: order drawer. Chrome = .drawer-*; progress steps have no ECO component yet (flagged). */
+    #od-copy .ms { font-size: 20px; }
+    .od-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--dimension-spacing-space-8) var(--dimension-spacing-space-16); margin: 0; color: var(--color-text-secondary); font-size: 14px; line-height: 20px; letter-spacing: 0.36px; }
+    .od-ch { display: inline-flex; align-items: center; gap: var(--dimension-spacing-space-4); }
+    .od-ch .ms { font-size: 20px; }
+    .od-steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 0; padding: 0 0 var(--dimension-spacing-space-24); list-style: none; border-bottom: 1px solid var(--color-border-primary); flex-shrink: 0; }
+    .od-steps li { position: relative; display: flex; flex-direction: column; align-items: center; gap: var(--dimension-spacing-space-4); font-size: 12px; line-height: 12px; letter-spacing: 0.48px; color: var(--color-text-secondary); }
+    .od-steps li::before { content: ''; position: absolute; top: 15px; right: 50%; width: 100%; height: 2px; background: var(--color-surface-20); }
+    .od-steps li:first-child::before { display: none; }
+    .od-steps li.is-done::before { background: var(--color-surface-100); }
+    .od-steps .ms { position: relative; z-index: 1; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--color-surface-20); font-size: 20px; color: var(--color-text-secondary); }
+    .od-steps .is-done .ms { background: var(--color-surface-100); color: var(--color-text-primary-inverted); }
+    .od-steps [aria-current] { color: var(--color-text-primary); font-weight: 600; }
+    .od-h { margin: 0 0 var(--dimension-spacing-space-12); font-size: 20px; line-height: 24px; font-weight: 600; }
+    .od-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: var(--dimension-spacing-space-12); }
+    .od-item { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: var(--dimension-spacing-space-12); align-items: center; font-size: 16px; line-height: 22px; }
+    .od-item img, .od-item > .ms { width: 48px; height: 48px; object-fit: cover; }
+    .od-item > .ms { display: grid; place-items: center; background: var(--color-surface-20); font-size: 24px; }
+    .od-item strong, .od-item b { font-weight: 600; }
+    .od-item strong, .od-item small { display: block; }
+    .od-item small, .od-log small { color: var(--color-text-secondary); font-size: 14px; line-height: 20px; letter-spacing: 0.36px; }
+    .od-sum { margin: var(--dimension-spacing-space-16) 0 0; font-size: 16px; line-height: 22px; }
+    .od-sum div { display: flex; justify-content: space-between; padding: var(--dimension-spacing-space-4) 0; color: var(--color-text-secondary); }
+    .od-sum div:last-child { margin-top: var(--dimension-spacing-space-8); padding-top: var(--dimension-spacing-space-12); border-top: 1px solid var(--color-border-primary); color: var(--color-text-primary); font-size: 20px; line-height: 24px; font-weight: 600; }
+    .od-sum dd { margin: 0; }
+    .od-boxes { display: grid; grid-template-columns: 1fr; gap: var(--dimension-spacing-space-8); margin: 0; flex-shrink: 0; }
+    @media (min-width: 640px) { .od-boxes { grid-template-columns: 1fr 1fr; } }
+    .od-boxes > div { padding: var(--dimension-spacing-space-16); background: var(--color-surface-02); font-size: 16px; line-height: 22px; }
+    .od-boxes dt { margin-bottom: var(--dimension-spacing-space-4); color: var(--color-text-secondary); font-size: 14px; line-height: 20px; letter-spacing: 0.36px; }
+    .od-boxes dd { margin: 0; }
+    .od-log { border-top: 1px solid var(--color-border-primary); padding-top: var(--dimension-spacing-space-24); }
+    .od-log li { display: grid; grid-template-columns: 8px minmax(0, 1fr); gap: 0 var(--dimension-spacing-space-12); font-size: 16px; line-height: 22px; font-weight: 600; }
+    .od-log li::before { content: ''; width: 8px; height: 8px; margin-top: 7px; border-radius: 50%; background: var(--color-surface-100); }
+    .od-log small { grid-column: 2; font-weight: 400; }
+    @media (max-width: 768px) { #od-copy { height: 48px; } }
+    /* Motion: line fills step by step, content staggers in, copy button confirms. Only on open. */
+    @media (prefers-reduced-motion: no-preference) {
+      .od-steps li.is-done::after { content: ''; position: absolute; top: 15px; right: 50%; width: 100%; height: 2px; background: var(--color-surface-100); transform-origin: left; animation: od-line var(--duration-fast-4) var(--ease-standard) calc(var(--duration-medium-2) + (var(--i) - 1) * var(--duration-fast-4)) backwards; }
+      .od-steps li:first-child::after { display: none; }
+      .od-steps li.is-done::before { background: var(--color-surface-20); }
+      .od-steps .is-done .ms { animation: od-dot var(--duration-fast-3) var(--ease-standard) calc(var(--duration-medium-2) + var(--i) * var(--duration-fast-4)) backwards; }
+      .od-in { animation: od-in var(--duration-medium-2) var(--ease-standard) calc(var(--duration-fast-3) + var(--i) * var(--duration-fast-1)) backwards; }
+    }
+    @keyframes od-line { from { transform: scaleX(0); } }
+    @keyframes od-dot { from { background: var(--color-surface-20); color: transparent; } }
+    @keyframes od-in { from { opacity: 0; translate: 0 8px; } }
+
+    /* Copy confirmed: icon swap (eco-motion-scout pattern 1) */
+    .dash-copy__ic { display: grid; place-items: center; }
+    .dash-copy__ic > span { grid-area: 1 / 1; font-family: inherit; }
+    .dash-copy__ic > span:last-child, .is-done .dash-copy__ic > span:first-child { opacity: 0; scale: .5; }
+    .dash-copy__ic > span:last-child { rotate: 90deg; }
+    .is-done .dash-copy__ic > span:first-child { rotate: -90deg; }
+    .is-done .dash-copy__ic > span:last-child { opacity: 1; scale: 1; rotate: 0deg; }
+    @media (prefers-reduced-motion: no-preference) { .dash-copy__ic > span { transition: rotate var(--duration-fast-4) var(--ease-standard), scale var(--duration-fast-4) var(--ease-standard), opacity var(--duration-fast-3) var(--ease-standard); } }
+

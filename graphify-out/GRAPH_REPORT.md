@@ -1,16 +1,16 @@
 # Graph Report - swedol-ui-prototype  (2026-12-20)
 
 ## Corpus Check
-- 451 files · ~2,773,910 words
+- 452 files · ~2,781,557 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 4312 nodes · 5015 edges · 396 communities (353 shown, 29 thin omitted)
-- Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 129 edges (avg confidence: 0.83)
+- 4329 nodes · 5045 edges · 395 communities (352 shown, 29 thin omitted)
+- Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 132 edges (avg confidence: 0.83)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `cfc686ff`
+- Built from commit: `3eedd836`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -64,7 +64,7 @@
 - Pagination component
 - switch.js
 - Feature comparison with role tiers page
-- segment-control.html
+- select.css
 - link_large
 - hero_button_iso.py
 - gen_links_guide.py
@@ -137,7 +137,6 @@
 - Drawer Link (ECO Design System)
 - HTML
 - Detailed Guidelines
-- setup
 - picker-stepper.js
 - SNOWFLAKES.md
 - js/tabs.js
@@ -262,7 +261,7 @@
 - 2. Styles
 - Equal-Width Text Lines
 - Shaped Cutouts
-- select.css
+- segment-control.html
 - Animate to Intrinsic Sizes
 - Detecting support for at-rules when `@supports at-rule()` isn’t appropriate { #detecting-at-rules-without-supports-at-rule }
 - Implementation
@@ -477,7 +476,7 @@
 - **Användare page versions** — mypages_users, mypages_users_v1, mypages_users_dashboard [INFERRED 0.85]
 - **Användare page versions** — mypages_users, mypages_users_v1, mypages_users_dashboard [INFERRED 0.85]
 
-## Communities (396 total, 29 thin omitted)
+## Communities (395 total, 29 thin omitted)
 
 ### Community 0 - "on-site-delivery-sammanfattning.md"
 Cohesion: 0.05
@@ -488,8 +487,8 @@ Cohesion: 0.10
 Nodes (21): anat(), cap(), dont(), half(), img(), layout(), lobj(), mitem() (+13 more)
 
 ### Community 2 - "pageNav"
-Cohesion: 0.11
-Nodes (24): arrive(), done(), end(), barKey(), current(), init(), pageNav(), offset() (+16 more)
+Cohesion: 0.06
+Nodes (44): expand(), init(), setup(), drop(), go(), left(), roll(), show() (+36 more)
 
 ### Community 3 - "Persona 2 – Lars, senior snickare och arbetsledare (kundtyp *Effektivitet och säkerhet*)"
 Cohesion: 0.04
@@ -667,9 +666,9 @@ Nodes (3): ARROW, mount(), SW
 Cohesion: 0.50
 Nodes (5): Role tier comparison (Standard vs Administrator), Feature comparison page (permission levels), Feature comparison with role tiers page, Feature comparison roles (backup), Erbjudandedagar campaign page
 
-### Community 49 - "segment-control.html"
-Cohesion: 0.42
-Nodes (7): pill-segment-control.css, init(), move(), ECO Pill segment control component, Pill segment control: Code, Pill segment control: Specifications, Pill segment control (old docs page)
+### Community 49 - "select.css"
+Cohesion: 0.22
+Nodes (14): menu.css, range.css, select.css, ECO Select component, Banner: Code (docs page), modal-code.html docs page, Modal component, modal-specifications.html docs page (+6 more)
 
 ### Community 50 - "link_large"
 Cohesion: 0.10
@@ -902,10 +901,6 @@ Nodes (30): 1. Fundamental Semantics and Validation, 2. Content Grouping and Att
 ### Community 129 - "Detailed Guidelines"
 Cohesion: 0.07
 Nodes (29): 1. Data Minimization and Purpose Limitation, 2. Transparency and Trust, 3. Security and Data Handling for Privacy, 4. Third-Party Audits and Mitigations, 5. Privacy-Preserving Headers, 6. Fingerprinting and User-Agent Reduction, 7. Data Rights and User Control, Code Examples: (+21 more)
-
-### Community 130 - "setup"
-Cohesion: 0.42
-Nodes (8): expand(), init(), setup(), drop(), go(), left(), roll(), show()
 
 ### Community 131 - "picker-stepper.js"
 Cohesion: 0.83
@@ -1399,9 +1394,9 @@ Nodes (8): Basic implementation, Equal-Width Text Lines, Fallback strategies, Fo
 Cohesion: 0.22
 Nodes (8): Adjacent Element SVG Masking, Direct Element SVG Masking, Fallback strategies, Implementation, Overview, Shaped Cutouts, Using a Single CSS Gradient for Simple Cutouts, Using an SVG Mask
 
-### Community 255 - "select.css"
-Cohesion: 0.22
-Nodes (14): menu.css, range.css, select.css, ECO Select component, Banner: Code (docs page), modal-code.html docs page, Modal component, modal-specifications.html docs page (+6 more)
+### Community 255 - "segment-control.html"
+Cohesion: 0.42
+Nodes (7): pill-segment-control.css, init(), move(), ECO Pill segment control component, Pill segment control: Code, Pill segment control: Specifications, Pill segment control (old docs page)
 
 ### Community 256 - "Animate to Intrinsic Sizes"
 Cohesion: 0.25
@@ -1888,12 +1883,12 @@ Cohesion: 0.25
 Nodes (7): 08 Kända gap, PunchOut och steg 2, Hur varje krav hanteras i mockupen (förslag), Klart när, Krav, Startprompt, Syfte, Öppet
 
 ### Community 387 - "My Pages: BankID signing, sortimentsroller/Littera, Littera session"
-Cohesion: 0.25
-Nodes (7): Littera bar (2026-12-13), Littera card on startsida.html (2026-12-16), Littera in the header (2026-12-18, all pages with the header), Littera picker: search, last used, started cart (2026-12-13), My Pages: BankID signing, sortimentsroller/Littera, Littera session, Notiscenter (2026-12-15, startsida-koncept.html), Startsida från koncept (2026-12-16)
+Cohesion: 0.20
+Nodes (9): Littera bar (2026-12-13), Littera card on startsida.html (2026-12-16), Littera in the header (2026-12-18, all pages with the header), Littera picker: search, last used, started cart (2026-12-13), My Pages: BankID signing, sortimentsroller/Littera, Littera session, Notiscenter (2026-12-15, startsida-koncept.html), Order drawer (startsida-koncept, 2026-12-20), Order page (orders.html, 2026-12-20) (+1 more)
 
 ## Knowledge Gaps
-- **2290 isolated node(s):** `ARROW`, `G`, `PAGE`, `BTN`, `SNAP` (+2285 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 2783 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **2292 isolated node(s):** `ARROW`, `G`, `PAGE`, `BTN`, `SNAP` (+2287 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 2787 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **29 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
@@ -1901,15 +1896,15 @@ _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `CLAUDE.md (project design guidelines)` connect `CLAUDE.md (project design guidelines)` to `Persona 2 – Lars, senior snickare och arbetsledare (kundtyp *Effektivitet och säkerhet*)`, `eco-button skill`, `eco-doc-page skill (docs page structure)`, `eco-card-animation/SKILL.md`, `Tabs (ECO Design System)`, `Table (ECO Design System) — first version`, `eco-pill-segment-control skill`?**
   _High betweenness centrality (0.002) - this node is a cross-community bridge._
+- **Why does `eco-doc-page skill (docs page structure)` connect `eco-doc-page skill (docs page structure)` to `Component pages: template and three-page split`, `Foundation pages`, `Building blocks, spacing and cards`, `eco-add-component skill`, `Header art`, `CLAUDE.md (project design guidelines)`, `Component families: what is specific to each`, `storyblok-widgets.md`, `eco-card-animation/SKILL.md`, `Tabs (ECO Design System)`, `Table (ECO Design System) — first version`, `Docs shell: navigation, hub, footer, frame`?**
+  _High betweenness centrality (0.002) - this node is a cross-community bridge._
 - **Why does `ECO Design System` connect `Persona 2 – Lars, senior snickare och arbetsledare (kundtyp *Effektivitet och säkerhet*)` to `CLAUDE.md (project design guidelines)`?**
   _High betweenness centrality (0.001) - this node is a cross-community bridge._
-- **Why does `List Item (ECO Design System)` connect `List Item (ECO Design System)` to `CLAUDE.md (project design guidelines)`?**
-  _High betweenness centrality (0.001) - this node is a cross-community bridge._
 - **What connects `ARROW`, `G`, `PAGE` to the rest of the system?**
-  _2290 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _2292 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `on-site-delivery-sammanfattning.md` be split into smaller, more focused modules?**
   _Cohesion score 0.046511627906976744 - nodes in this community are weakly interconnected._
 - **Should `gen_ah_group_card_widget.py` be split into smaller, more focused modules?**
   _Cohesion score 0.10256410256410256 - nodes in this community are weakly interconnected._
 - **Should `pageNav` be split into smaller, more focused modules?**
-  _Cohesion score 0.10752688172043011 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.06262626262626263 - nodes in this community are weakly interconnected._

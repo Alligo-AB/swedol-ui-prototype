@@ -142,3 +142,14 @@ Chosen design (the icon and avatar-left variants were deleted). Account button: 
 **Gap between the page-end blocks (2026-12-20, user):** 16px at xs, 24px from sm (was 48; tried 24 / 32 / 40 first).
 
 **Store buttons both Secondary (2026-12-20, Figma `2926:97880` update):** "Besök butikssidan" was Primary.
+
+## Order drawer (startsida-koncept, 2026-12-20)
+
+Click on a row in "Senaste order" opens an order drawer (`openOrder`, chrome `.drawer-*`, footer button "Kopiera till varukorgen"). Details are mock, derived from the row; lines add up to the row sum excl. VAT. Progress steps (`.od-steps`) have no ECO component yet: flagged, not a snowflake until the user confirms.
+Motion on open (user picked 2026-12-20): step line and dots fill in order, rows/sums/boxes stagger in, copy button shows a check for 700ms before the mini cart takes over. Off under reduced motion.
+The row of the open order stays marked (surface-05 + 2px left edge) until the drawer closes.
+
+## Order page (orders.html, 2026-12-20)
+
+`mypages/orders.html` = page frame from `mypages-template.html`, laid out like Users: four stat cards, status tabs, channel chips + search, `.table` (rows become cards below 769px), pagination (10 per page). Mock orders, drawer markup and copy-to-cart live in `mypages/partials/orders.js` + `order-drawer.css`, shared with `startsida-koncept.html` (which shows the first 6). Entry points: "Visa alla order", the "Se dina beställningar" tile, the Ordervy tab and the account drawer row.
+Channel filter = Button group (not chips): one choice, 40px at every width to match the search field (local override below 769px, button group is 32px there).

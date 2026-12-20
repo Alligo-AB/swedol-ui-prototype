@@ -408,159 +408,18 @@
     /* ══════════════════════════════════════════════════════════
        ACCOUNT NAV (white bar with tabs)
     ══════════════════════════════════════════════════════════ */
-    .account-nav {
-      background: var(--white);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 24px var(--px-full);
-      border-bottom: 1px solid var(--color-border-primary);
-    }
 
-    .account-nav__profile {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .avatar--lg {
-      width: 40px;
-      height: 40px;
-      border-radius: 100px;
-      border: 1px solid var(--grey-90);
-      background: var(--grey-20);
-      overflow: hidden;
-      flex-shrink: 0;
-      box-shadow: var(--elevation-b-40);
-    }
-    .avatar--lg img { width: 100%; height: 100%; object-fit: cover; }
 
-    .account-nav__name {
-      font-size: 16px;
-      font-weight: 600;
-      line-height: 24px;
-      color: var(--black);
-      display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 4px;
-      padding-right: 8px;
-    }
-    .account-nav__name-role {
-      font-weight: 400; white-space: nowrap;
-    }
-    .account-nav__sub {
-      font-size: 16px;
-      font-weight: 400;
-      line-height: 22px;
-      color: var(--text-secondary);
-      letter-spacing: 0.32px;
-    }
 
-    .tab-bar-wrap {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex: 1;
-      min-width: 0;
-      height: 48px;
-      padding: 0 32px;
-      box-sizing: border-box;
-    }
     /* Account-nav tabs: the shared tabs component (/components/css/tabs.css, skill eco-tabs, Primary / Large). Page-local layout only. */
-    .account-nav .tab-bar {
-      flex: 1; min-width: 0; justify-content: flex-start;   /* centred by the auto margins below: justify-content:center would clip both ends of an overflowing bar where scrolling cannot reach them */
-      border-bottom: 0;                          /* the account nav has its own divider */
-      --tab-line-active: var(--brand);           /* My Pages: brand coloured active line (Swedol / Tools set --brand) */
-      align-self: flex-start; margin-top: 11px;  /* the label (not label + line) is centred in the 48px row, level with the more button */
-    }
-    .account-nav .tab-bar > .tab:first-child { margin-left: auto; }
-    .account-nav .tab-bar > .tab:last-child { margin-right: auto; }
 
-    .account-nav__right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
 
     /* Tab overflow more-button */
-    .tab-more {
-      display: none;
-      align-items: center;
-      flex-shrink: 0;
-      height: 48px;
-      margin-left: 24px;
-    }
-    .tab-more--visible { display: flex; }
-    .tab-more__btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      height: 32px;
-      width: 32px;
-      padding: 6px;
-      background: transparent;
-      border: none;
-      cursor: pointer;
-      color: var(--color-text-primary);
-      font-family: 'Breuer Condensed', Arial, sans-serif;
-      font-weight: 600;
-      text-transform: uppercase;
-      white-space: nowrap;
-    }
-    .tab-more__btn:hover { background: var(--color-surface-opacity-black-05); }
     /* focus-visible hanteras globalt på button-elementet */
 
     /* Dropdown menu */
-    .tab-more__menu {
-      position: fixed;
-      background: var(--color-surface-raised-primary);
-      box-shadow: 0px 4px 8px 0px rgba(0,0,0,0.10), 0px 0px 1px 0px rgba(0,0,0,0.05);
-      width: 152px;
-      z-index: 500;
-    }
-    .tab-more__menu[hidden] { display: none; }
-    .tab-more__menu-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      height: 40px;
-      padding: 0 16px;
-      font-family: 'Breuer Condensed', Arial, sans-serif;
-      font-size: 14px;
-      font-weight: 600;
-      line-height: 20px;
-      letter-spacing: 0.36px;
-      font-feature-settings: 'ss02' 1, 'ss03' 1, 'ss06' 1;
-      color: var(--color-text-primary);
-      cursor: pointer;
-      white-space: nowrap;
-      text-transform: uppercase;
-      text-decoration: none;
-      border-bottom: 1px solid var(--color-border-secondary);
-    }
-    .tab-more__menu-item:last-child { border-bottom: none; }
-    .tab-more__menu-item:hover { background: var(--color-surface-02); }
-    .tab-more__menu-item__check {
-      font-family: 'Material Symbols Outlined';
-      font-size: 20px;
-      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20;
-      color: var(--color-text-primary);
-      flex-shrink: 0;
-      line-height: 1;
-    }
 
-    .company-logo {
-      width: 80px;
-      height: 48px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
 
-    .divider-v {
-      width: 1px;
-      height: 24px;
-      background: var(--grey-15);
-    }
 
     /* ══════════════════════════════════════════════════════════
        MAIN CONTENT
@@ -743,7 +602,6 @@
       background: var(--color-accent-light);
     }
     .users-table tbody tr td:first-child       { background: var(--color-background-primary); }
-    .users-table tbody tr:nth-child(even) td:first-child { background: var(--surface-secondary); }
 
     /* Webb — sista synliga kolumn, padding-right = overlay (96px) */
     .users-table th[data-col="webb"],
@@ -826,7 +684,6 @@
     }
 
     .users-table tbody tr { background: var(--color-background-primary); }
-    .users-table tbody tr:nth-child(even) { background: var(--surface-secondary); }
 
     .users-table td {
       padding: 0 16px;
@@ -885,9 +742,6 @@
     .row-action-wrap:hover .row-action-overlay {
       opacity: 1;
       pointer-events: auto;
-    }
-    .users-table tbody tr:nth-child(even) .row-action-overlay {
-      background: var(--surface-secondary); /* #f6f6f6 */
     }
 
     /* ── Mobile / Tablet User Cards (xs + sm, max-width: 768px) ─── */
@@ -1763,12 +1617,6 @@
 
 
 
-    .account-nav { padding-top: 16px; padding-bottom: 16px; }
-    .tab-bar-wrap { display: none; }
-    .avatar--lg { width: 24px; height: 24px; }
-    .account-nav__profile { gap: 8px; }
-    .account-nav__name { line-height: 22px; }
-    .account-nav__sub { font-size: 14px; letter-spacing: 0.4px; }
 
 
     .filter-bar { flex-direction: column; align-items: flex-start; gap: 12px; }
@@ -1919,12 +1767,6 @@
   
   
 
-      .account-nav { padding-top: 24px; padding-bottom: 24px; }
-      .tab-bar-wrap { display: flex; }
-      .avatar--lg { width: 40px; height: 40px; }
-      .account-nav__profile { gap: 12px; }
-      .account-nav__name { line-height: 24px; }
-      .account-nav__sub { font-size: 16px; letter-spacing: 0.32px; }
   
 
       .filter-bar { flex-direction: row; align-items: center; gap: 0; }
@@ -2266,6 +2108,8 @@
     .drawer-intro { text-align: left; }
 
   </style>
+  <link rel="stylesheet" href="/components/css/account-nav.css">
+  <link rel="stylesheet" href="/components/css/users-table.css">
 </head>
 <body>
 
@@ -2304,7 +2148,7 @@
         <a class="tab" href="#"><span class="tab__label">Mina Favoriter</span></a>
         <a class="tab" href="/mypages/addressbook.html" aria-current="page"><span class="tab__label">Adressbok</span></a>
         <a class="tab" href="/mypages/users.html"><span class="tab__label">Användare</span></a>
-        <a class="tab" href="#"><span class="tab__label">Ordervy</span></a>
+        <a class="tab" href="/mypages/orders.html"><span class="tab__label">Ordervy</span></a>
         <a class="tab" href="#"><span class="tab__label">Min Profil</span></a>
         <a class="tab" href="#"><span class="tab__label">Fakturor</span></a>
         <a class="tab" href="#"><span class="tab__label">Attestera</span></a>
