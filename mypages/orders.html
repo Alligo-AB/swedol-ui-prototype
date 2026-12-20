@@ -2077,12 +2077,21 @@
     .ord-tabs .tab__count { background: var(--color-surface-100); }
     .ord-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: var(--dimension-spacing-space-12) var(--dimension-spacing-space-24); margin-bottom: var(--dimension-spacing-space-16); }
     .ord-tools .btn-group { align-self: center; }
+    @media (min-width: 769px) { .ord-tools .btn-group { margin-left: auto; } } /* channel filter at the far right of the toolbar */
     .ord-tools .btn-group button { height: 40px; gap: var(--dimension-spacing-space-8); } /* same height as the search field, also below 769px (button group is 32px there) */
     .ord-tools .btn-group .ms { font-size: 20px; }
     .ord-tools .search-input { width: min(384px, 100%); }
+    /* below 769px (Figma My Account 56:140375): search, channel group, then the status tabs right above the list, inside the content margins */
+    @media (max-width: 768px) {
+      .ord-tools { margin-bottom: var(--dimension-spacing-space-32); }
+      /* tab row runs to the screen edges and swipes when tabs do not fit; first tab stays on the content line */
+      .ord-tabs { margin-bottom: var(--dimension-spacing-space-16); margin-inline: calc(-1 * var(--dimension-spacing-space-16)); padding-inline: var(--dimension-spacing-space-16); }
+    }
+    @media (min-width: 640px) and (max-width: 768px) { .ord-tabs { margin-inline: calc(-1 * var(--dimension-spacing-space-32)); padding-inline: var(--dimension-spacing-space-32); } }
     .table-wrap { overflow-y: hidden; } /* rows slide in 8px (od-in): without this the wrap shows a vertical scrollbar during the animation */
     .ord-table td, .ord-table th { white-space: nowrap; }
     .ord-table .num { text-align: right; }
+    @media (min-width: 769px) { .table.ord-table tbody td.c-copy { text-align: right; } } /* copy button on the right padding line */
     .ord-ch { display: inline-flex; align-items: center; gap: var(--dimension-spacing-space-8); }
     .ord-ch .ms { font-size: 20px; }
     /* Same cell type and size as the Users table (users.html) */
@@ -2104,6 +2113,24 @@
       .ord-table tbody tr.is-copied td { animation: ord-copied 1.6s var(--ease-standard); }
     }
     @keyframes ord-copied { 0%, 40% { background: var(--color-surface-success-weak); } }
+    /* Horizontal overflow, same design as the Users table: sticky first and copy column, shadow on the side with hidden content, drag to scroll */
+    @media (min-width: 769px) {
+      .ord-table tbody tr { background: var(--color-background-primary); }
+      .table.ord-table tr > :is(th, td):is(:first-child, :last-child) { position: sticky; z-index: 1; }
+      .table.ord-table tr > :is(th, td):first-child { left: 0; }
+      .table.ord-table tr > :is(th, td):last-child { right: 0; z-index: 2; }
+      .table.ord-table tbody td:is(:first-child, :last-child) { background: inherit; }
+      .table.ord-table thead th:is(:first-child, :last-child) { background: var(--color-accent-light); }
+      .table.ord-table tbody tr.is-open > td:first-child { box-shadow: inset 2px 0 0 var(--color-border-selected); }
+      .table.ord-table tr > :is(th, td):is(:first-child, :last-child)::after { content: ''; position: absolute; top: 0; bottom: 0; width: 12px; pointer-events: none; opacity: 0; transition: opacity var(--duration-fast-3) var(--ease-standard); }
+      .table.ord-table tr > :is(th, td):first-child::after { right: -12px; background: linear-gradient(to right, rgba(0,0,0,0.10), rgba(0,0,0,0.05) 40%, transparent); } /* shadow values as in users.html */
+      .table.ord-table tr > :is(th, td):last-child::after { left: -12px; background: linear-gradient(to left, rgba(0,0,0,0.10), rgba(0,0,0,0.05) 40%, transparent); }
+      .table-wrap.has-left-overflow .ord-table tr > :is(th, td):first-child::after, .table-wrap.has-right-overflow .ord-table tr > :is(th, td):last-child::after { opacity: 1; }
+      .table-wrap.has-overflow { cursor: grab; }
+      .table-wrap.has-overflow .ord-table tbody tr { cursor: inherit; }
+      .table-wrap.is-grabbing, .table-wrap.is-grabbing * { cursor: grabbing !important; user-select: none; }
+    }
+    .account-stats .stat-card--dark #k1 { color: var(--color-accent-default); } /* Öppna order */
     .ord-empty { margin: 0; padding: var(--dimension-spacing-space-40) var(--dimension-spacing-space-16); text-align: center; color: var(--color-text-secondary); }
     @media (max-width: 768px) {
       .ord-table, .ord-table tbody { display: block; }
@@ -2201,7 +2228,7 @@
 
     <div class="ord-tools">
       <div class="search-input"><span class="ms" aria-hidden="true">search</span><input type="search" id="ord-q" placeholder="Order, beställare eller referens" aria-label="Sök order"></div>
-      <div class="btn-group" role="group" aria-label="Kanal" id="ord-ch"><button type="button" aria-pressed="true" data-ch="">Alla kanaler</button><button type="button" aria-pressed="false" data-ch="Webb"><span class="ms" aria-hidden="true">language</span>Webb</button><button type="button" aria-pressed="false" data-ch="Butik"><span class="ms" aria-hidden="true">store</span>Butik</button></div>
+      <div class="btn-group" role="group" aria-label="Kanal" id="ord-ch"><button type="button" aria-pressed="true" data-ch="">Alla kanaler</button><button type="button" aria-pressed="false" data-ch="Webb"><span class="ms" aria-hidden="true">package_2</span>Webb</button><button type="button" aria-pressed="false" data-ch="Butik"><span class="ms" aria-hidden="true">store</span>Butik</button></div>
     </div>
 
     <div class="tab-bar tab-bar--secondary tab-bar--sm ord-tabs" role="tablist" aria-label="Orderstatus" id="ord-tabs"><button type="button" class="tab tab--active" role="tab" aria-selected="true" data-st=""><span class="tab__label">Alla<span class="tab__count"></span></span></button><button type="button" class="tab" role="tab" aria-selected="false" data-st="Mottagen"><span class="tab__label">Mottagen<span class="tab__count"></span></span></button><button type="button" class="tab" role="tab" aria-selected="false" data-st="Behandlas"><span class="tab__label">Behandlas<span class="tab__count"></span></span></button><button type="button" class="tab" role="tab" aria-selected="false" data-st="Plockad"><span class="tab__label">Plockad<span class="tab__count"></span></span></button><button type="button" class="tab" role="tab" aria-selected="false" data-st="Skickad"><span class="tab__label">Skickad<span class="tab__count"></span></span></button><button type="button" class="tab" role="tab" aria-selected="false" data-st="Levererad"><span class="tab__label">Levererad<span class="tab__count"></span></span></button></div>
@@ -2266,8 +2293,8 @@
         $('ord-rows').innerHTML = vis.map(function (o) {
           return '<tr data-no="' + o.no + '"><td class="c-no"><button type="button" class="ord-no">Order ' + o.no + '</button></td>' +
             '<td class="c-who"><span class="ord-who"><span class="ord-avatar" aria-hidden="true">' + o.who.replace(/(\S)\S* ?/g, '$1') + '</span><span>' + o.who + '<small>' + O.esc(o.ref) + '</small></span></span></td>' +
-            '<td class="col-hide">' + o.date + '</td><td class="col-hide"><span class="ord-ch"><span class="ms" aria-hidden="true">' + (o.ch === 'Butik' ? 'store' : 'language') + '</span>' + o.ch + '</span></td><td class="col-hide num">' + O.count(o) + '</td><td class="c-sum num">' + o.sum + '</td>' +
-            '<td class="c-st"><span class="badge-basic badge-basic--small badge-basic--weak badge-basic--' + o.st[1] + '">' + o.st[0] + '</span></td>' +
+            '<td class="col-hide">' + o.date + '</td><td class="col-hide"><span class="ord-ch"><span class="ms" aria-hidden="true">' + (o.ch === 'Butik' ? 'store' : 'package_2') + '</span>' + o.ch + '</span></td><td class="col-hide num">' + O.count(o) + '</td><td class="c-sum num">' + o.sum + '</td>' +
+            '<td class="c-st"><span class="badge-basic badge-basic--weak badge-basic--' + o.st[1] + '">' + o.st[0] + '</span></td>' +
             '<td class="c-copy"><button type="button" class="btn btn--blank btn--xs btn--icon dash-order__copy" data-tooltip="Kopiera order till varukorgen" aria-label="Kopiera order ' + o.no + ' till varukorgen"><span class="btn__icon dash-copy__ic" aria-hidden="true"><span>content_copy</span><span>check</span></span></button></td></tr>';
         }).join('');
         $('ord-none').hidden = !!list.length;
@@ -2285,6 +2312,30 @@
         [].forEach.call($('ord-tabs').querySelectorAll('.tab'), function (t) { t.classList.toggle('tab--active', t === tab); t.setAttribute('aria-selected', t === tab); });
         status = tab.dataset.st; shown = 10; render(true);
       });
+      // Overflow state + drag to scroll (as on users.html)
+      var wrap = document.querySelector('.table-wrap'), drag = null, moved = false;
+      function edges() {
+        var max = wrap.scrollWidth - wrap.clientWidth;
+        wrap.classList.toggle('has-overflow', max > 0);
+        wrap.classList.toggle('has-left-overflow', wrap.scrollLeft > 0);
+        wrap.classList.toggle('has-right-overflow', wrap.scrollLeft < max - 1);
+      }
+      wrap.addEventListener('scroll', edges, { passive: true });
+      function toEnd() { wrap.scrollLeft = wrap.scrollWidth; edges(); } // as on users.html: start at the right end, hidden content to the left
+      new ResizeObserver(toEnd).observe(wrap);
+      new ResizeObserver(toEnd).observe(wrap.querySelector('table'));
+      wrap.addEventListener('mousedown', function (e) {
+        moved = false;
+        if (!wrap.classList.contains('has-overflow') || e.target.closest('button, a')) return;
+        drag = { x: e.pageX, left: wrap.scrollLeft };
+      });
+      document.addEventListener('mousemove', function (e) {
+        if (!drag || Math.abs(e.pageX - drag.x) < 4 && !moved) return;
+        moved = true; wrap.classList.add('is-grabbing'); wrap.scrollLeft = drag.left - (e.pageX - drag.x);
+      });
+      document.addEventListener('mouseup', function () { drag = null; wrap.classList.remove('is-grabbing'); });
+      wrap.addEventListener('click', function (e) { if (moved) { e.stopPropagation(); moved = false; } }, true); // a drag must not open the order
+
       $('ord-ch').addEventListener('click', function (e) {
         var c = e.target.closest('button'); if (!c) return;
         channel = c.dataset.ch; shown = 10;

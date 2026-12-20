@@ -152,4 +152,5 @@ The row of the open order stays marked (surface-05 + 2px left edge) until the dr
 ## Order page (orders.html, 2026-12-20)
 
 `mypages/orders.html` = page frame from `mypages-template.html`, laid out like Users: four stat cards, status tabs, channel chips + search, `.table` (rows become cards below 769px), pagination (10 per page). Mock orders, drawer markup and copy-to-cart live in `mypages/partials/orders.js` + `order-drawer.css`, shared with `startsida-koncept.html` (which shows the first 6). Entry points: "Visa alla order", the "Se dina beställningar" tile, the Ordervy tab and the account drawer row.
-Channel filter = Button group (not chips): one choice, 40px at every width to match the search field (local override below 769px, button group is 32px there).
+Channel filter = Button group (not chips): one choice, 40px at every width to match the search field (local override below 769px, button group is 32px there). Below 769px (Figma My Account 56:140375): search, channel group (all three visible), then status tabs, full viewport width, swipe when they do not fit.
+Table overflow (md): same design as users.html (sticky first + copy column, edge shadows, drag to scroll); starts scrolled to the right end, hidden content to the left (as users.html).

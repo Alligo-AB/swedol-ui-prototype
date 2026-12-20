@@ -63,7 +63,7 @@
     var who = [['Mottagen', o.who + (shop ? ' · butik Borås' : ' · webbshop'), 0], ['Behandlas', 'Swedol kundservice', 0], ['Plockad', shop ? 'Butik Borås' : 'Centrallager Örebro', 1], ['Skickad', shop ? 'Klar för upphämtning' : 'Kolli 1 av 1 · spårningsnr 00573' + o.no, 1], ['Levererad', shop ? 'Hämtad i butik' : 'Kvitterad av mottagaren', 3]];
     var log = who.slice(0, at + 1).reverse().map(function (w) { return '<li>' + w[0] + '<small>' + dayAdd(o.date, w[2]) + ' · ' + w[1] + '</small></li>'; }).join('');
     function box(t, d) { return '<div><dt>' + t + '</dt><dd>' + d.join('<br>') + '</dd></div>'; }
-    return '<p class="od-meta"><span class="badge-basic badge-basic--small badge-basic--weak badge-basic--' + o.st[1] + '">' + o.st[0] + '</span><span>Lagd ' + o.date + '</span><span class="od-ch"><span class="ms" aria-hidden="true">' + (shop ? 'store' : 'language') + '</span>' + (shop ? 'Butiksköp' : 'Webborder') + '</span></p>' +
+    return '<p class="od-meta"><span class="badge-basic badge-basic--small badge-basic--weak badge-basic--' + o.st[1] + '">' + o.st[0] + '</span><span>Lagd ' + o.date + '</span><span class="od-ch"><span class="ms" aria-hidden="true">' + (shop ? 'store' : 'package_2') + '</span>' + (shop ? 'Butiksköp' : 'Webborder') + '</span></p>' +
       '<ol class="od-steps">' + steps + '</ol>' +
       '<section><h3 class="od-h">Artiklar</h3><ul class="od-list">' + rows + '</ul>' +
       '<dl class="od-sum"><div><dt>Summa exkl. moms</dt><dd>' + kr(sum) + '</dd></div><div><dt>Frakt</dt><dd>0 kr</dd></div><div><dt>Moms 25 %</dt><dd>' + kr(Math.round(sum * .25)) + '</dd></div><div><dt>Totalt inkl. moms</dt><dd>' + kr(sum + Math.round(sum * .25)) + '</dd></div></dl></section>' +
