@@ -2141,6 +2141,10 @@
     .ms.dash-ctx__icon { flex: none; width: 40px; font-size: 40px; font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 40; color: var(--color-icon-primary); }
     .dash-ctx__label { margin-bottom: var(--dimension-spacing-space-4); font-size: 12px; line-height: 12px; letter-spacing: 0.48px; font-weight: 600; text-transform: uppercase; }
     #ctx-change { width: 100%; justify-content: center; }
+    /* xs: as startsida-koncept.html. Icon and Blank Small button share the top row, text below */
+    @media (max-width: 639px) { .dash-ctx { position: relative; } .dash-ctx > .dash-ctx__head { flex-direction: column; align-items: flex-start; gap: var(--dimension-spacing-space-12); } #ctx-change { position: absolute; top: calc(var(--dimension-spacing-space-16) + var(--dimension-spacing-space-4)); right: var(--dimension-spacing-space-16); width: auto; --btn-line: transparent; } }
+    /* sm (640-768): Blank look, card top right corner at card padding */
+    @media (min-width: 640px) and (max-width: 768px) { .dash-ctx { position: relative; } #ctx-change { position: absolute; top: var(--dimension-spacing-space-16); right: var(--dimension-spacing-space-16); width: auto; --btn-line: transparent; } .dash-ctx__head { padding-right: 160px; } }
     .dash-ctx__facts { flex-basis: 100%; display: grid; gap: var(--dimension-spacing-space-8); margin: 0; }
     .dash-ctx__facts > div { position: relative; display: flex; flex-direction: column; gap: var(--dimension-spacing-space-2); padding: var(--dimension-spacing-space-12) var(--dimension-spacing-space-12) var(--dimension-spacing-space-12) calc(var(--dimension-spacing-space-12) * 2 + 20px); background: var(--color-surface-02); }
     .dash-ctx__facts .ms { position: absolute; top: var(--dimension-spacing-space-12); left: var(--dimension-spacing-space-12); font-size: 20px; font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20; color: var(--color-icon-primary); }
@@ -2149,7 +2153,7 @@
     @media (min-width: 769px) {
       .dash-ctx__head { flex: 1 1 0; gap: var(--dimension-spacing-space-16); }
       .ms.dash-ctx__icon { width: 48px; font-size: 48px; font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 48; }
-      #ctx-change { width: auto; --btn-line: transparent; }
+      #ctx-change { width: auto; align-self: flex-start; --btn-line: transparent; }
       .dash-ctx__label { font-size: 14px; line-height: 14px; letter-spacing: 0.56px; }
       .dash-ctx__facts { display: flex; flex-wrap: wrap; }
       .dash-ctx__facts > div { flex: 1 1 220px; }
