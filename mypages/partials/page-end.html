@@ -1,7 +1,7 @@
 <!-- ═══════════════════════════════════════════════════════════
      GLOBAL PARTIAL — Page end (Besök din hembutik + Hur man kontaktar oss)
      Enda källan: markup + contact-CSS för sidans sista section (.page-end,
-     en section, vit bakgrund över hela bredden, designsystemets section-padding).
+     en section på sidans main-bakgrund, vita kort, designsystemets section-padding).
      Laddas in av varje My Pages-sida (synkron XHR, efter </div> som stänger .page,
      före footern). Redigera ENDAST här (och i components/css/fav-store.css).
 ═══════════════════════════════════════════════════════════ -->
@@ -14,27 +14,25 @@
 </script>
 <style>
     .contact-card {
-      background: var(--color-surface-raised-secondary);
+      background: var(--color-surface-raised-primary);
       display: flex;
       box-shadow: var(--elevation-b-20);
     }
 
     .contact-info {
       flex: 1;
-      padding: 32px 24px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      gap: 16px;
+      gap: var(--dimension-spacing-space-24);
     }
     .contact-info__header {
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 8px;
-      padding: 0 8px 16px;
       width: 100%;
     }
     .contact-info__title {
@@ -76,7 +74,6 @@
 
     .avatars-group {
       display: flex;
-      padding-top: 16px;
     }
     .avatars-group .avatar--lg {
       width: 48px;
@@ -100,21 +97,31 @@
 
     .collapsibles {
       flex: 1;
-      padding: 32px;
       display: flex;
       flex-direction: column;
       gap: 0;
     }
-    /* xs + sm (below 769px) */
+    /* Online dot on the chat icon (Figma 2157:24283): 6px below 769px, 8px from it */
+    .contact-link__icon { position: relative; display: inline-flex; }
+    .contact-link__icon .badge-dot { position: absolute; top: 0; right: -1px; }
+    @media (min-width: 769px) {
+      .contact-link__icon .badge-dot { width: 8px; height: 8px; }
+    }
+
+    /* Padding per Figma 2157:24283. xs */
     .contact-card { flex-direction: column; }
-    .contact-info { padding-top: 24px; padding-bottom: 24px; }
+    .contact-info { padding: var(--dimension-spacing-space-16); }
     .contact-divider { display: none; }
-    .collapsibles { padding-top: 0; padding-left: 24px; padding-right: 24px; padding-bottom: 24px; }
+    .collapsibles { padding: 0 var(--dimension-spacing-space-16) var(--dimension-spacing-space-16); }
+    @media (min-width: 640px) {
+      .contact-info { padding-bottom: var(--dimension-spacing-space-24); }
+    }
     @media (min-width: 769px) {
       .contact-card { flex-direction: row; }
-      .contact-info { padding: 32px 24px; }
+      .contact-info { padding: var(--dimension-spacing-space-24); }
+      .contact-info__header { padding: 0 var(--dimension-spacing-space-8); }
       .contact-divider { display: block; }
-      .collapsibles { padding: 32px; }
+      .collapsibles { padding: var(--dimension-spacing-space-24); }
     }
 </style>
 
@@ -155,8 +162,8 @@
             </div>
           </div>
           <div class="fav-store__card-actions">
-            <button type="button" class="btn btn--primary btn--md"><span class="btn__label">Besök butikssidan</span></button>
-            <button type="button" class="btn btn--secondary btn--md"><span class="btn__icon" aria-hidden="true">directions</span><span class="btn__label">Få vägbeskrivning</span></button>
+            <button type="button" class="btn btn--primary btn--sm"><span class="btn__label">Besök butikssidan</span></button>
+            <button type="button" class="btn btn--secondary btn--sm"><span class="btn__icon" aria-hidden="true">directions</span><span class="btn__label">Få vägbeskrivning</span></button>
           </div>
         </div>
       </div>
@@ -174,7 +181,7 @@
 
         <div class="contact-links">
           <span class="contact-link">
-            <span class="ms">chat</span>
+            <span class="contact-link__icon"><span class="ms">chat</span><span class="badge-dot badge-dot--sm badge-dot--success" aria-hidden="true"></span></span>
             Chatta
           </span>
           <div class="contact-divider-v"></div>

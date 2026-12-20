@@ -126,3 +126,17 @@ Chosen design (the icon and avatar-left variants were deleted). Account button: 
 - **2026-12-20:** `startsida.html`, 640-768px: Blank "Byt littera" in the card top right corner, 16px top and right (card padding).
 - **2026-12-20:** `startsida.html`, below 640px: card built as `startsida-koncept.html` (Blank XSmall button in the top right corner, top 20px, right 16px; label, name and sub below at full width).
 - **2026-12-20:** below 640px the button is Blank Small (not XSmall as in the concept).
+
+**"Besök din hembutik" one container (2026-12-20, Figma UI MA Components `2926:97880`):** image and opening hours sit in one container (`.fav-store__body`, padding 24 (Figma update, was 32), gap 24, info column 356, `elevation-b-20`); the image no longer bleeds and the info column has no own card. Figma fill is white; kept `surface-raised-secondary` (user) because the page is white. Applies to md–xl only (user); xs/sm unchanged (full-width image, own card below). Header and buttons unchanged. Measured at 375, 700, 769, 1280.
+
+**Contact section padding (2026-12-20, Figma `2157:24283`):** md+ both columns 24; sm info 16/16/24; xs info 16; below 769px collapsibles 0/16/16; header, links and avatars 24 apart (header side padding 8 only md+). CSS in `page-end.html`. Then (user): heading is "Hur man kontaktar oss" at every width (user, although Figma xs/sm says "Kontakta oss"); green `.badge-dot` on the Chatta icon (6px, 8px md+). Type sizes unchanged.
+
+**Store buttons (2026-12-20, user + Figma):** ECO Small, `.btn--sm` (32px below 769px, 40px from it); was `btn--md`.
+
+**Page end background (2026-12-20, user):** `.page-end` has no background of its own (page main background, grey on My Pages); store container, xs/sm store card and contact card are `surface-raised-primary` (white). Replaces the earlier white section with grey cards.
+
+**Page end divider (2026-12-20, user):** full-viewport-width `hr.divider` (trial, user) before `.page-end` marks the section boundary now that the section has no background.
+
+**Trial (2026-12-20, user):** the page-end divider is removed again and `.page-end` has top padding 0 (was 32/48/56/72); the space above is the page content's bottom padding.
+
+**Gap between the page-end blocks (2026-12-20, user):** 16px at xs, 24px from sm (was 48; tried 24 / 32 / 40 first).

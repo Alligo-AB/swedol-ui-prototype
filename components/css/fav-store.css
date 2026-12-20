@@ -1,5 +1,5 @@
 /* ECO page block: "Besök din hembutik" (favourite store: headline, text, image, opening hours card). Link it, do not copy it: <link rel="stylesheet" href="/components/css/fav-store.css">
-   Needs --px-page from the page, and button.css + badge.css (ECO buttons, success dot). Below 769px stacked; from 769px the image sits beside a 380px card.
+   Needs --px-page from the page, and button.css + badge.css (ECO buttons, success dot). Below 769px stacked; from 769px the image sits beside a 356px info column, both inside one container.
    Spacing above and below comes from the .page-end section padding below (eco-section). Not from Figma. Only existing tokens are used. */
 .fav-store-section {
   padding: 0 var(--px-page);
@@ -41,14 +41,10 @@
   display: block;
 }
 .fav-store__card {
-  width: 380px;
   flex-shrink: 0;
-  background: var(--color-surface-raised-secondary);
-  padding: 32px;
   display: flex;
   flex-direction: column;
   gap: 24px;
-  box-shadow: var(--shadow-elevation-b-20);
 }
 .fav-store__card-info { display: flex; flex-direction: column; }
 .fav-store__card-title {
@@ -95,29 +91,27 @@
 .fav-store__hours-day { width: 80px; color: var(--color-text-secondary); font-weight: 400; flex-shrink: 0; }
 .fav-store__hours-time { color: var(--color-text-primary); font-weight: 400; white-space: nowrap; }
 .fav-store__card-actions { display: flex; flex-direction: column; gap: 8px; }
-.fav-store__card-actions .btn { width: 100%; }   /* ECO buttons (btn--md), full width in the card */
+.fav-store__card-actions .btn { width: 100%; }   /* ECO buttons (btn--sm), full width in the card */
 
-@media (max-width: 768px) {
+@media (max-width: 768px) {   /* xs + sm: image full width, info card below */
   .fav-store__body { flex-direction: column; }
   .fav-store__image { min-height: 240px; }
-  .fav-store__card { width: 100%; padding: 24px; }
+  .fav-store__card { width: 100%; padding: var(--dimension-spacing-space-24); background: var(--color-surface-raised-primary); box-shadow: var(--shadow-elevation-b-20); }
   .fav-store__desc { max-width: 100%; }
 }
-@media (min-width: 769px) {
-  .fav-store__body { flex-direction: row; }
-  .fav-store__image { min-height: 0; }
-  .fav-store__card { width: 380px; padding: 32px; }
-  .fav-store__desc { max-width: calc(100% - 380px - 24px); }
+@media (min-width: 769px) {   /* md to xl (Figma 2926:97880): one container around image + info. White on the page's grey main background, as Figma. */
+  .fav-store__body { gap: var(--dimension-spacing-space-24); padding: var(--dimension-spacing-space-24); background: var(--color-surface-raised-primary); box-shadow: var(--shadow-elevation-b-20); }
+  .fav-store__card { width: 356px; }   /* Figma: 380px column incl. the 24px gap to the image */
 }
 
-/* .page-end: ONE section holding the favourite store block and the contact section (2026-12-11). Full-width white background, content keeps the 1280px page width via the side padding.
-   Section padding (eco-section, other sections): top 32 / 48 / 56 / 72, bottom 40 / 48 / 64 / 80. 48px (space-48) between the two blocks, no divider. Lives here so pages that link this file follow the template. */
+/* .page-end: ONE section holding the favourite store block and the contact section (2026-12-11). No own background: the page's main background shows (2026-12-20); content keeps the 1280px page width via the side padding.
+   Section padding: top 0 (trial 2026-12-20; was 32 / 48 / 56 / 72), bottom 40 / 48 / 64 / 80. 16px (xs) / 24px (sm and up) between the two blocks, no divider. Lives here so pages that link this file follow the template. */
 .page-end {
-  background: var(--color-background-primary);
-  display: flex; flex-direction: column; gap: var(--dimension-spacing-space-48);
-  padding: 32px max(var(--px-page), calc((100% - 1280px) / 2 + var(--px-page))) 40px;   /* xs */
+  display: flex; flex-direction: column; gap: var(--dimension-spacing-space-16);   /* between the two blocks: 16 xs / 24 sm+ */
+  padding: 32px max(var(--px-page), calc((100% - 1280px) / 2 + var(--px-page))) 40px;   /* xs; top 0 = trial 2026-12-20, the content's bottom padding above is the space */
+  padding-top: 0;
 }
 .page-end > .fav-store-section, .page-end > .contact-section { padding: 0; background: none; }   /* the page-end section owns all padding */
-@media (min-width: 640px)  { .page-end { padding-top: 48px; padding-bottom: 48px; } }   /* sm */
-@media (min-width: 769px)  { .page-end { padding-top: 56px; padding-bottom: 64px; } }   /* md */
-@media (min-width: 1024px) { .page-end { padding-top: 72px; padding-bottom: 80px; } }   /* lg+ */
+@media (min-width: 640px)  { .page-end { padding-bottom: 48px; gap: var(--dimension-spacing-space-24); } }   /* sm */
+@media (min-width: 769px)  { .page-end { padding-bottom: 64px; } }   /* md */
+@media (min-width: 1024px) { .page-end { padding-bottom: 80px; } }   /* lg+ */
