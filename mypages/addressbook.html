@@ -2150,7 +2150,7 @@
     }
     @media (min-width: 769px) { .addr-card__text { font-size: 17px; line-height: 24px; } }
     .addr-card__text--tertiary { color: var(--color-text-tertiary); }
-    .addr-card__footer-link { margin-top: auto; }
+    .addr-card .addr-card__footer-link { margin-top: auto; align-self: flex-start; }
     .addr-card__divider { height: 1px; background: var(--color-border-primary); margin-top: auto; }
     .addr-card__links { margin-top: calc(-1 * var(--dimension-spacing-space-4)); display: flex; flex-direction: column; gap: var(--dimension-spacing-space-8); align-items: flex-start; }
     .addr-card .action-link { text-align: left; }
@@ -2198,6 +2198,7 @@
     .addr-item__body { display: flex; flex-direction: column; gap: var(--dimension-spacing-space-4); padding-right: 80px; min-height: 92px; }
     @media (min-width: 769px) { .addr-item__body { padding-right: 72px; min-height: 100px; } }
     .addr-item__text { overflow-wrap: anywhere; }
+    .addr-item .addr-item__projekt { margin-top: var(--dimension-spacing-space-24); }
     .addr-item__body--locked { padding-right: 0; }   /* littera address: no row actions to make room for */
     .addr-item__badge { align-self: flex-start; margin-bottom: var(--dimension-spacing-space-4); background: var(--color-accent-light); color: var(--color-text-action-primary); }   /* snowflake #5 (SNOWFLAKES.md): littera banner accent */
     .addr-item__badge .badge-basic__icon { font-size: 14px; line-height: 14px; font-variation-settings: 'opsz' 20; }
@@ -2357,6 +2358,7 @@
         <button type="button" class="action-link action-link--medium addr-card__footer-link" data-open-drawer="bill-info-drawer">
           <span class="material-symbols-outlined action-link__icon" aria-hidden="true">info</span>
           <span class="action-link__label">Läs mer om våra fakturametoder</span>
+          <span class="material-symbols-outlined action-link__icon" aria-hidden="true">chevron_right</span>
         </button>
       </section>
 
@@ -3176,7 +3178,7 @@
         var all = filtered(), shown = all.slice(0, visible);
         $('addr-list').innerHTML = shown.length ? shown.map(function (a) {
           return '<article class="addr-item" style="view-transition-name:addr-' + a.id + '" aria-label="' + esc(a.name) + '">' +
-            '<div class="addr-item__body' + (a.littera ? ' addr-item__body--locked' : '') + '">' + (a.littera ? '<span class="badge-basic badge-basic--large addr-item__badge"><span class="ms badge-basic__icon" aria-hidden="true">foundation</span>Littera: ' + esc(a.littera) + '</span>' : '') + '<h3 class="addr-card__title">' + esc(a.name) + '</h3><p class="addr-card__text addr-item__text">' + lines(a) + '</p>' + (a.projekt ? '<p class="addr-card__text addr-card__text--tertiary">Projekt: ' + esc(a.projekt) + '</p>' : '') + '</div>' +
+            '<div class="addr-item__body' + (a.littera ? ' addr-item__body--locked' : '') + '">' + (a.littera ? '<span class="badge-basic badge-basic--large addr-item__badge"><span class="ms badge-basic__icon" aria-hidden="true">foundation</span>Littera: ' + esc(a.littera) + '</span>' : '') + '<h3 class="addr-card__title">' + esc(a.name) + '</h3><p class="addr-card__text addr-item__text">' + lines(a) + '</p>' + (a.projekt ? '<p class="addr-card__text addr-card__text--tertiary addr-item__projekt">Projekt: ' + esc(a.projekt) + '</p>' : '') + '</div>' +
             (a.littera ? '' : /* littera addresses are read-only: no edit/delete */
             '<div class="addr-item__more"><button type="button" class="btn btn--blank btn--xs btn--icon" aria-haspopup="menu" aria-expanded="false" style="anchor-name:--mt-' + a.id + '" id="mt-' + a.id + '" commandfor="mp-' + a.id + '" command="toggle-popover" aria-label="Åtgärder för ' + esc(a.name) + '"><span class="btn__icon" aria-hidden="true">more_horiz</span></button>' +
               '<div id="mp-' + a.id + '" popover="auto" class="addr-item__menu" style="position-anchor:--mt-' + a.id + '"><div focusgroup="menu nomemory" aria-labelledby="mt-' + a.id + '">' +
