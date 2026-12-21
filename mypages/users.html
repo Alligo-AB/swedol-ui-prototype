@@ -757,8 +757,8 @@
       opacity: 0;
       transition: opacity var(--duration-fast-3) var(--ease-standard);
     }
-    .users-table-wrap.has-right-overflow .users-table th.col-action::before,
-    .users-table-wrap.has-right-overflow .users-table td.col-action::before {
+    :is(.users-table-wrap, .table-sticky-head).has-right-overflow .users-table th.col-action::before,
+    :is(.users-table-wrap, .table-sticky-head).has-right-overflow .users-table td.col-action::before {
       opacity: 1;
     }
 
@@ -789,8 +789,8 @@
       transition: opacity var(--duration-fast-3) var(--ease-standard);
     }
     /* Visa skugga när tabellen har horisontellt overflow */
-    .users-table-wrap.has-left-overflow .users-table th:first-child::after,
-    .users-table-wrap.has-left-overflow .users-table td:first-child::after {
+    :is(.users-table-wrap, .table-sticky-head).has-left-overflow .users-table th:first-child::after,
+    :is(.users-table-wrap, .table-sticky-head).has-left-overflow .users-table td:first-child::after {
       opacity: 1;
     }
 
@@ -2744,6 +2744,8 @@
   </style>
   <link rel="stylesheet" href="/components/css/account-nav.css">
   <link rel="stylesheet" href="/components/css/users-table.css">
+  <link rel="stylesheet" href="/components/css/sticky-table-head.css">
+  <script src="/components/js/sticky-table-head.js"></script>
 </head>
 <body>
 
@@ -4011,6 +4013,7 @@
       const wrap = document.querySelector('.users-table-wrap');
       if (!wrap) return;
 
+      const stickHead = ECO_STICKYHEAD(wrap);
       function update() {
         const hasOverflow = wrap.scrollWidth > wrap.clientWidth;
         const atStart = wrap.scrollLeft <= 0;
@@ -4028,6 +4031,7 @@
         wrap.classList.toggle('has-overflow', hasOverflow);
         wrap.classList.toggle('has-left-overflow', hasOverflow && !atStart);
         wrap.classList.toggle('has-right-overflow', hasOverflow && webbNearAction);
+        stickHead();
       }
 
       function scrollToEnd() {

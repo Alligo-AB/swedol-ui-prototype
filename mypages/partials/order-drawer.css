@@ -55,3 +55,14 @@
     .is-done .dash-copy__ic > span:last-child { opacity: 1; scale: 1; rotate: 0deg; }
     @media (prefers-reduced-motion: no-preference) { .dash-copy__ic > span { transition: rotate var(--duration-fast-4) var(--ease-standard), scale var(--duration-fast-4) var(--ease-standard), opacity var(--duration-fast-3) var(--ease-standard); } }
 
+
+/* No scrim behind the order drawer: the page stays visible and rows keep their hover (orders.js closes on an outside click) */
+#od-overlay { background: transparent; pointer-events: none; }
+
+/* After the drawer closes the marked row keeps its mark for a moment, then fades out (class set by orders.js), so you can see which row it was among many */
+@media (prefers-reduced-motion: no-preference) {
+  .ord-table tbody tr.is-closing, .bento #ord li.is-closing { animation: od-mark-out 1.8s var(--ease-standard); }
+  .ord-table tbody tr.is-closing > td:first-child { animation: od-mark-edge-out 1.8s var(--ease-standard); }
+}
+@keyframes od-mark-out { 0%, 45% { background-color: var(--color-surface-05); box-shadow: inset 2px 0 0 var(--color-border-selected); } }
+@keyframes od-mark-edge-out { 0%, 45% { box-shadow: inset 2px 0 0 var(--color-border-selected); } }

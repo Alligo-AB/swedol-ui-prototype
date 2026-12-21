@@ -2125,7 +2125,7 @@
       .table.ord-table tr > :is(th, td):is(:first-child, :last-child)::after { content: ''; position: absolute; top: 0; bottom: 0; width: 12px; pointer-events: none; opacity: 0; transition: opacity var(--duration-fast-3) var(--ease-standard); }
       .table.ord-table tr > :is(th, td):first-child::after { right: -12px; background: linear-gradient(to right, rgba(0,0,0,0.10), rgba(0,0,0,0.05) 40%, transparent); } /* shadow values as in users.html */
       .table.ord-table tr > :is(th, td):last-child::after { left: -12px; background: linear-gradient(to left, rgba(0,0,0,0.10), rgba(0,0,0,0.05) 40%, transparent); }
-      .table-wrap.has-left-overflow .ord-table tr > :is(th, td):first-child::after, .table-wrap.has-right-overflow .ord-table tr > :is(th, td):last-child::after { opacity: 1; }
+      :is(.table-wrap, .table-sticky-head).has-left-overflow .ord-table tr > :is(th, td):first-child::after, :is(.table-wrap, .table-sticky-head).has-right-overflow .ord-table tr > :is(th, td):last-child::after { opacity: 1; }
       .table-wrap.has-overflow { cursor: grab; }
       .table-wrap.has-overflow .ord-table tbody tr { cursor: inherit; }
       .table-wrap.is-grabbing, .table-wrap.is-grabbing * { cursor: grabbing !important; user-select: none; }
@@ -2142,6 +2142,8 @@
   </style>
   <link rel="stylesheet" href="/components/css/account-nav.css">
   <link rel="stylesheet" href="/components/css/users-table.css">
+  <link rel="stylesheet" href="/components/css/sticky-table-head.css">
+  <script src="/components/js/sticky-table-head.js"></script>
   <link rel="stylesheet" href="/mypages/partials/order-drawer.css">
   <script src="/mypages/partials/orders.js"></script>
   <link rel="stylesheet" href="/components/css/button-group.css">
@@ -2314,11 +2316,13 @@
       });
       // Overflow state + drag to scroll (as on users.html)
       var wrap = document.querySelector('.table-wrap'), drag = null, moved = false;
+      var stickHead = ECO_STICKYHEAD(wrap);
       function edges() {
         var max = wrap.scrollWidth - wrap.clientWidth;
         wrap.classList.toggle('has-overflow', max > 0);
         wrap.classList.toggle('has-left-overflow', wrap.scrollLeft > 0);
         wrap.classList.toggle('has-right-overflow', wrap.scrollLeft < max - 1);
+        stickHead();
       }
       wrap.addEventListener('scroll', edges, { passive: true });
       function toEnd() { wrap.scrollLeft = wrap.scrollWidth; edges(); } // as on users.html: start at the right end, hidden content to the left

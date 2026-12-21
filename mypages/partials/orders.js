@@ -77,8 +77,10 @@
   }
   function open(no, opener, row) {
     var o = find(no); if (!o) return;
+    if (row && row === mark && $('od-panel').classList.contains('is-open')) return; /* same row again */
+    if (mark) mark.classList.remove('is-open', 'is-closing'); if (from) from.removeAttribute('aria-current'); /* switching order while the drawer is open */
     from = opener; mark = row;
-    if (row) row.classList.add('is-open');
+    if (row) { row.classList.remove('is-closing'); row.classList.add('is-open'); }
     opener.setAttribute('aria-current', 'true');
     $('od-title').textContent = 'Order ' + o.no;
     var body = $('od-body'); body.innerHTML = html(o); body.scrollTop = 0;
@@ -90,7 +92,7 @@
   function close() {
     var p = $('od-panel'); if (!p.classList.contains('is-open')) return;
     $('od-overlay').classList.remove('is-open'); p.classList.remove('is-open'); p.inert = true;
-    if (mark) mark.classList.remove('is-open');
+    if (mark) { var m = mark; m.classList.remove('is-open'); m.classList.add('is-closing'); setTimeout(function () { m.classList.remove('is-closing'); }, 1900); } /* mark fades out, see order-drawer.css */
     if (from) { from.removeAttribute('aria-current'); from.focus({ preventScroll: true }); }
   }
   function toCart() {
@@ -120,7 +122,10 @@
       '<div class="drawer-content" id="od-body"></div>' +
       '<div class="drawer-footer"><button type="button" class="drawer-save-btn" id="od-copy"><span class="dash-copy__ic" aria-hidden="true"><span class="ms">content_copy</span><span class="ms">check</span></span><span>Kopiera till varukorgen</span></button></div></aside>');
     $('od-close').addEventListener('click', close);
-    $('od-overlay').addEventListener('click', close);
+    /* No scrim: rows stay hoverable and clickable while the drawer is open. A click anywhere else outside the panel closes it. */
+    document.addEventListener('click', function (e) {
+      if ($('od-panel').classList.contains('is-open') && !e.target.closest('#od-panel, #ord-rows tr, a.dash-order')) close();
+    });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
     $('od-copy').addEventListener('click', function () {
       var b = $('od-copy');

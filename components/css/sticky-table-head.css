@@ -1,0 +1,6 @@
+/* Sticky table header for tables inside a sideways-scrolling wrap (a plain position:sticky cannot reach the page there).
+   Script: /components/js/sticky-table-head.js keeps a fixed copy of the thead under the site header. Link it, do not copy it. */
+.table-sticky-head { position: fixed; z-index: 50; overflow: hidden; visibility: hidden; box-shadow: var(--shadow-elevation-b-20); transition: top var(--duration-fast-4) var(--ease-standard); }
+.table-sticky-head.is-on { visibility: visible; }
+.table-sticky-head > table { width: auto; }
+@media (prefers-reduced-motion: reduce) { .table-sticky-head { transition: none; } }
