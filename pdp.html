@@ -4918,8 +4918,8 @@
             '<div class="pdp-repl__links"><button type="button" class="action-link action-link--medium" data-repl="similar" aria-haspopup="dialog" aria-controls="rd"><span class="action-link__label">Se liknande produkter</span><span class="action-link__icon" aria-hidden="true">chevron_right</span></button></div>';
         } else if (rmode === 'assortment') {
           el.innerHTML = head + '<div class="pdp-repl__card">' + img + '<div class="pdp-repl__info">' + brand + '<span class="pdp-repl__name" id="pdp-repl-n">' + nm + '</span>' + art + '</div><div class="pdp-repl__side"><span class="badge-basic badge-basic--neutral-grey badge-basic--weaker">Inte i ditt sortiment</span></div></div>' +
-            '<p class="pdp-repl__text">Ersättningsprodukten ingår inte i ditt avtalssortiment, så priset visas inte.</p>' +
-            '<div class="pdp-repl__links"><button type="button" class="btn btn--secondary btn--xs" data-repl="request"' + (requested ? ' aria-disabled="true" style="min-width:' + requested + 'px"' : '') + '><span class="btn__label">' + (requested ? 'Förfrågan skickad' : 'Be om att få in den i sortimentet') + '</span></button></div>';
+            '<p class="pdp-repl__text">Priset visas inte eftersom produkten inte ingår i ditt avtalssortiment.</p>' +
+            '<div class="pdp-repl__links"><button type="button" class="btn btn--secondary btn--xs" data-repl="request"' + (requested ? ' aria-disabled="true" style="min-width:' + requested + 'px"' : '') + '><span class="btn__label">' + (requested ? 'Förfrågan skickad' : 'Be om sortiment') + '</span></button></div>';
         } else {
           var rp = replData(curRow());
           el.innerHTML = head + '<div class="pdp-repl__card pdp-repl__card--link">' + img + '<div class="pdp-repl__info">' + brand + '<a class="pdp-repl__name pdp-repl__stretch" id="pdp-repl-n" href="' + rp.href + '">' + nm + '</a><span class="pdp-repl__artnr">Art.nr: ' + rp.art + (rp.size ? ' · Storlek ' + rp.size : '') + '</span>' +
